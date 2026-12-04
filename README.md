@@ -31,3 +31,6 @@ Cloudflare Workers Builds: build command `node scripts/build-catalog.mjs`; deplo
 ## Provenance
 
 Visual CSS reused from FIXYOUREYES at 6879f5ac30218b394ce97d5503dc8e0e2abeecb3, MIT license. Catalog behavior is newly implemented. License applies to app code only, not listed products.
+
+## Marketplace V3
+List-first catalog with optional cover-card grid and persistent view preference. Responsive product layout: cover, natural-case title, claim, one description (100 words maximum), price/status and specifications. Persistent Download, Copy & Run, GitHub and Share actions. Copy & Run is generated only for a released product with an activation root. See [publishing contract](PUBLISHING.md).
