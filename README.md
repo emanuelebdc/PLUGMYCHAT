@@ -36,3 +36,6 @@ Visual CSS reused from FIXYOUREYES at 6879f5ac30218b394ce97d5503dc8e0e2abeecb3, 
 List-first catalog with optional cover-card grid and persistent view preference. Responsive product layout: cover, natural-case title, claim, one description (100 words maximum), price/status and specifications. Persistent Download, Copy & Run, GitHub and Share actions. Copy & Run is generated only for a released product with an activation root. See [publishing contract](PUBLISHING.md).
 
 All product covers are static WebP, exactly 1200 × 1800 px (portrait 2:3), text-free and approved. The catalog build rejects nonconforming cover files. List view remains the default; grid and product pages preserve the full artwork.
+
+## Marketplace V5
+Optional `contents` in product.json provides a compact What’s inside table below the description, with component and function columns. Existing products without an inventory remain unchanged.
