@@ -1,0 +1,40 @@
+{
+  "product_id": "bdc-team-unique-slug",
+  "version": "0.1.0",
+  "size": 3,
+  "orchestrator": "Giovanni",
+  "colleagues": [
+    {
+      "name": "Colleague 1",
+      "role": "specialty",
+      "voice": "brief voice",
+      "fictional_profile": true
+    }
+  ],
+  "inherited_protocols": [
+    "GOD MODE"
+  ],
+  "commands": [
+    "/hello",
+    "/help",
+    "/coach",
+    "/ideas",
+    "/random",
+    "/team",
+    "/talk",
+    "/meeting",
+    "/brief",
+    "/godmode",
+    "/test",
+    "/version"
+  ],
+  "photo_policy": "AI-generated fictional characters; no real CV claims",
+  "update_mode": "manual replacement or verified platform rollout",
+  "status": "prototype",
+  "coach": {
+    "name": "Elena",
+    "role": "Coach di utilizzo",
+    "always_present": true,
+    "counts_toward_specialists": false
+  }
+}

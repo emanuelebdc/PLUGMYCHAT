@@ -1,0 +1,8 @@
+{
+  "product_id": "bdc-press-office-team",
+  "version": "0.2.0",
+  "released_on": "2026-11-04",
+  "channel": "prototype",
+  "breaking_changes": false,
+  "automatic_update": false
+}

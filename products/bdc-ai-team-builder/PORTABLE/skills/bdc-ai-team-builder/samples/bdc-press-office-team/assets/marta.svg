@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Avatar illustrato fittizio di Marta">
+  <rect width="240" height="240" rx="40" fill="#eae4f1"/>
+  <circle cx="120" cy="101" r="54" fill="#e5bfa1"/>
+  <path d="M65 103C55 41 80 35 120 35C166 35 182 62 173 105L162 83Q120 50 77 81Z" fill="#61547b"/>
+  <path d="M48 233Q52 157 120 159Q188 157 192 233Z" fill="#61547b"/>
+  <circle cx="102" cy="103" r="4" fill="#333"/><circle cx="138" cy="103" r="4" fill="#333"/>
+  <path d="M104 133Q120 143 136 133" stroke="#78594b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>

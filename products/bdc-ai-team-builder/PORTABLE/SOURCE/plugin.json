@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bdc-ai-team-builder",
+  "version": "0.2.0",
+  "description": "Create guided virtual AI colleague teams with an always-on lead, on-demand coach, 3/5 specialists, RANDOM concepts, quality protocols, demo, and customer packages.",
+  "author": {
+    "name": "Emanuele BDC"
+  },
+  "keywords": [
+    "team builder",
+    "virtual colleagues",
+    "skills",
+    "god mode",
+    "quality assurance",
+    "orchestrator"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BDC AI Team Builder",
+        "shortDescription": "Crea squadre di colleghi AI",
+        "longDescription": "Guided creation of portable virtual AI teams with a lead, dedicated Coach and 3 or 5 specialists; use /random to discover an unexpected sector, then generate profiles, ready-to-sell ZIP packages, test prompts and update instructions.",
+        "developerName": "Emanuele BDC",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "/random — inventa un team AI originale, con capo, Coach e tre specialisti.",
+          "Crea un team Ufficio Stampa con tre specialisti, Giovanni e Coach Elena.",
+          "Crea un team di cinque esperti di scrittura, con personalità, comandi e test."
+        ]
+      }
+    }
+  }
+}

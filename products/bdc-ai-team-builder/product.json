@@ -1,0 +1,32 @@
+{
+  "id": "bdc-ai-team-builder",
+  "name": "BDC AI Team Builder",
+  "type": "Portable Systems",
+  "version": "0.2.0",
+  "status": "Released",
+  "claim": "Build your AI workforce.",
+  "description": "Create customized teams of virtual AI colleagues with a coordinator, dedicated coach and three or five specialists. Define their roles, competencies and workflows, discover new team concepts and export portable skill packages with integrated quality controls.",
+  "format": "ZIP",
+  "language": "EN / IT",
+  "features": [
+    "Team design",
+    "Coordinator and coach",
+    "3 or 5 specialists",
+    "Random team discovery",
+    "Quality gates and portable exports"
+  ],
+  "guide": [
+    "Download or use Copy & Run.",
+    "Read START.md and load required resources.",
+    "Choose a team brief or /random."
+  ],
+  "cover": "products/bdc-ai-team-builder/cover.webp",
+  "rights": "Free portable candidate. Distribution authorized by the creator. Original optional PDF replaced by Markdown; host activation and installation not independently tested. No broader license implied.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/bdc-ai-team-builder/bdc-ai-team-builder.zip",
+    "source": "https://github.com/emanuelebdc/PLUGMYCHAT/tree/main/products/bdc-ai-team-builder"
+  },
+  "activationRoot": "products/bdc-ai-team-builder/PORTABLE",
+  "prompt": null
+}

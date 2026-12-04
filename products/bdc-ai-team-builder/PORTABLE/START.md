@@ -1,0 +1,3 @@
+# Start BDC AI Team Builder
+
+When the user requests activation or uploads this package for use, read MANIFEST.json, MASTER.md and every required file listed in the manifest relative to this directory. Check availability before proceeding. Use the required skill as the operational workflow, not the optional sample team. Report missing resources or unavailable host tools. If ZIP access is unsupported, ask the user to extract it and provide the required files. Never execute scripts automatically. Once loaded, introduce the builder briefly and offer a team brief or `/random`. The system is a portable prompt-and-resource package, not an installed plugin or independent runtime.
