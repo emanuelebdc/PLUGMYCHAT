@@ -31,32 +31,40 @@
   "prompt": null,
   "contents": [
     {
-      "name": "Team Builder",
-      "description": "Design roles, responsibilities and workflows"
+      "name": "1 core skill",
+      "description": "BDC AI Team Builder"
     },
     {
-      "name": "Coordinator & Coach",
-      "description": "Lead and support the team"
+      "name": "1 master prompt",
+      "description": "MASTER.md"
     },
     {
-      "name": "Specialists",
-      "description": "Configure three or five AI colleagues"
+      "name": "1 activation guide",
+      "description": "START.md"
     },
     {
-      "name": "Random Team Generator",
-      "description": "Discover team concepts with /random"
+      "name": "5 reference guides",
+      "description": "Blueprints, quality, random teams, packaging, acceptance"
     },
     {
-      "name": "Quality & Acceptance",
-      "description": "Validate team structure and outputs"
+      "name": "1 JSON template",
+      "description": "Team schema"
     },
     {
-      "name": "Packaging & Updates",
-      "description": "Export portable team skill packages"
+      "name": "1 Python script",
+      "description": "Random team generator (optional)"
     },
     {
-      "name": "Example Team",
-      "description": "Inspect the included press-office team and demos"
+      "name": "2 HTML demos",
+      "description": "Team builder and team preview"
+    },
+    {
+      "name": "1 example team skill",
+      "description": "Press office: 5 role profiles, 5 SVG avatars, manual and trial prompts"
+    },
+    {
+      "name": "Documentation",
+      "description": "Manifest, README, quality report and source plugin metadata"
     }
   ]
 }
