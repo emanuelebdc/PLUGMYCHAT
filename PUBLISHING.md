@@ -69,3 +69,6 @@ Place price/status, specifications, license notice and linked creator credits be
 
 ## Product navigation (V6.4)
 All product sheets support intentional single-finger horizontal swipes within the scroll area: left for next, right for previous. Follow the active filtered catalog order and stop at either end. Preserve vertical scroll and zoom, exclude interactive controls and browser edge gestures, and keep arrows and keyboard navigation. New products inherit the same behavior.
+
+## Marketplace V6.5 — remove small print
+Keep only the visible price/status and linked creator credit before the description. Product specifications and full license/rights text belong inside the closed-by-default FAQ, in readable type. Immediately after the description (maximum 70 words) show only the three disclosure boxes; no separate small-print block or extra text. Preserve all license notices, attribution and action controls. This supersedes V6.3 metadata placement.

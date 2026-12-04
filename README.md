@@ -59,3 +59,6 @@ Price, specifications, license and creator credit appear before the visible desc
 
 ## Marketplace V6.4
 On touch devices, swipe left or right within a product sheet to open the next or previous product in the active filtered list. Vertical scrolling, pinch zoom, links, expandable boxes, fixed actions and existing navigation controls remain available. No wrapping at the ends.
+
+## Marketplace V6.5
+The visible product page no longer displays small-print specifications or license paragraphs. These remain accessible inside FAQ. Price and creator attribution remain above the description, followed immediately by the three closed boxes.
