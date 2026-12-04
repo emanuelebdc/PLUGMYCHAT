@@ -2,20 +2,32 @@
 
 **Plug in. Power up.**
 
-Independent AI product library by EmaF205. Development preview.
+Independent AI product library by EmaF205.
+
+## Publish from ChatGPT
+
+Attach an original product file (ZIP, PDF, prompt, skill or other supported package) and ask: "Publish this on PLUGMYCHAT." The publisher must inspect the file, check redistribution rights, create an English listing and a cover, verify the downloadable file, and commit all public resources together. Do not publish private files or unapproved assets to this public repository. Use a user-approved preview when rights or content are uncertain.
+
+### One folder per product
+
+```
+products/my-product/
+  product.json
+  cover.svg
+  my-product.zip
+  README.md
+```
+
+The folder is the source of truth; the build scans all product.json files and generates the website catalog. See [PUBLISHING.md](PUBLISHING.md) for the schema. Public download links appear only when approved and available. External download links must be verified before publication.
 
 ## Run locally
 
-Serve the repository directory over HTTP (e.g. `python3 -m http.server 8000`), then open http://localhost:8000. No build dependencies.
-
-## Catalog
-
-Add a product folder and its metadata. Update catalog.json with the matching entry. Supported types: Plugins, Skills, Prompts, Portable Systems, Agents, Bundles. Actions appear only when status is Released and the corresponding URL or prompt is present. Verify rights before enabling release actions. Book Creator Pro is a demonstration, not a released package; its cover is a catalog placeholder.
+Requires Node.js 18+ to generate the site. Run `node scripts/build-catalog.mjs`, then `python3 -m http.server 8000 --directory dist`. Open http://localhost:8000.
 
 ## Deploy
 
-Cloudflare Workers static assets: connect this repository, use the included wrangler.jsonc, and deploy with `npx wrangler deploy`. No deployment is configured by this commit. Do not reuse the original FIXYOUREYES worker.
+Cloudflare Workers Builds: build command `node scripts/build-catalog.mjs`; deployment command `npx wrangler deploy`. The output is `dist/`. The GitHub main branch triggers deployments. No runtime database or API key is required. Book Creator Pro remains a preview, with no package available.
 
 ## Provenance
 
-Visual CSS reused from FIXYOUREYES at 6879f5ac30218b394ce97d5503dc8e0e2abeecb3, MIT license. Catalog behavior is newly implemented. License applies to app code only, not listed products. Browser and native PWA install tests remain pending.
+Visual CSS reused from FIXYOUREYES at 6879f5ac30218b394ce97d5503dc8e0e2abeecb3, MIT license. Catalog behavior is newly implemented. License applies to app code only, not listed products.
