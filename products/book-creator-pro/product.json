@@ -41,20 +41,17 @@
   ],
   "overview": [
     {
-      "title": "Planned workflow",
+      "title": "What it is",
       "items": [
-        "Define the audience, topic and learning outcome.",
-        "Choose a niche and agree on the chapter outline.",
-        "Draft and revise chapters one at a time.",
-        "Review consistency and assemble the manuscript."
+        "A planned AI-assisted workflow for writing practical books."
       ]
     },
     {
-      "title": "Use cases",
+      "title": "Planned functions",
       "items": [
-        "Practical how-to books",
-        "Educational guides and training materials",
-        "Specialist knowledge manuals"
+        "Define the audience and chapter outline.",
+        "Draft chapters with examples and exercises.",
+        "Revise and assemble the manuscript."
       ]
     }
   ],

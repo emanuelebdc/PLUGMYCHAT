@@ -38,7 +38,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  const inventoryTypes=new Set(["info","package","faq","skill","prompt","guide","template","script","demo","agent","asset","document","plugin"]);
  const validRows=rows=>Array.isArray(rows)&&rows.length>0&&rows.every(r=>r&&typeof r==='object'&&!Array.isArray(r)&&isText(r.name)&&isText(r.description));
  assert(validRows(p.contents)&&p.contents.every(r=>inventoryTypes.has(r.icon)),slug+': contents requires verified inventory and icon keys');
- assert(Array.isArray(p.overview)&&p.overview.length>0&&p.overview.every(g=>g&&isText(g.title)&&Array.isArray(g.items)&&g.items.length>0&&g.items.every(isText)),slug+': invalid overview');
+ assert(Array.isArray(p.overview)&&p.overview.length===2&&p.overview[0]?.title==='What it is'&&Array.isArray(p.overview[0].items)&&p.overview[0].items.length===1&&isText(p.overview[0].items[0])&&p.overview[0].items[0].trim().split(/\s+/).length<=25&&['What it does','Planned functions'].includes(p.overview[1]?.title)&&Array.isArray(p.overview[1].items)&&p.overview[1].items.length>=1&&p.overview[1].items.length<=3&&p.overview[1].items.every(s=>isText(s)&&s.trim().split(/\s+/).length<=18),slug+': overview requires a concise definition and 1–3 functions');
  assert(validRows(p.faq),slug+': invalid FAQ');
  await asset(p.cover,slug,/\.webp$/i);
  await validateCover(p.cover,slug);

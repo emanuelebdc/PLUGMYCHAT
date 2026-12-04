@@ -50,3 +50,6 @@ Every product has a complete visible description and exactly three closed-by-def
 
 ## Marketplace V6.1
 New original products default to free personal, non-commercial use with original attribution retained. Commercial use or redistribution requires permission unless otherwise licensed. Each product page displays Emanuele BDC / EmaF205 credits. Existing MIT grants and other applicable license terms remain in effect; the site's MIT code license is unchanged.
+
+## Marketplace V6.2
+What it is contains one short definition and up to three concrete function bullets. Preview functions are explicitly marked as planned. All three disclosures remain closed by default.

@@ -59,20 +59,17 @@
   ],
   "overview": [
     {
-      "title": "How it works",
+      "title": "What it is",
       "items": [
-        "Describe the intended visual output or provide a reference.",
-        "The creative director routes the brief to the relevant specialist.",
-        "Review the resulting assets and quality checks before reuse."
+        "A portable creative studio with eight specialist skills."
       ]
     },
     {
-      "title": "Use cases",
+      "title": "What it does",
       "items": [
-        "Editorial covers and campaign artwork",
-        "Photography and image editing",
-        "Icons and infographics",
-        "Visual design systems and responsive UI assets"
+        "Create and edit images, covers, icons and infographics.",
+        "Translate references into visual styles and UI assets.",
+        "Route tasks to specialists and check output quality."
       ]
     }
   ],

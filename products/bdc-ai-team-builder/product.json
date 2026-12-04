@@ -83,20 +83,17 @@
   ],
   "overview": [
     {
-      "title": "How it works",
+      "title": "What it is",
       "items": [
-        "Describe the objective and business context, or use /random to discover a team concept.",
-        "Review the roles, competencies, operating instructions and team coordination.",
-        "Apply the quality checks before exporting the team package."
+        "A portable system for building customized AI teams."
       ]
     },
     {
-      "title": "Use cases",
+      "title": "What it does",
       "items": [
-        "Marketing and communication agencies",
-        "Architecture and design studios",
-        "Business consulting and project management",
-        "Press offices and training departments"
+        "Create a coordinator, coach and 3 or 5 specialists.",
+        "Define roles, instructions and collaboration workflows.",
+        "Export reusable team skill packages."
       ]
     }
   ],
