@@ -27,36 +27,28 @@
   "activationRoot": "products/bdc-visual-asset-factory/PORTABLE",
   "contents": [
     {
-      "name": "Reference Converter",
-      "description": "Visual reinterpretation"
+      "name": "8 skills",
+      "description": "Reference conversion, covers, photography, icons, infographics, creative direction, style systems, UI assets"
     },
     {
-      "name": "Cover Studio",
-      "description": "Editorial & commercial covers"
+      "name": "1 master prompt",
+      "description": "MASTER.md"
     },
     {
-      "name": "Photo Studio",
-      "description": "Photography & retouching"
+      "name": "1 activation guide",
+      "description": "START.md"
     },
     {
-      "name": "Icon Studio",
-      "description": "Icons & symbols"
+      "name": "1 reference prompt",
+      "description": "Original reference-to-assets prompt"
     },
     {
-      "name": "Infographic Studio",
-      "description": "Visual information"
+      "name": "2 reference guides",
+      "description": "Visual implementation and quality checks"
     },
     {
-      "name": "Creative Director",
-      "description": "Workflow orchestration"
-    },
-    {
-      "name": "Style Factory",
-      "description": "Visual DNA & design systems"
-    },
-    {
-      "name": "Reference to Assets",
-      "description": "UI assets & responsive demos"
+      "name": "Documentation",
+      "description": "Manifest, QA report and MIT license"
     }
   ]
 }
