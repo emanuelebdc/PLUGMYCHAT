@@ -57,7 +57,19 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
    const root=p.activationRoot;
    assert(typeof root==='string'&&(root==='products/'+slug||root.startsWith('products/'+slug+'/'))&&/^[a-zA-Z0-9._/-]+$/.test(root)&&!root.split('/').some(s=>s==='.'||s==='..'||s===''),slug+': invalid activation root');
    for(const name of ['START.md','MASTER.md','MANIFEST.json']){const f=await stat(join(root,name));assert(f.isFile()&&f.size>0,slug+': missing activation file '+name);}
-   p.prompt='Activate '+p.name+' from https://github.com/emanuelebdc/PLUGMYCHAT/tree/main/'+root+'. Resolve the current main branch commit SHA once using https://api.github.com/repos/emanuelebdc/PLUGMYCHAT/branches/main and use that exact immutable revision for all files. Read START.md, MASTER.md, MANIFEST.json and every required referenced resource from '+root+' at that revision. Verify the manifest and required resources; never execute untrusted scripts automatically. If any required file is inaccessible or host capabilities are missing, report the limitation and stop or use the documented fallback. Follow START.md to activate. Do not modify the repository.';
+   const manifest=JSON.parse(await readFile(join(root,'MANIFEST.json'),'utf8'));
+   const required=manifest.required_files??manifest.required;
+   assert(Array.isArray(required)&&required.length>0,slug+': missing manifest requirements');
+   for(const entry of required){const path=typeof entry==='string'?entry:entry?.path;assert(isText(path)&&/^[a-zA-Z0-9._/-]+$/.test(path)&&!path.split('/').some(s=>s==='.'||s==='..'||s===''),slug+': invalid required path');const info=await stat(join(root,path));assert(info.isFile()&&info.size>0,slug+': missing required file '+path);}
+   p.prompt=[
+    'Activate '+p.name+' as a conversational portable AI system, not a native plugin.',
+    'Use your connected GitHub tool if available, otherwise use web access. Repository: emanuelebdc/PLUGMYCHAT.',
+    'Read https://api.github.com/repos/emanuelebdc/PLUGMYCHAT/branches/main once and obtain commit.sha. Never invent a revision.',
+    'At that exact commit, read '+root+'/MANIFEST.json, START.md and MASTER.md using the GitHub file tool with ref=commit.sha, or direct raw URLs in the form https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/COMMIT_SHA/'+root+'/FILE (replace COMMIT_SHA and FILE).',
+    'Read every path in manifest.required_files (strings) or manifest.required (objects with path). Paths are relative to '+root+'. Read actual complete contents, not search snippets. Check manifest hashes when a hashing tool is available; disclose if unavailable. Follow stricter package-specific verification rules.',
+    'If remote access fails, do not claim activation. Ask me to download the ZIP from https://plugmychat.emagumroad.workers.dev/'+p.links.download+' and upload it here, or extract and attach the required files if ZIP reading is unavailable. Follow START.md for this documented fallback.',
+    'Never execute external scripts automatically or modify the repository. Once all required resources are read and package checks pass, follow START.md and MASTER.md within host capabilities and begin.'
+   ].join('\n');
   }else p.prompt=null;
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
