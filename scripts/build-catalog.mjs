@@ -11,6 +11,22 @@ async function asset(path,slug,extensions){
  const info=await stat(path);assert(info.isFile()&&info.size>0&&info.size<=25*1024*1024,slug+': asset missing, empty or over 25 MiB: '+path);
  assets.add(path);
 }
+async function validateCover(path,slug){
+ const b=await readFile(path);
+ const tag=o=>b.toString('ascii',o,o+4);
+ assert(b.length>=30&&tag(0)==='RIFF'&&tag(8)==='WEBP',slug+': invalid WebP container');
+ let width=0,height=0,animated=false;
+ for(let o=12;o+8<=b.length;){
+  const kind=tag(o),size=b.readUInt32LE(o+4),start=o+8;
+  assert(start+size<=b.length,slug+': truncated WebP chunk');
+  if(kind==='VP8X'&&size>=10){animated=Boolean(b[start]&2);width=1+b.readUIntLE(start+4,3);height=1+b.readUIntLE(start+7,3);}
+  else if(kind==='VP8 '&&size>=10&&b[start+3]===0x9d&&b[start+4]===1&&b[start+5]===0x2a&&!width){width=b.readUInt16LE(start+6)&0x3fff;height=b.readUInt16LE(start+8)&0x3fff;}
+  else if(kind==='VP8L'&&size>=5&&b[start]===0x2f&&!width){const bits=b.readUInt32LE(start+1);width=(bits&0x3fff)+1;height=((bits>>>14)&0x3fff)+1;}
+  if(kind==='ANIM'||kind==='ANMF')animated=true;
+  o=start+size+(size&1);
+ }
+ assert(!animated&&width===1200&&height===1800,slug+': cover must be static WebP 1200 x 1800 px (2:3), got '+width+' x '+height);
+}
 for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.isDirectory()).sort((a,b)=>a.name.localeCompare(b.name))){
  const slug=dir.name;assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),'Invalid product folder '+slug);
  const p=JSON.parse(await readFile(join('products',slug,'product.json'),'utf8'));
@@ -19,7 +35,8 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  assert(p.description.trim().split(/\s+/).length<=100,slug+': description exceeds 100 words');
  assert(types.has(p.type)&&statuses.has(p.status),slug+': invalid type or status');
  for(const k of ['features','guide'])assert(Array.isArray(p[k])&&p[k].every(isText),slug+': invalid '+k);
- await asset(p.cover,slug,/\.(svg|png|jpe?g|webp|avif)$/i);
+ await asset(p.cover,slug,/\.webp$/i);
+ await validateCover(p.cover,slug);
  assert(p.links&&typeof p.links==='object'&&!Array.isArray(p.links),slug+': links must be an object');
  assert(p.prompt===null||typeof p.prompt==='string',slug+': invalid prompt');
  if(p.status==='Released'){

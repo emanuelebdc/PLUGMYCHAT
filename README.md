@@ -13,7 +13,7 @@ Attach an original product file (ZIP, PDF, prompt, skill or other supported pack
 ```
 products/my-product/
   product.json
-  cover.svg
+  cover.webp
   my-product.zip
   README.md
 ```
@@ -32,5 +32,7 @@ Cloudflare Workers Builds: build command `node scripts/build-catalog.mjs`; deplo
 
 Visual CSS reused from FIXYOUREYES at 6879f5ac30218b394ce97d5503dc8e0e2abeecb3, MIT license. Catalog behavior is newly implemented. License applies to app code only, not listed products.
 
-## Marketplace V3
+## Marketplace V4
 List-first catalog with optional cover-card grid and persistent view preference. Responsive product layout: cover, natural-case title, claim, one description (100 words maximum), price/status and specifications. Persistent Download, Copy & Run, GitHub and Share actions. Copy & Run is generated only for a released product with an activation root. See [publishing contract](PUBLISHING.md).
+
+All product covers are static WebP, exactly 1200 × 1800 px (portrait 2:3), text-free and approved. The catalog build rejects nonconforming cover files. List view remains the default; grid and product pages preserve the full artwork.
