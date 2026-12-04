@@ -87,3 +87,7 @@ Full-screen cover viewer, reduced-motion-aware product transitions, compact home
 
 ## Marketplace V7.6 — concise conversational activation
 Launch ChatGPT opens the GitHub activation command with a clipboard fallback. On successful retrieval and required checks, the AI confirms activation briefly and immediately begins the supplied task, or asks only the necessary opening question. Routine technical logs are omitted; material limitations and failures remain explicit. GitHub remains the source of truth. Native installation and automatic prompt submission are not guaranteed.
+
+
+## Marketplace V7.7 — synchronized activation fallback
+GitHub remains the primary source. The build validates required resources and hashes where supplied, verifies ACTIVATE.md matches the source files, and publishes that exact file as a public Cloudflare asset for each approved released portable. Launch ChatGPT tries GitHub first, then the synchronized Cloudflare file, then manual ZIP upload. Never claim activation on incomplete retrieval. Preview restrictions and concise startup remain unchanged.
