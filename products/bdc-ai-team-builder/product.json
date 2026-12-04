@@ -28,5 +28,35 @@
     "source": "https://github.com/emanuelebdc/PLUGMYCHAT/tree/main/products/bdc-ai-team-builder"
   },
   "activationRoot": "products/bdc-ai-team-builder/PORTABLE",
-  "prompt": null
+  "prompt": null,
+  "contents": [
+    {
+      "name": "Team Builder",
+      "description": "Design roles, responsibilities and workflows"
+    },
+    {
+      "name": "Coordinator & Coach",
+      "description": "Lead and support the team"
+    },
+    {
+      "name": "Specialists",
+      "description": "Configure three or five AI colleagues"
+    },
+    {
+      "name": "Random Team Generator",
+      "description": "Discover team concepts with /random"
+    },
+    {
+      "name": "Quality & Acceptance",
+      "description": "Validate team structure and outputs"
+    },
+    {
+      "name": "Packaging & Updates",
+      "description": "Export portable team skill packages"
+    },
+    {
+      "name": "Example Team",
+      "description": "Inspect the included press-office team and demos"
+    }
+  ]
 }
