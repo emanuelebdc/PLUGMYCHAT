@@ -56,3 +56,6 @@ What it is contains one short definition and up to three concrete function bulle
 
 ## Marketplace V6.3
 Price, specifications, license and creator credit appear before the visible description (70 words maximum). Immediately below it are the three initially closed boxes. The fixed action bar remains unchanged.
+
+## Marketplace V6.4
+On touch devices, swipe left or right within a product sheet to open the next or previous product in the active filtered list. Vertical scrolling, pinch zoom, links, expandable boxes, fixed actions and existing navigation controls remain available. No wrapping at the ends.

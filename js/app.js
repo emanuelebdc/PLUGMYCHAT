@@ -20,4 +20,47 @@ function show(i){if(i<0||i>=filtered.length)return;selected=i;const p=filtered[i
 function setView(v){view=v;try{localStorage.setItem('plugmychat-view',v)}catch{}$('grid').classList.toggle('catalog-list',v==='list');$('grid').classList.toggle('catalog-cards',v==='grid');$('listView').setAttribute('aria-pressed',String(v==='list'));$('gridView').setAttribute('aria-pressed',String(v==='grid'));render()}$('listView').onclick=()=>setView('list');$('gridView').onclick=()=>setView('grid');
 $('search').oninput=()=>{page=1;render()};$('prev').onclick=()=>show(selected-1);$('next').onclick=()=>show(selected+1);$('close').onclick=()=>$('detail').close();$('detail').addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));$('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});$('detail').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(selected-1);if(e.key==='ArrowRight')show(selected+1)});$('menuOpen').onclick=()=>$('menu').showModal();$('menuClose').onclick=()=>$('menu').close();$('menu').addEventListener('click',e=>{if(e.target===$('menu'))$('menu').close()});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});$('install').onclick=async()=>{if(deferredInstall){await deferredInstall.prompt();deferredInstall=null}else{$('installHelp').hidden=false;$('installHelp').textContent='Use your browser’s Install app or Add to Home Screen option, if available.'}};if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA registration failed',e));
+
+// Touch navigation: one finger, intentional horizontal movement, no wrapping.
+function swipeDirection(dx,dy,elapsed){
+  if(elapsed>1000||Math.abs(dx)<64||Math.abs(dx)<1.6*Math.abs(dy))return 0;
+  return dx<0?1:-1;
+}
+function installProductSwipe(){
+  const scroll=$('detail').querySelector('.product-scroll');
+  let gesture=null,suppressClickUntil=0;
+  const interactive='a,button,input,textarea,select,summary,[contenteditable="true"],[role="button"]';
+  scroll.addEventListener('touchstart',e=>{
+    gesture=null;
+    if(e.touches.length!==1||e.target.closest(interactive))return;
+    if(window.getSelection()?.toString())return;
+    const t=e.touches[0];
+    if(t.clientX<24||t.clientX>window.innerWidth-24)return;
+    gesture={id:t.identifier,x:t.clientX,y:t.clientY,time:performance.now(),index:selected};
+  },{passive:true});
+  scroll.addEventListener('touchmove',e=>{
+    if(!gesture)return;
+    if(e.touches.length!==1){gesture=null;return;}
+    const t=e.touches[0];
+    if(t.identifier!==gesture.id){gesture=null;return;}
+    const dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;
+    if(Math.abs(dy)>18&&Math.abs(dy)>Math.abs(dx)){gesture=null;return;}
+  },{passive:true});
+  scroll.addEventListener('touchcancel',()=>{gesture=null;},{passive:true});
+  scroll.addEventListener('touchend',e=>{
+    const g=gesture;gesture=null;
+    if(!g||e.touches.length||!$('detail').open||g.index!==selected||window.getSelection()?.toString())return;
+    const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);
+    if(!t)return;
+    const delta=swipeDirection(t.clientX-g.x,t.clientY-g.y,performance.now()-g.time);
+    if(!delta)return;
+    const next=selected+delta;
+    if(next<0||next>=filtered.length)return;
+    suppressClickUntil=performance.now()+350;
+    show(next);
+  },{passive:true});
+  scroll.addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
+}
+installProductSwipe();
+
 async function start(){try{const r=await fetch('./catalog.json');if(!r.ok)throw Error('Catalog unavailable');products=await r.json();filters();setView(view);const slug=decodeURIComponent(location.hash.slice(1));const i=filtered.findIndex(p=>p.id===slug);if(i>=0)show(i)}catch(e){$('grid').textContent='Unable to load catalog. Serve the app over HTTP(S) and reload.';console.error(e)}}start();

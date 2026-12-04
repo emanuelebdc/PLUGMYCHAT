@@ -66,3 +66,6 @@ The overview must contain exactly two groups: `What it is` with one plain defini
 
 ## Marketplace V6.3 — product layout
 Place price/status, specifications, license notice and linked creator credits before the main description. The visible description is limited to 70 words, enforced by the build. Immediately after the description render exactly three bordered native disclosures: What it is, What's inside, FAQ, all initially closed. No metadata, credit text or additional controls between the description and disclosures or after the disclosures. Copy-only activation fallback stays inside FAQ. Maintain fixed action bar, legible typography, generous touch targets and mobile-first spacing. This supersedes previous layout and word-count guidance.
+
+## Product navigation (V6.4)
+All product sheets support intentional single-finger horizontal swipes within the scroll area: left for next, right for previous. Follow the active filtered catalog order and stop at either end. Preserve vertical scroll and zoom, exclude interactive controls and browser edge gestures, and keep arrows and keyboard navigation. New products inherit the same behavior.
