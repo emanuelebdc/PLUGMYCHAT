@@ -80,3 +80,6 @@ Two closed-by-default disclosures: Overview and What's inside. Overview includes
 
 ## Marketplace V7.1
 Overview now uses a short introductory definition and four icon-led groups: Functions, Use cases, How to use, License & credits. Product metadata is compact and labeled. Both disclosures remain initially closed.
+
+## Marketplace V7.2
+Full-screen cover viewer, reduced-motion-aware product transitions, compact homepage rows, concise Overview and clipboard feedback for Copy & Run. Existing license and release restrictions are unchanged.

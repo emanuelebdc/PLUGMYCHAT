@@ -82,9 +82,9 @@
     }
   ],
   "usage": [
-    "Upload the ZIP and ask the AI to verify START.md and MANIFEST.json, then activate.",
+    "Upload the ZIP. Ask the AI to verify START.md and MANIFEST.json, then activate.",
     "Or select Copy & Run.",
-    "Image editing, generation and exports require host tools. Cross-platform operation is unverified.",
-    "Original skills: Italian. Entrypoint and documentation: English. Responses follow your language."
+    "Image tools and file tools are required for corresponding outputs; cross-platform operation is unverified.",
+    "Skills: Italian. Entrypoint and documentation: English."
   ]
 }
