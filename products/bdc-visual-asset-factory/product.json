@@ -24,5 +24,39 @@
     "download": "products/bdc-visual-asset-factory/bdc-visual-asset-factory.zip"
   },
   "prompt": null,
-  "activationRoot": "products/bdc-visual-asset-factory/PORTABLE"
+  "activationRoot": "products/bdc-visual-asset-factory/PORTABLE",
+  "contents": [
+    {
+      "name": "Reference Converter",
+      "description": "Visual reinterpretation"
+    },
+    {
+      "name": "Cover Studio",
+      "description": "Editorial & commercial covers"
+    },
+    {
+      "name": "Photo Studio",
+      "description": "Photography & retouching"
+    },
+    {
+      "name": "Icon Studio",
+      "description": "Icons & symbols"
+    },
+    {
+      "name": "Infographic Studio",
+      "description": "Visual information"
+    },
+    {
+      "name": "Creative Director",
+      "description": "Workflow orchestration"
+    },
+    {
+      "name": "Style Factory",
+      "description": "Visual DNA & design systems"
+    },
+    {
+      "name": "Reference to Assets",
+      "description": "UI assets & responsive demos"
+    }
+  ]
 }
