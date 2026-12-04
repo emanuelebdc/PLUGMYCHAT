@@ -81,26 +81,10 @@
       ]
     }
   ],
-  "faq": [
-    {
-      "name": "How do I install it?",
-      "description": "Upload the ZIP to an AI that can inspect archives, then request activation and verification of START.md and MANIFEST.json. Copy & Run is an alternative."
-    },
-    {
-      "name": "Which AI platforms are compatible?",
-      "description": "Requires file or repository reading. Cross-platform operation has not been independently tested."
-    },
-    {
-      "name": "What are the requirements?",
-      "description": "Image generation, image editing, code and file exports require corresponding host tools. No independent tool installation is included."
-    },
-    {
-      "name": "Which languages are supported?",
-      "description": "The original skills are in Italian; the entrypoint and documentation are in English. Responses follow the user’s language."
-    },
-    {
-      "name": "What is the license?",
-      "description": "Version 2.0.0 is distributed under the MIT License. Retain the copyright and license notice. Future releases may use different terms."
-    }
+  "usage": [
+    "Upload the ZIP to an AI that can inspect archives, then request activation and verification of START.md and MANIFEST.json.",
+    "Alternatively, select Copy & Run.",
+    "Image generation, editing and file exports require corresponding host tools. Cross-platform operation is not independently tested.",
+    "Original skills are in Italian; entrypoint and documentation are in English. Responses follow your language."
   ]
 }

@@ -63,22 +63,9 @@
       ]
     }
   ],
-  "faq": [
-    {
-      "name": "How do I install it?",
-      "description": "Installation and Copy & Run are not available for this preview."
-    },
-    {
-      "name": "Which platforms are compatible?",
-      "description": "No independent host tests have been completed."
-    },
-    {
-      "name": "Can I export a book file?",
-      "description": "File export depends on the host’s capabilities; export has not been independently verified."
-    },
-    {
-      "name": "What is the license?",
-      "description": "Personal, non-commercial evaluation only. The package is not released and redistribution rights remain unverified."
-    }
+  "usage": [
+    "Preview only: download and Copy & Run are unavailable.",
+    "The planned workflow guides you through planning, drafting and revision.",
+    "File export depends on host capabilities; installation and export have not been independently verified."
   ]
 }

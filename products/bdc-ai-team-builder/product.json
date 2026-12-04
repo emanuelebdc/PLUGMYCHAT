@@ -105,26 +105,10 @@
       ]
     }
   ],
-  "faq": [
-    {
-      "name": "How do I install it?",
-      "description": "Download and upload the ZIP to an AI chat that can read archives, then request activation. Alternatively, use Copy & Run in a compatible session."
-    },
-    {
-      "name": "Which AI platforms are compatible?",
-      "description": "Requires an AI capable of reading files or repository resources. ChatGPT, Claude and Gemini compatibility has not been independently tested."
-    },
-    {
-      "name": "What are the requirements?",
-      "description": "No dedicated API key or coding for conversational use. File-generation tools are required for downloadable team packages; the optional script requires Python."
-    },
-    {
-      "name": "What is the license?",
-      "description": "Free for personal, non-commercial use. Keep the original copyright and creator credits. Contact the rights holder for commercial use or redistribution."
-    },
-    {
-      "name": "Does it run autonomous agents?",
-      "description": "No. It generates coordinated conversational roles, not an independent multi-agent runtime."
-    }
+  "usage": [
+    "Download the ZIP and upload it to an AI chat that can read archives. Ask it to activate the system.",
+    "Alternatively, select Copy & Run in a compatible AI session.",
+    "File-generation tools are needed to export team packages; the optional script requires Python.",
+    "Host compatibility has not been independently tested. Teams are conversational roles, not autonomous agents."
   ]
 }

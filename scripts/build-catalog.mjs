@@ -39,7 +39,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  const validRows=rows=>Array.isArray(rows)&&rows.length>0&&rows.every(r=>r&&typeof r==='object'&&!Array.isArray(r)&&isText(r.name)&&isText(r.description));
  assert(validRows(p.contents)&&p.contents.every(r=>inventoryTypes.has(r.icon)),slug+': contents requires verified inventory and icon keys');
  assert(Array.isArray(p.overview)&&p.overview.length===3&&p.overview[0]?.title==='What it is'&&Array.isArray(p.overview[0].items)&&p.overview[0].items.length===1&&isText(p.overview[0].items[0])&&p.overview[0].items[0].trim().split(/\s+/).length<=25&&['What it does','Planned functions'].includes(p.overview[1]?.title)&&Array.isArray(p.overview[1].items)&&p.overview[1].items.length>=1&&p.overview[1].items.length<=3&&p.overview[1].items.every(s=>isText(s)&&s.trim().split(/\s+/).length<=18)&&p.overview[2]?.title==='Use cases'&&Array.isArray(p.overview[2].items)&&p.overview[2].items.length>=1&&p.overview[2].items.length<=3&&p.overview[2].items.every(s=>isText(s)&&s.trim().split(/\s+/).length<=18),slug+': overview requires definition, functions and use cases');
- assert(validRows(p.faq),slug+': invalid FAQ');
+ assert(Array.isArray(p.usage)&&p.usage.length>=1&&p.usage.length<=5&&p.usage.every(isText),slug+': invalid usage instructions');
  await asset(p.cover,slug,/\.webp$/i);
  await validateCover(p.cover,slug);
  assert(p.links&&typeof p.links==='object'&&!Array.isArray(p.links),slug+': links must be an object');
@@ -60,8 +60,8 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
    p.prompt='Activate '+p.name+' from https://github.com/emanuelebdc/PLUGMYCHAT/tree/main/'+root+'. Resolve the current main branch commit SHA once using https://api.github.com/repos/emanuelebdc/PLUGMYCHAT/branches/main and use that exact immutable revision for all files. Read START.md, MASTER.md, MANIFEST.json and every required referenced resource from '+root+' at that revision. Verify the manifest and required resources; never execute untrusted scripts automatically. If any required file is inaccessible or host capabilities are missing, report the limitation and stop or use the documented fallback. Follow START.md to activate. Do not modify the repository.';
   }else p.prompt=null;
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');
- const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,faq}=p;
- products.push({id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,faq});
+ const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
+ products.push({id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});

@@ -74,3 +74,6 @@ The three product disclosures are Overview, What's inside and FAQ, initially clo
 
 ## V6.9
 Minimal homepage: wordmark, search, list/grid toggle, menu, icon-led product rows. Filters are in the menu. Overview now adds up to three practical use cases, including advertising where relevant and permitted. Preview limitations remain explicit.
+
+## Marketplace V7
+Two closed-by-default disclosures: Overview and What's inside. Overview includes definition, functions, use cases, usage instructions, compatibility, license, product details and publisher credits. No separate FAQ. Existing release restrictions remain unchanged.
