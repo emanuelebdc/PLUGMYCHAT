@@ -1,0 +1,2 @@
+# Rights and attribution
+Original: EmaF205 / Emanuele B., BDC Visual Asset Factory 2.0.0. The supplied archive does not include an explicit open-source license. The owner requested public publication, but no specific license terms have been selected. Do not represent this candidate as open source or redistribute it as a released product until license terms are documented. Original skill text retained for fidelity. Cover generated for this product from user-supplied visual inspiration; source image not included.
