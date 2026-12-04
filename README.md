@@ -65,3 +65,6 @@ The visible product page no longer displays small-print specifications or licens
 
 ## Marketplace V6.6
 The product facts row shows price/status and an SVG icon with the product type. The repeated creator-credit line is removed from product sheets; site-footer attribution and package notices remain intact.
+
+## Marketplace V6.7
+Unified local monochrome SVG icons for product types, catalog list/grid, navigation, expandable boxes, fixed actions and menu. Readable labels and accessible navigation names are preserved.

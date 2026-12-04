@@ -75,3 +75,6 @@ Keep only the visible price/status and linked creator credit before the descript
 
 ## Marketplace V6.6 — price and product type
 Beside price/status display the monochrome SVG icon and readable singular type label: Plugin, Skill, Prompt, Portable AI System, AI Agent or Bundle. Use the existing inventory icon set and product type field. Remove the repeated creator-credit line from individual product sheets; preserve site-footer attribution, original package copyright and license notices. Specifications and license remain inside FAQ. No changes to the three initially closed boxes or fixed actions. This supersedes visible-credit placement in V6.1 and V6.5.
+
+## Marketplace V6.7 — unified icon interface
+Use consistent local monochrome SVG icons across catalog items, product types, navigation, disclosure toggles, action bar and menu controls. Each product type has a distinct symbol (plug, puzzle, terminal, package, person, stacked tiles). Preserve readable labels and accessible names for icon-only buttons. No remote icon dependency or emoji navigation. The V6.6 layout and three initially closed boxes remain unchanged.
