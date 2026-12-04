@@ -26,5 +26,31 @@
   "prompt": null,
   "claim": "Turn your expertise into a practical book.",
   "format": "ZIP (planned)",
-  "language": "EN"
+  "language": "EN",
+  "contents": [
+    {
+      "name": "Brief",
+      "description": "define the topic, target reader, language and measurable learning outcome."
+    },
+    {
+      "name": "Strategy",
+      "description": "identify a focused niche and eleven essential questions."
+    },
+    {
+      "name": "Outline",
+      "description": "plan chapter objectives and approve the structure before drafting."
+    },
+    {
+      "name": "Writing",
+      "description": "develop chapters with explanations, practical examples and exercises."
+    },
+    {
+      "name": "Revision",
+      "description": "check completed chapters for consistency, gaps and unsupported claims."
+    },
+    {
+      "name": "Manuscript",
+      "description": "assemble completed material; file export depends on host capabilities."
+    }
+  ]
 }
