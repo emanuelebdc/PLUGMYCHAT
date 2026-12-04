@@ -1,0 +1,23 @@
+[
+  {
+    "id": "book-creator-pro",
+    "name": "Book Creator Pro",
+    "type": "Portable Systems",
+    "version": "2.0.0-candidate.1",
+    "status": "Preview only",
+    "description": "A guided workflow for planning, writing and revising practical how-to books.",
+    "features": [
+      "Define the reader and learning outcome",
+      "Plan and approve the outline",
+      "Draft, revise and assemble chapters"
+    ],
+    "guide": [
+      "Distribution and installation are not enabled for this preview.",
+      "The original candidate requires a compatible AI host and verified access to its resources."
+    ],
+    "cover": "products/book-creator-pro/cover.svg",
+    "rights": "Personal, non-commercial evaluation only. Redistribution not verified.",
+    "links": {},
+    "prompt": null
+  }
+]
