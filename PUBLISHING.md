@@ -93,3 +93,7 @@ Within Overview use one short introductory definition, then four consistently sp
 
 ## Marketplace V7.2 — mobile refinements
 Cover opens in a full-screen native dialog with a labeled close button. Product navigation uses a short directional transition unless reduced motion is requested. Swipe remains available on the cover and scroll area; swipes suppress accidental cover clicks. Compact homepage rows retain readable text. Overview keeps the four icon-led groups with concise instructions. Copy & Run uses a standard HTTPS ChatGPT link with the encoded activation command, attempts clipboard copy and reports its outcome; the manual copy fallback remains inside Overview. Native app handoff/prefill is not guaranteed. Preserve two initially closed disclosures and preview restrictions.
+
+
+## Marketplace V7.6 — concise conversational activation
+Launch ChatGPT opens the GitHub activation command with a clipboard fallback. On successful retrieval and required checks, the AI confirms activation briefly and immediately begins the supplied task, or asks only the necessary opening question. Routine technical logs are omitted; material limitations and failures remain explicit. GitHub remains the source of truth. Native installation and automatic prompt submission are not guaranteed.

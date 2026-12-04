@@ -83,3 +83,7 @@ Overview now uses a short introductory definition and four icon-led groups: Func
 
 ## Marketplace V7.2
 Full-screen cover viewer, reduced-motion-aware product transitions, compact homepage rows, concise Overview and clipboard feedback for Copy & Run. Existing license and release restrictions are unchanged.
+
+
+## Marketplace V7.6 — concise conversational activation
+Launch ChatGPT opens the GitHub activation command with a clipboard fallback. On successful retrieval and required checks, the AI confirms activation briefly and immediately begins the supplied task, or asks only the necessary opening question. Routine technical logs are omitted; material limitations and failures remain explicit. GitHub remains the source of truth. Native installation and automatic prompt submission are not guaranteed.
