@@ -41,3 +41,6 @@ All product covers are static WebP, exactly 1200 × 1800 px (portrait 2:3), text
 Optional `contents` in product.json provides a compact What’s inside table below the description, with component and function columns. Existing products without an inventory remain unchanged.
 
 Copy & Run opens ChatGPT with the activation command where supported; a copy-only fallback remains available. Native iOS/Android handoff depends on the device and app.
+
+## Marketplace V5.3
+What's inside is always expandable and closed by default when opening or navigating to any product. This applies to every current and future listing with inventory data.
