@@ -33,7 +33,7 @@ Cloudflare Workers Builds: build command `node scripts/build-catalog.mjs`; deplo
 Visual CSS reused from FIXYOUREYES at 6879f5ac30218b394ce97d5503dc8e0e2abeecb3, MIT license. Catalog behavior is newly implemented. License applies to app code only, not listed products.
 
 ## Marketplace V4
-List-first catalog with optional cover-card grid and persistent view preference. Responsive product layout: cover, natural-case title, claim, one description (100 words maximum), price/status and specifications. Persistent Download, Copy & Run, GitHub and Share actions. Copy & Run is generated only for a released product with an activation root. See [publishing contract](PUBLISHING.md).
+List-first catalog with optional cover-card grid and persistent view preference. Responsive product layout: cover, natural-case title, claim, one description (70 words maximum), price/status and specifications. Persistent Download, Copy & Run, GitHub and Share actions. Copy & Run is generated only for a released product with an activation root. See [publishing contract](PUBLISHING.md).
 
 All product covers are static WebP, exactly 1200 × 1800 px (portrait 2:3), text-free and approved. The catalog build rejects nonconforming cover files. List view remains the default; grid and product pages preserve the full artwork.
 
@@ -53,3 +53,6 @@ New original products default to free personal, non-commercial use with original
 
 ## Marketplace V6.2
 What it is contains one short definition and up to three concrete function bullets. Preview functions are explicitly marked as planned. All three disclosures remain closed by default.
+
+## Marketplace V6.3
+Price, specifications, license and creator credit appear before the visible description (70 words maximum). Immediately below it are the three initially closed boxes. The fixed action bar remains unchanged.

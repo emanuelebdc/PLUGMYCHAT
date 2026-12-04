@@ -32,7 +32,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  const p=JSON.parse(await readFile(join('products',slug,'product.json'),'utf8'));
  assert(p.id===slug,slug+': id must match folder');
  for(const k of ['name','version','claim','description','rights','format','language'])assert(isText(p[k]),slug+': missing '+k);
- assert(p.description.trim().split(/\s+/).length<=100,slug+': description exceeds 100 words');
+ assert(p.description.trim().split(/\s+/).length<=70,slug+': description exceeds 70 words');
  assert(types.has(p.type)&&statuses.has(p.status),slug+': invalid type or status');
  for(const k of ['features','guide'])assert(Array.isArray(p[k])&&p[k].every(isText),slug+': invalid '+k);
  const inventoryTypes=new Set(["info","package","faq","skill","prompt","guide","template","script","demo","agent","asset","document","plugin"]);
