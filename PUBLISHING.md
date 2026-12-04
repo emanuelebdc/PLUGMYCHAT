@@ -81,3 +81,6 @@ Use consistent local monochrome SVG icons across catalog items, product types, n
 
 ## Marketplace V6.8 — Overview label
 The first public disclosure is titled Overview (replacing What it is). Its content remains one concise definition and up to three concrete function bullets. Internal overview schema and validation remain unchanged. The other two boxes remain What's inside and FAQ. All three are initially closed.
+
+## V6.9 — minimal homepage and expanded Overview
+Compact wordmark, search, one list/grid toggle and one menu button. List view remains default: type icon, title, short claim and navigation chevron. Preview status remains explicit. Category filtering moves to a native select in the menu with only available types and a clearable active filter. The Overview must contain a short definition, up to three functions and up to three concrete use cases (each maximum 18 words); include advertising examples only when relevant and consistent with product rights. Do not imply commercial permission for personal-use products. Product sheets retain three closed disclosures. This supersedes the earlier two-group Overview rule.

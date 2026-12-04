@@ -71,3 +71,6 @@ Unified local monochrome SVG icons for product types, catalog list/grid, navigat
 
 ## Marketplace V6.8
 The three product disclosures are Overview, What's inside and FAQ, initially closed. Overview retains the concise definition and function bullets.
+
+## V6.9
+Minimal homepage: wordmark, search, list/grid toggle, menu, icon-led product rows. Filters are in the menu. Overview now adds up to three practical use cases, including advertising where relevant and permitted. Preview limitations remain explicit.

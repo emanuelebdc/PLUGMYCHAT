@@ -95,6 +95,14 @@
         "Define roles, instructions and collaboration workflows.",
         "Export reusable team skill packages."
       ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Prototype a marketing or advertising team for personal practice.",
+        "Explore architecture, training or consulting team structures.",
+        "Test coordination workflows before building a team."
+      ]
     }
   ],
   "faq": [
