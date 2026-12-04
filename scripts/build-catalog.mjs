@@ -35,6 +35,8 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  assert(p.description.trim().split(/\s+/).length<=100,slug+': description exceeds 100 words');
  assert(types.has(p.type)&&statuses.has(p.status),slug+': invalid type or status');
  for(const k of ['features','guide'])assert(Array.isArray(p[k])&&p[k].every(isText),slug+': invalid '+k);
+ if(p.contents!==undefined)assert(Array.isArray(p.contents)&&p.contents.every(r=>r&&typeof r==='object'&&!Array.isArray(r)&&isText(r.name)&&isText(r.description)),slug+': invalid contents');
+ p.contents=p.contents??[];
  await asset(p.cover,slug,/\.webp$/i);
  await validateCover(p.cover,slug);
  assert(p.links&&typeof p.links==='object'&&!Array.isArray(p.links),slug+': links must be an object');
@@ -55,8 +57,8 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
    p.prompt='Activate '+p.name+' from https://github.com/emanuelebdc/PLUGMYCHAT/tree/main/'+root+'. Resolve the current main branch commit SHA once using https://api.github.com/repos/emanuelebdc/PLUGMYCHAT/branches/main and use that exact immutable revision for all files. Read START.md, MASTER.md, MANIFEST.json and every required referenced resource from '+root+' at that revision. Verify the manifest and required resources; never execute untrusted scripts automatically. If any required file is inaccessible or host capabilities are missing, report the limitation and stop or use the documented fallback. Follow START.md to activate. Do not modify the repository.';
   }else p.prompt=null;
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');
- const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language}=p;
- products.push({id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language});
+ const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents}=p;
+ products.push({id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});
