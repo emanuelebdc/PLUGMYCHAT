@@ -42,3 +42,6 @@ After commit, check the Cloudflare build for that exact revision. Verify the pub
 Use optional `contents`, an array of objects with non-empty English `name` and `description` strings, based on the actual product components. The product page displays these rows in a compact, responsive What’s inside table immediately below the description. Omit the field or use an empty array when no component inventory is available. Do not invent components; keep each row concise.
 
 Copy & Run opens a public HTTPS ChatGPT link with the encoded activation command, and attempts clipboard copy when permitted. A separate copy-only fallback is provided. Native app handoff and prompt prefill are host-dependent and not guaranteed.
+
+## Inventory standard (V5.2)
+The contents table is an inventory of actual included materials, grouped by type and quantity (skills, master prompts, activation guides, references, templates, scripts, examples and documentation). Use `name` for the item type and verified count, `description` for names or concise details. For previews without an inspected package, explicitly mark inventory as unverified and distinguish planned workflow from included files. Do not count hypothetical generated deliverables as included components.
