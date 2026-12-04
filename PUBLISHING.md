@@ -45,3 +45,6 @@ Copy & Run opens a public HTTPS ChatGPT link with the encoded activation command
 
 ## Inventory standard (V5.2)
 The contents table is an inventory of actual included materials, grouped by type and quantity (skills, master prompts, activation guides, references, templates, scripts, examples and documentation). Use `name` for the item type and verified count, `description` for names or concise details. For previews without an inspected package, explicitly mark inventory as unverified and distinguish planned workflow from included files. Do not count hypothetical generated deliverables as included components.
+
+## Mandatory inventory disclosure (V5.3)
+For every product with inventory rows, What's inside must be a native expandable disclosure, initially closed on every product opening or navigation. Users may expand it manually. Never default it to open. Hide it entirely when no inventory is supplied. This is the permanent catalog-wide standard for current and future products.
