@@ -3,7 +3,7 @@
   "name": "EMAF205 Visual Studio 2077",
   "type": "Portable Systems",
   "version": "2.0.0",
-  "status": "Preview only",
+  "status": "Released",
   "claim": "Your complete AI-powered creative studio.",
   "description": "One unified creative toolkit for image generation, photo editing, commercial artwork, editorial covers, infographics, icons, visual design systems and responsive UI assets. Eight coordinated skills turn ideas and visual references into original, reusable assets with adaptive workflows and quality control.",
   "format": "ZIP",
@@ -18,8 +18,11 @@
     "Ask to activate the system and read START.md"
   ],
   "cover": "products/bdc-visual-asset-factory/cover.webp",
-  "rights": "Release license terms pending.",
-  "distributionApproved": false,
-  "links": {},
-  "prompt": null
+  "rights": "MIT License. Copyright (c) 2026 EmaF205 / Emanuele B.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/bdc-visual-asset-factory/bdc-visual-asset-factory.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/bdc-visual-asset-factory/PORTABLE"
 }

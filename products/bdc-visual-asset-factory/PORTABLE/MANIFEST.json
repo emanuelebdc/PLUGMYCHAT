@@ -2,12 +2,12 @@
   "id": "bdc-visual-asset-factory",
   "name": "EMAF205 Visual Studio 2077",
   "version": "2.0.0",
-  "status": "candidate",
+  "status": "released",
   "entry": "START.md",
   "required": [
     {
       "path": "LICENSE.md",
-      "sha256": "593248cdbd46d8a043e7c36e064ac94c5dfa76d01f297f3de08c9c1c0522b138"
+      "sha256": "3dd462911b6f4d45e819f4affc4df2ded00244bfaba9439a2bb7adfdeb857d8c"
     },
     {
       "path": "MASTER.md",
@@ -15,7 +15,7 @@
     },
     {
       "path": "QA.md",
-      "sha256": "256a752c245b3d0c4ca732d7a8b7c1b1faf45332daec6ee3e4eee26f6a9e5021"
+      "sha256": "813db0a883c38f0bdf2bb2eb1b0f72822fd3e2420b409330a70ecfde49cd8f50"
     },
     {
       "path": "SKILLS/emaf205-converti-reference-IMMAGINI/SKILL.md",
