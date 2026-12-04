@@ -77,3 +77,6 @@ Minimal homepage: wordmark, search, list/grid toggle, menu, icon-led product row
 
 ## Marketplace V7
 Two closed-by-default disclosures: Overview and What's inside. Overview includes definition, functions, use cases, usage instructions, compatibility, license, product details and publisher credits. No separate FAQ. Existing release restrictions remain unchanged.
+
+## Marketplace V7.1
+Overview now uses a short introductory definition and four icon-led groups: Functions, Use cases, How to use, License & credits. Product metadata is compact and labeled. Both disclosures remain initially closed.

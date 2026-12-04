@@ -82,9 +82,9 @@
     }
   ],
   "usage": [
-    "Upload the ZIP to an AI that can inspect archives, then request activation and verification of START.md and MANIFEST.json.",
-    "Alternatively, select Copy & Run.",
-    "Image generation, editing and file exports require corresponding host tools. Cross-platform operation is not independently tested.",
-    "Original skills are in Italian; entrypoint and documentation are in English. Responses follow your language."
+    "Upload the ZIP and ask the AI to verify START.md and MANIFEST.json, then activate.",
+    "Or select Copy & Run.",
+    "Image editing, generation and exports require host tools. Cross-platform operation is unverified.",
+    "Original skills: Italian. Entrypoint and documentation: English. Responses follow your language."
   ]
 }

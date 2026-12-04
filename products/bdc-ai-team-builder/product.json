@@ -106,9 +106,9 @@
     }
   ],
   "usage": [
-    "Download the ZIP and upload it to an AI chat that can read archives. Ask it to activate the system.",
-    "Alternatively, select Copy & Run in a compatible AI session.",
-    "File-generation tools are needed to export team packages; the optional script requires Python.",
-    "Host compatibility has not been independently tested. Teams are conversational roles, not autonomous agents."
+    "Upload the ZIP to an AI chat that can read archives and request activation.",
+    "Or select Copy & Run in a compatible AI session.",
+    "Exports require file-generation tools; the optional script requires Python.",
+    "Host compatibility is unverified. Teams simulate roles, not autonomous agents."
   ]
 }
