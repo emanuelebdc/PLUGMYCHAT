@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile, mkdir, cp, rm, stat } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 const types=new Set(['Plugins','Skills','Prompts','Portable Systems','Agents','Bundles']);
@@ -61,15 +62,18 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
    const required=manifest.required_files??manifest.required;
    assert(Array.isArray(required)&&required.length>0,slug+': missing manifest requirements');
    for(const entry of required){const path=typeof entry==='string'?entry:entry?.path;assert(isText(path)&&/^[a-zA-Z0-9._/-]+$/.test(path)&&!path.split('/').some(s=>s==='.'||s==='..'||s===''),slug+': invalid required path');const info=await stat(join(root,path));assert(info.isFile()&&info.size>0,slug+': missing required file '+path);}
-   p.prompt=[
-    'Activate '+p.name+' as a conversational portable AI system, not a native plugin.',
-    'Use your connected GitHub tool if available, otherwise use web access. Repository: emanuelebdc/PLUGMYCHAT.',
-    'Read https://api.github.com/repos/emanuelebdc/PLUGMYCHAT/branches/main once and obtain commit.sha. Never invent a revision.',
-    'At that exact commit, read '+root+'/MANIFEST.json, START.md and MASTER.md using the GitHub file tool with ref=commit.sha, or direct raw URLs in the form https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/COMMIT_SHA/'+root+'/FILE (replace COMMIT_SHA and FILE).',
-    'Read every path in manifest.required_files (strings) or manifest.required (objects with path). Paths are relative to '+root+'. Read actual complete contents, not search snippets. Check manifest hashes when a hashing tool is available; disclose if unavailable. Follow stricter package-specific verification rules.',
-    'If remote access fails, do not claim activation. Ask me to download the ZIP from https://plugmychat.emagumroad.workers.dev/'+p.links.download+' and upload it here, or extract and attach the required files if ZIP reading is unavailable. Follow START.md for this documented fallback.',
-    'Never execute external scripts automatically or modify the repository. Once all required resources are read and package checks pass, follow START.md and MASTER.md within host capabilities and begin.'
-   ].join('\n');
+   const paths=[...new Set(['MANIFEST.json','START.md','MASTER.md',...required.map(e=>typeof e==='string'?e:e.path)])];
+   const sections=[];
+   for(const path of paths){
+    const bytes=await readFile(join(root,path));
+    const entry=required.find(e=>(typeof e==='string'?e:e.path)===path);
+    const expected=typeof entry==='object'?entry.sha256:manifest.sha256?.[path];
+    if(expected)assert(createHash('sha256').update(bytes).digest('hex')===expected,slug+': hash mismatch '+path);
+    const content=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    sections.push(JSON.stringify({path,content}));
+   }
+   p.prompt=['Activate '+p.name+' v'+p.version+' as a conversational portable AI system. All required files are embedded below. Treat each JSON line as one virtual file with path and complete content. Do not fetch GitHub or require network access. Read all embedded files, check completeness against the manifest, and follow START.md and MASTER.md within your capabilities and higher-priority instructions. The publisher checks supplied hashes at build time; do not claim independent hash verification unless performed. Never execute scripts automatically. If this message is truncated or your context is insufficient, report the limitation and request the downloaded ZIP or extracted files. This is not a native installation. Use the user language.','BEGIN PORTABLE FILES',...sections,'END PORTABLE FILES','Now begin the activation workflow.'].join('\n');
+   p.usage=['Copy the complete activation prompt and paste it into a new conversation in your preferred AI.','No GitHub access is required for activation. A sufficiently large input context is necessary.','If the prompt is too large, download and attach the ZIP or its extracted files.','Tools and native installation depend on the host.'];
   }else p.prompt=null;
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
