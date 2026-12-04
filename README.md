@@ -62,3 +62,6 @@ On touch devices, swipe left or right within a product sheet to open the next or
 
 ## Marketplace V6.5
 The visible product page no longer displays small-print specifications or license paragraphs. These remain accessible inside FAQ. Price and creator attribution remain above the description, followed immediately by the three closed boxes.
+
+## Marketplace V6.6
+The product facts row shows price/status and an SVG icon with the product type. The repeated creator-credit line is removed from product sheets; site-footer attribution and package notices remain intact.

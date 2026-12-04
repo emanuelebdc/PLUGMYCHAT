@@ -72,3 +72,6 @@ All product sheets support intentional single-finger horizontal swipes within th
 
 ## Marketplace V6.5 — remove small print
 Keep only the visible price/status and linked creator credit before the description. Product specifications and full license/rights text belong inside the closed-by-default FAQ, in readable type. Immediately after the description (maximum 70 words) show only the three disclosure boxes; no separate small-print block or extra text. Preserve all license notices, attribution and action controls. This supersedes V6.3 metadata placement.
+
+## Marketplace V6.6 — price and product type
+Beside price/status display the monochrome SVG icon and readable singular type label: Plugin, Skill, Prompt, Portable AI System, AI Agent or Bundle. Use the existing inventory icon set and product type field. Remove the repeated creator-credit line from individual product sheets; preserve site-footer attribution, original package copyright and license notices. Specifications and license remain inside FAQ. No changes to the three initially closed boxes or fixed actions. This supersedes visible-credit placement in V6.1 and V6.5.
