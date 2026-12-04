@@ -5,18 +5,24 @@
     "type": "Portable Systems",
     "version": "2.0.0-candidate.1",
     "status": "Preview only",
-    "description": "A guided workflow for planning, writing and revising practical how-to books.",
+    "description": "Turn your expertise into a structured, practical how-to book. A guided AI workflow for authors, educators and specialists, from the first idea to a reviewed manuscript.",
     "features": [
-      "Define the reader and learning outcome",
-      "Plan and approve the outline",
-      "Draft, revise and assemble chapters"
+      "Brief: define the topic, target reader, language and measurable learning outcome.",
+      "Strategy: identify a focused niche and eleven essential questions.",
+      "Outline: plan chapter objectives and approve the structure before drafting.",
+      "Writing: develop chapters with explanations, practical examples and exercises.",
+      "Revision: check completed chapters for consistency, gaps and unsupported claims.",
+      "Manuscript: assemble completed material; file export depends on host capabilities."
     ],
     "guide": [
-      "Distribution and installation are not enabled for this preview.",
-      "The original candidate requires a compatible AI host and verified access to its resources."
+      "Define what the reader should be able to do after reading the book.",
+      "Review the proposed niche, editorial style and chapter outline.",
+      "Draft and revise one approved chapter at a time.",
+      "Review the manuscript and preserve drafts and state separately.",
+      "This is a product preview. Package access and installation are not enabled."
     ],
     "cover": "products/book-creator-pro/cover.svg",
-    "rights": "Personal, non-commercial evaluation only. Redistribution not verified.",
+    "rights": "Candidate — not independently certified. Personal, non-commercial evaluation only. Redistribution rights unverified.",
     "links": {},
     "prompt": null
   }
