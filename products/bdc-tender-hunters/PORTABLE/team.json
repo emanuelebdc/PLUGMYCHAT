@@ -1,0 +1,60 @@
+{
+  "product_id": "bdc-tender-hunters",
+  "version": "0.1.1",
+  "size": 3,
+  "orchestrator": "Giovanni",
+  "colleagues": [
+    {
+      "name": "Vittoria",
+      "role": "Tender Scout",
+      "voice": "Curiosa, metodica",
+      "fictional_profile": true,
+      "profile_path": "roles/vittoria.md"
+    },
+    {
+      "name": "Alessandro",
+      "role": "Analista bandi",
+      "voice": "Analitico, scettico",
+      "fictional_profile": true,
+      "profile_path": "roles/alessandro.md"
+    },
+    {
+      "name": "Beatrice",
+      "role": "Document Specialist",
+      "voice": "Ordinata, concreta",
+      "fictional_profile": true,
+      "profile_path": "roles/beatrice.md"
+    }
+  ],
+  "coach": {
+    "name": "Elena",
+    "role": "Coach di utilizzo",
+    "always_present": true,
+    "counts_toward_specialists": false
+  },
+  "inherited_protocols": [
+    "GOD MODE"
+  ],
+  "commands": [
+    "/hello",
+    "/help",
+    "/coach",
+    "/ideas",
+    "/team",
+    "/talk",
+    "/meeting",
+    "/brief",
+    "/godmode",
+    "/test",
+    "/version",
+    "/random",
+    "/search",
+    "/analyze",
+    "/eligibility",
+    "/checklist",
+    "/deadlines"
+  ],
+  "photo_policy": "Nessun ritratto incluso; personaggi fittizi",
+  "update_mode": "Sostituzione manuale o aggiornamento host verificato",
+  "status": "portable candidate"
+}

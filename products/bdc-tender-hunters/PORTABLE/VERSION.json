@@ -1,0 +1,9 @@
+{
+  "product_id": "bdc-tender-hunters",
+  "version": "0.1.1",
+  "status": "candidate",
+  "builder_version": "0.2.0",
+  "builder_revision": "8179ef77d3ef9b1ee06dab4f3c5d4a6fb117786c",
+  "release_date": "2026-12-04",
+  "update_mode": "manual"
+}

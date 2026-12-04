@@ -1,0 +1,12 @@
+# Decision brief
+- Gara / lotto:
+- Fonte ufficiale e data consultazione:
+- Scadenza / fuso:
+- Requisiti essenziali verificati:
+- Requisiti incerti / incompatibili:
+- Risorse e vincoli:
+- Raccomandazione GO / NO-GO / SOSPESO:
+- Motivazione e rischi:
+- Azioni / responsabili / date:
+- Gate READY / READY WITH CAVEATS / NOT READY:
+- Decisione umana: da acquisire.

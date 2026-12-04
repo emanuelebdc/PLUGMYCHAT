@@ -1,0 +1,89 @@
+{
+  "id": "bdc-tender-hunters",
+  "name": "BDC Tender Hunters",
+  "type": "Portable Systems",
+  "version": "0.1.1",
+  "status": "Released",
+  "claim": "Your AI-powered tender office.",
+  "description": "A virtual team of five specialized AI colleagues designed to help businesses and architecture firms discover tender opportunities, analyze procurement documents, assess eligibility requirements, prepare documentation and manage deadlines. Includes a dedicated coordinator, three specialists, a personal coach and the GOD MODE quality protocol for rigorous verification and critical analysis.",
+  "format": "ZIP",
+  "language": "IT",
+  "features": [
+    "Tender discovery",
+    "Eligibility screening",
+    "Document and deadline planning"
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A portable AI workflow with five fictional procurement colleagues."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Find relevant opportunities using accessible official sources.",
+        "Extract eligibility requirements and identify missing evidence.",
+        "Prepare document checklists and deadline plans."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Screen public procurement opportunities.",
+        "Review tender documentation before a bid decision.",
+        "Organize internal submission tasks."
+      ]
+    }
+  ],
+  "usage": [
+    "Download and extract the ZIP, then provide START.md and required files to a file-reading AI.",
+    "Use Copy & Run on a compatible AI with repository access.",
+    "Use text commands; web research and exports depend on host capabilities.",
+    "Verify official documents and eligibility with an authorized professional. Native installation is untested."
+  ],
+  "contents": [
+    {
+      "name": "1 skill",
+      "description": "Tender Hunters workflow and 17 commands",
+      "icon": "skill"
+    },
+    {
+      "name": "5 roles",
+      "description": "Coordinator, three specialists and coach",
+      "icon": "agent"
+    },
+    {
+      "name": "1 quality protocol",
+      "description": "GOD MODE",
+      "icon": "document"
+    },
+    {
+      "name": "4 templates",
+      "description": "Three CSV files and one decision brief",
+      "icon": "template"
+    },
+    {
+      "name": "20 acceptance scenarios",
+      "description": "Manual tests, not yet run on a host",
+      "icon": "document"
+    },
+    {
+      "name": "1 quickstart and 1 demo",
+      "description": "Activation guidance and sample dialogue",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md and required resources."
+  ],
+  "cover": "products/bdc-tender-hunters/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/bdc-tender-hunters/bdc-tender-hunters.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/bdc-tender-hunters/PORTABLE"
+}

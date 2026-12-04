@@ -1,0 +1,2 @@
+# Aggiornamenti
+ID stabile: bdc-tender-hunters. Versionamento SemVer. Conservare le impostazioni del cliente separatamente dal pacchetto. Sostituire manualmente la cartella con la nuova release, controllare manifest e changelog, migrare i dati dopo backup e rieseguire i test. Non è attivo un endpoint di aggiornamento né un canale di distribuzione verificato; nessun auto-update garantito. Prima della vendita definire licenza, supporto, costi e compatibilità verificata.
