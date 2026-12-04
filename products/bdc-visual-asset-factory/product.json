@@ -5,7 +5,7 @@
   "version": "2.0.0",
   "status": "Released",
   "claim": "Your complete AI-powered creative studio.",
-  "description": "One unified creative toolkit for image generation, photo editing, commercial artwork, editorial covers, infographics, icons, visual design systems and responsive UI assets. Eight coordinated skills turn ideas and visual references into original, reusable assets with adaptive workflows and quality control.",
+  "description": "A portable creative studio with eight coordinated skills for image generation, photography and retouching, editorial and commercial covers, icons, infographics, visual style systems and UI assets. It selects the appropriate specialist for each task, interprets visual references and applies quality checks. Use it to develop original visual assets and responsive UI demonstrations, with output formats depending on the AI platform’s image, file and code tools.",
   "format": "ZIP",
   "language": "EN / IT",
   "features": [
@@ -28,27 +28,74 @@
   "contents": [
     {
       "name": "8 skills",
-      "description": "Reference conversion, covers, photography, icons, infographics, creative direction, style systems, UI assets"
+      "description": "Reference conversion, covers, photography, icons, infographics, creative direction, style systems and UI assets",
+      "icon": "skill"
     },
     {
       "name": "1 master prompt",
-      "description": "MASTER.md"
+      "description": "MASTER.md",
+      "icon": "prompt"
     },
     {
       "name": "1 activation guide",
-      "description": "START.md"
+      "description": "START.md",
+      "icon": "guide"
     },
     {
       "name": "1 reference prompt",
-      "description": "Original reference-to-assets prompt"
+      "description": "Original reference-to-assets prompt",
+      "icon": "prompt"
     },
     {
       "name": "2 reference guides",
-      "description": "Visual implementation and quality checks"
+      "description": "Visual implementation and quality checks",
+      "icon": "guide"
     },
     {
       "name": "Documentation",
-      "description": "Manifest, QA report and MIT license"
+      "description": "Manifest, QA report and MIT license",
+      "icon": "document"
+    }
+  ],
+  "overview": [
+    {
+      "title": "How it works",
+      "items": [
+        "Describe the intended visual output or provide a reference.",
+        "The creative director routes the brief to the relevant specialist.",
+        "Review the resulting assets and quality checks before reuse."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Editorial covers and campaign artwork",
+        "Photography and image editing",
+        "Icons and infographics",
+        "Visual design systems and responsive UI assets"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "name": "How do I install it?",
+      "description": "Upload the ZIP to an AI that can inspect archives, then request activation and verification of START.md and MANIFEST.json. Copy & Run is an alternative."
+    },
+    {
+      "name": "Which AI platforms are compatible?",
+      "description": "Requires file or repository reading. Cross-platform operation has not been independently tested."
+    },
+    {
+      "name": "What are the requirements?",
+      "description": "Image generation, image editing, code and file exports require corresponding host tools. No independent tool installation is included."
+    },
+    {
+      "name": "Which languages are supported?",
+      "description": "The original skills are in Italian; the entrypoint and documentation are in English. Responses follow the user’s language."
+    },
+    {
+      "name": "What is the license?",
+      "description": "MIT License, copyright 2026 EmaF205 / Emanuele B."
     }
   ]
 }

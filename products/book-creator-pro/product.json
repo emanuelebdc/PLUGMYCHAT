@@ -4,7 +4,7 @@
   "type": "Portable Systems",
   "version": "2.0.0-candidate.1",
   "status": "Preview only",
-  "description": "A guided AI workflow for authors, educators and specialists, from the first idea to a structured, reviewed manuscript. Define your audience, plan the chapters, draft and revise each section, and assemble your book.",
+  "description": "A guided editorial workflow for authors, educators and specialists who want to turn expertise into practical how-to books. Define a focused topic, target reader and learning outcome, plan the chapter structure, then draft and revise each chapter with explanations, examples and exercises. The workflow ends with a reviewed manuscript. This is a product preview; the downloadable package and activation command are not yet published.",
   "features": [
     "Brief: define the topic, target reader, language and measurable learning outcome.",
     "Strategy: identify a focused niche and eleven essential questions.",
@@ -30,11 +30,50 @@
   "contents": [
     {
       "name": "Package",
-      "description": "Not published; inventory not verified"
+      "description": "Not published; file inventory is unverified",
+      "icon": "package"
     },
     {
       "name": "6 planned workflow stages",
-      "description": "Brief, strategy, outline, writing, revision, manuscript"
+      "description": "Brief, strategy, outline, writing, revision and manuscript",
+      "icon": "guide"
+    }
+  ],
+  "overview": [
+    {
+      "title": "Planned workflow",
+      "items": [
+        "Define the audience, topic and learning outcome.",
+        "Choose a niche and agree on the chapter outline.",
+        "Draft and revise chapters one at a time.",
+        "Review consistency and assemble the manuscript."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Practical how-to books",
+        "Educational guides and training materials",
+        "Specialist knowledge manuals"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "name": "How do I install it?",
+      "description": "Installation and Copy & Run are not available for this preview."
+    },
+    {
+      "name": "Which platforms are compatible?",
+      "description": "No independent host tests have been completed."
+    },
+    {
+      "name": "Can I export a book file?",
+      "description": "File export depends on the host’s capabilities; export has not been independently verified."
+    },
+    {
+      "name": "What is the license?",
+      "description": "Personal, non-commercial evaluation only; redistribution rights are unverified."
     }
   ]
 }

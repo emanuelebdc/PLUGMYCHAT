@@ -18,8 +18,14 @@ Use a unique lowercase kebab-case product ID matching its folder. Example schema
   "features": [
     "What it does"
   ],
+  "overview": [
+    {"title": "How it works", "items": ["Verified workflow step"]}
+  ],
   "contents": [
-    {"name": "Component name", "description": "Short function"}
+    {"name": "1 skill", "description": "Actual component name", "icon": "skill"}
+  ],
+  "faq": [
+    {"name": "Installation", "description": "Verified activation instructions or preview limitation"}
   ],
   "guide": [
     "How it works"
@@ -48,3 +54,6 @@ The contents table is an inventory of actual included materials, grouped by type
 
 ## Mandatory inventory disclosure (V5.3)
 For every product with inventory rows, What's inside must be a native expandable disclosure, initially closed on every product opening or navigation. Users may expand it manually. Never default it to open. Hide it entirely when no inventory is supplied. This is the permanent catalog-wide standard for current and future products.
+
+## Marketplace V6 — mandatory product sheet (supersedes V5–V5.3 layout)
+Visible natural-case title, concrete claim, complete English description (maximum 100 words), price/status and specifications. Exactly three native disclosures in this order: What it is (overview: groups with title and bullet items), What's inside (contents: verified quantity, component details and icon), FAQ (name and description). All three fields must be nonempty; use an explicit unverified inventory or availability statement for previews when needed. All disclosures are closed on opening, reopening and navigation. Use concise lists, no marketing filler, and do not duplicate the visible description. FAQ must explain activation, platform compatibility, requirements, license and material limitations where applicable. Use the built-in monochrome SVG icon keys: info, package, faq, skill, prompt, guide, template, script, demo, agent, asset, document, plugin. Icons are presentation only, not claims about bundled assets. Preserve the fixed action bar and release restrictions. No external icon service.

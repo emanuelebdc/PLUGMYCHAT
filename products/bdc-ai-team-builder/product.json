@@ -4,8 +4,8 @@
   "type": "Portable Systems",
   "version": "0.2.0",
   "status": "Released",
-  "claim": "Build your AI workforce.",
-  "description": "Create customized teams of virtual AI colleagues with a coordinator, dedicated coach and three or five specialists. Define their roles, competencies and workflows, discover new team concepts and export portable skill packages with integrated quality controls.",
+  "claim": "Create your own AI workforce.",
+  "description": "A complete system for designing and configuring teams of AI specialists. Create professional profiles, assign responsibilities, define collaboration workflows and establish quality control protocols.\n\nEach team includes a coordinator, a dedicated coach and three or five specialists. Build teams for specific business needs or generate new team concepts automatically. Export your teams as reusable, portable skill packages.",
   "format": "ZIP",
   "language": "EN / IT",
   "features": [
@@ -32,39 +32,94 @@
   "contents": [
     {
       "name": "1 core skill",
-      "description": "BDC AI Team Builder"
+      "description": "BDC AI Team Builder",
+      "icon": "skill"
     },
     {
       "name": "1 master prompt",
-      "description": "MASTER.md"
+      "description": "MASTER.md",
+      "icon": "prompt"
     },
     {
       "name": "1 activation guide",
-      "description": "START.md"
+      "description": "START.md",
+      "icon": "guide"
     },
     {
       "name": "5 reference guides",
-      "description": "Blueprints, quality, random teams, packaging, acceptance"
+      "description": "Blueprints, quality, random teams, packaging and acceptance",
+      "icon": "guide"
     },
     {
       "name": "1 JSON template",
-      "description": "Team schema"
+      "description": "Team schema",
+      "icon": "template"
     },
     {
       "name": "1 Python script",
-      "description": "Random team generator (optional)"
+      "description": "Random team generator (optional)",
+      "icon": "script"
     },
     {
       "name": "2 HTML demos",
-      "description": "Team builder and team preview"
+      "description": "Team builder and team preview",
+      "icon": "demo"
     },
     {
       "name": "1 example team skill",
-      "description": "Press office: 5 role profiles, 5 SVG avatars, manual and trial prompts"
+      "description": "Press office, five role profiles, manual and trial prompts",
+      "icon": "agent"
+    },
+    {
+      "name": "5 SVG avatars",
+      "description": "Example team character assets",
+      "icon": "asset"
     },
     {
       "name": "Documentation",
-      "description": "Manifest, README, quality report and source plugin metadata"
+      "description": "Manifest, README, quality report and source plugin metadata",
+      "icon": "document"
+    }
+  ],
+  "overview": [
+    {
+      "title": "How it works",
+      "items": [
+        "Describe the objective and business context, or use /random to discover a team concept.",
+        "Review the roles, competencies, operating instructions and team coordination.",
+        "Apply the quality checks before exporting the team package."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Marketing and communication agencies",
+        "Architecture and design studios",
+        "Business consulting and project management",
+        "Press offices and training departments"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "name": "How do I install it?",
+      "description": "Download and upload the ZIP to an AI chat that can read archives, then request activation. Alternatively, use Copy & Run in a compatible session."
+    },
+    {
+      "name": "Which AI platforms are compatible?",
+      "description": "Requires an AI capable of reading files or repository resources. ChatGPT, Claude and Gemini compatibility has not been independently tested."
+    },
+    {
+      "name": "What are the requirements?",
+      "description": "No dedicated API key or coding for conversational use. File-generation tools are required for downloadable team packages; the optional script requires Python."
+    },
+    {
+      "name": "Is it free?",
+      "description": "Free distribution is authorized by the creator; no broader license is implied."
+    },
+    {
+      "name": "Does it run autonomous agents?",
+      "description": "No. It generates coordinated conversational roles, not an independent multi-agent runtime."
     }
   ]
 }

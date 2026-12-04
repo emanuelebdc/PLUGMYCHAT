@@ -44,3 +44,6 @@ Copy & Run opens ChatGPT with the activation command where supported; a copy-onl
 
 ## Marketplace V5.3
 What's inside is always expandable and closed by default when opening or navigating to any product. This applies to every current and future listing with inventory data.
+
+## Marketplace V6
+Every product has a complete visible description and exactly three closed-by-default expandable sections: What it is, What's inside, FAQ. Contents are verified inventory rows with local monochrome SVG icons; overview and FAQ use concise lists. The build validates all three fields for every current and future product. Preview limitations remain explicit. The four fixed actions are unchanged.
