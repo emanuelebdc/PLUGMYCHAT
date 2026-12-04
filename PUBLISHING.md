@@ -78,3 +78,6 @@ Beside price/status display the monochrome SVG icon and readable singular type l
 
 ## Marketplace V6.7 — unified icon interface
 Use consistent local monochrome SVG icons across catalog items, product types, navigation, disclosure toggles, action bar and menu controls. Each product type has a distinct symbol (plug, puzzle, terminal, package, person, stacked tiles). Preserve readable labels and accessible names for icon-only buttons. No remote icon dependency or emoji navigation. The V6.6 layout and three initially closed boxes remain unchanged.
+
+## Marketplace V6.8 — Overview label
+The first public disclosure is titled Overview (replacing What it is). Its content remains one concise definition and up to three concrete function bullets. Internal overview schema and validation remain unchanged. The other two boxes remain What's inside and FAQ. All three are initially closed.

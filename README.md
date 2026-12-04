@@ -68,3 +68,6 @@ The product facts row shows price/status and an SVG icon with the product type. 
 
 ## Marketplace V6.7
 Unified local monochrome SVG icons for product types, catalog list/grid, navigation, expandable boxes, fixed actions and menu. Readable labels and accessible navigation names are preserved.
+
+## Marketplace V6.8
+The three product disclosures are Overview, What's inside and FAQ, initially closed. Overview retains the concise definition and function bullets.
