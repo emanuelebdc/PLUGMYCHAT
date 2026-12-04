@@ -47,3 +47,6 @@ What's inside is always expandable and closed by default when opening or navigat
 
 ## Marketplace V6
 Every product has a complete visible description and exactly three closed-by-default expandable sections: What it is, What's inside, FAQ. Contents are verified inventory rows with local monochrome SVG icons; overview and FAQ use concise lists. The build validates all three fields for every current and future product. Preview limitations remain explicit. The four fixed actions are unchanged.
+
+## Marketplace V6.1
+New original products default to free personal, non-commercial use with original attribution retained. Commercial use or redistribution requires permission unless otherwise licensed. Each product page displays Emanuele BDC / EmaF205 credits. Existing MIT grants and other applicable license terms remain in effect; the site's MIT code license is unchanged.

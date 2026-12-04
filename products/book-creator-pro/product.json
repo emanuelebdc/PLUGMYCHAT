@@ -21,7 +21,7 @@
     "This is a product preview. Package access and installation are not enabled."
   ],
   "cover": "products/book-creator-pro/cover.webp",
-  "rights": "Candidate — not independently certified. Personal, non-commercial evaluation only. Redistribution rights unverified.",
+  "rights": "Preview only. Personal, non-commercial evaluation. Package distribution rights are not yet verified.",
   "links": {},
   "prompt": null,
   "claim": "Turn your expertise into a practical book.",
@@ -73,7 +73,7 @@
     },
     {
       "name": "What is the license?",
-      "description": "Personal, non-commercial evaluation only; redistribution rights are unverified."
+      "description": "Personal, non-commercial evaluation only. The package is not released and redistribution rights remain unverified."
     }
   ]
 }

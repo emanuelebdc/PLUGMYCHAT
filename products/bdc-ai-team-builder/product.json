@@ -21,7 +21,7 @@
     "Choose a team brief or /random."
   ],
   "cover": "products/bdc-ai-team-builder/cover.webp",
-  "rights": "Free portable candidate. Distribution authorized by the creator. Original optional PDF replaced by Markdown; host activation and installation not independently tested. No broader license implied.",
+  "rights": "Free for personal, non-commercial use. Commercial use and redistribution require prior permission from the rights holder, except where already permitted by applicable license terms or law.",
   "distributionApproved": true,
   "links": {
     "download": "products/bdc-ai-team-builder/bdc-ai-team-builder.zip",
@@ -114,8 +114,8 @@
       "description": "No dedicated API key or coding for conversational use. File-generation tools are required for downloadable team packages; the optional script requires Python."
     },
     {
-      "name": "Is it free?",
-      "description": "Free distribution is authorized by the creator; no broader license is implied."
+      "name": "What is the license?",
+      "description": "Free for personal, non-commercial use. Keep the original copyright and creator credits. Contact the rights holder for commercial use or redistribution."
     },
     {
       "name": "Does it run autonomous agents?",
