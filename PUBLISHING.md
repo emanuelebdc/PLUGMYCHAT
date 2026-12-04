@@ -40,3 +40,5 @@ After commit, check the Cloudflare build for that exact revision. Verify the pub
 
 ## Product contents (V5)
 Use optional `contents`, an array of objects with non-empty English `name` and `description` strings, based on the actual product components. The product page displays these rows in a compact, responsive What’s inside table immediately below the description. Omit the field or use an empty array when no component inventory is available. Do not invent components; keep each row concise.
+
+Copy & Run opens a public HTTPS ChatGPT link with the encoded activation command, and attempts clipboard copy when permitted. A separate copy-only fallback is provided. Native app handoff and prompt prefill are host-dependent and not guaranteed.
