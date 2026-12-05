@@ -224,3 +224,15 @@
 .category-shelf-icon .inventory-icon{width:17px;height:17px}
 .category-shelf-count{font-size:.75rem;font-variant-numeric:tabular-nums;color:#444;margin-left:2px}
 .purpose-browse{scroll-margin-bottom:calc(68px + env(safe-area-inset-bottom))}
+
+/* Home includes the full set of compact, quick-view cards. */
+.home-catalog-heading{margin:4px 0 6px}
+.home-catalog-heading[hidden]{display:none}
+.home-catalog-heading button{margin-left:auto}
+@media(max-width:720px){.home-catalog-heading #browseAll{display:none}}
+@media(min-width:570px){
+ .gallery-grid.catalog-home-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+}
+.catalog-home-mini .product-tile .tile-info strong{font-size:clamp(17px,3vw,22px)}
+.catalog-home-mini .catalog-item .product-tile{min-height:58px;height:58px}
+.catalog-home-mini .tile-cover-thumb{flex-basis:40px;width:40px;height:40px}
