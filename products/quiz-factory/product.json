@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn a lesson into practice with useful feedback.",
-  "description": "A quiz-building kit that turns your lesson notes into a practice exercise for a specific group of learners.\n\n- Get questions, reasoned answers and structured quiz data.\n- Includes an offline HTML demo.",
+  "description": "A quiz-building kit that turns your lesson notes into a practice exercise for a specific group of learners.\n\n- Writes questions tied to the learning objectives.\n- Explains correct answers and plausible misconceptions.\n- Uses the learner level you specify.\n- Returns structured quiz data for reuse.\n- Includes an offline HTML demo to try locally.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -90,6 +90,9 @@
   ],
   "descriptionIcons": [
     "list",
-    "file"
+    "check",
+    "people",
+    "file",
+    "tool"
   ]
 }

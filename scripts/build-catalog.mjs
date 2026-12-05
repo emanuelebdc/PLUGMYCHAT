@@ -39,7 +39,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  assert(types.has(p.type)&&statuses.has(p.status),slug+': invalid type or status');
  const purpose=p.purpose??'uncategorized';assert(purposes.has(purpose),slug+': invalid purpose');
  const summary=p.summary??'';assert(typeof summary==='string'&&summary.length<=100,slug+': invalid short summary');
- const descriptionIcons=p.descriptionIcons??[];assert(Array.isArray(descriptionIcons)&&descriptionIcons.length<=3&&descriptionIcons.every(k=>["search","check","compare","people","steps","file","tool","clock","link","test","copy","list","flag","bundle","edit","numbers"].includes(k)),slug+': invalid description icons');
+ const descriptionIcons=p.descriptionIcons??[];assert(Array.isArray(descriptionIcons)&&descriptionIcons.length<=5&&descriptionIcons.every(k=>["search","check","compare","people","steps","file","tool","clock","link","test","copy","list","flag","bundle","edit","numbers"].includes(k)),slug+': invalid description icons');
  const topics=p.topics??[];assert(Array.isArray(topics)&&topics.length<=3&&new Set(topics).size===topics.length&&topics.every(t=>isText(t)&&t.length<=30),slug+': invalid topics');
  const searchKeywords=p.searchKeywords??[];assert(Array.isArray(searchKeywords)&&searchKeywords.length<=16&&searchKeywords.every(x=>isText(x)&&x.length<=80),slug+': invalid search keywords');
  for(const k of ['features','guide'])assert(Array.isArray(p[k])&&p[k].every(isText),slug+': invalid '+k);

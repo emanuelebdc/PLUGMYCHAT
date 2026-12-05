@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Design the whole assistant before configuring it.",
-  "description": "A planning kit that turns your assistant idea into a specification you can configure manually in the GPT builder.\n\n- Get copy-ready setup instructions, examples and a test checklist.\n- Define knowledge, tools and fallback behavior.",
+  "description": "A planning kit that turns your assistant idea into a specification you can configure manually in the GPT builder.\n\n- Drafts a name and a public description.\n- Writes copy-ready system instructions for manual setup.\n- Specifies knowledge files, tools and fallback behavior.\n- Provides example conversations to show expected behavior.\n- Gives you a checklist to test the setup.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -88,7 +88,10 @@
     "Configuration"
   ],
   "descriptionIcons": [
+    "edit",
     "copy",
-    "tool"
+    "tool",
+    "people",
+    "test"
   ]
 }

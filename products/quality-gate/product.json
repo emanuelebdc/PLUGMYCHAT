@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Catch release blockers before you hand work over.",
-  "description": "A pre-delivery review that checks a draft against its brief and helps you decide if it’s ready to send.\n\n- Review it against seven criteria from God Mode.\n- Separate defects from missing evidence and get practical repairs.",
+  "description": "A pre-delivery review that checks a draft against its brief and helps you decide if it’s ready to send.\n\n- Checks seven quality criteria against your actual brief.\n- Separates defects from evidence that’s merely missing.\n- Surfaces problems that could block delivery.\n- Suggests specific repairs rather than vague feedback.\n- Gives a clear verdict on whether to send it.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -89,7 +89,10 @@
     "Verification"
   ],
   "descriptionIcons": [
-    "check",
-    "flag"
+    "list",
+    "flag",
+    "search",
+    "edit",
+    "check"
   ]
 }

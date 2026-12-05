@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Find free AI tools that fit the job.",
-  "description": "A research workflow for your AI chat that takes a task and finds tools with usable free plans.\n\n- Up to five options, checked against official plan terms.\n- See usage limits and card requirements; skip time-limited trials.",
+  "description": "A research workflow for your AI chat that takes a task and finds tools with usable free plans.\n\n- Shortlists up to five tools for your specific task.\n- Checks free tiers against official plan pages.\n- Separates ongoing free plans from time-limited trials.\n- Compares usage caps and card requirements side by side.\n- Flags what it can’t verify without browsing.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -85,6 +85,9 @@
   ],
   "descriptionIcons": [
     "search",
-    "compare"
+    "link",
+    "flag",
+    "compare",
+    "check"
   ]
 }

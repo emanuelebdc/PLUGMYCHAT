@@ -5,7 +5,7 @@
   "version": "0.2.0",
   "status": "Released",
   "claim": "Test the idea before you build it.",
-  "description": "A guided business idea review that turns your proposed offer into a practical decision about whether to test it.\n\n- Challenge assumptions about buyers and willingness to pay.\n- Plan one cheap experiment with a pass or fail threshold.",
+  "description": "A guided business idea review that turns your proposed offer into a practical decision about whether to test it.\n\n- Checks whether you’ve picked a specific buyer.\n- Separates observed demand from assumptions.\n- Challenges whether buyers would actually pay.\n- Designs one low-cost experiment before you build.\n- Sets a pass/fail threshold before you run the test.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -85,6 +85,9 @@
   ],
   "descriptionIcons": [
     "people",
-    "test"
+    "list",
+    "compare",
+    "test",
+    "flag"
   ]
 }

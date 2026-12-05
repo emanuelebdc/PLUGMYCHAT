@@ -526,3 +526,5 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 .product-description .description-point-visual{display:grid;grid-template-columns:19px minmax(0,1fr);align-items:start;gap:7px;line-height:1.35}
 .product-description .description-point-icon{display:inline-flex;align-items:center;justify-content:center;min-height:20px;color:#444}
 .product-description .description-point-icon svg{width:16px;height:16px}
+
+.product-app-body .product-intro-text{max-width:65ch;margin:0 0 11px;color:#242424;font-size:16px;line-height:1.45;font-weight:600;overflow-wrap:anywhere}.product-app-body .description-points{margin-top:0}.product-app-body .description-points li+li{margin-top:6px}

@@ -5,7 +5,7 @@
   "version": "0.1.1",
   "status": "Released",
   "claim": "Your AI-powered tender office.",
-  "description": "A bid-preparation assistant that turns a procurement notice into a plan for deciding whether and how to apply.\n\n- Screen opportunities for eligibility.\n- Track required documents, tasks and deadlines.",
+  "description": "A bid-preparation assistant that turns a procurement notice into a plan for deciding whether and how to apply.\n\n- Finds notices from accessible official sources.\n- Screens eligibility before you commit to a bid.\n- Spots missing evidence that could block submission.\n- Turns requirements into a document checklist.\n- Maps tasks and deadlines for the bid team.",
   "format": "ZIP",
   "language": "IT",
   "features": [
@@ -101,6 +101,9 @@
   ],
   "descriptionIcons": [
     "search",
+    "check",
+    "flag",
+    "file",
     "clock"
   ]
 }
