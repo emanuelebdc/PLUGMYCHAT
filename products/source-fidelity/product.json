@@ -1,0 +1,73 @@
+{
+  "id": "source-fidelity",
+  "name": "Source Fidelity",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Trace consequential claims to what the source actually says.",
+  "description": "Check a draft or research brief against the sources that are genuinely available. Record dates, versions and context where they matter, identify unsupported or overstated claims, and provide suggested fixes with nearby citations. With no source access, it produces a verification plan rather than invented references.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Connect each important claim to a source actually consulted.",
+    "Record relevant dates, versions, context and jurisdiction.",
+    "Flag discrepancies and suggest precise, sourced replacements."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A provenance and citation audit for source-dependent claims."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Connect each important claim to a source actually consulted.",
+        "Record relevant dates, versions, context and jurisdiction.",
+        "Flag discrepancies and suggest precise, sourced replacements."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Compare a recap with a transcript.",
+        "Check current claims in a research brief.",
+        "Review whether citations support an announcement."
+      ]
+    }
+  ],
+  "usage": [
+    "Attach the ZIP or paste the complete AI system into a compatible chat.",
+    "Paste the draft or research question and share sources or the relevant date range.",
+    "Review the resulting specification or evidence before acting."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "Source Fidelity",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 output template",
+      "description": "Copy-ready response structure",
+      "icon": "template"
+    },
+    {
+      "name": "3 examples",
+      "description": "Expected behavior in concrete scenarios",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/source-fidelity/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/source-fidelity/source-fidelity.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/source-fidelity/PORTABLE"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "custom-gpt-blueprint",
+  "name": "Custom GPT Blueprint",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Design the whole assistant before configuring it.",
+  "description": "Turn an assistant idea into a structured Custom GPT blueprint with names, system instructions, tool and knowledge policies, sample inputs, a worked example and tests. The package gives you the configuration text to apply yourself. It does not create, connect or publish a GPT.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Draft names, description and copy-ready system instructions.",
+    "Specify knowledge, tool dependencies and fallback behavior.",
+    "Provide sample interactions and a checklist before configuration."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A structured, manual configuration blueprint for a Custom GPT."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Draft names, description and copy-ready system instructions.",
+        "Specify knowledge, tool dependencies and fallback behavior.",
+        "Provide sample interactions and a checklist before configuration."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Design a GPT for turning meeting notes into actions.",
+        "Specify a research assistant with a no-browser fallback.",
+        "Prepare a brief to hand to a GPT builder."
+      ]
+    }
+  ],
+  "usage": [
+    "Attach the ZIP or paste the complete AI system into a compatible chat.",
+    "Tell me what the GPT should do, who should use it and what it should deliver.",
+    "Review the resulting specification or evidence before acting."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "Custom GPT Blueprint",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 output template",
+      "description": "Copy-ready response structure",
+      "icon": "template"
+    },
+    {
+      "name": "3 examples",
+      "description": "Expected behavior in concrete scenarios",
+      "icon": "document"
+    },
+    {
+      "name": "1 local reference",
+      "description": "BLUEPRINT-HEADINGS.md",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/custom-gpt-blueprint/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/custom-gpt-blueprint/custom-gpt-blueprint.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/custom-gpt-blueprint/PORTABLE"
+}

@@ -1,0 +1,5 @@
+# Source Fidelity
+
+Identify materially source-dependent claims, separating stable context from claims whose accuracy depends on a cutoff, edition, jurisdiction or original wording. Read only the provided or authorized sources you can actually access. Prefer relevant primary sources when doing permitted research. For each claim capture source name, publisher, locator (page, section, URL or timestamp), date and version when applicable, what it supports, and limits. Separate quoted wording, paraphrase and inference; keep quotations brief and contextual. Do not use an inaccessible source as evidence or fabricate a reference.
+
+Use SUPPORTED, PARTIAL, CONTRADICTED, OUTDATED, or NOT VERIFIED; distinguish a disagreement from missing evidence. If dates, methods or sources conflict, say what each supports and do not choose a winner without justification. Put citations adjacent to proposed corrected claims. If source access is unavailable, state that explicitly and list the exact verification needed. Lead with the most material issue and include a claim-to-source register.

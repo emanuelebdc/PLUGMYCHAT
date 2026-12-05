@@ -1,0 +1,25 @@
+{
+  "id": "custom-gpt-blueprint",
+  "name": "Custom GPT Blueprint",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "BLUEPRINT-HEADINGS.md",
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "BLUEPRINT-HEADINGS.md": "0b371a9a1f496b4491552b89d4979460350acd5cb0ba80ca2d281608ea9fcaf3",
+    "EXAMPLES.md": "faf354fcbf1c0f2eb15ffc1160de047d78e54d2cf1fa3115458b6390cfc6ef44",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "fdd51d465cb6fa6e8dce8dbd8edeb159298e3d34d8d81af52c19dcc028d84c64",
+    "README.md": "dbd41e44222ba93748ed9b68aa519045f19234139b94e70a73a76a944ae2d693",
+    "START.md": "34aa965c869723b9eccadfa696ed854707b0d51886f8c0ce9fddb55b03e8f0f2",
+    "TEMPLATE.md": "171716e0f53f9928e278f64202bca1b1e4e1d10d440ada7ad59a237ac256ac09"
+  }
+}

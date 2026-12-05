@@ -1,0 +1,78 @@
+{
+  "id": "protocol-router",
+  "name": "Protocol Router",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Choose the few checks a task actually needs.",
+  "description": "Route a request to one to three relevant methods instead of opening every workflow. Get one plan with the expected output, only the missing inputs, and a concrete check for completion. The portable includes a small routing table and works without loading other plugins or creating agents.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Choose methods by the intended output and available inputs.",
+    "Keep simple tasks direct and consolidate missing information.",
+    "Carry one visible plan and a concrete verification check."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A lightweight intake and routing workflow for knowledge work."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Choose methods by the intended output and available inputs.",
+        "Keep simple tasks direct and consolidate missing information.",
+        "Carry one visible plan and a concrete verification check."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Route a research brief that has contradictory sources.",
+        "Plan a targeted app usability review.",
+        "Resume a project from a handover note."
+      ]
+    }
+  ],
+  "usage": [
+    "Attach the ZIP or paste the complete AI system into a compatible chat.",
+    "Describe the outcome you want and attach only the materials required.",
+    "Review the resulting specification or evidence before acting."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "Protocol Router",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 output template",
+      "description": "Copy-ready response structure",
+      "icon": "template"
+    },
+    {
+      "name": "3 examples",
+      "description": "Expected behavior in concrete scenarios",
+      "icon": "document"
+    },
+    {
+      "name": "1 local reference",
+      "description": "ROUTES.md",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/protocol-router/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/protocol-router/protocol-router.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/protocol-router/PORTABLE"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "protocol-router",
+  "name": "Protocol Router",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "ROUTES.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "d7eaa027c1989ef1ad2360b1f27aa6929abcd8b8e04af422cc78cd0eb8b5d9e2",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "c694500224788427902ce146a807f2c87a51e6e0e62b768b40227f43f38b16e5",
+    "README.md": "7786db1beceb2ce47e6d771b18632e79d4971ac6b7623a99d1038d04353fc533",
+    "ROUTES.md": "0d33371c0ece44b9424efa89cba01cb6807cf0ca6979a1521a1d17249ee64eff",
+    "START.md": "abdb6ca8b6017d01e1808c7c82e34f1a7056699f2537d23aaf1a4b9c48549a7b",
+    "TEMPLATE.md": "62a507d7deef951a521fc2dd92c0208d09921b2d315eab49b98e941ad8cc63a0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "source-fidelity",
+  "name": "Source Fidelity",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "16e2dc990525ce04f40f0a937ec9681a443d6ecd3185b4cdfbf7d0f8aa4f052d",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "00518ccd3698af5467ce8721768a89c2f0740c8470f4abe416a4d6e793952a23",
+    "README.md": "c5693f52be3744ebaaf9a8ef0791d6a5f7335bbbc306de5373bdf05d83a69e18",
+    "START.md": "1badbfd46c5c8afdf7052824fdcfd0ffeba992ac8d6796b5f802831f6aecb6db",
+    "TEMPLATE.md": "7f6a979ced4a8dbbd41e2ad9d86f2bdc92368776f8ec278cd029109ed8997ac1"
+  }
+}
