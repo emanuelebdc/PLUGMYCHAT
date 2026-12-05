@@ -477,3 +477,16 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 .saved-system-actions svg{width:17px;height:17px}
 .saved-action-label{font-size:.625rem;line-height:1;font-weight:700}
 .saved-system-actions .tile-quick:focus-visible{outline:2px solid #111;outline-offset:-2px}
+
+/* Use the SVG disclosure control only, including for the open state. */
+.product-disclosures .product-contents > summary::after,.product-disclosures .product-contents[open] > summary::after{content:none;display:none}
+.product-disclosures .product-contents > summary .disclosure-toggle{flex:0 0 22px;width:22px;height:22px}
+.product-disclosures .product-contents[open] > summary .toggle-vertical{display:none}
+/* A short end-of-sheet technical table, independent from Overview. */
+.product-technical{margin:18px 0 0}
+.product-technical h3{margin:0 0 7px;font-size:1rem;font-weight:800;line-height:1.2}
+.product-technical .technical-facts{margin:0;border:1px solid #ddd;border-radius:6px;overflow:hidden;font-size:.875rem;line-height:1.35}
+.product-technical .overview-meta-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:7px;padding:7px 10px}
+.product-technical .overview-meta-row+.overview-meta-row{border-top:1px solid #e6e6e6}
+.product-technical dt{color:#444;font-weight:600}
+.product-technical dd{margin:0;text-align:right;overflow-wrap:anywhere;font-weight:700}
