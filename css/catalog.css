@@ -346,3 +346,27 @@
 .magazine-entry-summary{font-size:.875rem;line-height:1.38;color:#333;overflow-wrap:anywhere}
 @media(min-width:740px){.magazine-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #magazineMobile:not(:disabled):hover{background:#eee}
+
+/* Approved Magazine proof: cream paper, full portrait art and the product font. */
+body.catalog-magazine-active,.catalog-magazine-active .swiss-main,.catalog-magazine-active .home-header{background:#f6f4ee}
+.catalog-magazine-active .magazine-archive{max-width:760px;margin:12px auto 20px;font-family:Arial,Helvetica,sans-serif}
+.magazine-archive .magazine-issue{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 7px}
+.magazine-issue h2{margin:0;color:#111;font:800 clamp(1.7rem,7vw,2.4rem)/1.04 Arial,Helvetica,sans-serif;letter-spacing:-.035em}
+.magazine-issue span,.magazine-count{font-size:.7rem;font-weight:700;line-height:1.2;text-transform:uppercase;letter-spacing:.07em;color:#444}
+.magazine-archive .magazine-feature{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(11px,3.8vw,22px);align-items:center;padding:8px 0 14px;border-bottom:1px solid #111;color:#111;text-decoration:none}
+.magazine-archive .magazine-art{display:block;width:100%;aspect-ratio:2/3;background:#e6e2d9}
+.magazine-archive .magazine-art img{width:100%;height:100%;display:block;object-fit:contain}
+.magazine-archive .magazine-story-copy{display:block;min-width:0;margin:6px 0 0}
+.magazine-archive .magazine-feature .magazine-story-copy{margin:0}
+.magazine-archive .magazine-kicker{display:block;font-size:.61rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em;line-height:1.22;color:#3b3b3b}
+.magazine-archive .magazine-story-title{display:block;margin:4px 0 2px;color:#111;font:800 clamp(1rem,4vw,1.35rem)/1.08 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+.magazine-archive .magazine-feature .magazine-story-title{margin:6px 0 5px;font:800 clamp(1.41rem,5.6vw,2.65rem)/1.04 Arial,Helvetica,sans-serif;letter-spacing:-.035em}
+.magazine-archive .magazine-story-summary{display:block;margin:0;color:#3f3f3f;font-size:.73rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.magazine-archive .magazine-feature .magazine-story-summary{font-size:.81rem;white-space:normal;overflow:visible}
+.magazine-archive .magazine-feature-call{display:inline-block;margin-top:8px;font-size:.74rem;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.magazine-archive .magazine-count{margin:12px 0 7px}
+.magazine-archive .magazine-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+.magazine-archive .magazine-story{display:block;min-width:0;color:#111;text-decoration:none}
+.magazine-archive .magazine-story:focus-visible,.magazine-archive .magazine-feature:focus-visible{outline:2px solid #111;outline-offset:3px}
+.magazine-archive .magazine-story:hover .magazine-story-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+@media(min-width:640px){.magazine-archive .magazine-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}.magazine-archive .magazine-feature{grid-template-columns:minmax(200px,32%) 1fr}.magazine-archive .magazine-feature .magazine-story-summary{max-width:38ch;font-size:.97rem}}
