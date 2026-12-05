@@ -157,3 +157,5 @@
 .catalog-quick-close:focus-visible,.catalog-quick-actions .tile-quick:focus-visible{outline:2px solid #111;outline-offset:-2px}
 .catalog-quick-hint{display:flex;align-items:center;gap:5px;margin:9px 0 0;color:#444;font-size:.8125rem;line-height:1.35}
 .catalog-quick-hint .ui-icon{width:14px;height:14px;flex:none}
+
+.catalog-quick-toast{margin:8px 0 0;padding:5px 8px;background:#111;color:#fff;font-size:.8125rem;font-weight:650;border-radius:4px}
