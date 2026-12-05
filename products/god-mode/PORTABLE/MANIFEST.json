@@ -1,0 +1,25 @@
+{
+  "id": "god-mode",
+  "name": "God Mode",
+  "version": "1.0.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "RESTORE.md",
+    "START.md",
+    "examples/TRIALS.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "9803c04056c5d51440147e2cb6429db8f8231208ea2704c482a163c3599e7a29",
+    "MASTER.md": "6db53b2b7ef3cf3f001a0f22711cce786f657e80b00adff3f0c0ae84960eaa17",
+    "QUALITY.md": "e3f66ca009debcfe725b3d279d7b3c484ae14f32043fe1c40d4470d608012828",
+    "README.md": "08bfc72ed971b305dc908761bebfc59bbbe2d4735d3738fa5c3e52fd8d92967d",
+    "RESTORE.md": "837f238fd3b890bd87fba48ef08cd80f0aefe2216257b70e94a3c091dbadb3e8",
+    "START.md": "ca93a26c1f3839c3ee8c7de16ee11342c8e7b2923cc6f14de0a0ff1fa988c6d6",
+    "examples/TRIALS.md": "04cf7464cfca0ffaf2836c39311e535834c67d55e404c39695ab70d6963518e4"
+  }
+}

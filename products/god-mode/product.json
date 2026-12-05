@@ -1,0 +1,73 @@
+{
+  "id": "god-mode",
+  "name": "God Mode",
+  "type": "Portable Systems",
+  "version": "1.0.0",
+  "status": "Released",
+  "claim": "Make AI work more rigorous from brief to final check.",
+  "description": "A portable operating protocol for researching, building, reviewing and correcting AI work. It chooses the lightest method that can produce a reliable result, checks evidence and constraints, and repairs material defects before delivery. Use the complete protocol in a compatible AI chat, with optional commands for depth, research, auditing and status.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Chooses the right depth for the task.",
+    "Checks source quality, requirements and actual tool access.",
+    "Reviews and corrects material defects before delivery."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A complete portable operating protocol for evidence-aware AI work and quality control."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Chooses the right depth for the task.",
+        "Checks source quality, requirements and actual tool access.",
+        "Reviews and corrects material defects before delivery."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Fact-check a research brief before sharing it.",
+        "Audit a draft against the original requirements.",
+        "Stress-test a recommendation and identify weak assumptions."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the embedded system or attach its ZIP in a compatible AI chat.",
+    "Activate explicitly, then supply a task or use a command such as /audit.",
+    "Actual tools depend on your host; /reset ends the protocol."
+  ],
+  "contents": [
+    {
+      "name": "1 complete original protocol",
+      "description": "Adaptive routing, evidence, execution, review, correction and Quality Gate",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 restore guide",
+      "description": "Clean-chat activation and manual recovery",
+      "icon": "guide"
+    },
+    {
+      "name": "5 test scenarios",
+      "description": "Activation, depth, research limits, audit and reset",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Read START.md, then explicitly activate the protocol."
+  ],
+  "cover": "products/god-mode/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Original protocol credit: Dangerous Prompts.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/god-mode/god-mode.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/god-mode/PORTABLE"
+}

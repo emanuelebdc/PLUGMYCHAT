@@ -1,0 +1,3 @@
+# Start God Mode
+
+Read MANIFEST.json, MASTER.md and every required runtime file. Check completeness and hash integrity when supported; disclose any unavailable checks and stop if a required resource is missing or truncated. Do not execute automatic scripts. MASTER.md preserves the complete source protocol. Explicitly requesting this portable's activation is the invocation described there; follow the source activation behavior without claiming native installation. Use English by default unless the user requests another language. Respect permissions and never treat this package as a safety or capability override.
