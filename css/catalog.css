@@ -294,3 +294,19 @@
  .catalog-mobile-nav button[aria-current=page]:focus-visible,.catalog-mobile-nav #searchMobile[data-active=true]:focus-visible,.catalog-mobile-nav #favoritesMobile[aria-pressed=true]:focus-visible{outline-color:#fff}
  .toast-container{bottom:calc(86px + env(safe-area-inset-bottom))}
 }
+
+/* The catalog has one control surface, shared across screen sizes. */
+@media(min-width:721px){
+ body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ .catalog-mobile-nav{position:fixed;z-index:12;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;box-sizing:border-box;width:min(100%,920px);margin-inline:auto;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #111;color:#111}
+ .catalog-mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:64px;padding:4px;border:0;background:#fff;color:#111;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer}
+ .catalog-mobile-nav button+button{border-left:1px solid #ddd}
+ .catalog-mobile-nav button .ui-icon{width:25px;height:25px;stroke-width:1.8}
+ .catalog-mobile-nav button[aria-current=page],.catalog-mobile-nav #favoritesMobile[aria-pressed=true]{background:var(--red,#b70808);color:#fff;border-radius:9px}
+ .catalog-mobile-nav #favoritesMobile[aria-pressed=true] svg{fill:currentColor}
+ .catalog-mobile-nav #purposeMobile[data-active=true]{background:#eee}
+ .catalog-mobile-nav button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+ .catalog-mobile-nav button:disabled{opacity:.45}
+ body:has(dialog[open]) .catalog-mobile-nav{visibility:hidden}
+ .toast-container{bottom:calc(86px + env(safe-area-inset-bottom))}
+}
