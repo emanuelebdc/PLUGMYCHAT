@@ -440,3 +440,20 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 .catalog-mobile-nav button[aria-current=page],.catalog-mobile-nav #favoritesMobile[aria-pressed=true],#detail .extended-catalog-nav #favoritesExpanded[aria-pressed=true],.catalog-mobile-nav #purposeMobile[data-active=true],#detail .extended-catalog-nav #purposeExpanded[data-active=true]{background:#eee;color:#111;border-radius:6px}
 .catalog-mobile-nav button:focus-visible,.catalog-mobile-nav button[aria-current=page]:focus-visible,.catalog-mobile-nav #favoritesMobile[aria-pressed=true]:focus-visible,#detail .extended-catalog-nav button:focus-visible{outline:2px solid #111;outline-offset:-2px}
 .toast-container{bottom:calc(64px + env(safe-area-inset-bottom))}
+
+/* About is a self-contained app page with the same bottom navigation. */
+.project-about{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;background:#fff;color:#111;overflow:hidden;font-family:Arial,Helvetica,sans-serif}
+.project-about::backdrop{background:#fff}
+.project-about-frame{height:100%;min-height:0;display:flex;flex-direction:column}
+.project-about-header{display:flex;align-items:center;gap:8px;flex:none;padding:6px clamp(8px,2.4vw,16px);border-bottom:1px solid #ddd;background:#f3f3f2}
+.project-about-header h2{margin:0;font-size:1.05rem;line-height:1.2}
+.project-about-scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}
+.project-about-copy{max-width:680px;margin:auto;padding:17px 15px 25px;font-size:1rem;line-height:1.5}
+.project-about-copy h3{margin:0 0 6px;font-size:1.45rem;letter-spacing:-.03em}
+.project-about-copy h4{margin:15px 0 4px;padding-top:10px;border-top:1px solid #ddd;font-size:1rem}
+.project-about-copy p{margin:0 0 6px}
+.about-links{display:flex;flex-wrap:wrap;gap:5px 16px}
+.about-links a{display:inline-flex;align-items:center;min-height:44px;color:#111;text-decoration:underline;font-size:.875rem}
+#projectAbout[open] .about-catalog-nav{position:static;inset:auto;visibility:visible;display:grid;flex:none;width:min(100%,920px);margin-inline:auto}
+#projectAbout .about-catalog-nav #aboutFavorites[aria-pressed=true]{background:#eee;color:#111}
+#projectAbout .about-catalog-nav #aboutFavorites[aria-pressed=true] svg{fill:currentColor}
