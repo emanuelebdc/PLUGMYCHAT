@@ -31,9 +31,7 @@
     {
       "title": "Use cases",
       "items": [
-        "Teach students to build a role-specific AI assistant.",
-        "Turn a team workflow into a guided setup exercise.",
-        "Capture decisions in a reusable prompt rather than relying on chat memory."
+        "Give learners a guided exercise for creating an assistant that reviews lesson plans."
       ]
     }
   ],

@@ -31,9 +31,7 @@
     {
       "title": "Use cases",
       "items": [
-        "Review a small pilot before rolling it out.",
-        "Check whether a business claim is supported.",
-        "Write a decision memo from partial evidence."
+        "Use feedback from a small pilot to decide whether to test the offer with a second group."
       ]
     }
   ],

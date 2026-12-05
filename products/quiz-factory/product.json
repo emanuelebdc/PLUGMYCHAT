@@ -31,9 +31,7 @@
     {
       "title": "Use cases",
       "items": [
-        "Prepare an end-of-lesson knowledge check.",
-        "Turn supplied notes into self-study questions.",
-        "Review an existing quiz for ambiguous items."
+        "Build a five-question knowledge check from an introductory lesson on writing prompts."
       ]
     }
   ],

@@ -31,9 +31,7 @@
     {
       "title": "Use cases",
       "items": [
-        "Fact-check a research brief before sharing it.",
-        "Audit a draft against the original requirements.",
-        "Stress-test a recommendation and identify weak assumptions."
+        "Check a supplier recommendation against the original brief before sending it to the client."
       ]
     }
   ],

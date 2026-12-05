@@ -27,6 +27,8 @@ Give new products one primary `purpose` in product.json: `research`, `writing`, 
 
 Lead with one sentence on the user’s goal, then add two or three concrete benefits or outputs on separate lines starting with `- `. Keep the complete English description under 70 words and don't promise tools or results the Portable does not provide. Aim for 25–40 words. Optional `descriptionIcons` uses one relevant icon key per bullet: search, check, compare, people, steps, file, tool, clock, link, test, copy, list, flag, bundle, edit, or numbers.
 
+In the product sheet, the first description sentence is the visible introduction. Do not repeat it or its icon bullets in Overview: show a concrete example and startup instructions there. Keep package inventory and licensing in their own disclosures. Repository links belong in About, never in the product sheet.
+
 ### Portable package and backup
 
 - Make the public ZIP self-contained: start instructions, master workflow, actual required resources or templates, guide, representative tests, license, a versioned manifest, and an embedded activation file where supported. Verify file hashes, ZIP integrity and that the embedded activation equals the canonical runtime.

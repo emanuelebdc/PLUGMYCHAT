@@ -31,9 +31,7 @@
     {
       "title": "Use cases",
       "items": [
-        "Triage a mixed set of attachments.",
-        "Identify what an unlabeled table contains.",
-        "Mark unreadable files without guessing from their names."
+        "Sort a workshop folder by identifying the attendance sheet, the brief and the handouts."
       ]
     }
   ],

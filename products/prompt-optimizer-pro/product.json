@@ -31,9 +31,7 @@
     {
       "title": "Use cases",
       "items": [
-        "Repair a vague content brief.",
-        "Turn an internal prompt into a reusable template.",
-        "Prepare a short product listing for a tested prompt."
+        "Rewrite a vague content brief so a second person can reuse it without extra instructions."
       ]
     }
   ],

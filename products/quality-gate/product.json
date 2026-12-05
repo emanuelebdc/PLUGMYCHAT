@@ -31,9 +31,7 @@
     {
       "title": "Use cases",
       "items": [
-        "Check an AI draft against the brief.",
-        "Review an offer for unverified claims.",
-        "Catch incomplete deliverables before handover."
+        "Review a workshop kit against the brief before handing it to a substitute trainer."
       ]
     }
   ],

@@ -31,9 +31,7 @@
     {
       "title": "Use cases",
       "items": [
-        "Design a GPT for turning meeting notes into actions.",
-        "Specify a research assistant with a no-browser fallback.",
-        "Prepare a brief to hand to a GPT builder."
+        "Design a GPT that turns meeting notes into tasks and flags anything without an owner."
       ]
     }
   ],
