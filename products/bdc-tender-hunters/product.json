@@ -86,5 +86,14 @@
   },
   "prompt": null,
   "activationRoot": "products/bdc-tender-hunters/PORTABLE",
-  "purpose": "business"
+  "purpose": "business",
+  "summary": "Find tender opportunities, check eligibility and organize deadlines.",
+  "searchKeywords": [
+    "tender opportunities",
+    "public procurement",
+    "gare appalto",
+    "bandi pubblici",
+    "gare architettura",
+    "documenti gara"
+  ]
 }

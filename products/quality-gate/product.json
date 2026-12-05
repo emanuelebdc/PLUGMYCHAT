@@ -75,5 +75,14 @@
   },
   "prompt": null,
   "activationRoot": "products/quality-gate/PORTABLE",
-  "purpose": "workflow"
+  "purpose": "workflow",
+  "summary": "Review a deliverable against its brief and find what blocks release.",
+  "searchKeywords": [
+    "pre-delivery review",
+    "controllo qualità",
+    "controllare qualità",
+    "verifica prima consegna",
+    "revisionare deliverable",
+    "collaudo"
+  ]
 }

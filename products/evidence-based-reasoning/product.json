@@ -70,5 +70,13 @@
   },
   "prompt": null,
   "activationRoot": "products/evidence-based-reasoning/PORTABLE",
-  "purpose": "research"
+  "purpose": "research",
+  "summary": "Separate facts, assumptions and estimates in a decision brief.",
+  "searchKeywords": [
+    "evidence decision",
+    "fatti ipotesi stime",
+    "distinguere prove",
+    "ragionamento probabilità",
+    "verificare numeri"
+  ]
 }

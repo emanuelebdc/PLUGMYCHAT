@@ -70,5 +70,14 @@
   },
   "prompt": null,
   "activationRoot": "products/ai-app-finder/PORTABLE",
-  "purpose": "research"
+  "purpose": "research",
+  "summary": "Find free AI apps for a task and see what each plan actually includes.",
+  "searchKeywords": [
+    "find free AI tools",
+    "cercare app",
+    "strumenti gratis",
+    "app gratuite",
+    "piani gratuiti",
+    "confrontare app"
+  ]
 }

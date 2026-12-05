@@ -70,5 +70,15 @@
   },
   "prompt": null,
   "activationRoot": "products/source-fidelity/PORTABLE",
-  "purpose": "research"
+  "purpose": "research",
+  "summary": "Check whether the sources really support the claims in a draft.",
+  "searchKeywords": [
+    "check sources",
+    "controllare fonti",
+    "controllo citazioni",
+    "verificare fonti",
+    "verifica citazioni",
+    "provenienza fonti",
+    "citazioni ricerca"
+  ]
 }

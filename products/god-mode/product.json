@@ -70,5 +70,13 @@
   },
   "prompt": null,
   "activationRoot": "products/god-mode/PORTABLE",
-  "purpose": "workflow"
+  "purpose": "workflow",
+  "summary": "Choose how to research, build and review a task before handing it over.",
+  "searchKeywords": [
+    "general AI workflow",
+    "protocollo generale",
+    "modalità esperto",
+    "lavorare con AI",
+    "sistema operativo AI"
+  ]
 }

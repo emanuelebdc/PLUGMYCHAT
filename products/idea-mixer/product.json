@@ -75,5 +75,14 @@
   },
   "prompt": null,
   "activationRoot": "products/idea-mixer/PORTABLE",
-  "purpose": "business"
+  "purpose": "business",
+  "summary": "Combine materials you already own into product ideas you can test.",
+  "searchKeywords": [
+    "mix ideas",
+    "combinare idee",
+    "combinare materiali",
+    "idee prodotto",
+    "riusare asset",
+    "innovazione"
+  ]
 }

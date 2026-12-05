@@ -75,5 +75,13 @@
   },
   "prompt": null,
   "activationRoot": "products/custom-gpt-blueprint/PORTABLE",
-  "purpose": "design"
+  "purpose": "design",
+  "summary": "Draft a Custom GPT configuration with instructions, examples and tests.",
+  "searchKeywords": [
+    "configure custom GPT",
+    "creare GPT",
+    "configurare assistente",
+    "istruzioni GPT",
+    "progettare chatbot"
+  ]
 }

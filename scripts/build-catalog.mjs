@@ -37,6 +37,8 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  assert(p.description.trim().split(/\s+/).length<=70,slug+': description exceeds 70 words');
  assert(types.has(p.type)&&statuses.has(p.status),slug+': invalid type or status');
  const purpose=p.purpose??'uncategorized';assert(purposes.has(purpose),slug+': invalid purpose');
+ const summary=p.summary??'';assert(typeof summary==='string'&&summary.length<=100,slug+': invalid short summary');
+ const searchKeywords=p.searchKeywords??[];assert(Array.isArray(searchKeywords)&&searchKeywords.length<=16&&searchKeywords.every(x=>isText(x)&&x.length<=80),slug+': invalid search keywords');
  for(const k of ['features','guide'])assert(Array.isArray(p[k])&&p[k].every(isText),slug+': invalid '+k);
  const inventoryTypes=new Set(["info","package","faq","skill","prompt","guide","template","script","demo","agent","asset","document","plugin"]);
  const validRows=rows=>Array.isArray(rows)&&rows.length>0&&rows.every(r=>r&&typeof r==='object'&&!Array.isArray(r)&&isText(r.name)&&isText(r.description));
@@ -83,7 +85,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
   }else p.prompt=null;
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
- products.push({id,name,type,purpose,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage});
+ products.push({id,name,type,purpose,summary,searchKeywords,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});

@@ -111,5 +111,13 @@
     "Exports need file tools; the optional script needs Python.",
     "Host compatibility is unverified. Teams simulate roles, not autonomous agents."
   ],
-  "purpose": "design"
+  "purpose": "design",
+  "summary": "Create an AI specialist team with defined roles and a shared workflow.",
+  "searchKeywords": [
+    "build AI team",
+    "squadra AI",
+    "ruoli specialisti",
+    "creare team",
+    "agenti esperti"
+  ]
 }

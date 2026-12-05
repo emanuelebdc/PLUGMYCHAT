@@ -128,3 +128,18 @@
 .catalog-results-text span::before{content:'·';margin-right:8px}
 .catalog-reset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:48px;color:#111;background:#fff;border:0;text-decoration:underline;font:inherit;font-weight:700;cursor:pointer}
 .catalog-reset:focus-visible{outline:2px solid #111;outline-offset:1px}
+
+/* Search and favorites sit together without adding an extra header row. */
+.catalog-search-group{position:relative}
+.home-header .search-field-wrapper .search-input{flex:1;min-width:0}
+.home-header .search-favorites{flex:0 0 44px;border-left:1px solid #ddd;margin-right:1px}
+.home-header .search-favorites[aria-pressed=true]{color:#fff;background:#111}
+.home-header .search-favorites[aria-pressed=true] svg{fill:currentColor}
+.home-header .search-favorites:focus-visible{outline:2px solid #111;outline-offset:-2px}
+.search-suggestions{position:absolute;z-index:4;inset:calc(100% + 3px) 0 auto;margin:0;padding:4px;list-style:none;background:#fff;color:#111;border:1px solid #aaa;border-radius:7px;box-shadow:0 6px 12px #0001}
+.search-suggestions[hidden]{display:none}
+.search-option{display:grid;align-content:center;min-height:48px;gap:2px;padding:5px 9px;border-radius:4px;cursor:pointer}
+.search-option strong{font-size:.9375rem;line-height:1.25;overflow-wrap:anywhere}
+.search-option-purpose{font-size:.75rem;line-height:1.25;color:#444}
+.search-option:hover,.search-option[aria-selected=true]{background:#eee}
+.catalog-list .catalog-tag-purpose{background:#fff}

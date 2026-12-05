@@ -75,5 +75,13 @@
   },
   "prompt": null,
   "activationRoot": "products/protocol-router/PORTABLE",
-  "purpose": "workflow"
+  "purpose": "workflow",
+  "summary": "Pick the few methods and checks a request actually needs.",
+  "searchKeywords": [
+    "choose workflow",
+    "scegliere metodo",
+    "scegliere protocollo",
+    "instradare richiesta",
+    "pianificare compito"
+  ]
 }

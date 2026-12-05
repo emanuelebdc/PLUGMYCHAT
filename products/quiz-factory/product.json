@@ -75,5 +75,14 @@
   },
   "prompt": null,
   "activationRoot": "products/quiz-factory/PORTABLE",
-  "purpose": "learning"
+  "purpose": "learning",
+  "summary": "Turn a lesson into a practice quiz with answers and explanations.",
+  "searchKeywords": [
+    "make learning quiz",
+    "creare quiz",
+    "quiz lezione",
+    "test didattico",
+    "domande risposte",
+    "formazione studenti"
+  ]
 }

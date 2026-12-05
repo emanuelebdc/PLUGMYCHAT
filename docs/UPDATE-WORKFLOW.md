@@ -21,7 +21,7 @@ Use this runbook to resume work from GitHub without relying on a previous conver
 
 ### Catalogue purpose
 
-Give new products one primary `purpose` in product.json: `research`, `writing`, `learning`, `business`, `design`, or `workflow`. This is the use case, distinct from the package `type`. A missing value appears under Other until classified.
+Give new products one primary `purpose` in product.json: `research`, `writing`, `learning`, `business`, `design`, or `workflow`. This is the use case, distinct from the package `type`. A missing value appears under Other until classified. Add a plain-English `summary` (one short sentence, max 100 characters) for the expanded list item and focused `searchKeywords` in English and Italian (up to 16 phrases). Keep them faithful to the full product sheet. Search is performed locally; keywords are public metadata.
 
 ### Portable package and backup
 

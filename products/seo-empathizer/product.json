@@ -70,5 +70,14 @@
   },
   "prompt": null,
   "activationRoot": "products/seo-empathizer/PORTABLE",
-  "purpose": "writing"
+  "purpose": "writing",
+  "summary": "Map what an audience asks and use it to plan useful search content.",
+  "searchKeywords": [
+    "search intent",
+    "ricerca parole chiave",
+    "domande pubblico",
+    "bisogni utenti",
+    "piano contenuti",
+    "scrivere articolo SEO"
+  ]
 }
