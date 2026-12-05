@@ -98,11 +98,10 @@
 .home-header .catalog-credit strong{color:#111;font-weight:750}
 .home-header .header-right-actions .home-icon-button:focus-visible,.side-favorites:focus-visible{outline:2px solid #111;outline-offset:1px}
 .side-favorites{min-height:44px;width:100%;text-align:left}
-.catalog-active-tools{display:flex;flex-wrap:wrap;gap:0 12px}
+
 .home-header #purposeOpen[data-active=true]{background:#111;color:#fff}
-.home-header #purposeOpen:focus-visible,.purpose-clear:focus-visible,.purpose-option:focus-visible,.purpose-dialog button:focus-visible{outline:2px solid #111;outline-offset:2px}
-.purpose-clear{display:inline-flex;align-items:center;min-height:44px;margin:2px 0 0;border:0;background:#fff;color:#111;font:inherit;font-size:.875rem;font-weight:700;cursor:pointer;text-decoration:underline}
-.purpose-clear[hidden]{display:none}
+.home-header #purposeOpen:focus-visible,.purpose-option:focus-visible,.purpose-dialog button:focus-visible{outline:2px solid #111;outline-offset:2px}
+
 .purpose-dialog{box-sizing:border-box;width:min(100%,520px);max-width:100%;max-height:min(85dvh,640px);padding:0;border:1px solid #111;border-radius:12px;background:#fff;color:#111;overflow:auto}
 .purpose-dialog::backdrop{background:#0007}
 .purpose-dialog-body{padding:16px}
@@ -120,3 +119,12 @@
 
 /* Use the same accessible disclosure layout for product-specific legal terms. */
 .product-disclosures .product-license-panel .product-rights{margin:0;color:#111;font-size:inherit;font-weight:400;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}
+
+/* Search feedback only while the result set is narrowed. */
+.catalog-results{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.875rem;line-height:1.35;color:#333}
+.catalog-results[hidden],.catalog-results-text span[hidden]{display:none}
+.catalog-results-text{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;min-width:0}
+.catalog-results-text strong{color:#111;white-space:nowrap;font-variant-numeric:tabular-nums}
+.catalog-results-text span::before{content:'·';margin-right:8px}
+.catalog-reset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:48px;color:#111;background:#fff;border:0;text-decoration:underline;font:inherit;font-weight:700;cursor:pointer}
+.catalog-reset:focus-visible{outline:2px solid #111;outline-offset:1px}
