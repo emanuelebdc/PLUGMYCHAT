@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "status": "Released",
   "claim": "Make AI work more rigorous from brief to final check.",
-  "description": "Take a task from research to a checked result.\n\n- Choose the right depth for the task.\n- Check sources, tool access and material issues before delivery.",
+  "description": "A working protocol for your AI assistant that guides it from an initial brief to a reviewed deliverable.\n\n- Choose the right depth for the task.\n- Check sources, tool access and material issues before delivery.",
   "format": "ZIP",
   "language": "EN",
   "features": [

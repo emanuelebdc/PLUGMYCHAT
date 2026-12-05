@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Find free AI tools that fit the job.",
-  "description": "Find free AI apps for a specific task.\n\n- Up to five options, checked against official plan terms.\n- See usage limits and card requirements; skip time-limited trials.",
+  "description": "A research workflow for your AI chat that takes a task and finds tools with usable free plans.\n\n- Up to five options, checked against official plan terms.\n- See usage limits and card requirements; skip time-limited trials.",
   "format": "ZIP",
   "language": "EN",
   "features": [

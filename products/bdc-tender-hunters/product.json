@@ -5,7 +5,7 @@
   "version": "0.1.1",
   "status": "Released",
   "claim": "Your AI-powered tender office.",
-  "description": "Go from a tender notice to a preparation plan.\n\n- Screen opportunities for eligibility.\n- Track required documents, tasks and deadlines.",
+  "description": "A bid-preparation assistant that turns a procurement notice into a plan for deciding whether and how to apply.\n\n- Screen opportunities for eligibility.\n- Track required documents, tasks and deadlines.",
   "format": "ZIP",
   "language": "IT",
   "features": [

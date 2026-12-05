@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Choose the few checks a task actually needs.",
-  "description": "Pick the smallest set of methods for the job.\n\n- Choose one to three methods from the available inputs.\n- Get one plan with a concrete completion check.",
+  "description": "A task-planning workflow that looks at your brief and selects the few methods you actually need to use.\n\n- Choose one to three methods from the available inputs.\n- Get one plan with a concrete completion check.",
   "format": "ZIP",
   "language": "EN",
   "features": [

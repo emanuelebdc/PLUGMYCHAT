@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Know what each file is without opening a long report.",
-  "description": "See what each file contains in one sentence.\n\n- Use at most 20 words per readable file.\n- Keep the original order and flag unreadable files.",
+  "description": "A file-triage workflow that turns a batch of attachments into a compact index of what each contains.\n\n- Use at most 20 words per readable file.\n- Keep the original order and flag unreadable files.",
   "format": "ZIP",
   "language": "EN",
   "features": [

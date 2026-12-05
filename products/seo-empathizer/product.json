@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn real audience questions into useful content.",
-  "description": "Find the questions your audience needs answered.\n\n- Group questions by need and search intent.\n- Separate sourced questions from hypotheses.\n- Plan an article or topic cluster.",
+  "description": "An editorial research workflow that turns an audience and topic into a map of questions worth answering.\n\n- Group questions by need and search intent.\n- Separate sourced questions from hypotheses.\n- Plan an article or topic cluster.",
   "format": "ZIP",
   "language": "EN",
   "features": [

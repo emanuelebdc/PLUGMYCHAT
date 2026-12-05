@@ -5,7 +5,7 @@
   "version": "0.2.0",
   "status": "Released",
   "claim": "Create your own AI workforce.",
-  "description": "Build an AI team around a job you need done.\n\n- Assign a coordinator, a coach and three or five specialists.\n- Package roles, handoffs and quality checks for reuse.",
+  "description": "A team-design kit that turns a brief into a group of AI roles with distinct jobs.\n\n- Assign a coordinator, a coach and three or five specialists.\n- Package roles, handoffs and quality checks for reuse.",
   "format": "ZIP",
   "language": "EN / IT",
   "features": [

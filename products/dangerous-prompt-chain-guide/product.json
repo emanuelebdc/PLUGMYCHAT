@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Build a reusable AI assistant one decision at a time.",
-  "description": "Teach someone to build their own AI assistant, one prompt at a time.\n\n- Create Prompt 0 and four to six follow-ups.\n- End with one standalone activation prompt.",
+  "description": "A guide builder that turns an assistant brief into a step-by-step interview you can run in another chat.\n\n- Create Prompt 0 and four to six follow-ups.\n- End with one standalone activation prompt.",
   "format": "ZIP",
   "language": "EN",
   "features": [

@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Design the whole assistant before configuring it.",
-  "description": "Turn an assistant idea into a Custom GPT blueprint.\n\n- Get copy-ready setup instructions, examples and a test checklist.\n- Define knowledge, tools and fallback behavior.",
+  "description": "A planning kit that turns your assistant idea into a specification you can configure manually in the GPT builder.\n\n- Get copy-ready setup instructions, examples and a test checklist.\n- Define knowledge, tools and fallback behavior.",
   "format": "ZIP",
   "language": "EN",
   "features": [

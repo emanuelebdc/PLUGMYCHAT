@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Know which conclusions your evidence actually supports.",
-  "description": "Turn notes and numbers into a clear evidence brief.\n\n- Show inputs, units and calculations.\n- Separate assumptions from observations and name the next check.",
+  "description": "A decision-brief template that turns notes, measurements and partial evidence into a conclusion you can explain.\n\n- Show inputs, units and calculations.\n- Separate assumptions from observations and name the next check.",
   "format": "ZIP",
   "language": "EN",
   "features": [
