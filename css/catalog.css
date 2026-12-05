@@ -404,7 +404,7 @@ body.catalog-magazine-active,.catalog-magazine-active .swiss-main,.catalog-magaz
 .product-app-intro .product-cover{display:block;width:100%;max-width:none;height:auto;aspect-ratio:2/3;margin:0;object-fit:contain;box-sizing:border-box;border:1px solid #ddd;border-radius:6px;background:#f4f4f4}
 .product-app-copy{min-width:0;padding:1px 0 0}
 .product-app-copy h2{color:#111;font-size:clamp(22px,6.1vw,25px);font-weight:800;line-height:1.13;letter-spacing:-.03em;margin:0;overflow-wrap:anywhere}
-.product-app-copy .product-lead{margin:6px 0 0;color:#333;font-size:15px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.product-app-copy .product-claim{margin:6px 0 0;color:#333;font-size:15px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
 .product-app-copy .product-facts{margin:9px 0 0;gap:5px 8px}
 .product-app-copy .product-price{min-height:25px;padding:3px 6px;font-size:12px;line-height:1}
 .product-app-copy .product-type{min-height:25px;gap:4px;font-size:12px;line-height:1.25}
