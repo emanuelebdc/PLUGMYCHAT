@@ -74,7 +74,12 @@
 .catalog-list .catalog-item .tile-arrow{display:block;width:18px;height:18px;margin-left:0;transform:rotate(90deg)}
 .catalog-list .catalog-item .product-tile[aria-expanded=true] .tile-arrow{transform:rotate(-90deg)}
 .catalog-list .tile-quick-actions{width:100%;margin:5px 0 0;padding:7px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;border-top:1px solid #eee}
-.catalog-list .tile-quick-actions[hidden]{display:none}
+.catalog-list .catalog-expanded{border-top:1px solid #eee;margin-top:3px;padding:8px 4px 2px;min-width:0}
+.catalog-list .catalog-expanded[hidden]{display:none}
+.catalog-list .catalog-tags{display:flex;flex-wrap:wrap;gap:4px}
+.catalog-list .catalog-tag{display:inline-block;border:1px solid #aaa;border-radius:20px;padding:2px 8px;font-size:.75rem;font-weight:700;line-height:1.25;color:#111;background:#f7f7f7}
+.catalog-list .catalog-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:2.8em;max-height:2.8em;line-height:1.4;font-size:.875rem;overflow:hidden;margin:6px 0;overflow-wrap:anywhere;color:#333}
+.catalog-list .catalog-expanded .tile-quick-actions{border-top:0;margin-top:2px;padding-top:0}
 @media(max-width:600px){
  .catalog-list .catalog-item .product-tile{height:56px;min-height:56px;gap:8px;padding:5px}
  .catalog-list .tile-cover-thumb{flex-basis:40px;width:40px;height:40px}
