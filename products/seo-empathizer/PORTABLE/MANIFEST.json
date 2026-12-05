@@ -1,0 +1,25 @@
+{
+  "id": "seo-empathizer",
+  "name": "SEO Empathizer",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/TRIALS.md",
+    "templates/AUDIENCE-MAP.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "aaccafc50669fbaa931bb9afc6e528fcce8b69d7299170f0000e2ba92eddb03a",
+    "QUALITY.md": "a98977705e185005df2da628eef9870b4458116e7d3d2f69e59dbd4f93fbb0c5",
+    "README.md": "d97cc85c2e34a1bcec93695ed37d32ae26722e912dc392cd79f65cad684c277c",
+    "START.md": "67bde2eece3b3e923324b60d7aa103cd8d6907a58fa8691b3aaf42dd70d81bc8",
+    "examples/TRIALS.md": "cec0437962f6a856a20e5b80b17fc7df66f344b6d3fee79b7e8e1be59022c866",
+    "templates/AUDIENCE-MAP.md": "2d7c402344b8fc9012767d5402731a3d702f42c1a1af3a50e5b4d4b96726d41e"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "seo-empathizer",
+  "name": "SEO Empathizer",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Turn real audience questions into useful content.",
+  "description": "Map the questions an audience would actually ask, then prioritize them by need, search intent and usefulness. Separate sourced questions from plausible hypotheses. Use the resulting map to plan content or request a complete search-focused article with FAQs and related topics, without inventing search volumes or promising rankings.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Maps audience questions, practical needs and search intent.",
+    "Labels evidence and hypotheses separately.",
+    "Turns priority questions into an article or topic cluster on request."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A portable editorial research workflow built around audience questions and search intent."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Maps audience questions, practical needs and search intent.",
+        "Labels evidence and hypotheses separately.",
+        "Turns priority questions into an article or topic cluster on request."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Plan a content series for first-time freelancers.",
+        "Find unanswered questions before drafting a service page.",
+        "Turn a research brief into a useful article and FAQs."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the embedded system or attach its ZIP in a compatible AI chat.",
+    "State the audience and topic.",
+    "Provide or permit research for verified search trends."
+  ],
+  "contents": [
+    {
+      "name": "1 research workflow",
+      "description": "Audience questions, intent and editorial priorities",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 audience map template",
+      "description": "Evidence, needs, search intent and qualitative friction",
+      "icon": "template"
+    },
+    {
+      "name": "5 test scenarios",
+      "description": "Evidence, output scope, and responsible interpretation",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Read START.md and supply the audience and topic."
+  ],
+  "cover": "products/seo-empathizer/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/seo-empathizer/seo-empathizer.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/seo-empathizer/PORTABLE"
+}
