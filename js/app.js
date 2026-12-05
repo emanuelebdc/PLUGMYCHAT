@@ -79,4 +79,4 @@ function installProductSwipe(){
 }
 installProductSwipe();
 
-async function start(){try{const r=await fetch('./catalog.json',{cache:'no-store'});if(!r.ok)throw Error('Catalog unavailable');products=await r.json();filters();setView(view);const slug=decodeURIComponent(location.hash.slice(1));const i=filtered.findIndex(p=>p.id===slug);if(i>=0)show(i)}catch(e){$('grid').textContent='Unable to load catalog. Serve the app over HTTP(S) and reload.';console.error(e)}}start();
+async function start(){try{const r=await fetch('./catalog.json',{cache:'no-store'});if(!r.ok)throw Error('Catalog unavailable');products=await r.json();const total=$('catalogTotal');if(total){total.textContent=products.length.toLocaleString('en')+' AI '+(products.length===1?'system':'systems');total.hidden=false}filters();setView(view);const slug=decodeURIComponent(location.hash.slice(1));const i=filtered.findIndex(p=>p.id===slug);if(i>=0)show(i)}catch(e){$('grid').textContent='Unable to load catalog. Serve the app over HTTP(S) and reload.';console.error(e)}}start();

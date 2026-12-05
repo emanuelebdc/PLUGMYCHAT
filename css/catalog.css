@@ -85,3 +85,9 @@
  .catalog-list .tile-cover-thumb{flex-basis:40px;width:40px;height:40px}
  .catalog-list .product-tile .tile-info strong{font-size:clamp(17px,4.7vw,21px)}
 }
+
+/* Catalogue masthead: total stays independent of search and favorites. */
+.home-header .header-main-row{margin-bottom:2px}
+.home-header .catalog-mast-note{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin:0 0 11px;color:#444;font-size:.875rem;line-height:1.35}
+.home-header .catalog-mast-note strong{color:#111;font-weight:750}
+.home-header .catalog-mast-note strong:not([hidden])+span::before{content:'·';margin-right:8px;color:#555}
