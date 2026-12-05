@@ -12,6 +12,7 @@ async function asset(path,slug,extensions){
  assert(extensions.test(path),slug+': unsupported file type: '+path);
  const info=await stat(path);assert(info.isFile()&&info.size>0&&info.size<=25*1024*1024,slug+': asset missing, empty or over 25 MiB: '+path);
  assets.add(path);
+ return info.size;
 }
 async function validateCover(path,slug){
  const b=await readFile(path);
@@ -50,12 +51,13 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  await validateCover(p.cover,slug);
  assert(p.links&&typeof p.links==='object'&&!Array.isArray(p.links),slug+': links must be an object');
  assert(p.prompt===null||typeof p.prompt==='string',slug+': invalid prompt');
+ let downloadBytes=null;
  if(p.status==='Released'){
   assert(p.distributionApproved===true,slug+': distribution approval required');
   assert(isText(p.links.download),slug+': released product requires download');
   for(const [k,v] of Object.entries(p.links)){
    assert(['install','source','download'].includes(k)&&isText(v),slug+': invalid action');
-   if(v.startsWith('products/')){assert(k==='download',slug+': local links are for downloads');await asset(v,slug,/\.(zip|pdf|md|txt|json|html|epub|docx|xlsx|pptx|png|jpe?g|webp)$/i)}
+   if(v.startsWith('products/')){assert(k==='download',slug+': local links are for downloads');downloadBytes=await asset(v,slug,/\.(zip|pdf|md|txt|json|html|epub|docx|xlsx|pptx|png|jpe?g|webp)$/i)}
    else {const u=new URL(v);assert(u.protocol==='https:'&&!u.username&&!u.password,slug+': external action must use public HTTPS')}
   }
   p.links.source='https://github.com/emanuelebdc/PLUGMYCHAT/tree/main/products/'+slug;
@@ -86,7 +88,8 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
   }else p.prompt=null;
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
- products.push({id,name,type,purpose,summary,searchKeywords,topics,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage});
+ const compatibility=isText(p.compatibility)?p.compatibility.trim():p.activationRoot?'AI chat with text input':'See Overview';
+ products.push({id,name,type,purpose,summary,searchKeywords,topics,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});
