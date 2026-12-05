@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "status": "Released",
   "claim": "Make AI work more rigorous from brief to final check.",
-  "description": "Run a task from research to delivery with a consistent review process.\n\n- Choose the depth of work the task actually needs.\n- Check requirements, sources and available tools.\n- Correct material issues before handing over the result.",
+  "description": "Take a task from research to a checked result.\n\n- Choose the right depth for the task.\n- Check sources, tool access and material issues before delivery.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -82,5 +82,9 @@
   "topics": [
     "Workflow design",
     "Quality review"
+  ],
+  "descriptionIcons": [
+    "steps",
+    "check"
   ]
 }

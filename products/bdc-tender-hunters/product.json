@@ -5,7 +5,7 @@
   "version": "0.1.1",
   "status": "Released",
   "claim": "Your AI-powered tender office.",
-  "description": "Organize tender research and preparation for businesses and architecture firms.\n\n- Screen opportunities against eligibility requirements.\n- Turn procurement documents into a checklist of documents, actions and deadlines.\n- Use a coordinator, three specialists and a coach to review the plan.",
+  "description": "Go from a tender notice to a preparation plan.\n\n- Screen opportunities for eligibility.\n- Track required documents, tasks and deadlines.",
   "format": "ZIP",
   "language": "IT",
   "features": [
@@ -99,5 +99,9 @@
   "topics": [
     "Procurement",
     "Document review"
+  ],
+  "descriptionIcons": [
+    "search",
+    "clock"
   ]
 }

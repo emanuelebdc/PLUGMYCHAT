@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn a lesson into practice with useful feedback.",
-  "description": "Turn lesson notes into a short practice quiz.\n\n- Tie questions to learning objectives, with a reasoned answer key.\n- Get structured quiz data you can work with.\n- Try the included offline HTML example as a starting point.",
+  "description": "Turn lesson notes into a practice quiz.\n\n- Get questions, reasoned answers and structured quiz data.\n- Includes an offline HTML demo.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -88,5 +88,9 @@
   "topics": [
     "Teaching",
     "Knowledge checks"
+  ],
+  "descriptionIcons": [
+    "list",
+    "file"
   ]
 }

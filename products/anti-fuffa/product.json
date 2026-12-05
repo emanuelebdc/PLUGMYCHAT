@@ -5,7 +5,7 @@
   "version": "0.2.0",
   "status": "Released",
   "claim": "Test the idea before you build it.",
-  "description": "Test a business idea before committing time or money.\n\n- Question assumptions about buyers, their needs and what they would pay.\n- Separate evidence from guesses about the market.\n- Design one low-cost experiment with a pass or fail threshold.",
+  "description": "Is this business idea worth testing?\n\n- Challenge assumptions about buyers and willingness to pay.\n- Plan one cheap experiment with a pass or fail threshold.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -83,5 +83,9 @@
   "topics": [
     "Validation",
     "Business ideas"
+  ],
+  "descriptionIcons": [
+    "people",
+    "test"
   ]
 }

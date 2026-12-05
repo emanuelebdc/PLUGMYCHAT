@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Catch release blockers before you hand work over.",
-  "description": "Review a draft, plan or deliverable before you send it.\n\n- Check it against seven criteria from God Mode.\n- Distinguish a real blocker from something that still needs evidence.\n- Get a verdict and the smallest practical repairs.",
+  "description": "Catch blockers before sending a draft or deliverable.\n\n- Review it against seven criteria from God Mode.\n- Separate defects from missing evidence and get practical repairs.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -88,5 +88,9 @@
   "topics": [
     "Quality review",
     "Verification"
+  ],
+  "descriptionIcons": [
+    "check",
+    "flag"
   ]
 }

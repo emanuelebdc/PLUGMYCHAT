@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Find new product ideas in materials you already own.",
-  "description": "Find product ideas in materials you already own.\n\n- Inventory reusable notes, templates and workflows.\n- Rank combinations by buyer need, differentiation, rights and effort.\n- Define the smallest prototype worth testing.",
+  "description": "Find product ideas in materials you already own.\n\n- Combine useful notes, templates and workflows.\n- Compare buyer value, rights and effort; pick a prototype.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -88,5 +88,9 @@
   "topics": [
     "Business ideas",
     "Workflow design"
+  ],
+  "descriptionIcons": [
+    "bundle",
+    "test"
   ]
 }

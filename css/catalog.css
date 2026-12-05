@@ -523,3 +523,9 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 @keyframes guideReveal{from{opacity:0;transform:translateY(-5px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 .about-links #replayTips{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:#fff;color:#111;cursor:pointer;text-decoration:underline;font:inherit;font-size:.875rem}
 @media(prefers-reduced-motion:reduce){.guide-bubble{animation:none}}
+
+/* A short product intro: small, task-specific icons without decorative badges. */
+.product-description .description-points:has(.description-point-visual){padding-left:0;list-style:none}
+.product-description .description-point-visual{display:grid;grid-template-columns:19px minmax(0,1fr);align-items:start;gap:7px;line-height:1.35}
+.product-description .description-point-icon{display:inline-flex;align-items:center;justify-content:center;min-height:20px;color:#444}
+.product-description .description-point-icon svg{width:16px;height:16px}

@@ -25,7 +25,7 @@ Give new products one primary `purpose` in product.json: `research`, `writing`, 
 
 ### Product description
 
-Lead with one sentence on the user’s goal, then add two or three concrete benefits or outputs on separate lines starting with `- `. Keep the complete English description under 70 words and don't promise tools or results the Portable does not provide.
+Lead with one sentence on the user’s goal, then add two or three concrete benefits or outputs on separate lines starting with `- `. Keep the complete English description under 70 words and don't promise tools or results the Portable does not provide. Aim for 25–40 words. Optional `descriptionIcons` uses one relevant icon key per bullet: search, check, compare, people, steps, file, tool, clock, link, test, copy, list, flag, bundle, edit, or numbers.
 
 ### Portable package and backup
 

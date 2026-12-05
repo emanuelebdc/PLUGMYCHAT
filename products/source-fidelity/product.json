@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Trace consequential claims to what the source actually says.",
-  "description": "Check whether the sources really support the claims in a draft.\n\n- Connect key claims to sources actually consulted.\n- Record relevant dates, versions and context.\n- Flag unsupported claims and suggest more precise wording.",
+  "description": "Check whether a draft’s sources support its claims.\n\n- Tie important claims to a source you can actually consult.\n- Flag unsupported wording and suggest a precise replacement.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -84,5 +84,9 @@
   "topics": [
     "Citations",
     "Verification"
+  ],
+  "descriptionIcons": [
+    "link",
+    "edit"
   ]
 }

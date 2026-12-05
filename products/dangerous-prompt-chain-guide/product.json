@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Build a reusable AI assistant one decision at a time.",
-  "description": "Build a step-by-step guide that teaches people to design their own AI assistant.\n\n- Start with Prompt 0 and four to six copy-ready follow-up prompts.\n- Define when to retry, continue or stop.\n- Turn the approved choices into one standalone activation prompt.",
+  "description": "Teach someone to build their own AI assistant, one prompt at a time.\n\n- Create Prompt 0 and four to six follow-ups.\n- End with one standalone activation prompt.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -82,5 +82,9 @@
   "topics": [
     "Prompting",
     "AI assistants"
+  ],
+  "descriptionIcons": [
+    "steps",
+    "copy"
   ]
 }

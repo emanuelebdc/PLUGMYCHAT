@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Know which conclusions your evidence actually supports.",
-  "description": "Turn notes and numbers into an evidence brief for a decision.\n\n- Separate observations, assumptions and estimates.\n- Show your inputs, units and calculations so someone can check them.\n- Name the next check that could change the decision.",
+  "description": "Turn notes and numbers into a clear evidence brief.\n\n- Show inputs, units and calculations.\n- Separate assumptions from observations and name the next check.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -82,5 +82,9 @@
   "topics": [
     "Decision support",
     "Verification"
+  ],
+  "descriptionIcons": [
+    "numbers",
+    "flag"
   ]
 }

@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn an existing prompt into one you can test and reuse.",
-  "description": "Rewrite an existing prompt without losing its intent or constraints.\n\n- Get a copy-ready English prompt and short usage instructions.\n- See what changed and why.\n- Request a sales page only if you need one.",
+  "description": "Make an existing prompt clearer without changing its goal.\n\n- Get a copy-ready English rewrite.\n- See what changed, with a short guide for using it.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -82,5 +82,9 @@
   "topics": [
     "Prompting",
     "Editing"
+  ],
+  "descriptionIcons": [
+    "edit",
+    "list"
   ]
 }

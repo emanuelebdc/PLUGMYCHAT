@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn real audience questions into useful content.",
-  "description": "Find the questions worth answering for a specific audience.\n\n- Group audience questions by need and search intent.\n- Distinguish source-backed questions from hypotheses.\n- Use the priorities to plan an article or topic cluster.",
+  "description": "Find the questions your audience needs answered.\n\n- Group questions by need and search intent.\n- Separate sourced questions from hypotheses.\n- Plan an article or topic cluster.",
   "format": "ZIP",
   "language": "EN",
   "features": [
@@ -83,5 +83,10 @@
   "topics": [
     "SEO",
     "Audience research"
+  ],
+  "descriptionIcons": [
+    "search",
+    "flag",
+    "edit"
   ]
 }
