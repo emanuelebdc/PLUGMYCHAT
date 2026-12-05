@@ -206,3 +206,19 @@
  body:has(.search-input:focus) .catalog-mobile-nav{visibility:hidden}
  .toast-container{bottom:calc(71px + env(safe-area-inset-bottom))}
 }
+
+/* Search-first homepage, with recent favorites and a separate catalog. */
+.home-header .brand-title button{margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer}
+.home-header .brand-title button:focus-visible,.browse-all:focus-visible,.favorite-shelf-item:focus-visible,.home-section-heading button:focus-visible{outline:2px solid #111;outline-offset:2px}
+.home-header .search-field-wrapper{min-height:54px}
+.home-favorites{margin:5px 0 11px}
+.home-favorites[hidden],.browse-all[hidden],.gallery-grid[hidden],#pages[hidden]{display:none}
+.home-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.home-section-heading h2{margin:0;color:#333;font-size:.875rem;line-height:1.35;font-weight:700}
+.home-section-heading button{min-height:44px;padding:0 4px;border:0;background:transparent;color:#111;cursor:pointer;font:inherit;font-size:.8125rem;font-weight:650;text-decoration:underline}
+.favorite-shelf-items{display:flex;align-items:stretch;gap:6px;overflow-x:auto;padding:2px 2px 5px}
+.favorite-shelf-item{flex:0 0 auto;display:flex;align-items:center;gap:7px;min-height:48px;max-width:min(71vw,220px);padding:4px 8px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#111;text-align:left;font:inherit;font-size:.8125rem;line-height:1.2;cursor:pointer}
+.favorite-shelf-item img{width:34px;height:34px;flex:none;object-fit:cover;border-radius:4px}
+.favorite-shelf-item strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.favorite-shelf-item:hover,.browse-all:hover{background:#eee}
+.browse-all{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border:1px solid #111;border-radius:5px;background:#fff;color:#111;cursor:pointer;font:inherit;font-size:.875rem;font-weight:700}
