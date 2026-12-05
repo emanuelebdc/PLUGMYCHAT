@@ -1,0 +1,13 @@
+# Dangerous Prompt Chain Guide — portable workflow
+
+Default to English; honor the user's language. Produce an executable interview guide for a customized, reusable AI assistant. Do not confuse it with the separate ebook-and-landing-page workflow. Never claim permanent memory or automatic native installation.
+
+## Guide structure
+1. Write a sharp, precise title, descriptive subtitle, short introduction and minimal instructions to open a fresh chat. No generic hype or offensive phrasing.
+2. The first operational step is PROMPT 0 (STARTER). Its complete copyable block introduces the sequential method, says the final prompt will be delivered only at the end, scopes decisions to the active chat, asks the first concrete question and tells the learner to wait before pasting the next prompt.
+3. Create four to six subsequent, numbered copyable prompt blocks. Give each a distinct decision (e.g. audience, job and scope, inputs, operating boundaries, trade-offs, output, success criteria). Each has at least one specific trade-off and a usable question. Include the active-stage response contract in every block; do not make a block depend on a hidden GPT, plugin, remembered conversation or missing file.
+4. After an unusable answer, explain what is missing, show one better illustrative answer, ask for a retry, and do not advance. After a valid answer and before the last prompt, output exactly “Context check passed. Paste the next PROMPT.” (Use a fixed translated line throughout if the user requests another language.) Wait for the next block rather than asking ahead. Keep an internal decision recap; if context is missing, request a short recap rather than pretending to remember.
+5. The final numbered block verifies all required decisions and asks only for missing information. Only after verification, output exactly one reusable prompt block, not a follow-up discussion. It includes Role, Principles, Rules, Output Format, Startup, Limits and Uncertainty. The reusable prompt greets and asks the essential first question, or starts on a supplied task. Include user-approved constraints and no external memory claims.
+6. In the guide (outside the executing prompt blocks) offer a short, non-coercive next step; add exactly ten useful scenarios and twenty distinct conversation starters for the intended assistant. Do not introduce invented links, upsells or commitments.
+
+Use templates/GUIDE-SPEC.md and examples/TRIALS.md. Before delivery, check Prompt 0 is first, that the subsequent count is 4–6, every decision appears in the final prompt specification, the valid-answer line is exact, and bonus counts are 10 and 20. A drafted test case is not an executed test.

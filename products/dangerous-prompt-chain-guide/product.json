@@ -1,0 +1,73 @@
+{
+  "id": "dangerous-prompt-chain-guide",
+  "name": "Dangerous Prompt Chain Guide",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Build a reusable AI assistant one decision at a time.",
+  "description": "Create a step-by-step guide that teaches users to design their own AI assistant. Start with Prompt 0, then follow four to six copy-ready prompts that ask questions, check the answers, and carry decisions forward. The final step turns the approved decisions into one standalone activation prompt.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Builds an interview from Prompt 0 and four to six later prompts.",
+    "Specifies when to retry, continue or stop.",
+    "Designs the final standalone activation prompt and supplies practice scenarios."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A portable workflow that writes a guided prompt chain for building a custom assistant."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Builds an interview from Prompt 0 and four to six later prompts.",
+        "Specifies when to retry, continue or stop.",
+        "Designs the final standalone activation prompt and supplies practice scenarios."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Teach students to build a role-specific AI assistant.",
+        "Turn a team workflow into a guided setup exercise.",
+        "Capture decisions in a reusable prompt rather than relying on chat memory."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the embedded system or attach its ZIP in a compatible AI chat.",
+    "Give it a guide topic. Follow the generated guide in a fresh chat.",
+    "Save the final prompt when the interview is complete."
+  ],
+  "contents": [
+    {
+      "name": "1 guide-building workflow",
+      "description": "Prompt 0, sequential decisions, validation and final activation",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 guide specification template",
+      "description": "Guide sections, executable blocks and bonus counts",
+      "icon": "template"
+    },
+    {
+      "name": "5 test scenarios",
+      "description": "Start, invalid answer, confirmation, context loss and completion",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Read START.md and supply the type of guide."
+  ],
+  "cover": "products/dangerous-prompt-chain-guide/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/dangerous-prompt-chain-guide/dangerous-prompt-chain-guide.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/dangerous-prompt-chain-guide/PORTABLE"
+}

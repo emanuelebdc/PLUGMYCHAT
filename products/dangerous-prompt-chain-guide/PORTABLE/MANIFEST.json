@@ -1,0 +1,25 @@
+{
+  "id": "dangerous-prompt-chain-guide",
+  "name": "Dangerous Prompt Chain Guide",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/TRIALS.md",
+    "templates/GUIDE-SPEC.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "06e7d117549b6897e7bd89e1b671310c705937c23ec949952fa1f5e21b6511b8",
+    "QUALITY.md": "efdda0203bc92a662f7ecc56fe7aedb5aaa0dbba64601dcb01f28ac88f47998c",
+    "README.md": "1f50291da495d8f0ea6b38bdc248f5dd2c2f8b9a56fb4178cfbf94ca105c2a13",
+    "START.md": "10c7d70b21c0f328065dc7549e875d7f07ddf1004c4173f7f9ff9553614c7ddc",
+    "examples/TRIALS.md": "2edfad5a5faf1035a330bd14ddfeb1a39230edef4d1a110a3b1980bb0ecd1096",
+    "templates/GUIDE-SPEC.md": "b15eaa165112ef7d1e6c54fb71dceddc15c1adc5b675fc4a395032327c95a504"
+  }
+}
