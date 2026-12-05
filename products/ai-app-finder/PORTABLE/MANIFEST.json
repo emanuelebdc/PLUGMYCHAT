@@ -1,0 +1,25 @@
+{
+  "id": "ai-app-finder",
+  "name": "AI App Finder",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/TRIALS.md",
+    "templates/COMPARISON.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "78331031405691c2481422a6cedbf693450977b3aaec3089920a266aa77c4f1a",
+    "QUALITY.md": "1fac9cfd272f63ef367ee31e479ad15afd780f2fe0d8a19444f74155015d4c9f",
+    "README.md": "7738745801f699fb44fa23aa20fcb5fd6a8969631c2324541d57fde14ba3bd28",
+    "START.md": "fcd4d5e8d5706f7ff0b217a3f72c6fc73bf6a10b9a01dd63b2cdd61fa650afe5",
+    "examples/TRIALS.md": "fc068e7268e1e6d355cd2d748440bfbaaab9b1e894ba3404f6862a07aca0e767",
+    "templates/COMPARISON.md": "3c9fa8b31197f057457e685f24f4daeb92e32fde95d5205339bf6ca6a0dcfbb2"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "ai-app-finder",
+  "name": "AI App Finder",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Find free AI tools that fit the job.",
+  "description": "Find up to five AI apps with a verified free plan for a specific task. Compare what the free tier actually includes, what limits apply, and whether an account or payment card is required. Each recommendation links to the official product and plan terms. Time-limited trials do not count as free plans.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Verifies the free tier and official links.",
+    "Separates continuing free plans from time-limited trials.",
+    "Returns a compact comparison with relevant terms and limits."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A portable AI research workflow for finding tools with usable free plans."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Verifies the free tier and official links.",
+        "Separates continuing free plans from time-limited trials.",
+        "Returns a compact comparison with relevant terms and limits."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Find free OCR tools for an invoice exercise.",
+        "Check whether a free plan can summarize large PDFs.",
+        "Compare tools without entering a payment card."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the full embedded system or attach its ZIP in a compatible AI chat.",
+    "State the exact task and constraints.",
+    "Current plans require browsing; without it, verification is unavailable."
+  ],
+  "contents": [
+    {
+      "name": "1 research workflow",
+      "description": "Free-plan verification, official links and limitations",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 comparison template",
+      "description": "Shortlist format and evidence notes",
+      "icon": "template"
+    },
+    {
+      "name": "5 test scenarios",
+      "description": "Category, pricing, trial and source-handling cases",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Read START.md and supply your task or category."
+  ],
+  "cover": "products/ai-app-finder/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/ai-app-finder/ai-app-finder.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/ai-app-finder/PORTABLE"
+}
