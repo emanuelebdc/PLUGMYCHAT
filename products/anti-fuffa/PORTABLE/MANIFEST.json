@@ -1,0 +1,23 @@
+{
+  "id": "anti-fuffa",
+  "name": "AntiFuffa · Business Idea Validator",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/TEST-IDEAS.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "5962bda1ab5cc5ba7c80c50a7f37fe6b8d99efa85c0b60638afdfc43adbfef64",
+    "QUALITY.md": "961367fa57a3a523b8ce4a8699a03ceffa72f23cbaa3ee693afc6146b54ffd35",
+    "README.md": "43a4a0683587e5be04f9ab1106808829387d1b0abaca912ab34ada9f337e7c89",
+    "START.md": "9e68c68aee567156b55e1a65032c9a11bf31a7487e39f6b1f441b3878b8fb4b0",
+    "examples/TEST-IDEAS.md": "886cf4db0da6cda7bd87c506ee8a52e231ef7744ce77404f0aaa58c2c5a82edf"
+  }
+}

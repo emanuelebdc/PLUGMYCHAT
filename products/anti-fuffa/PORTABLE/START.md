@@ -1,0 +1,2 @@
+# Start AntiFuffa
+Read MANIFEST.json, MASTER.md and all listed resources. Verify completeness and disclose unavailable checks; stop if required content is missing. Do not execute scripts. Say “AntiFuffa is active.” (or the equivalent in the requested language) and use the provided idea immediately. If none was supplied, ask for the rough idea in one sentence. If the host cannot read the ZIP, ask for the extracted files or the complete embedded package. This is conversational activation, not installation.

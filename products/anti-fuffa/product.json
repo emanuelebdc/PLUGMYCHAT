@@ -1,0 +1,73 @@
+{
+  "id": "anti-fuffa",
+  "name": "AntiFuffa · Business Idea Validator",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Test the idea before you build it.",
+  "description": "A no-fluff AI workflow for stress-testing business ideas. Start with a rough concept; it asks sharp questions, separates market evidence from assumptions, and recommends a low-cost experiment with a pass or fail threshold. Use it to decide what to test, revise or drop before committing time and money.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Challenge assumptions about buyers, pain and willingness to pay.",
+    "Separate observed evidence from untested market claims.",
+    "Design a small experiment with a clear decision threshold."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A portable AI workflow for stress-testing early business ideas."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Challenge assumptions about buyers, pain and willingness to pay.",
+        "Separate observed evidence from untested market claims.",
+        "Design a small experiment with a clear decision threshold."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Test a paid service before building a website.",
+        "Choose between two product ideas using the same evidence standard.",
+        "Decide whether an offer deserves a pilot."
+      ]
+    }
+  ],
+  "usage": [
+    "Attach the ZIP or copy the complete AI system into a compatible chat.",
+    "Give it the idea, target buyer and effort cap.",
+    "Without browsing, market claims remain hypotheses."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "Idea diagnosis, evidence review and decision brief",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 activation entry point",
+      "description": "Archive start instructions and embedded activation",
+      "icon": "guide"
+    },
+    {
+      "name": "5 test scenarios",
+      "description": "Trials for evidence, unsupported claims and safe activation",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Read START.md and supply an idea to test."
+  ],
+  "cover": "products/anti-fuffa/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/anti-fuffa/anti-fuffa.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/anti-fuffa/PORTABLE"
+}
