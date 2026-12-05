@@ -388,3 +388,15 @@ body.catalog-magazine-active,.catalog-magazine-active .swiss-main,.catalog-magaz
 .product-top .product-navigation button{border-radius:5px}
 .product-top button:focus-visible{outline:2px solid #111;outline-offset:-2px}
 @media(max-width:720px){.product-top{padding:5px 7px;gap:4px}.product-top .detail-tab-title{padding-inline:6px}}
+
+/* Product actions at the top; the app navigation alone stays at the bottom. */
+#detail .product-toolbar-top{border-top:0;border-bottom:1px solid #ddd;box-shadow:none;padding:4px 7px;background:#fff}
+#detail .product-toolbar-top .product-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#detail .product-toolbar-top .product-action{min-height:44px;min-width:0;padding:3px 2px;gap:2px;font-size:.6875rem;border-radius:4px}
+#detail .product-toolbar-top .product-action svg{width:20px;height:20px}
+#detail .product-toolbar-top .product-action[aria-pressed=true] svg{fill:currentColor}
+#detail .product-toolbar-top .product-action:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+#detail .product-toast{bottom:calc(68px + env(safe-area-inset-bottom))}
+#detail .product-source{margin-top:8px}
+#detail .product-source .product-action{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#111;font-size:.875rem;text-decoration:underline}
+#detail .product-source svg{width:17px;height:17px}
