@@ -27,7 +27,7 @@ Give new products one primary `purpose` in product.json: `research`, `writing`, 
 
 Lead with one sentence on the user’s goal, then add two or three concrete benefits or outputs on separate lines starting with `- `. Keep the complete English description under 70 words and don't promise tools or results the Portable does not provide. Aim for 25–40 words. Optional `descriptionIcons` uses one relevant icon key per bullet: search, check, compare, people, steps, file, tool, clock, link, test, copy, list, flag, bundle, edit, or numbers.
 
-In the product sheet, the product claim is the subtitle beside the cover. The description lead is a fallback if there is no subtitle, not a second introduction; the icon bullets add specific benefits. Do not repeat these in Overview: show a concrete example and startup instructions there. The intro flows directly into the disclosures, without a technical-data table. Keep package inventory and licensing in their own disclosures. Repository links belong in About, never in the product sheet.
+In the product sheet, the first sentence of the description sits beside the cover and says what the Portable helps the reader do. The claim is only a fallback. The icon bullets add specifics without a second introduction. Do not repeat these in Overview: show a concrete example and startup instructions there. The intro flows directly into the disclosures, without a technical-data table. Keep package inventory and licensing in their own disclosures. Repository links belong in About, never in the product sheet.
 
 ### Portable package and backup
 

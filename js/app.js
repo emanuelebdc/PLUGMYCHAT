@@ -227,7 +227,7 @@ function renderProductDescription(value,iconKeys=[],subtitle=''){
   }
   list=null;if(!leadText&&!nodes.length)leadText=line;else nodes.push(make('p','description-paragraph',line))
  }
- const lead=$('claim'),body=$('description');lead.textContent=subtitle||leadText;lead.hidden=!lead.textContent;body.replaceChildren(...nodes);body.hidden=!nodes.length
+ const lead=$('claim'),body=$('description');lead.textContent=leadText||subtitle;lead.hidden=!lead.textContent;body.replaceChildren(...nodes);body.hidden=!nodes.length
 }
 function show(i,fromSwipe=false,fromHistory=false){if(i<0||i>=filtered.length)return;const detail=$('detail'),quick=$('catalogQuick'),wasOpen=detail.open,direction=wasOpen?Math.sign(i-selected):0,p=filtered[i],released=p.status==='Released';selected=i;lastFullId=p.id;
  const from=wasOpen||fromHistory?(history.state?.pmFrom||'catalog'):(quick.open?'quick':'catalog');
