@@ -379,3 +379,12 @@ body.catalog-magazine-active,.catalog-magazine-active .swiss-main,.catalog-magaz
 .magazine-archive .magazine-tiles{margin-top:11px}
 .magazine-archive .magazine-story-copy{margin:5px 0 0}
 .magazine-archive .magazine-story-title{margin:0}
+
+/* A distinct tab header for the current full product, with room for its close control. */
+.product-top{gap:7px;background:#f3f3f2}
+.product-top #close{flex:0 0 44px;width:44px;min-height:44px;border-radius:6px;padding:0}
+.product-top .detail-tab-title{display:block;flex:1;min-width:0;max-width:680px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box;padding:10px 8px;border:1px solid #d5d5d5;border-radius:7px 7px 3px 3px;background:#fff;color:#111;line-height:1.15;text-align:center}
+.product-top .product-navigation{flex:none}
+.product-top .product-navigation button{border-radius:5px}
+.product-top button:focus-visible{outline:2px solid #111;outline-offset:-2px}
+@media(max-width:720px){.product-top{padding:5px 7px;gap:4px}.product-top .detail-tab-title{padding-inline:6px}}
