@@ -400,3 +400,22 @@ body.catalog-magazine-active,.catalog-magazine-active .swiss-main,.catalog-magaz
 #detail .product-source{margin-top:8px}
 #detail .product-source .product-action{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#111;font-size:.875rem;text-decoration:underline}
 #detail .product-source svg{width:17px;height:17px}
+
+/* Compact full product sheet: portrait thumbnail, title, then readable body text. */
+.product-layout.product-app-layout{display:block;width:100%;max-width:760px;min-height:0;margin:0 auto;padding:16px clamp(13px,3vw,26px) 25px}
+.product-app-intro{display:grid;grid-template-columns:clamp(78px,27vw,112px) minmax(0,1fr);align-items:start;gap:12px;padding:0 0 12px;border-bottom:1px solid #e0e0e0}
+.product-app-intro .product-cover{display:block;width:100%;max-width:none;height:auto;aspect-ratio:2/3;margin:0;object-fit:contain;box-sizing:border-box;border:1px solid #ddd;border-radius:6px;background:#f4f4f4}
+.product-app-copy{min-width:0;padding:1px 0 0}
+.product-app-copy h2{color:#111;font-size:clamp(22px,6.1vw,25px);font-weight:800;line-height:1.13;letter-spacing:-.03em;margin:0;overflow-wrap:anywhere}
+.product-app-copy .product-claim{margin:6px 0 0;color:#333;font-size:15px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.product-app-copy .product-facts{margin:9px 0 0;gap:5px 8px}
+.product-app-copy .product-price{min-height:25px;padding:3px 6px;font-size:12px;line-height:1}
+.product-app-copy .product-type{min-height:25px;gap:4px;font-size:12px;line-height:1.25}
+.product-app-copy .product-type .inventory-icon{width:16px;height:16px}
+.product-info.product-app-body{margin:0;padding:12px 0 0;min-width:0}
+.product-app-body .product-description{font-size:16px;line-height:1.52;margin:0;max-width:70ch}
+.product-app-body .product-disclosures{margin:14px 0 0}
+.product-app-body .product-contents summary{min-height:46px;font-size:16px;padding:7px 2px}
+.product-app-body .overview-panel,.product-app-body .disclosure-body{font-size:16px;line-height:1.5}
+.product-app-body .overview-definition,.product-app-body .overview-heading{font-size:17px}
+@media(min-width:721px){.product-app-intro{grid-template-columns:112px minmax(0,1fr);gap:16px}}
