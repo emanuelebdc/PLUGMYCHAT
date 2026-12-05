@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Design the whole assistant before configuring it.",
-  "description": "Turn an assistant idea into a structured Custom GPT blueprint with names, system instructions, tool and knowledge policies, sample inputs, a worked example and tests. The package gives you the configuration text to apply yourself. It does not create, connect or publish a GPT.",
+  "description": "Turn an assistant idea into a Custom GPT configuration you can apply yourself.\n\n- Draft names, a description and copy-ready system instructions.\n- Specify the knowledge, tools and fallback behavior.\n- Use a worked example and a test checklist before configuring the GPT.",
   "format": "ZIP",
   "language": "EN",
   "features": [

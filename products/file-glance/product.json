@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Know what each file is without opening a long report.",
-  "description": "Read accessible files and describe each in one sentence of no more than 20 words. Useful for triaging attachments and mixed document batches. It reads actual content, never guesses from filenames, and clearly marks any file it cannot read.",
+  "description": "Find out what a batch of files contains without reading a long report.\n\n- Get one sentence of no more than 20 words for each readable file.\n- Keep the files in their input order and flag anything inaccessible.\n- Base each summary on the contents, not the filename.",
   "format": "ZIP",
   "language": "EN",
   "features": [

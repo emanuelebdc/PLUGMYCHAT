@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn a lesson into practice with useful feedback.",
-  "description": "Make short teaching quizzes from your own lesson notes. Produce questions, a reasoned answer key and a structured quiz file. A self-contained, offline HTML demo is included. This portable learning edition focuses on classroom practice, not diagnostic scores or the full native Quiz Factory release workflow.",
+  "description": "Turn lesson notes into a short practice quiz.\n\n- Tie questions to learning objectives, with a reasoned answer key.\n- Get structured quiz data you can work with.\n- Try the included offline HTML example as a starting point.",
   "format": "ZIP",
   "language": "EN",
   "features": [

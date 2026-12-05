@@ -5,7 +5,7 @@
   "version": "0.2.0",
   "status": "Released",
   "claim": "Create your own AI workforce.",
-  "description": "A complete system for designing and configuring teams of AI specialists. Create professional profiles, assign responsibilities, define collaboration workflows and establish quality control protocols.\n\nEach team includes a coordinator, a dedicated coach and three or five specialists. Build teams for specific business needs or generate new team concepts automatically. Export your teams as reusable, portable skill packages.",
+  "description": "Design an AI team around a defined job.\n\n- Choose a coordinator, a coach and three or five specialists.\n- Write each role’s responsibilities, handoffs and quality checks.\n- Prepare the team as a reusable Portable package.",
   "format": "ZIP",
   "language": "EN / IT",
   "features": [

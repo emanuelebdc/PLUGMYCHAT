@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Know which conclusions your evidence actually supports.",
-  "description": "Turn mixed notes and numbers into an evidence brief. Label observations, inferences, assumptions, estimates and unknowns. Reproduce calculations, explain what the evidence does not cover, and identify the next check that would most improve the decision.",
+  "description": "Turn notes and numbers into an evidence brief for a decision.\n\n- Separate observations, assumptions and estimates.\n- Show your inputs, units and calculations so someone can check them.\n- Name the next check that could change the decision.",
   "format": "ZIP",
   "language": "EN",
   "features": [

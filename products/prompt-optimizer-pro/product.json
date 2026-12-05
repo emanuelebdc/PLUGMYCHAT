@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn an existing prompt into one you can test and reuse.",
-  "description": "Rewrite an existing prompt without losing what made it useful. Get a clear English prompt, a short usage guide, and a compact comparison of what changed. You can also ask for an honest sales page for the prompt. Designed for revisions, not for building a full Custom GPT.",
+  "description": "Rewrite an existing prompt without losing its intent or constraints.\n\n- Get a copy-ready English prompt and short usage instructions.\n- See what changed and why.\n- Request a sales page only if you need one.",
   "format": "ZIP",
   "language": "EN",
   "features": [

@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Find free AI tools that fit the job.",
-  "description": "Find up to five AI apps with a verified free plan for a specific task. Compare what the free tier actually includes, what limits apply, and whether an account or payment card is required. Each recommendation links to the official product and plan terms. Time-limited trials do not count as free plans.",
+  "description": "Find AI apps with a usable free plan for a specific task.\n\n- Get up to five recommendations, with links to official plan terms.\n- Compare limits and see whether an account or payment card is required.\n- Exclude time-limited trials.",
   "format": "ZIP",
   "language": "EN",
   "features": [

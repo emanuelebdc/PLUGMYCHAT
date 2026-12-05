@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn real audience questions into useful content.",
-  "description": "Map the questions an audience would actually ask, then prioritize them by need, search intent and usefulness. Separate sourced questions from plausible hypotheses. Use the resulting map to plan content or request a complete search-focused article with FAQs and related topics, without inventing search volumes or promising rankings.",
+  "description": "Find the questions worth answering for a specific audience.\n\n- Group audience questions by need and search intent.\n- Distinguish source-backed questions from hypotheses.\n- Use the priorities to plan an article or topic cluster.",
   "format": "ZIP",
   "language": "EN",
   "features": [

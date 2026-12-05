@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Find new product ideas in materials you already own.",
-  "description": "Turn readable notes, templates and workflows into possible product combinations. Inventory what is genuinely reusable, discard weak pairings and compare the best concepts by buyer value, differentiation, rights, effort and the smallest useful prototype. Works with a manually supplied inventory when file access is unavailable.",
+  "description": "Find product ideas in materials you already own.\n\n- Inventory reusable notes, templates and workflows.\n- Rank combinations by buyer need, differentiation, rights and effort.\n- Define the smallest prototype worth testing.",
   "format": "ZIP",
   "language": "EN",
   "features": [

@@ -507,3 +507,10 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 .product-info .technical-facts .overview-meta-row+.overview-meta-row{border-top:1px solid #e6e6e6}
 .product-info .technical-facts dt{color:#444;font-weight:600}
 .product-info .technical-facts dd{margin:0;text-align:right;overflow-wrap:anywhere;font-weight:700}
+
+/* Plain text stays safe; short authored bullet lines are rendered semantically. */
+.product-app-body .product-description{white-space:normal}
+.product-description .description-paragraph{margin:0}
+.product-description .description-paragraph+.description-paragraph,.product-description .description-points+.description-paragraph{margin-top:8px}
+.product-description .description-points{margin:7px 0 0;padding-left:1.2em;list-style:disc}
+.product-description .description-points li+li{margin-top:3px}

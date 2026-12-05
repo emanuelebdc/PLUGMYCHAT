@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Choose the few checks a task actually needs.",
-  "description": "Route a request to one to three relevant methods instead of opening every workflow. Get one plan with the expected output, only the missing inputs, and a concrete check for completion. The portable includes a small routing table and works without loading other plugins or creating agents.",
+  "description": "Choose the few work methods a request actually needs.\n\n- Select one to three methods based on the output and available inputs.\n- Ask for missing essentials once, rather than starting several workflows.\n- Return a plan and a concrete check for completion.",
   "format": "ZIP",
   "language": "EN",
   "features": [

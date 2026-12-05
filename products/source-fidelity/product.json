@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Trace consequential claims to what the source actually says.",
-  "description": "Check a draft or research brief against the sources that are genuinely available. Record dates, versions and context where they matter, identify unsupported or overstated claims, and provide suggested fixes with nearby citations. With no source access, it produces a verification plan rather than invented references.",
+  "description": "Check whether the sources really support the claims in a draft.\n\n- Connect key claims to sources actually consulted.\n- Record relevant dates, versions and context.\n- Flag unsupported claims and suggest more precise wording.",
   "format": "ZIP",
   "language": "EN",
   "features": [

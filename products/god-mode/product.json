@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "status": "Released",
   "claim": "Make AI work more rigorous from brief to final check.",
-  "description": "A portable operating protocol for researching, building, reviewing and correcting AI work. It chooses the lightest method that can produce a reliable result, checks evidence and constraints, and repairs material defects before delivery. Use the complete protocol in a compatible AI chat, with optional commands for depth, research, auditing and status.",
+  "description": "Run a task from research to delivery with a consistent review process.\n\n- Choose the depth of work the task actually needs.\n- Check requirements, sources and available tools.\n- Correct material issues before handing over the result.",
   "format": "ZIP",
   "language": "EN",
   "features": [

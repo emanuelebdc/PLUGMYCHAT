@@ -23,6 +23,10 @@ Use this runbook to resume work from GitHub without relying on a previous conver
 
 Give new products one primary `purpose` in product.json: `research`, `writing`, `learning`, `business`, `design`, or `workflow`. This is the use case, distinct from the package `type`. A missing value appears under Other until classified. Add a plain-English `summary` (one short sentence, max 100 characters) for the expanded list item and focused `searchKeywords` in English and Italian (up to 16 phrases). Keep them faithful to the full product sheet. Add up to three short English `topics` for more specific cross-category terms (reuse labels such as Prompting, Verification, AI assistants, or Document review where they apply). Do not use the format itself as a topic. Search is performed locally; keywords and topics are public metadata.
 
+### Product description
+
+Lead with one sentence on the user’s goal, then add two or three concrete benefits or outputs on separate lines starting with `- `. Keep the complete English description under 70 words and don't promise tools or results the Portable does not provide.
+
 ### Portable package and backup
 
 - Make the public ZIP self-contained: start instructions, master workflow, actual required resources or templates, guide, representative tests, license, a versioned manifest, and an embedded activation file where supported. Verify file hashes, ZIP integrity and that the embedded activation equals the canonical runtime.
