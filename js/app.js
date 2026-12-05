@@ -94,15 +94,16 @@ function makeMagazineStory(p,index,featured){
  const link=make('a',featured?'magazine-feature':'magazine-story'),art=make('span','magazine-art'),body=make('span','magazine-story-copy'),url=typeof p.cover==='string'?safeURL(p.cover):null;
  link.href='#'+encodeURIComponent(p.id);link.dataset.productId=p.id;link.setAttribute('aria-haspopup','dialog');link.setAttribute('aria-label','Open '+p.name);
  if(url){const img=make('img');img.alt='';img.loading=featured?'eager':'lazy';img.decoding='async';img.width=1200;img.height=1800;img.addEventListener('error',()=>img.remove(),{once:true});img.src=url;art.append(img)}
- const category=purposeLabels[purposeOf(p)],title=make('strong','magazine-story-title',p.name),desc=make('span','magazine-story-summary',p.summary||p.claim||p.description);desc.id='magazine-summary-'+index;link.setAttribute('aria-describedby',desc.id);
- body.append(make('span','magazine-kicker',featured?'In focus · '+category:category),title,desc);if(featured)body.append(make('span','magazine-feature-call','Open system →'));link.append(art,body);
+ const title=make('strong','magazine-story-title',p.name);body.append(title);
+ if(featured){const desc=make('span','magazine-story-summary',p.summary||p.claim);desc.id='magazine-summary-'+index;link.setAttribute('aria-describedby',desc.id);body.append(desc)}
+ link.append(art,body);
  link.onclick=e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();show(index)};return link
 }
 function renderMagazineArchive(visible){
  const section=$('magazineArchive');section.hidden=!visible;if(!visible)return;
  const [lead,...rest]=filtered;
  $('magazineLead').replaceChildren(makeMagazineStory(lead,0,true));
- $('magazineRest').hidden=!rest.length;$('magazineCount').textContent='The archive · '+filtered.length+' systems';
+ $('magazineRest').hidden=!rest.length;
  $('magazineTiles').replaceChildren(...rest.map((p,i)=>makeMagazineStory(p,i+1,false)))
 }
 function updateArchiveModeButton(){const button=$('magazineMobile'),mini=catalogMode==='mini',label=mini?'Magazine':'Mini';$('archiveModeLabel').textContent=label;button.title=mini?'Show magazine archive':'Show mini cards';button.setAttribute('aria-label',button.title);button.disabled=!products.length}

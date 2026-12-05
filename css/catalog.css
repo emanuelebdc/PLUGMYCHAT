@@ -370,3 +370,12 @@ body.catalog-magazine-active,.catalog-magazine-active .swiss-main,.catalog-magaz
 .magazine-archive .magazine-story:focus-visible,.magazine-archive .magazine-feature:focus-visible{outline:2px solid #111;outline-offset:3px}
 .magazine-archive .magazine-story:hover .magazine-story-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 @media(min-width:640px){.magazine-archive .magazine-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}.magazine-archive .magazine-feature{grid-template-columns:minmax(200px,32%) 1fr}.magazine-archive .magazine-feature .magazine-story-summary{max-width:38ch;font-size:.97rem}}
+
+/* Use the covers for the editorial rhythm, without repeated labels. */
+.magazine-archive .magazine-issue{margin:0 0 6px}
+.magazine-issue h2{font-size:clamp(1.35rem,5vw,1.9rem)}
+.magazine-archive .magazine-feature{padding:5px 0 12px;border-bottom:1px solid #d6d3ca}
+.magazine-archive .magazine-feature .magazine-story-title{margin:0 0 6px}
+.magazine-archive .magazine-tiles{margin-top:11px}
+.magazine-archive .magazine-story-copy{margin:5px 0 0}
+.magazine-archive .magazine-story-title{margin:0}
