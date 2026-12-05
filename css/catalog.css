@@ -270,3 +270,18 @@
 .home-type-option:hover,.home-type-option[aria-pressed=true]{background:#eee}
 .home-type-count{font-size:.75rem;color:#444;font-variant-numeric:tabular-nums}
 #homeTypeFilter:focus-visible,.home-type-option:focus-visible{outline:2px solid #111;outline-offset:-2px}
+
+/* Three consistent visual layouts, independent of filters or search. */
+.catalog-layout-bar{gap:6px;flex-wrap:wrap}
+.catalog-layout-bar[hidden],.catalog-layout-bar [hidden]{display:none}
+.catalog-layout-bar .home-catalog-tools{gap:5px;margin-left:auto}
+.catalog-layout-options{display:inline-flex;align-items:stretch;border:1px solid #bbb;border-radius:6px;background:#fff}
+.home-section-heading .catalog-layout-options button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;margin:0;padding:3px;box-sizing:border-box;min-width:44px;min-height:44px;color:#111;background:#fff;border:0;text-decoration:none;font:inherit;font-weight:650;font-size:.6875rem;line-height:1;cursor:pointer}
+.catalog-layout-options button+button{border-left:1px solid #ddd}
+.catalog-layout-options button:first-child{border-radius:5px 0 0 5px}
+.catalog-layout-options button:last-child{border-radius:0 5px 5px 0}
+.home-section-heading .catalog-layout-options button[aria-pressed=true]{color:#fff;background:#111}
+.catalog-layout-options .ui-icon{width:17px;height:17px;flex:none}
+.catalog-layout-options button:focus-visible{outline:2px solid #111;outline-offset:-2px}
+.catalog-layout-options button[aria-pressed=true]:focus-visible{outline-color:#fff}
+@media(max-width:350px){.catalog-layout-bar h2{flex-basis:100%}}
