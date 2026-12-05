@@ -74,5 +74,6 @@
     "download": "products/quiz-factory/quiz-factory.zip"
   },
   "prompt": null,
-  "activationRoot": "products/quiz-factory/PORTABLE"
+  "activationRoot": "products/quiz-factory/PORTABLE",
+  "purpose": "learning"
 }

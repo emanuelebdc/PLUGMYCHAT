@@ -74,5 +74,6 @@
     "download": "products/idea-mixer/idea-mixer.zip"
   },
   "prompt": null,
-  "activationRoot": "products/idea-mixer/PORTABLE"
+  "activationRoot": "products/idea-mixer/PORTABLE",
+  "purpose": "business"
 }

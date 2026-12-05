@@ -19,6 +19,10 @@ Use this runbook to resume work from GitHub without relying on a previous conver
 | Cover only | `products/<slug>/cover.webp` | Keep the stable path. Do not alter the ZIP, version, runtime, license, or download permissions. |
 | Build or hosting | `scripts/build-catalog.mjs`, `wrangler.jsonc` | GitHub remains the source; Cloudflare builds `dist/`. Do not edit generated output as a substitute for fixing the source. |
 
+### Catalogue purpose
+
+Give new products one primary `purpose` in product.json: `research`, `writing`, `learning`, `business`, `design`, or `workflow`. This is the use case, distinct from the package `type`. A missing value appears under Other until classified.
+
 ### Portable package and backup
 
 - Make the public ZIP self-contained: start instructions, master workflow, actual required resources or templates, guide, representative tests, license, a versioned manifest, and an embedded activation file where supported. Verify file hashes, ZIP integrity and that the embedded activation equals the canonical runtime.

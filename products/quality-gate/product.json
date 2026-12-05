@@ -74,5 +74,6 @@
     "download": "products/quality-gate/quality-gate.zip"
   },
   "prompt": null,
-  "activationRoot": "products/quality-gate/PORTABLE"
+  "activationRoot": "products/quality-gate/PORTABLE",
+  "purpose": "workflow"
 }

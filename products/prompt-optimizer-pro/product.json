@@ -69,5 +69,6 @@
     "download": "products/prompt-optimizer-pro/prompt-optimizer-pro.zip"
   },
   "prompt": null,
-  "activationRoot": "products/prompt-optimizer-pro/PORTABLE"
+  "activationRoot": "products/prompt-optimizer-pro/PORTABLE",
+  "purpose": "writing"
 }

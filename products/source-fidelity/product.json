@@ -69,5 +69,6 @@
     "download": "products/source-fidelity/source-fidelity.zip"
   },
   "prompt": null,
-  "activationRoot": "products/source-fidelity/PORTABLE"
+  "activationRoot": "products/source-fidelity/PORTABLE",
+  "purpose": "research"
 }

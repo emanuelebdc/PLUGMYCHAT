@@ -69,5 +69,6 @@
     "download": "products/seo-empathizer/seo-empathizer.zip"
   },
   "prompt": null,
-  "activationRoot": "products/seo-empathizer/PORTABLE"
+  "activationRoot": "products/seo-empathizer/PORTABLE",
+  "purpose": "writing"
 }

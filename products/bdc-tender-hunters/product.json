@@ -85,5 +85,6 @@
     "download": "products/bdc-tender-hunters/bdc-tender-hunters.zip"
   },
   "prompt": null,
-  "activationRoot": "products/bdc-tender-hunters/PORTABLE"
+  "activationRoot": "products/bdc-tender-hunters/PORTABLE",
+  "purpose": "business"
 }

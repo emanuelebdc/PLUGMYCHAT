@@ -69,5 +69,6 @@
     "download": "products/dangerous-prompt-chain-guide/dangerous-prompt-chain-guide.zip"
   },
   "prompt": null,
-  "activationRoot": "products/dangerous-prompt-chain-guide/PORTABLE"
+  "activationRoot": "products/dangerous-prompt-chain-guide/PORTABLE",
+  "purpose": "learning"
 }

@@ -69,5 +69,6 @@
     "download": "products/anti-fuffa/anti-fuffa.zip"
   },
   "prompt": null,
-  "activationRoot": "products/anti-fuffa/PORTABLE"
+  "activationRoot": "products/anti-fuffa/PORTABLE",
+  "purpose": "business"
 }

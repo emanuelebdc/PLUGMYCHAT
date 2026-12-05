@@ -74,5 +74,6 @@
     "download": "products/custom-gpt-blueprint/custom-gpt-blueprint.zip"
   },
   "prompt": null,
-  "activationRoot": "products/custom-gpt-blueprint/PORTABLE"
+  "activationRoot": "products/custom-gpt-blueprint/PORTABLE",
+  "purpose": "design"
 }

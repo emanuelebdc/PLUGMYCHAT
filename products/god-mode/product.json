@@ -69,5 +69,6 @@
     "download": "products/god-mode/god-mode.zip"
   },
   "prompt": null,
-  "activationRoot": "products/god-mode/PORTABLE"
+  "activationRoot": "products/god-mode/PORTABLE",
+  "purpose": "workflow"
 }

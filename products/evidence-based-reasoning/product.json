@@ -69,5 +69,6 @@
     "download": "products/evidence-based-reasoning/evidence-based-reasoning.zip"
   },
   "prompt": null,
-  "activationRoot": "products/evidence-based-reasoning/PORTABLE"
+  "activationRoot": "products/evidence-based-reasoning/PORTABLE",
+  "purpose": "research"
 }

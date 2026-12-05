@@ -74,5 +74,6 @@
     "download": "products/protocol-router/protocol-router.zip"
   },
   "prompt": null,
-  "activationRoot": "products/protocol-router/PORTABLE"
+  "activationRoot": "products/protocol-router/PORTABLE",
+  "purpose": "workflow"
 }

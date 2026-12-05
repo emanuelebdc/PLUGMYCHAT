@@ -74,5 +74,6 @@
     "download": "products/file-glance/file-glance.zip"
   },
   "prompt": null,
-  "activationRoot": "products/file-glance/PORTABLE"
+  "activationRoot": "products/file-glance/PORTABLE",
+  "purpose": "research"
 }

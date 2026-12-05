@@ -69,5 +69,6 @@
     "download": "products/ai-app-finder/ai-app-finder.zip"
   },
   "prompt": null,
-  "activationRoot": "products/ai-app-finder/PORTABLE"
+  "activationRoot": "products/ai-app-finder/PORTABLE",
+  "purpose": "research"
 }

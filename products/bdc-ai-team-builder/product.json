@@ -110,5 +110,6 @@
     "Or select Copy & Run in a compatible session.",
     "Exports need file tools; the optional script needs Python.",
     "Host compatibility is unverified. Teams simulate roles, not autonomous agents."
-  ]
+  ],
+  "purpose": "design"
 }
