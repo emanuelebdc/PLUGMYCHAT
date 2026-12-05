@@ -310,3 +310,7 @@
  body:has(dialog[open]) .catalog-mobile-nav{visibility:hidden}
  .toast-container{bottom:calc(86px + env(safe-area-inset-bottom))}
 }
+
+/* Swipe is a direct entry to the existing full-screen product view. */
+#swipeMobile:not(:disabled):hover{background:#eee}
+#swipeMobile:disabled{opacity:.45}
