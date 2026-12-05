@@ -419,3 +419,14 @@ body.catalog-magazine-active,.catalog-magazine-active .swiss-main,.catalog-magaz
 .product-app-body .overview-panel,.product-app-body .disclosure-body{font-size:16px;line-height:1.5}
 .product-app-body .overview-definition,.product-app-body .overview-heading{font-size:17px}
 @media(min-width:721px){.product-app-intro{grid-template-columns:112px minmax(0,1fr);gap:16px}}
+
+/* One quiet, temporary tip at a time; the guide never overlays the app controls. */
+.product-guide{flex:none;padding:3px 8px 4px;background:#fff}
+.product-guide[hidden]{display:none}
+.guide-bubble{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,520px);margin:0 auto;padding:0 3px 0 11px;border:1px solid #c8c0aa;border-radius:10px;background:#fffcf1;color:#171717;box-shadow:0 0 0 0 #c6a34638;animation:guideHalo 1.65s ease-out 2}
+.guide-bubble p{margin:0;font-size:.8125rem;font-weight:650;line-height:1.28}
+.guide-bubble button{display:grid;place-items:center;min-height:44px;min-width:44px;border:0;background:transparent;color:#111;cursor:pointer}
+.guide-bubble .ui-icon{width:16px;height:16px}
+.guide-bubble button:focus-visible{outline:2px solid #111;outline-offset:-2px}
+@keyframes guideHalo{0%,100%{box-shadow:0 0 0 0 #c6a34600}35%{box-shadow:0 0 0 3px #c6a34636}70%{box-shadow:0 0 0 5px #c6a34612}}
+@media(prefers-reduced-motion:reduce){.guide-bubble{animation:none}}
