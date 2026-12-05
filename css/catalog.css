@@ -222,3 +222,11 @@
 .favorite-shelf-item strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .favorite-shelf-item:hover,.browse-all:hover{background:#eee}
 .browse-all{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border:1px solid #111;border-radius:5px;background:#fff;color:#111;cursor:pointer;font:inherit;font-size:.875rem;font-weight:700}
+
+/* Search-first introduction: no splash screen or extra step. */
+.home-header .search-intro{margin:clamp(17px,4vw,36px) 0 15px}
+.home-header .search-intro[hidden]{display:none}
+.home-header .search-intro h2{max-width:22ch;margin:0;color:#111;font-size:clamp(1.95rem,6.6vw,3.35rem);font-weight:850;line-height:1.04;letter-spacing:-.043em;text-wrap:balance}
+.home-header .search-intro p{max-width:52ch;margin:8px 0 0;color:#333;font-size:clamp(.9375rem,2.4vw,1.0625rem);line-height:1.42}
+.home-header .search-field-wrapper:focus-within{border-color:#111}
+@media(min-width:721px){.home-header .search-intro{margin-bottom:19px}}
