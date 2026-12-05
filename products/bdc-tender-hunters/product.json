@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Find relevant opportunities using accessible official sources.",
-        "Extract eligibility requirements and identify missing evidence.",
-        "Prepare document checklists and deadline plans."
+        "Find relevant opportunities from official sources when the host can access them.",
+        "Identify missing evidence before the team commits to a submission."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Turn a municipal tender notice into a bid/no-bid brief and a checklist for your team."
+        "Turn a municipal tender notice into a bid/no-bid brief and a checklist for your team.",
+        "Review tender documentation before a bid decision.",
+        "Organize internal submission tasks."
       ]
     }
   ],

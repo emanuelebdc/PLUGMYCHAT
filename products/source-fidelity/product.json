@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Connect each important claim to a source actually consulted.",
-        "Record relevant dates, versions, context and jurisdiction.",
-        "Flag discrepancies and suggest precise, sourced replacements."
+        "Record the date, version and context of a source where they affect the finding.",
+        "Give the reader enough context to distinguish a source correction from an editorial preference."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Compare a meeting recap with the transcript before sharing who agreed to do what."
+        "Compare a meeting recap with the transcript before sharing who agreed to do what.",
+        "Check current claims in a research brief.",
+        "Review whether citations support an announcement."
       ]
     }
   ],

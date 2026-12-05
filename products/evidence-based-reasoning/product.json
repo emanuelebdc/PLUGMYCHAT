@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Separate direct observations from inferences, estimates and unknowns.",
-        "Show numeric inputs, units and calculations so estimates can be checked.",
-        "Name the next verification that could change the decision."
+        "Distinguish direct observations, estimates and unknowns so the reader can weigh them separately.",
+        "Identify what new evidence could change the decision."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Use feedback from a small pilot to decide whether to test the offer with a second group."
+        "Use feedback from a small pilot to decide whether to test the offer with a second group.",
+        "Check whether a business claim is supported.",
+        "Write a decision memo from partial evidence."
       ]
     }
   ],

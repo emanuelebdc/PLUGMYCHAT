@@ -91,15 +91,16 @@
     {
       "title": "What it does",
       "items": [
-        "Create a coordinator, coach and 3 or 5 specialists.",
-        "Define roles, instructions and collaboration workflows.",
-        "Export reusable team skill packages."
+        "Define who owns each output and who reviews it before a handoff.",
+        "Export the team as a reusable skill package where the host supports file creation."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Set up a training team whose lesson writer hands a draft to a reviewer before delivery."
+        "Set up a training team whose lesson writer hands a draft to a reviewer before delivery.",
+        "Explore architecture, training or consulting team structures.",
+        "Test coordination workflows before building a team."
       ]
     }
   ],

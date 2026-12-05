@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Inventory reusable components with evidence.",
-        "Rank combinations against a real buyer need.",
-        "Define a prototype and surface rights or feasibility blockers."
+        "List reusable components and what you can substantiate about each.",
+        "Flag combinations you cannot share or build with the available materials."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Combine a client intake form and a quote-comparison spreadsheet into a freelance starter kit."
+        "Combine a client intake form and a quote-comparison spreadsheet into a freelance starter kit.",
+        "Find a useful bundle of workshop assets.",
+        "Identify when a promising combination is blocked by licensing."
       ]
     }
   ],

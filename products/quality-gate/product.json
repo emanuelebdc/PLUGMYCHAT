@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Check seven dimensions against the actual brief.",
-        "Separate genuine blockers from missing evidence.",
-        "Return a scoped verdict and practical repairs."
+        "Compare the deliverable with its actual brief rather than a generic standard.",
+        "Give a release verdict and identify which repairs would change it."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Review a workshop kit against the brief before handing it to a substitute trainer."
+        "Review a workshop kit against the brief before handing it to a substitute trainer.",
+        "Review an offer for unverified claims.",
+        "Catch incomplete deliverables before handover."
       ]
     }
   ],

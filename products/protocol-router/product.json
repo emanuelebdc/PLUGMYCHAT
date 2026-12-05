@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Choose methods by the intended output and available inputs.",
-        "Keep simple tasks direct and consolidate missing information.",
-        "Carry one visible plan and a concrete verification check."
+        "Gather missing information in one pass so a small task stays small.",
+        "Select methods based on what the final output must prove, not the number of available protocols."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Choose a review method when two reports disagree about why workshop registrations dropped."
+        "Choose a review method when two reports disagree about why workshop registrations dropped.",
+        "Plan a targeted app usability review.",
+        "Resume a project from a handover note."
       ]
     }
   ],

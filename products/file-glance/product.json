@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Write one concise sentence per readable file.",
-        "Keep the input order and mark inaccessible files.",
-        "Avoid guessing from filenames or generating needless reports."
+        "Describe readable files from their contents rather than inferring from their names.",
+        "Return one labeled entry per attachment instead of writing a separate report."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Sort a workshop folder by identifying the attendance sheet, the brief and the handouts."
+        "Sort a workshop folder by identifying the attendance sheet, the brief and the handouts.",
+        "Identify what an unlabeled table contains.",
+        "Mark unreadable files without guessing from their names."
       ]
     }
   ],

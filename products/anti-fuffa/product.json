@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Challenge assumptions about buyers, pain and willingness to pay.",
-        "Separate observed evidence from untested market claims.",
-        "Design a small experiment with a clear decision threshold."
+        "Separate what buyers have actually done from what you assume they would do.",
+        "Choose which uncertainty to test first: the problem, the buyer or the offer."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Decide whether to pilot a paid workshop before spending a weekend on its landing page."
+        "Decide whether to pilot a paid workshop before spending a weekend on its landing page.",
+        "Choose between two product ideas using the same evidence standard.",
+        "Decide whether an offer deserves a pilot."
       ]
     }
   ],

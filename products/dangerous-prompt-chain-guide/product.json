@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Builds an interview from Prompt 0 and four to six later prompts.",
-        "Specifies when to retry, continue or stop.",
-        "Designs the final standalone activation prompt and supplies practice scenarios."
+        "Decide when a learner should retry an answer, move on or stop.",
+        "Include practice scenarios to check whether the finished assistant follows the intended workflow."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Give learners a guided exercise for creating an assistant that reviews lesson plans."
+        "Give learners a guided exercise for creating an assistant that reviews lesson plans.",
+        "Turn a team workflow into a guided setup exercise.",
+        "Capture decisions in a reusable prompt rather than relying on chat memory."
       ]
     }
   ],

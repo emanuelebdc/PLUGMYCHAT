@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Verifies the free tier and official links.",
-        "Separates continuing free plans from time-limited trials.",
-        "Returns a compact comparison with relevant terms and limits."
+        "Links directly to the official plan so you can recheck the terms later.",
+        "Puts comparable options in one shortlist instead of mixing trials with free tiers."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Find a free OCR tool for five workshop invoices without entering a card."
+        "Find a free OCR tool for five workshop invoices without entering a card.",
+        "Check whether a free plan can summarize large PDFs.",
+        "Compare tools without entering a payment card."
       ]
     }
   ],

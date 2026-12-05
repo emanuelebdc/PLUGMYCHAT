@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Keep the original objective and constraints while improving the structure.",
-        "Get a copy-ready English prompt and a concise change log.",
-        "Ask for a source-aware sales page without fabricated claims."
+        "Preserve the original brief, constraints and intended result while repairing the structure.",
+        "Use the change log to see exactly what was clarified before reusing the rewrite."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Rewrite a vague content brief so a second person can reuse it without extra instructions."
+        "Rewrite a vague content brief so a second person can reuse it without extra instructions.",
+        "Turn an internal prompt into a reusable template.",
+        "Prepare a short product listing for a tested prompt."
       ]
     }
   ],

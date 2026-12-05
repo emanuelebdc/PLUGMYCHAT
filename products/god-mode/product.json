@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Chooses the right depth for the task.",
-        "Checks source quality, requirements and actual tool access.",
-        "Reviews and corrects material defects before delivery."
+        "Match the depth of review to the stakes and deliverable.",
+        "Check the work against the original requirements and correct material defects before handoff."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Check a supplier recommendation against the original brief before sending it to the client."
+        "Check a supplier recommendation against the original brief before sending it to the client.",
+        "Audit a draft against the original requirements.",
+        "Stress-test a recommendation and identify weak assumptions."
       ]
     }
   ],

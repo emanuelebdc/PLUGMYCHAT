@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Draft names, description and copy-ready system instructions.",
-        "Specify knowledge, tool dependencies and fallback behavior.",
-        "Provide sample interactions and a checklist before configuration."
+        "Draft a public description and sample conversations before opening the builder.",
+        "Specify what the GPT should do when a required file or tool is unavailable."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Design a GPT that turns meeting notes into tasks and flags anything without an owner."
+        "Design a GPT that turns meeting notes into tasks and flags anything without an owner.",
+        "Specify a research assistant with a no-browser fallback.",
+        "Prepare a brief to hand to a GPT builder."
       ]
     }
   ],

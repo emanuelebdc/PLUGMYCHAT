@@ -23,15 +23,16 @@
     {
       "title": "What it does",
       "items": [
-        "Create questions tied to explicit learning objectives.",
-        "Explain correct answers and plausible misconceptions.",
-        "Use the included offline example as an optional starting point."
+        "Tie questions to explicit learning objectives, not just keywords from the notes.",
+        "Explain why a wrong answer is plausible and what misconception it reveals."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Build a five-question knowledge check from an introductory lesson on writing prompts."
+        "Build a five-question knowledge check from an introductory lesson on writing prompts.",
+        "Turn supplied notes into self-study questions.",
+        "Review an existing quiz for ambiguous items."
       ]
     }
   ],
