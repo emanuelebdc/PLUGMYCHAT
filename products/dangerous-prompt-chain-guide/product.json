@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Build a reusable AI assistant one decision at a time.",
-  "description": "A guide builder that turns an assistant brief into a step-by-step interview you can run in another chat.\n\n- Builds Prompt 0 and four to six follow-ups.\n- Turns assistant design into a guided interview.\n- Specifies when to retry, continue or stop.\n- Consolidates the decisions into one standalone activation prompt.\n- Includes practice scenarios for checking the finished assistant.",
+  "description": "Use your AI as an interview designer: give it an assistant brief and get a prompt sequence to run in another chat.\n\n- Builds Prompt 0 and four to six follow-ups.\n- Turns assistant design into a guided interview.\n- Specifies when to retry, continue or stop.\n- Consolidates the decisions into one standalone activation prompt.\n- Includes practice scenarios for checking the finished assistant.",
   "format": "ZIP",
   "language": "EN",
   "features": [

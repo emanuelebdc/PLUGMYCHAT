@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Design the whole assistant before configuring it.",
-  "description": "A planning kit that turns your assistant idea into a specification you can configure manually in the GPT builder.\n\n- Drafts a name and a public description.\n- Writes copy-ready system instructions for manual setup.\n- Specifies knowledge files, tools and fallback behavior.\n- Provides example conversations to show expected behavior.\n- Gives you a checklist to test the setup.",
+  "description": "Give your AI an assistant idea and use it as a GPT designer, with a blueprint you can set up yourself.\n\n- Drafts a name and a public description.\n- Writes copy-ready system instructions for manual setup.\n- Specifies knowledge files, tools and fallback behavior.\n- Provides example conversations to show expected behavior.\n- Gives you a checklist to test the setup.",
   "format": "ZIP",
   "language": "EN",
   "features": [

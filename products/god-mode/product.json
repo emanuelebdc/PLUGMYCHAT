@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "status": "Released",
   "claim": "Make AI work more rigorous from brief to final check.",
-  "description": "A working protocol for your AI assistant that guides it from an initial brief to a reviewed deliverable.\n\n- Matches the working method to the task’s stakes.\n- Checks sources before relying on them.\n- Distinguishes available tools from actions it can’t take.\n- Checks the result against the original requirements.\n- Looks for material errors before handing work over.",
+  "description": "Give your AI a working protocol for taking a brief through research, execution and review before it hands work over.\n\n- Matches the working method to the task’s stakes.\n- Checks sources before relying on them.\n- Distinguishes available tools from actions it can’t take.\n- Checks the result against the original requirements.\n- Looks for material errors before handing work over.",
   "format": "ZIP",
   "language": "EN",
   "features": [

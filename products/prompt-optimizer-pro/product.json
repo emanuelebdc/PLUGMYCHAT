@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn an existing prompt into one you can test and reuse.",
-  "description": "A prompt editor for your AI chat that takes a draft and clarifies it without changing its purpose.\n\n- Keeps the original goal and constraints intact.\n- Repairs unclear wording and weak structure.\n- Returns a copy-ready English prompt.\n- Shows what changed and why.\n- Adds a short guide for putting the rewrite to work.",
+  "description": "Use your AI as a prompt editor: hand it a draft and get a clearer version that keeps the original goal.\n\n- Keeps the original goal and constraints intact.\n- Repairs unclear wording and weak structure.\n- Returns a copy-ready English prompt.\n- Shows what changed and why.\n- Adds a short guide for putting the rewrite to work.",
   "format": "ZIP",
   "language": "EN",
   "features": [

@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Know which conclusions your evidence actually supports.",
-  "description": "A decision-brief template that turns notes, measurements and partial evidence into a conclusion you can explain.\n\n- Separates observations from inferences and unknowns.\n- Shows inputs, units and calculations.\n- Labels estimates so they don’t read like facts.\n- Makes it clear what the evidence can support.\n- Identifies the next check that could change the decision.",
+  "description": "Put your AI in the analyst’s seat: give it notes and numbers and get a decision brief you can defend.\n\n- Separates observations from inferences and unknowns.\n- Shows inputs, units and calculations.\n- Labels estimates so they don’t read like facts.\n- Makes it clear what the evidence can support.\n- Identifies the next check that could change the decision.",
   "format": "ZIP",
   "language": "EN",
   "features": [
