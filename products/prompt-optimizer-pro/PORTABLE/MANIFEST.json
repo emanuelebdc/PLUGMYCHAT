@@ -1,0 +1,23 @@
+{
+  "id": "prompt-optimizer-pro",
+  "name": "Prompt Optimizer Pro",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "ed670ec97bf328081954348fdd436d6d2e39933baf9f32fdc1a5bf3bc60a4d19",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "24c934fea0e199becbf4398e10bf27d68aa5117bede6b0a7e01d76c2e8e897e7",
+    "README.md": "44f24b572d589cc8f6872665f89e51ac50aec4e79302d656c76efe0db21986e9",
+    "START.md": "79927624f84d67a15f3000b4808230b39791656bd70da1a7c3ff37b3c4d53d83",
+    "TEMPLATE.md": "bf300201d4b4d2ff56ae485f08484b6fbb425fda1395e91c32a3949a2475bfcf"
+  }
+}

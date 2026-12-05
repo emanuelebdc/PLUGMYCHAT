@@ -1,0 +1,41 @@
+{
+  "title": "Water Cycle: a Short Practice Quiz",
+  "questions": [
+    {
+      "id": "evaporation",
+      "objective": "Identify evaporation",
+      "text": "What process turns liquid water into water vapor?",
+      "options": [
+        "Condensation",
+        "Evaporation",
+        "Precipitation"
+      ],
+      "correctIndex": 1,
+      "explanation": "Evaporation is the change from liquid water to water vapor."
+    },
+    {
+      "id": "condensation",
+      "objective": "Identify condensation",
+      "text": "What process forms droplets from water vapor on a cool surface?",
+      "options": [
+        "Condensation",
+        "Evaporation",
+        "Melting"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cooling can cause vapor to change into liquid droplets."
+    },
+    {
+      "id": "precipitation",
+      "objective": "Recognize precipitation",
+      "text": "Which example is precipitation?",
+      "options": [
+        "Steam rising",
+        "Dew on grass",
+        "Rain falling"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rain is liquid water falling from clouds to the ground."
+    }
+  ]
+}

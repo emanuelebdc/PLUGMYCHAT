@@ -1,0 +1,73 @@
+{
+  "id": "evidence-based-reasoning",
+  "name": "Evidence-Based Reasoning",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Know which conclusions your evidence actually supports.",
+  "description": "Turn mixed notes and numbers into an evidence brief. Label observations, inferences, assumptions, estimates and unknowns. Reproduce calculations, explain what the evidence does not cover, and identify the next check that would most improve the decision.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Separate direct observations from inferences, estimates and unknowns.",
+    "Show numeric inputs, units and calculations so estimates can be checked.",
+    "Name the next verification that could change the decision."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A reasoning workflow for decisions involving incomplete evidence and numbers."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Separate direct observations from inferences, estimates and unknowns.",
+        "Show numeric inputs, units and calculations so estimates can be checked.",
+        "Name the next verification that could change the decision."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Review a small pilot before rolling it out.",
+        "Check whether a business claim is supported.",
+        "Write a decision memo from partial evidence."
+      ]
+    }
+  ],
+  "usage": [
+    "Attach the ZIP or paste the complete AI system into a compatible chat.",
+    "Paste the question or decision and any evidence or measurements available.",
+    "Review the evidence, assumptions and proposed checks before using the result."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "Evidence-Based Reasoning",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 output template",
+      "description": "Copy-ready response structure",
+      "icon": "template"
+    },
+    {
+      "name": "3 examples",
+      "description": "Expected behavior in concrete scenarios",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/evidence-based-reasoning/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/evidence-based-reasoning/evidence-based-reasoning.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/evidence-based-reasoning/PORTABLE"
+}

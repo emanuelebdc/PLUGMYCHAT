@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Water Cycle: a Short Practice Quiz</title>
+<style>body{background:#fff;color:#161616;font:1rem/1.5 system-ui;margin:1.2rem auto;max-width:42rem;padding:0 1rem}fieldset{margin:1rem 0;border:1px solid #bbb;padding:.4rem 1rem}label{display:flex;align-items:center;gap:.6rem;min-height:44px}button{font:inherit;font-weight:bold;min-height:44px;padding:0 1rem;color:#fff;background:#222;border:0}input:focus-visible,button:focus-visible{outline:3px solid #2645ae;outline-offset:3px}footer{margin-top:2rem}</style>
+<h1>Water Cycle: a Short Practice Quiz</h1><p>Choose an answer for each question. No data leaves this page.</p>
+<form id="quiz"><button type="submit">Check answers</button></form>
+<section id="report" aria-live="polite"></section><footer>Made with ♥ in Milan by Emanuele BDC</footer>
+<script>
+const data={"title":"Water Cycle: a Short Practice Quiz","questions":[{"id":"evaporation","objective":"Identify evaporation","text":"What process turns liquid water into water vapor?","options":["Condensation","Evaporation","Precipitation"],"correctIndex":1,"explanation":"Evaporation is the change from liquid water to water vapor."},{"id":"condensation","objective":"Identify condensation","text":"What process forms droplets from water vapor on a cool surface?","options":["Condensation","Evaporation","Melting"],"correctIndex":0,"explanation":"Cooling can cause vapor to change into liquid droplets."},{"id":"precipitation","objective":"Recognize precipitation","text":"Which example is precipitation?","options":["Steam rising","Dew on grass","Rain falling"],"correctIndex":2,"explanation":"Rain is liquid water falling from clouds to the ground."}]};
+function score(q,a){return q.questions.reduce((total,x,i)=>total+(a[i]===x.correctIndex?1:0),0)}
+const form=document.getElementById('quiz'), report=document.getElementById('report'), submit=form.querySelector('button');
+const node=(tag,text)=>{const a=document.createElement(tag);if(text)a.textContent=text;return a;};
+data.questions.forEach((q,i)=>{const f=node('fieldset');f.append(node('legend',(i+1)+'. '+q.text));q.options.forEach((value,j)=>{const label=node('label'),input=node('input');input.type='radio';input.name=q.id;input.value=String(j);input.required=true;label.append(input,document.createTextNode(value));f.append(label)});form.insertBefore(f,submit)});
+form.addEventListener('change',()=>report.replaceChildren());
+form.addEventListener('submit',e=>{e.preventDefault();const answers=new FormData(form), values=data.questions.map(q=>Number(answers.get(q.id)));report.replaceChildren(node('h2','Score: '+score(data,values)+' / '+data.questions.length));const list=node('ol');data.questions.forEach((q,i)=>list.append(node('li',(values[i]===q.correctIndex?'Correct. ':'Incorrect. ')+q.explanation)));report.append(list)});
+</script></html>

@@ -1,0 +1,73 @@
+{
+  "id": "prompt-optimizer-pro",
+  "name": "Prompt Optimizer Pro",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Turn an existing prompt into one you can test and reuse.",
+  "description": "Rewrite an existing prompt without losing what made it useful. Get a clear English prompt, a short usage guide, and a compact comparison of what changed. You can also ask for an honest sales page for the prompt. Designed for revisions, not for building a full Custom GPT.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Keep the original objective and constraints while improving the structure.",
+    "Get a copy-ready English prompt and a concise change log.",
+    "Ask for a source-aware sales page without fabricated claims."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A revision workflow for prompts that already exist."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Keep the original objective and constraints while improving the structure.",
+        "Get a copy-ready English prompt and a concise change log.",
+        "Ask for a source-aware sales page without fabricated claims."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Repair a vague content brief.",
+        "Turn an internal prompt into a reusable template.",
+        "Prepare a short product listing for a tested prompt."
+      ]
+    }
+  ],
+  "usage": [
+    "Attach the ZIP or paste the complete AI system into a compatible chat.",
+    "Paste the prompt you want to improve and say what the result should do.",
+    "Review the evidence, assumptions and proposed checks before using the result."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "Prompt Optimizer Pro",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 output template",
+      "description": "Copy-ready response structure",
+      "icon": "template"
+    },
+    {
+      "name": "3 examples",
+      "description": "Expected behavior in concrete scenarios",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/prompt-optimizer-pro/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/prompt-optimizer-pro/prompt-optimizer-pro.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/prompt-optimizer-pro/PORTABLE"
+}

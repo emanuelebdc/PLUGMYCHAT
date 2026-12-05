@@ -1,0 +1,23 @@
+{
+  "id": "evidence-based-reasoning",
+  "name": "Evidence-Based Reasoning",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "684a6746de6a4eb7f878532506d63e70ab9094b73a8b8afb09132da60803e2f2",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "d4e0fd612d9e8ce8155463f8c54f3ae595473541bd882e1c3b8cc778ea7f2a7b",
+    "README.md": "cddef2dc2010afa3fb339307585ef9bcb300518c9a4b95c9bedb4995934ac152",
+    "START.md": "34de5f589defb71f2a46621d09e3537a3b77d2e22525f45fb138929bd2affaaa",
+    "TEMPLATE.md": "ed31a4c33f390c9d8bc697f409cada5e9691d2788420813164d55a0aff2f8b97"
+  }
+}

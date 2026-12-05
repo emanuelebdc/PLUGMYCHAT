@@ -1,0 +1,78 @@
+{
+  "id": "quiz-factory",
+  "name": "Quiz Factory · Learning Edition",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Turn a lesson into practice with useful feedback.",
+  "description": "Make short teaching quizzes from your own lesson notes. Produce questions, a reasoned answer key and a structured quiz file. A self-contained, offline HTML demo is included. This portable learning edition focuses on classroom practice, not diagnostic scores or the full native Quiz Factory release workflow.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Create questions tied to explicit learning objectives.",
+    "Explain correct answers and plausible misconceptions.",
+    "Use the included offline example as an optional starting point."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A portable learning edition of Quiz Factory for short classroom practice."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Create questions tied to explicit learning objectives.",
+        "Explain correct answers and plausible misconceptions.",
+        "Use the included offline example as an optional starting point."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Prepare an end-of-lesson knowledge check.",
+        "Turn supplied notes into self-study questions.",
+        "Review an existing quiz for ambiguous items."
+      ]
+    }
+  ],
+  "usage": [
+    "Attach the ZIP or paste the complete AI system into a compatible chat.",
+    "Share the topic or lesson notes, learner level, and the number of questions if known.",
+    "Open DEMO.html locally for the included practice quiz."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "Quiz Factory · Learning Edition",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 output template",
+      "description": "Copy-ready response structure",
+      "icon": "template"
+    },
+    {
+      "name": "3 examples",
+      "description": "Expected behavior in concrete scenarios",
+      "icon": "document"
+    },
+    {
+      "name": "1 offline demo and 1 sample JSON",
+      "description": "Three-question quiz and editable data example",
+      "icon": "demo"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/quiz-factory/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/quiz-factory/quiz-factory.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/quiz-factory/PORTABLE"
+}

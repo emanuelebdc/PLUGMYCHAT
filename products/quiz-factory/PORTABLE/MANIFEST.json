@@ -1,0 +1,27 @@
+{
+  "id": "quiz-factory",
+  "name": "Quiz Factory · Learning Edition",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "DEMO.html",
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "SAMPLE-QUIZ.json",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "DEMO.html": "b3acd0c272c02ea0da9fa1ea663e21a6a036ddd7d35d268b3b745f9da5115bc0",
+    "EXAMPLES.md": "eb9b3b96eed8ba4a29cff2ede3add57bbeb178193d4b724d3296e416afd49801",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "ae75374ebb045284ebdbcf1c156c42a982719d711290a48342415a7c77cdf4ad",
+    "README.md": "1aaf7f7d256daf7a0e57bba386c5d5b6f006fabb3e0e87219a3fa3c4500ebeaa",
+    "SAMPLE-QUIZ.json": "bb32a8d3e26277d502bd7a3e7a8ab4aeee44c72ea5e90fb4cfb391fb8453bea4",
+    "START.md": "f7b3fa4b8305619028dbe347164b175c5d2635a8c6bd010c01c45030110e032c",
+    "TEMPLATE.md": "6c18ce614b402653d49141391e8602ecd53d276158289df1ee7a03dac3b081a6"
+  }
+}
