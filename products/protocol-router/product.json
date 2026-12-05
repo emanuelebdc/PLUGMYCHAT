@@ -83,5 +83,9 @@
     "scegliere protocollo",
     "instradare richiesta",
     "pianificare compito"
+  ],
+  "topics": [
+    "Workflow design",
+    "Planning"
   ]
 }

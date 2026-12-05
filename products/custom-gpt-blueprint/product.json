@@ -83,5 +83,9 @@
     "configurare assistente",
     "istruzioni GPT",
     "progettare chatbot"
+  ],
+  "topics": [
+    "AI assistants",
+    "Configuration"
   ]
 }

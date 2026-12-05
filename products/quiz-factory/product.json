@@ -84,5 +84,9 @@
     "test didattico",
     "domande risposte",
     "formazione studenti"
+  ],
+  "topics": [
+    "Teaching",
+    "Knowledge checks"
   ]
 }
