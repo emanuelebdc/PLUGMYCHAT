@@ -430,3 +430,13 @@ body.catalog-magazine-active,.catalog-magazine-active .swiss-main,.catalog-magaz
 .guide-bubble button:focus-visible{outline:2px solid #111;outline-offset:-2px}
 @keyframes guideHalo{0%,100%{box-shadow:0 0 0 0 #c6a34600}35%{box-shadow:0 0 0 3px #c6a34636}70%{box-shadow:0 0 0 5px #c6a34612}}
 @media(prefers-reduced-motion:reduce){.guide-bubble{animation:none}}
+
+/* Compact app navigation: one shared bar, quiet active states, large hit targets. */
+body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+.catalog-mobile-nav,#detail[open] .extended-catalog-nav{gap:4px;padding-top:3px;padding-bottom:calc(3px + env(safe-area-inset-bottom));border-top:1px solid #d5d5d5;box-shadow:none;background:#fff}
+.catalog-mobile-nav button,#detail .extended-catalog-nav button{min-height:50px;gap:3px;padding:3px 2px;border-radius:6px;color:#111;background:#fff;font-size:.6875rem;line-height:1.12}
+.catalog-mobile-nav button+button,#detail .extended-catalog-nav button+button{border-left:0}
+.catalog-mobile-nav button .ui-icon,#detail .extended-catalog-nav .ui-icon{width:21px;height:21px}
+.catalog-mobile-nav button[aria-current=page],.catalog-mobile-nav #favoritesMobile[aria-pressed=true],#detail .extended-catalog-nav #favoritesExpanded[aria-pressed=true],.catalog-mobile-nav #purposeMobile[data-active=true],#detail .extended-catalog-nav #purposeExpanded[data-active=true]{background:#eee;color:#111;border-radius:6px}
+.catalog-mobile-nav button:focus-visible,.catalog-mobile-nav button[aria-current=page]:focus-visible,.catalog-mobile-nav #favoritesMobile[aria-pressed=true]:focus-visible,#detail .extended-catalog-nav button:focus-visible{outline:2px solid #111;outline-offset:-2px}
+.toast-container{bottom:calc(64px + env(safe-area-inset-bottom))}
