@@ -457,3 +457,9 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 #projectAbout[open] .about-catalog-nav{position:static;inset:auto;visibility:visible;display:grid;flex:none;width:min(100%,920px);margin-inline:auto}
 #projectAbout .about-catalog-nav #aboutFavorites[aria-pressed=true]{background:#eee;color:#111}
 #projectAbout .about-catalog-nav #aboutFavorites[aria-pressed=true] svg{fill:currentColor}
+
+/* Put the person first on the About page. */
+.project-about-copy .about-byline{border:1px solid #ddd;border-radius:8px;padding:13px 12px 10px;background:#fafafa}
+.project-about-copy .about-byline-kicker{font-size:.75rem;font-weight:650;color:#444;margin:0 0 5px}
+.project-about-copy .about-byline h3{margin:0;font-size:clamp(1.38rem,5.7vw,2.1rem);line-height:1.08;overflow-wrap:anywhere}
+.project-about-copy .about-byline-alias{color:#444;margin:6px 0 0;font-size:.875rem}
