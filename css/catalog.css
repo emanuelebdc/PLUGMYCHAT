@@ -253,3 +253,10 @@
  .home-header .search-intro h2{max-width:unset;font-size:clamp(1.05rem,4.4vw,1.3rem);line-height:1.15;letter-spacing:-.02em;text-wrap:initial}
  .home-header .search-intro p{margin:4px 0 0;font-size:.8125rem;line-height:1.35}
 }
+
+/* Home type filtering stays immediately beside the mini-card list. */
+.home-catalog-tools{display:flex;align-items:center;gap:8px}
+.home-catalog-tools #homeTypeFilter{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 6px;min-height:44px;white-space:nowrap}
+#homeTypeFilter .ui-icon{width:16px;height:16px;flex:none}
+#homeTypeFilter[aria-expanded=true]{background:#eee;border-radius:4px}
+#homeCategorySlot .purpose-browse{margin:0 0 8px}
