@@ -329,39 +329,3 @@
  #detail .product-toolbar .product-action{min-height:49px;gap:4px;padding:4px}
  #detail .product-toolbar .product-action svg{width:22px;height:22px}
 }
-
-/* Compact cards expose independent actions without requiring a second tap. */
-.mini-system-card{box-sizing:border-box;min-width:0;padding:3px 4px 2px;border:1px solid #bbb;border-radius:6px;background:#fff}
-.home-system-tiles .mini-system-card .favorite-shelf-item{border:0;border-radius:4px;padding:3px 4px;min-height:44px}
-.mini-system-card .tile-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #eee}
-.mini-system-card .tile-quick{width:100%;height:44px;min-width:0;box-sizing:border-box}
-.mini-system-card .tile-quick .ui-icon{width:18px;height:18px}
-.mini-system-card .tile-quick:focus-visible{outline:2px solid #111;outline-offset:-2px}
-@media(max-width:309px){.home-system-tiles{grid-template-columns:minmax(0,1fr)}}
-/* Full view: magazine headline paired with uncropped portrait cover art. */
-.product-layout.product-editorial{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:'art headline' 'art story';grid-template-rows:auto 1fr;align-items:start;gap:12px clamp(18px,4vw,48px);max-width:1060px;margin:0 auto;padding:clamp(20px,5vw,56px) clamp(18px,4vw,48px)}
-.editorial-headline{grid-area:headline;min-width:0;padding:4px 0 0}
-.editorial-headline .product-facts{margin:0 0 12px}
-.editorial-headline h2{margin:0;font:700 clamp(38px,5.6vw,78px)/.99 Georgia,'Times New Roman',serif;letter-spacing:-.043em;overflow-wrap:anywhere}
-.editorial-headline .product-claim{max-width:38ch;margin:12px 0 0;color:#333;font-size:clamp(17px,2.1vw,25px);line-height:1.28;font-weight:650}
-.editorial-art{grid-area:art;width:100%;min-width:0;margin:0;padding:0}
-.editorial-art .product-cover{width:100%;max-width:none;object-fit:contain;aspect-ratio:2/3;border:1px solid #111;border-radius:0}
-.product-info.editorial-body{grid-area:story;min-width:0;padding:0}
-.editorial-body .product-rule{width:100%;height:1px;margin:0 0 13px;background:#111}
-.editorial-body .product-description{font-size:clamp(18px,2vw,22px);line-height:1.55}
-@media(max-width:720px){
- .product-layout.product-editorial{grid-template-columns:minmax(0,1fr);grid-template-areas:'headline' 'art' 'story';gap:14px;max-width:560px;padding:12px 14px 28px}
- .editorial-headline h2{font-size:clamp(32px,9vw,56px)}
- .editorial-headline .product-facts{margin-bottom:8px}
- .editorial-headline .product-claim{margin-top:7px}
-}
-
-/* Same three primary actions, in the same order, in both product views. */
-#detail .product-toolbar .product-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-#detail .product-toolbar .tile-quick{box-sizing:border-box;width:100%;min-width:0;height:49px;border:1px solid #bbb;border-radius:6px}
-#detail .product-toolbar .tile-quick .ui-icon{width:21px;height:21px}
-#detail .product-toolbar .tile-quick:focus-visible{outline:2px solid #111;outline-offset:-2px}
-.editorial-links{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:8px}
-.editorial-links .product-action{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:2px 3px;border:0;background:#fff;color:#111;cursor:pointer;font:inherit;font-size:.875rem;text-decoration:underline}
-.editorial-links .product-action .ui-icon{width:16px;height:16px}
-.editorial-links .product-action:focus-visible{outline:2px solid #111}
