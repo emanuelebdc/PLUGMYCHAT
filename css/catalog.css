@@ -490,3 +490,13 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 .product-technical .overview-meta-row+.overview-meta-row{border-top:1px solid #e6e6e6}
 .product-technical dt{color:#444;font-weight:600}
 .product-technical dd{margin:0;text-align:right;overflow-wrap:anywhere;font-weight:700}
+
+/* About is the sole place for profile, installation and source links. */
+.project-about-copy .about-byline{display:grid;grid-template-columns:clamp(64px,19vw,84px) minmax(0,1fr);align-items:center;gap:12px}
+.about-portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#eee}
+.about-app-actions{display:grid;gap:5px;margin:6px 0 0}
+.about-app-actions .side-link-item{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-height:44px;padding:4px 8px;border:1px solid #ddd;border-radius:5px;background:#fff;color:#111;cursor:pointer;text-align:left;text-decoration:none;font:inherit;font-weight:650;font-size:.875rem}
+.about-app-actions .side-link-item:hover{background:#eee}
+.about-app-actions .side-link-item:focus-visible{outline:2px solid #111;outline-offset:-2px}
+.about-app-actions .ui-icon{width:18px;height:18px;flex:none}
+.project-about-copy .about-install-help{margin:7px 0 0;font-size:.875rem;color:#444}
