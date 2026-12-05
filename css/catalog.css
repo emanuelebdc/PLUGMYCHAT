@@ -236,3 +236,20 @@
 .catalog-home-mini .product-tile .tile-info strong{font-size:clamp(17px,3vw,22px)}
 .catalog-home-mini .catalog-item .product-tile{min-height:58px;height:58px}
 .catalog-home-mini .tile-cover-thumb{flex-basis:40px;width:40px;height:40px}
+
+/* Home uses the same small tiles as the Favorites shelf, not catalog rows. */
+.home-systems{margin:0 0 12px}
+.home-systems[hidden]{display:none}
+.home-system-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.home-system-tiles .favorite-shelf-item{width:100%;max-width:none;min-width:0;gap:6px;padding:4px 6px}
+.home-system-tiles .favorite-shelf-item img{width:30px;height:30px}
+.home-system-tiles .favorite-shelf-item strong{overflow-wrap:anywhere}
+.home-tile-fallback{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;padding:0;background:#eee;border-radius:4px}
+.home-tile-fallback .inventory-icon{width:18px;height:18px}
+@media(min-width:570px){.home-system-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:850px){.home-system-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){
+ .home-header .search-intro{margin:8px 0 9px}
+ .home-header .search-intro h2{max-width:unset;font-size:clamp(1.05rem,4.4vw,1.3rem);line-height:1.15;letter-spacing:-.02em;text-wrap:initial}
+ .home-header .search-intro p{margin:4px 0 0;font-size:.8125rem;line-height:1.35}
+}
