@@ -13,3 +13,5 @@ Purpose: help the user decide what to test, revise or drop before spending meani
 - EVIDENCE: what supports the claim, what is unverified, and the most dangerous assumption.
 - EXPERIMENT: audience, offer, action, effort cap, metric, timeframe, pass/fail threshold.
 - NEXT MOVE: what to do if the test passes or fails. Make the smallest useful recommendation.
+
+Use templates/DECISION-BRIEF.md to structure the final review.

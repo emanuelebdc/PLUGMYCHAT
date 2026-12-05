@@ -1,23 +1,27 @@
 {
   "id": "anti-fuffa",
   "name": "AntiFuffa · Business Idea Validator",
-  "version": "0.1.0",
-  "edition": "portable pilot",
+  "version": "0.2.0",
+  "edition": "portable recovery candidate",
   "default_language": "en",
   "required_files": [
     "LICENSE.md",
     "MASTER.md",
     "QUALITY.md",
     "README.md",
+    "RESTORE.md",
     "START.md",
-    "examples/TEST-IDEAS.md"
+    "examples/TEST-IDEAS.md",
+    "templates/DECISION-BRIEF.md"
   ],
   "sha256": {
     "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
-    "MASTER.md": "5962bda1ab5cc5ba7c80c50a7f37fe6b8d99efa85c0b60638afdfc43adbfef64",
-    "QUALITY.md": "961367fa57a3a523b8ce4a8699a03ceffa72f23cbaa3ee693afc6146b54ffd35",
-    "README.md": "43a4a0683587e5be04f9ab1106808829387d1b0abaca912ab34ada9f337e7c89",
-    "START.md": "9e68c68aee567156b55e1a65032c9a11bf31a7487e39f6b1f441b3878b8fb4b0",
-    "examples/TEST-IDEAS.md": "886cf4db0da6cda7bd87c506ee8a52e231ef7744ce77404f0aaa58c2c5a82edf"
+    "MASTER.md": "c00235ac7431643e44b8f220510ff54467799fd32cf8356ff403eb18c3f7de11",
+    "QUALITY.md": "5db5ef60ccc48cf523aeabaf869643165b3d778e0e5040dae167c33f3512ec9f",
+    "README.md": "aab6c7815d6b86fdad9a3f164a2b18e915f287a1f87a68884f88577eabc620f4",
+    "RESTORE.md": "84ae63506e0aba4864f1331ce49314fab569242663172df18c846b1293320c2c",
+    "START.md": "7fb159a60683bde706f592bf1047263cdfd52a3dfb466804457a6adb5c4e5c45",
+    "examples/TEST-IDEAS.md": "886cf4db0da6cda7bd87c506ee8a52e231ef7744ce77404f0aaa58c2c5a82edf",
+    "templates/DECISION-BRIEF.md": "457d58d4e64548b58367e1876ef00cec5c2d1a96b8a18aefe60152b7bf04ebaf"
   }
 }

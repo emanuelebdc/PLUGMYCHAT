@@ -2,7 +2,7 @@
   "id": "anti-fuffa",
   "name": "AntiFuffa · Business Idea Validator",
   "type": "Portable Systems",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "Released",
   "claim": "Test the idea before you build it.",
   "description": "A no-fluff AI workflow for stress-testing business ideas. Start with a rough concept; it asks sharp questions, separates market evidence from assumptions, and recommends a low-cost experiment with a pass or fail threshold. Use it to decide what to test, revise or drop before committing time and money.",
@@ -44,13 +44,13 @@
   ],
   "contents": [
     {
-      "name": "1 master workflow",
+      "name": "1 master workflow and 1 template",
       "description": "Idea diagnosis, evidence review and decision brief",
       "icon": "prompt"
     },
     {
-      "name": "1 activation entry point",
-      "description": "Archive start instructions and embedded activation",
+      "name": "1 recovery guide",
+      "description": "Clean-chat start and manual restoration without fetching remote files",
       "icon": "guide"
     },
     {

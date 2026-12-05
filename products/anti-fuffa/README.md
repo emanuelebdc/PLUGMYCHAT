@@ -1,13 +1,17 @@
-# AntiFuffa · Business Idea Validator
+# AntiFuffa · Business Idea Validator — portable and recovery edition
 
-Test the idea before you build it.
+Test the idea before you build it. This archive preserves inputs, prompts, checks and export limits so the conversational workflow can be restored without Plug My Chat or GitHub.
 
-A no-fluff AI workflow for stress-testing business ideas. Start with a rough concept; it asks sharp questions, separates market evidence from assumptions, and recommends a low-cost experiment with a pass or fail threshold. Use it to decide what to test, revise or drop before committing time and money.
+## Start from a clean chat
+1. Attach the ZIP to an AI chat that can inspect archives. Ask it to read START.md and every required file in MANIFEST.json.
+2. If the chat cannot inspect the ZIP, extract it and paste the complete ACTIVATE.md into a new conversation. No remote files are needed.
+3. Describe an idea, the prospective buyer and your budget or time limit. Compare the reply to examples/TEST-IDEAS.md.
 
-Attach the ZIP in an AI chat that can read archives. If necessary, extract it and provide the files listed in MANIFEST.json. Say what idea you want to test, for whom and how much effort you can invest. A web-capable host can check current evidence; otherwise the work stays at hypothesis level. No native installation or automatic outreach.
-
-## Example
-“I’m considering a paid 45-minute AI workflow review for solo architects. I can spend four hours testing demand and have no ad budget. What would count as real evidence to continue?”
+## What the archive preserves
+- START.md and MASTER.md: the portable workflow, written in English.
+- templates/DECISION-BRIEF.md and examples/TEST-IDEAS.md: output template and recovery tests.
+- MANIFEST.json and ACTIVATE.md: integrity checks and self-contained activation.
+- RESTORE.md: recovery steps, compatibility and known gaps.
 
 ## License
 Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.
