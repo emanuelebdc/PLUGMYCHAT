@@ -20,6 +20,10 @@ products/my-product/
 
 The folder is the source of truth; the build scans all product.json files and generates the website catalog. See [PUBLISHING.md](PUBLISHING.md) for the schema. Public download links appear only when approved and available. External download links must be verified before publication.
 
+## Maintain the app
+
+[App update and release workflow](docs/UPDATE-WORKFLOW.md) covers app changes, portable releases, cover art, private backups, QA and deployment verification.
+
 ## Run locally
 
 Requires Node.js 18+ to generate the site. Run `node scripts/build-catalog.mjs`, then `python3 -m http.server 8000 --directory dist`. Open http://localhost:8000.
