@@ -1,0 +1,23 @@
+{
+  "id": "file-glance",
+  "name": "File Glance · 20-Word File Summaries",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "c92719f906c374df93dad9bb8d942bb0f4356196f3d1f197f7798b5324fc4c71",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "49f9c8a4f9647c410f3c7304f7cc6585043b06f8895fd089c20528e54675f3e6",
+    "README.md": "6de7e452b50964b7a4f1de0d641efeec0daf9cea13d37909242333299b863b87",
+    "START.md": "1d13930c024d127a13d56923bfe28b820a98826c5a9df3ac966b17d2a9530f2b",
+    "TEMPLATE.md": "c7e548fa35b0c2dcc78bff00bfcc64be3705e7479d139c0dd389ae5fb3082f73"
+  }
+}

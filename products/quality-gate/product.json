@@ -1,0 +1,78 @@
+{
+  "id": "quality-gate",
+  "name": "Quality Gate · Pre-Delivery Review",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Catch release blockers before you hand work over.",
+  "description": "Review a draft, deliverable or plan against seven checks from Emanuele’s God Mode protocol. Identify blockers, distinguish missing evidence from errors and get the smallest useful repair before sending or publishing. Designed for reviews of AI output, documents and launches, without claiming external tests you have not run.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Check seven dimensions against the actual brief.",
+    "Separate genuine blockers from missing evidence.",
+    "Return a scoped verdict and practical repairs."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "An independent pre-delivery check built around seven criteria from God Mode."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Check seven dimensions against the actual brief.",
+        "Separate genuine blockers from missing evidence.",
+        "Return a scoped verdict and practical repairs."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Check an AI draft against the brief.",
+        "Review an offer for unverified claims.",
+        "Catch incomplete deliverables before handover."
+      ]
+    }
+  ],
+  "usage": [
+    "Attach the ZIP or copy the complete AI system into a compatible chat.",
+    "Paste the draft and its brief, then add any evidence you have.",
+    "Ask it to use only inputs available in the session."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "Quality Gate · Pre-Delivery Review",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 response template",
+      "description": "Copy-ready output structure",
+      "icon": "document"
+    },
+    {
+      "name": "3 examples",
+      "description": "Example inputs and expected checks",
+      "icon": "document"
+    },
+    {
+      "name": "1 start guide",
+      "description": "ZIP and copy-only activation",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/quality-gate/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/quality-gate/quality-gate.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/quality-gate/PORTABLE"
+}

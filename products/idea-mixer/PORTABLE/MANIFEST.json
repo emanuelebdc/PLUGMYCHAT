@@ -1,0 +1,23 @@
+{
+  "id": "idea-mixer",
+  "name": "Idea Mixer · Asset-to-Product Discovery",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "69362e673e35807e47540dfe4a4012636fcebd4841be8d56f084d95fb46df185",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "f718ef12ede9dc1ddf755c066adecfd4991c35eca6bdae5fdff6313f656fe737",
+    "README.md": "a6dac0fe3c4e3ed71779e206e753fc3285852e225706bf8260facfa8455e4e33",
+    "START.md": "8d9c51d936f021ca627618f62bae012d9f9e317e2e1944e49a4da282cbcedb8f",
+    "TEMPLATE.md": "f6499f58f0e4ec4bfbcaa62fe181c8e21f1b77fcee44a3816b3fe547c58b5464"
+  }
+}

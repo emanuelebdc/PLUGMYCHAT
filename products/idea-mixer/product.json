@@ -1,0 +1,78 @@
+{
+  "id": "idea-mixer",
+  "name": "Idea Mixer · Asset-to-Product Discovery",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Find new product ideas in materials you already own.",
+  "description": "Turn readable notes, templates and workflows into possible product combinations. Inventory what is genuinely reusable, discard weak pairings and compare the best concepts by buyer value, differentiation, rights, effort and the smallest useful prototype. Works with a manually supplied inventory when file access is unavailable.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Inventory reusable components with evidence.",
+    "Rank combinations against a real buyer need.",
+    "Define a prototype and surface rights or feasibility blockers."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A workflow for turning existing templates, notes and processes into testable product concepts."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Inventory reusable components with evidence.",
+        "Rank combinations against a real buyer need.",
+        "Define a prototype and surface rights or feasibility blockers."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Combine an intake form and a quote-comparison template.",
+        "Find a useful bundle of workshop assets.",
+        "Identify when a promising combination is blocked by licensing."
+      ]
+    }
+  ],
+  "usage": [
+    "Attach the ZIP or copy the complete AI system into a compatible chat.",
+    "Share two to six accessible assets, sample excerpts or a labeled inventory, plus the audience.",
+    "Ask it to use only inputs available in the session."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "Idea Mixer · Asset-to-Product Discovery",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 response template",
+      "description": "Copy-ready output structure",
+      "icon": "document"
+    },
+    {
+      "name": "3 examples",
+      "description": "Example inputs and expected checks",
+      "icon": "document"
+    },
+    {
+      "name": "1 start guide",
+      "description": "ZIP and copy-only activation",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/idea-mixer/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/idea-mixer/idea-mixer.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/idea-mixer/PORTABLE"
+}

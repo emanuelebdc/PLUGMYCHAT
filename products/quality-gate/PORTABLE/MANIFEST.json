@@ -1,0 +1,23 @@
+{
+  "id": "quality-gate",
+  "name": "Quality Gate · Pre-Delivery Review",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "6a7fd2ee69753f24bde0359ddaffee4298cd535ab704a3cf1ea8549c5d4fdcab",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "d5456d7664a9f0e34fd4da72c6fe7cdc9783883443b54a99d5b118279b519e18",
+    "README.md": "01c8fad9475c359655e86031de6351344e30065f1630472d2e452bbaf420a474",
+    "START.md": "7d6fdd7817b074cb3781251610f2d74e7f8e6ed56fe4f9f90478a0dc853c9d1a",
+    "TEMPLATE.md": "a88de06cfd28918bda99c3f33f6477984a1a7c66047761d2a09b49b39d5bb021"
+  }
+}

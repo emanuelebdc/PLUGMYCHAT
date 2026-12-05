@@ -1,0 +1,78 @@
+{
+  "id": "file-glance",
+  "name": "File Glance · 20-Word File Summaries",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Know what each file is without opening a long report.",
+  "description": "Read accessible files and describe each in one sentence of no more than 20 words. Useful for triaging attachments and mixed document batches. It reads actual content, never guesses from filenames, and clearly marks any file it cannot read.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Write one concise sentence per readable file.",
+    "Keep the input order and mark inaccessible files.",
+    "Avoid guessing from filenames or generating needless reports."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A compact workflow that identifies what a readable file contains in twenty words or fewer."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Write one concise sentence per readable file.",
+        "Keep the input order and mark inaccessible files.",
+        "Avoid guessing from filenames or generating needless reports."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Triage a mixed set of attachments.",
+        "Identify what an unlabeled table contains.",
+        "Mark unreadable files without guessing from their names."
+      ]
+    }
+  ],
+  "usage": [
+    "Attach the ZIP or copy the complete AI system into a compatible chat.",
+    "Attach one or more files, or paste their contents with separate labels.",
+    "Ask it to use only inputs available in the session."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "File Glance · 20-Word File Summaries",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 response template",
+      "description": "Copy-ready output structure",
+      "icon": "document"
+    },
+    {
+      "name": "3 examples",
+      "description": "Example inputs and expected checks",
+      "icon": "document"
+    },
+    {
+      "name": "1 start guide",
+      "description": "ZIP and copy-only activation",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/file-glance/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/file-glance/file-glance.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/file-glance/PORTABLE"
+}
