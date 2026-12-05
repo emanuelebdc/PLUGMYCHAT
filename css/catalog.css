@@ -314,3 +314,18 @@
 /* Swipe is a direct entry to the existing full-screen product view. */
 #swipeMobile:not(:disabled):hover{background:#eee}
 #swipeMobile:disabled{opacity:.45}
+
+/* Expanded mode keeps catalog navigation below the product toolbar. */
+#detail[open] .extended-catalog-nav{position:static;inset:auto;visibility:visible;display:grid;flex:none;width:min(100%,920px);margin-inline:auto;padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom));border-top:1px solid #ddd;box-shadow:none}
+#detail .extended-catalog-nav button{min-height:48px;gap:3px}
+#detail .extended-catalog-nav .ui-icon{width:21px;height:21px}
+#detail .extended-catalog-nav #favoritesExpanded[aria-pressed=true]{background:var(--red,#b70808);color:#fff;border-radius:6px}
+#detail .extended-catalog-nav #favoritesExpanded[aria-pressed=true] svg{fill:currentColor}
+#detail .extended-catalog-nav #purposeExpanded[data-active=true]{background:#eee}
+#detail .product-toolbar{padding-bottom:6px}
+#detail .product-toast{bottom:calc(134px + env(safe-area-inset-bottom))}
+@media(max-width:720px){
+ #detail .product-toolbar{padding-top:5px}
+ #detail .product-toolbar .product-action{min-height:49px;gap:4px;padding:4px}
+ #detail .product-toolbar .product-action svg{width:22px;height:22px}
+}
