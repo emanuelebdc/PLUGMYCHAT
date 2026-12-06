@@ -181,13 +181,17 @@ function renderSavedSystems(visible,q=''){
   const remove=quickAction('favorite','Remove from favorites',p,null,removeSaved);
   c.classList.add('saved-copy-action');remove.classList.add('saved-remove-action');
   c.append(make('span','saved-action-label','Copy'));d.append(make('span','saved-action-label','ZIP'));
-  tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d,remove,fullSheetAction(p));row.append(entry,tools);return row;
+  tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d);
+  if(homeView==='details')tools.append(remove);
+  row.append(entry,tools);return row;
  });
  $('savedRows').replaceChildren(...rows);
 }
 function showCatalogResults(q){
  const home=isSearchHome(q),has=filtered.length>0,nav=$('homeMobile'),search=$('search');
  if(home)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
+ document.body.classList.toggle('favorites-active',favoritesOnly);
+ $('catalogBrand').hidden=favoritesOnly;$('savedHeading').hidden=!favoritesOnly;
  search.placeholder=favoritesOnly?'Search favorites':'What do you want to do?';
  search.setAttribute('aria-label',favoritesOnly?'Search favorites':'Search AI systems');
  $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':'All systems';
