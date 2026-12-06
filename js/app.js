@@ -9,14 +9,15 @@ function purposeTrigger(){return $($('detail').open?'purposeExpanded':'purposeMo
 let filterReturnFocus=null;
 const catalogSortKey='plugmychat-catalog-sort',catalogSortOptions={category:'Category',nameAsc:'Name A–Z',nameDesc:'Name Z–A'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
 let catalogSort='category';try{const saved=localStorage.getItem(catalogSortKey);if(Object.hasOwn(catalogSortOptions,saved))catalogSort=saved}catch{}
-function renderCatalogSort(dialog){
- const section=$('catalogSortSection');section.hidden=favoritesOnly;
- if(favoritesOnly)return;
- $('catalogSortOptions').replaceChildren(...Object.entries(catalogSortOptions).map(([key,label])=>{
-  const b=make('button','catalog-sort-option',label);b.type='button';b.setAttribute('aria-pressed',String(catalogSort===key));
-  b.onclick=()=>{catalogSort=key;try{localStorage.setItem(catalogSortKey,key)}catch{}dialog.close();render();};return b;
- }));
+function syncCatalogSort(){
+ $('catalogSortSection').hidden=favoritesOnly||!products.length;
+ for(const b of $('catalogSortOptions').querySelectorAll('[data-sort]'))b.setAttribute('aria-pressed',String(catalogSort===b.dataset.sort));
 }
+$('catalogSortOptions').addEventListener('click',e=>{
+ const button=e.target.closest('button[data-sort]'),key=button?.dataset.sort;
+ if(!button||!Object.hasOwn(catalogSortOptions,key)||catalogSort===key)return;
+ catalogSort=key;try{localStorage.setItem(catalogSortKey,key)}catch{}render();
+});
 function setPurposeExpanded(on){for(const id of ['purposeMobile','purposeExpanded','savedFilter'])$(id).setAttribute('aria-expanded',String(on))}
 function openFilterScreen(trigger){
  const d=$('filterScreen');if(d.open||!products.length)return;
@@ -32,7 +33,6 @@ function openFilterScreen(trigger){
   b.append(inventoryIcon(icons[key]),make('strong','',label),make('span','filter-screen-count',String(count)),check);
   b.onclick=()=>{d.close();setPurpose(key)};return b
  }));
- renderCatalogSort(d);
  filterReturnFocus=trigger;setPurposeExpanded(true);d.showModal();d.scrollTop=0;($('filterScreenOptions').querySelector('[aria-pressed="true"]')||$('filterScreenClose')).focus({preventScroll:true})
 }
 function finishFilterScreen(){setPurposeExpanded(false);const previous=filterReturnFocus;filterReturnFocus=null;if(previous?.isConnected&&previous.getClientRects().length)previous.focus({preventScroll:true});else purposeTrigger().focus({preventScroll:true})}
@@ -219,7 +219,7 @@ function showCatalogResults(q){
  const home=isSearchHome(q),has=filtered.length>0,nav=$('homeMobile'),search=$('search');
  if(home)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
  document.body.classList.toggle('favorites-active',favoritesOnly);
- $('catalogBrand').hidden=favoritesOnly;$('savedHeading').hidden=!favoritesOnly;
+ $('catalogBrand').hidden=favoritesOnly;$('savedHeading').hidden=!favoritesOnly;syncCatalogSort();
  search.placeholder=favoritesOnly?'Search favorites':'What do you want to do?';
  search.setAttribute('aria-label',favoritesOnly?'Search favorites':'Search AI systems');
  $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':'All systems';
