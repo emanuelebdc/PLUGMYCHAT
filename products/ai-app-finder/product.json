@@ -161,9 +161,9 @@
           "Up to five options, ranked by fit, with official links, pricing, and limits. It returns fewer if fewer qualify."
         ],
         [
-          "prompt",
-          "How to use it",
-          "Tap Copy and paste into a new AI chat. Give it the task and any hard limits. Current checks require web browsing. With the ZIP, open START.md."
+          "search",
+          "Requirements",
+          "A compatible AI chat. Web browsing is needed to verify current free plans and their limits."
         ]
       ],
       "persuasion": {
@@ -218,6 +218,26 @@
           }
         ],
         "close": "Bring one task and one non-negotiable constraint. Use Copy to start in your AI chat."
+      },
+      "userGuide": {
+        "steps": [
+          [
+            "prompt",
+            "Start a new chat",
+            "Tap Copy, then paste the full system into a new AI chat. If you download the ZIP instead, extract it and start with START.md."
+          ],
+          [
+            "flag",
+            "Give it the job and your limits",
+            "Describe what you need to do, how much you need to process, and what you won’t accept: a trial, a card requirement, or a missing export format."
+          ],
+          [
+            "check",
+            "Check before you sign up",
+            "Compare the shortlist and open the official plan links to confirm the feature and limits. If browsing is unavailable, treat the results as unverified starting points."
+          ]
+        ],
+        "example": "Find a free AI tool to extract text from five scanned PDFs, up to 10 MB each. No payment card, no expiring trials. Verify the limits on official pages."
       }
     }
   }
