@@ -88,7 +88,7 @@ export async function writeProductPages(products){
    ['document','Usage terms',terms],
    ['people','Creator',null,'<a class="creator-link" href="https://linktr.ee/emaf205">Emanuele BDC</a>']
   ],'rights-inventory'):'';
-  const storeSummary=store?'<h2 id="store-benefits-title" class="store-benefits-title">'+icon('spark')+'<span>Key Benefits</span></h2><ul class="store-highlights" role="list" aria-labelledby="store-benefits-title">'+store.highlights.map(([key,title,copy])=>'<li><span class="store-point-icon">'+icon(key)+'</span><span>'+esc(title)+(copy?' '+esc(copy):'')+'</span></li>').join('')+'</ul>':'';
+  const storeSummary=store?'<h2 id="store-benefits-title" class="store-benefits-title">'+icon('spark')+'<span>TL;DR</span></h2><ul class="store-highlights" role="list" aria-labelledby="store-benefits-title">'+store.highlights.map(([key,title,copy])=>'<li><span class="store-point-icon">'+icon(key)+'</span><span>'+esc(title)+(copy?' '+esc(copy):'')+'</span></li>').join('')+'</ul>':'';
   const storeDetails=store?inventoryRows([
    ...store.details,
    ['shield','Copyright',notice,'<a class="creator-link" href="https://linktr.ee/emaf205">'+esc(w.copyright.holder)+'</a>'],
