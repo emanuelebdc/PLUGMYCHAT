@@ -1,0 +1,25 @@
+{
+  "id": "deep-dialogue",
+  "name": "Deep Dialogue",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/QUESTION_SET.md",
+    "templates/BRIEF.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "79be5bd5954d1b33f8a33a8fb38b581802ddd5dc91abc547e1396e8c34bf54e2",
+    "MASTER.md": "4cdff3cc9ecb744cb2be111945db9ddd19b651cde3e1dce8d59f943399b4ba3d",
+    "QUALITY.md": "5a2f9b2261350fdc6d9b2e872dd0e1248516f1e89b6b8f102cddb80c825be5e3",
+    "README.md": "54f923d069ffce484058e3cc8d00a528b9d045f5889ca6a2667cc630dff77a5a",
+    "START.md": "d5733647d1c0cbaa4cf1039a2a0ccf38ba052178361b6c36328003b0ab4367c0",
+    "examples/QUESTION_SET.md": "1dfc85004cf193e23732e16023d89f3fb632133fd982f8e8bfa03681f78865e0",
+    "templates/BRIEF.md": "25d33714c5c6929fda99a75607658ed6532d229c97b47a2d999f4d97928ca129"
+  }
+}

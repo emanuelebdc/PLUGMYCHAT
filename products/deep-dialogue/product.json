@@ -1,0 +1,215 @@
+{
+  "id": "deep-dialogue",
+  "catalogNumber": 21,
+  "name": "Deep Dialogue",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Ask better questions about AI, identity and power.",
+  "description": "Generate 8–12 philosophical questions to ask an AI. Each is a standalone prompt with directions for the kind of answer you want.\n\n- Explore distinct tensions about AI and people.\n- Replace vague questions with concrete dilemmas.\n- Give every question a clear answer format.\n- Copy any question on its own.\n- Keep speculation clearly marked as fiction.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Explore distinct tensions about AI and people.",
+    "Replace vague questions with concrete dilemmas.",
+    "Give every question a clear answer format."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A Portable for writing philosophical prompts for human–AI dialogue."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Explore distinct tensions about AI and people.",
+        "Replace vague questions with concrete dilemmas.",
+        "Give every question a clear answer format."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Open a classroom discussion about AI accountability.",
+        "Build a dialogue scene for a speculative short story.",
+        "Explore how different answer formats change a conversation."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the complete system using Copy or start from the ZIP.",
+    "Give it a theme or use its default themes.",
+    "Copy one generated question into a new conversation."
+  ],
+  "contents": [
+    {
+      "name": "Activation and master workflow",
+      "description": "START and MASTER guide the prompt-writing process.",
+      "icon": "prompt"
+    },
+    {
+      "name": "Eight example questions",
+      "description": "Ready-to-copy questions about fiction, memory, and authority.",
+      "icon": "document"
+    },
+    {
+      "name": "One optional brief",
+      "description": "Set the theme, audience, tone, and language.",
+      "icon": "template"
+    },
+    {
+      "name": "README, quality checks, manifest and license",
+      "description": "Setup, package inventory, limits, and terms.",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the Portable."
+  ],
+  "cover": "products/deep-dialogue/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/deep-dialogue/deep-dialogue.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/deep-dialogue/PORTABLE",
+  "purpose": "design",
+  "summary": "Create copy-ready philosophical questions to ask an AI.",
+  "searchKeywords": [
+    "philosophical questions",
+    "AI dialogue",
+    "speculative writing",
+    "domande esistenziali",
+    "dialoghi ai"
+  ],
+  "topics": [
+    "Prompting",
+    "Writing"
+  ],
+  "descriptionIcons": [
+    "search",
+    "check",
+    "compare",
+    "flag",
+    "file"
+  ],
+  "webPage": {
+    "title": "Deep Dialogue | Plug My Chat",
+    "displayName": "Deep Dialogue",
+    "claimLine": "Ask better questions about AI, identity and power.",
+    "description": "Generate 8–12 philosophical questions to ask an AI. Each is a standalone prompt with directions for the kind of answer you want.",
+    "intro": "Generate 8–12 philosophical questions to ask an AI. Each is a standalone prompt with directions for the kind of answer you want.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A Portable for writing philosophical prompts for human–AI dialogue."
+      ],
+      [
+        "search",
+        "What it does",
+        "Turns a theme into distinct, copy-ready questions with clear instructions for each answer."
+      ],
+      [
+        "people",
+        "Best for",
+        "Writers, educators, workshop hosts, and curious users."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "A generic conversation starter is too shallow and you want to explore a real dilemma."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Explore distinct tensions about AI and people."
+        ],
+        [
+          "check",
+          "Replace vague questions with concrete dilemmas."
+        ],
+        [
+          "compare",
+          "Give every question a clear answer format."
+        ],
+        [
+          "flag",
+          "Copy any question on its own."
+        ],
+        [
+          "document",
+          "Keep speculation clearly marked as fiction."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A Portable for writing philosophical prompts for human–AI dialogue."
+          ],
+          [
+            "search",
+            "What it does",
+            "Turns a theme into distinct, copy-ready questions with clear instructions for each answer."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Writers, educators, workshop hosts, and curious users."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "A generic conversation starter is too shallow and you want to explore a real dilemma."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "Eight to twelve standalone prompts and a bundled sample set for calibration."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready system or ZIP"
+          ],
+          [
+            "Runs in",
+            "Compatible AI chat with text input."
+          ],
+          [
+            "Tools or constraints",
+            "No external tools needed once the instructions are loaded."
+          ],
+          [
+            "Output",
+            "8–12 numbered prompts, not answers."
+          ],
+          [
+            "Language",
+            "English by default"
+          ]
+        ],
+        "useNote": "This is a conversational workflow, not a native plugin or a consciousness test.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}
