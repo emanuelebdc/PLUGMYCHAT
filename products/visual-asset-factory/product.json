@@ -92,16 +92,16 @@
   ],
   "descriptionIcons": [
     "search",
-    "copy",
-    "list",
-    "tool",
-    "check"
+    "check",
+    "compare",
+    "flag",
+    "file"
   ],
   "webPage": {
     "title": "Visual Asset Factory | Plug My Chat",
     "displayName": "Visual Asset Factory",
     "claimLine": "Turn a visual reference into a design system you can build.",
-    "description": "Turn a screenshot or moodboard into a design system for a website or app. Your AI converts visual references into UI rules, reusable tokens, and a focused asset plan.",
+    "description": "Turn a screenshot or moodboard into reusable UI rules, design tokens, and a focused asset plan for a website or app.",
     "intro": "Turn a screenshot or moodboard into a design system for a website or app. Your AI converts visual references into UI rules, reusable tokens, and a focused asset plan.",
     "overviewPoints": [
       [
@@ -136,19 +136,19 @@
           "Extract design rules without tracing."
         ],
         [
-          "copy",
+          "check",
           "Build reusable UI tokens."
         ],
         [
-          "list",
+          "compare",
           "Plan only necessary assets."
         ],
         [
-          "tool",
+          "flag",
           "Prototype when tools allow."
         ],
         [
-          "check",
+          "document",
           "Check the evidence before handoff."
         ]
       ],
