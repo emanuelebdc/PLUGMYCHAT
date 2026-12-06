@@ -65,8 +65,6 @@ export async function writeProductPages(products){
   const at=products.indexOf(p);
   const pager=(neighbor,id,label,arrow)=>neighbor?'<a class="pager-link" id="'+id+'" href="'+esc(neighbor.webPage?pathFor(neighbor):'/#'+neighbor.id)+'" aria-label="'+label+'">'+arrow+'</a>':'<a class="pager-link" id="'+id+'" hidden aria-label="'+label+'">'+arrow+'</a>';
   const pages='<div class="page-pager" aria-label="Browse Portable systems">'+pager(products[at-1],'previous-product','Previous product','‹')+'<span id="product-position">'+(at+1)+' / '+products.length+'</span>'+pager(products[at+1],'next-product','Next product','›')+'</div>';
-  const about='<a href="/#about">About the project</a>';
-  const footer='<p>Part of <a href="/">Plug My Chat</a>, Emanuele BDC’s library of reusable workflows for AI chats. '+about+'.</p>';
   const highlightList=(className,label)=>'<ul class="'+className+'" '+label+' role="list">'+highlights.map((copy,i)=>'<li><span class="highlight-icon">'+icon(p.descriptionIcons[i])+'</span><span class="highlight-copy">'+esc(copy)+'</span></li>').join('')+'</ul>';
   const specs=sales?inventoryRows([
    ['prompt','Runs in','An AI chat that accepts pasted text. No plugin to install.'],
@@ -93,13 +91,13 @@ export async function writeProductPages(products){
 <meta property="og:type" content="website"><meta property="og:site_name" content="Plug My Chat"><meta property="og:title" content="${esc(w.title)}"><meta property="og:description" content="${esc(w.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(cover)}">
 <link rel="icon" href="/icons/plug.svg"><link rel="apple-touch-icon" href="/icons/plug-192.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css"><link rel="stylesheet" href="/css/overview-boxes.css"><script defer src="/js/product-page.js"></script>
 </head><body data-portable="${esc(p.id)}">
-<header class="catalog-head"><nav aria-label="Site"><a href="/" id="catalog-back">← Catalog</a><a class="catalog-brand" href="/">Plug My Chat</a>${pages}</nav></header>
+<header class="catalog-head"><nav aria-label="Product navigation"><a href="/" id="catalog-back" aria-label="Close and return to catalog" title="Close and return to catalog"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></a><span class="product-tab-title" aria-hidden="true">${esc(p.name)}</span>${pages}</nav></header>
 ${actionBar}
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
 <main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${sales?'':installButton}</div></header>${sales?'':installHelp}
 <div class="product-summary"><p class="intro">${titleAndCopy}</p>${!sales&&highlights.length?'<h2 id="product-benefits-title" class="product-benefits-title">'+icon('spark')+'<span>Key Benefits</span></h2>'+highlightList('product-highlights','aria-labelledby="product-benefits-title"'):''}</div>
 ${sales?disclosure('Key Benefits','spark','benefits-panel',benefitsInventory)+disclosure('What’s Inside','package','inventory-panel',items)+disclosure('Specifications','info','specifications-panel',specs)+disclosure('Copyright &amp; License','shield','license-panel',licenseInventory)+disclosure('FAQ','faq','faq-panel',faqInventory):disclosure('Overview','info','overview-panel',overview+'<div class="pm-overview-boxes">'+overviewLicense+'</div>')+disclosure('What’s Inside','package','inventory-panel',items)+disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
-</article><footer>${footer}</footer></main>${bottomNav}
+</article></main>${bottomNav}
 <p id="page-status" role="status" hidden></p>
 <dialog id="manual-copy" aria-label="Copy manually"><label for="manual-text">Select and copy the text</label><textarea id="manual-text" readonly rows="8"></textarea><form method="dialog"><button>Close</button></form></dialog>
 </body></html>`;
