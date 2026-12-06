@@ -57,3 +57,5 @@ main{padding-bottom:calc(max(82px,5rem) + env(safe-area-inset-bottom))}
 #page-status{bottom:calc(max(62px,3rem) + env(safe-area-inset-bottom))}
 
 body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-body .sales-highlights{margin:0;padding:0;gap:0}.detail-body .sales-highlights li{align-items:center;padding:6px 0}.detail-body .sales-highlights li+li{border-top:1px solid #efefed}.detail-body .sales-highlights .highlight-icon .page-icon{width:15px;height:15px;margin-top:0}.detail-body .sales-specs>div{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr);gap:8px;align-items:baseline}.detail-body .sales-specs dd{margin:0}.detail-body .sales-specs ul{margin:0;padding-inline-start:18px}.detail-body .license-panel .license-terms{margin-top:5px}
+
+.detail-body .page-inventory>li>div{min-width:0;overflow-wrap:anywhere}.detail-body .page-inventory>li strong{display:block;color:#111;line-height:1.35}.detail-body .page-inventory .inventory-row-copy{margin-top:3px}.detail-body .page-inventory .inventory-row-copy+.inventory-row-copy{margin-top:4px}.detail-body .rights-inventory .creator-link{display:inline-block;margin-top:3px;color:#111}
