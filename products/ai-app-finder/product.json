@@ -43,19 +43,24 @@
   ],
   "contents": [
     {
-      "name": "1 research workflow",
-      "description": "Free-plan verification, official links and limitations",
+      "name": "Activation and workflow",
+      "description": "ACTIVATE.md, START.md, and MASTER.md",
       "icon": "prompt"
     },
     {
-      "name": "1 comparison template",
-      "description": "Shortlist format and evidence notes",
+      "name": "Comparison template",
+      "description": "templates/COMPARISON.md",
       "icon": "template"
     },
     {
-      "name": "5 test scenarios",
-      "description": "Category, pricing, trial and source-handling cases",
+      "name": "Test scenarios",
+      "description": "examples/TRIALS.md",
       "icon": "document"
+    },
+    {
+      "name": "Documentation and license",
+      "description": "README.md, MANIFEST.json, QUALITY.md, and LICENSE.md",
+      "icon": "guide"
     }
   ],
   "guide": [
@@ -94,7 +99,7 @@
     "title": "AI App Finder: Find Free AI Tools for a Task | Plug My Chat",
     "headline": "AI App Finder - Find free AI tools that fit the job",
     "description": "Find free AI tools that actually fit your task. Learn to compare free plans, spot trials, and check official limits with AI App Finder.",
-    "intro": "Turn your AI into a tool scout. Give it a task and your constraints, and it checks which apps actually let you do the job on a free plan.",
+    "intro": "Turn your AI into a tool scout that checks whether a free plan actually covers your task before you sign up.",
     "overviewPoints": [
       [
         "info",
@@ -125,23 +130,23 @@
       "highlights": [
         [
           "search",
-          "Find apps by task, not popularity."
+          "Find tools for one specific task."
         ],
         [
           "document",
-          "Check free plans against official sources."
+          "Verify current plans when browsing is available."
         ],
         [
           "flag",
-          "Separate ongoing free plans from expiring trials."
+          "Skip trials and paid-only features."
         ],
         [
           "compare",
-          "Compare feature limits and card requirements."
+          "Compare quotas and card requirements."
         ],
         [
           "check",
-          "See what the AI couldn’t verify."
+          "See what couldn’t be verified."
         ]
       ],
       "details": [
@@ -166,266 +171,48 @@
           "A compatible AI chat. Web browsing is needed to verify current free plans and their limits."
         ]
       ],
-      "persuasion": {
-        "label": "Why AI App Finder?",
-        "headline": "How to find a free AI tool that actually fits",
-        "lead": "Start with the task you need done, not a list of trending apps. AI App Finder checks which free plans can handle your job before you create another account.",
-        "steps": [
+      "simpleSheet": {
+        "rows": [
           [
-            "prompt",
-            "Task"
+            "people",
+            "Best for",
+            "Creators, educators, and freelancers looking for tools on a budget."
           ],
           [
-            "search",
-            "Plan check"
+            "clock",
+            "Use it when",
+            "You need one tool for a specific job, not another list of popular apps."
           ],
           [
-            "check",
-            "Shortlist"
+            "arrow",
+            "What you get",
+            "Up to five options, ranked by fit and backed by official sources when browsing is available."
           ]
         ],
-        "sections": [
-          {
-            "title": "Three ways to use it",
-            "scenarios": [
-              {
-                "icon": "document",
-                "title": "Extract text from five PDFs",
-                "test": "Ask for OCR on five scanned files without entering a card.",
-                "signal": "A continuing free plan includes OCR and allows at least five files at the sizes you need."
-              },
-              {
-                "icon": "guide",
-                "title": "Subtitle videos every week",
-                "test": "Give the AI your weekly video count and average length.",
-                "signal": "The free allowance covers your minutes and lets you export captions in the format you need."
-              },
-              {
-                "icon": "compare",
-                "title": "Standardize a tool for a class",
-                "test": "Ask for options your students can use without payment details.",
-                "signal": "The required feature is included, with no paid trial or card required to start."
-              }
-            ]
-          },
-          {
-            "title": "If nothing fits",
-            "copy": "Keep hard limits such as no payment card. Try a smaller batch or a different export format only if that still solves the job. A shortlist with no matches is better than a list of trials you can’t use."
-          }
-        ],
-        "close": "Bring one task and one non-negotiable constraint. Use Copy to start in your AI chat."
-      },
-      "userGuide": {
-        "steps": [
+        "example": "Find a free tool that can extract text from five scanned PDFs. No payment card and no expiring trial. Check the official plan limits.",
+        "tech": [
           [
-            "prompt",
-            "Start with Copy or ZIP",
-            "Tap Copy and paste the full system into a new AI chat. If your chat can inspect archives, attach the ZIP. Otherwise extract it and paste the complete ACTIVATE.md into a new chat."
-          ],
-          [
-            "flag",
-            "Send one task",
-            "Describe the job, file type or volume, and hard limits such as no card, no trial, or a required export format. If you have no task yet, it asks you to choose a category."
-          ],
-          [
-            "check",
-            "Inspect the shortlist",
-            "Open the cited official plan pages and verify the feature and quota before creating an account."
-          ]
-        ],
-        "example": "Find free tools to extract text from five scanned PDFs, up to 10 MB each. Exclude expiring trials and tools that require a card. List the usable limits and link to each official plan.",
-        "method": [
-          [
-            "search",
-            "Verify the free plan",
-            "Checks official product, pricing, and help pages. Excludes paid-only tools and time-limited trials."
-          ],
-          [
-            "flag",
-            "Apply your constraints",
-            "Checks the exact feature, quotas, signup and card requirements, and region or eligibility when they matter."
-          ],
-          [
-            "compare",
-            "Rank the shortlist",
-            "Ranks by fit, usable free features, ease of use, and strength of evidence. Cites the sources and dates the checks."
-          ]
-        ],
-        "specs": [
-          [
-            "Format",
-            "ZIP or copy-ready text"
-          ],
-          [
-            "Language",
-            "English by default"
+            "Package",
+            "Copy-ready instructions or ZIP"
           ],
           [
             "Runs in",
-            "Compatible AI chat; no native plugin to install"
+            "An AI chat that accepts pasted instructions"
           ],
           [
             "Web access",
-            "Required to verify current plans and prices"
+            "Required to verify current free plans and limits"
           ],
           [
             "Output",
-            "Up to five matches in a comparison table with official links"
+            "Three columns: app with official link, short description, and price; evidence notes where relevant"
+          ],
+          [
+            "Language",
+            "English by default; follows your requested language"
           ]
         ],
-        "note": "Without web browsing, AI App Finder can suggest where to look, but it can’t verify current pricing, plan features, or usage limits.",
-        "combineWithStory": true,
-        "readme": {
-          "title": "AI App Finder: User Guide",
-          "summary": "Find up to five AI tools for a specific job, compare what their free plans actually include, and check the official evidence before you sign up.",
-          "requirements": [
-            "An AI chat that accepts pasted text. Archive-reading support is optional if you use Copy or extract the ZIP yourself.",
-            "Live web browsing to confirm current plans, prices, and limits. No native plugin or API key is required to load the workflow.",
-            "A task or category to start with. Include your volume, file type, market, or card constraint if it affects the choice."
-          ],
-          "outputs": [
-            [
-              "App and official link",
-              "Each qualifying app links to its official product. Use the cited plan or help page to verify the relevant feature."
-            ],
-            [
-              "Description",
-              "A short explanation of what the app does, in up to eight words."
-            ],
-            [
-              "Price",
-              "Free or freemium status, relevant limits, and verified pricing when available. Paid prices that could not be verified stay unconfirmed."
-            ],
-            [
-              "Evidence and limits",
-              "Look for the check date, source links, and any account, card, market, or eligibility conditions. Fewer than five results is normal when fewer qualify."
-            ]
-          ],
-          "commands": [
-            [
-              "/ideas",
-              "Suggests search scenarios when you’re not sure where to start."
-            ],
-            [
-              "/author",
-              "Shows the original creator credit."
-            ]
-          ],
-          "troubleshooting": [
-            [
-              "The chat cannot browse",
-              "Use the checklist or unverified starting points only. To confirm current plans, use a browsing-capable chat or inspect the official sources yourself."
-            ],
-            [
-              "The ZIP did not load",
-              "Extract it and paste the full ACTIVATE.md into a new chat. If files are missing, download a fresh ZIP."
-            ],
-            [
-              "The shortlist is empty",
-              "Keep hard constraints such as no card. Relax a quota or export format only if the result still solves your task."
-            ],
-            [
-              "An option turns out to be a trial",
-              "Exclude it and recheck the official plan. A demo, paid-only plan, or temporary trial does not qualify."
-            ]
-          ],
-          "files": [
-            [
-              "ACTIVATE.md",
-              "Complete system for pasting into a chat."
-            ],
-            [
-              "START.md · MASTER.md",
-              "Startup instructions and workflow rules."
-            ],
-            [
-              "MANIFEST.json · QUALITY.md",
-              "Package requirements, file hashes, and quality checks."
-            ],
-            [
-              "templates/COMPARISON.md · examples/TRIALS.md",
-              "Expected response format and manual test cases."
-            ],
-            [
-              "README.md · LICENSE.md",
-              "Offline guide and usage terms."
-            ]
-          ]
-        },
-        "article": {
-          "title": "How to find free AI tools that actually do the job",
-          "lead": "A tool can be free to sign up for and still charge for the feature you need. Start with your task, then check whether the free plan covers it. AI App Finder turns that check into a shortlist you can verify before creating an account.",
-          "sections": [
-            {
-              "title": "Describe the job before you search",
-              "paragraphs": [
-                "Open a new AI chat and paste the full system using Copy. Or attach the ZIP if your chat can read archives; otherwise extract it and paste ACTIVATE.md. Once it’s loaded, describe the job in plain English. Say how many files or minutes you need to process and which constraints are non-negotiable.",
-                "For scanned documents, “free OCR” is too broad. “Five PDFs, no card, no trial” gives the AI a way to rule out tools that won’t work."
-              ],
-              "embed": "prompt"
-            },
-            {
-              "title": "Check the free plan, not the pricing headline",
-              "paragraphs": [
-                "The system checks official pricing and help pages to see whether the feature you need is included in a continuing free plan. It looks for quotas, export restrictions, and payment-card requirements. A trial or demo doesn’t count.",
-                "If your chat can’t browse, it can help you plan the search, but it can’t verify current terms. Treat any tools it suggests as leads, not confirmed matches."
-              ]
-            },
-            {
-              "title": "Three examples: PDFs, video, and classroom tools",
-              "paragraphs": [
-                "The same approach works across tasks. What changes is the condition that makes a free plan useful."
-              ],
-              "embed": "scenarios"
-            },
-            {
-              "title": "Read the shortlist before you sign up",
-              "paragraphs": [
-                "You’ll get up to five matches with official links, short descriptions, and pricing notes. Check the source date, plan terms, and limits before uploading files or inviting other people. If only one tool meets the brief, one is a better answer than five.",
-                "If nothing qualifies, keep your hard constraints. Only shrink the batch or change the export format if that still gets the job done. If you haven’t picked a task yet, send /ideas for search suggestions."
-              ]
-            }
-          ]
-        },
-        "label": "Technical Details"
-      },
-      "adaptation": {
-        "intro": "A Portable is a workflow you can run in a compatible AI chat or reuse as the starting point for another AI setup. The ZIP is not a native installer.",
-        "run": [
-          [
-            "prompt",
-            "Copy into a new AI chat",
-            "Tap Copy to load the full workflow, then send it your task and constraints."
-          ],
-          [
-            "package",
-            "Start from the ZIP",
-            "Attach it if your chat can read archives. Otherwise extract it and paste the complete ACTIVATE.md into a new chat."
-          ]
-        ],
-        "adapt": [
-          [
-            "document",
-            "Project",
-            "Use the workflow as project instructions and add the comparison template as a reference, if the platform supports project files."
-          ],
-          [
-            "spark",
-            "Skill",
-            "Package the core method and its template in the target platform’s skill format."
-          ],
-          [
-            "people",
-            "Agent",
-            "Use the workflow as the agent’s research instructions. Configure web access with the minimum permissions needed and test it before relying on it."
-          ],
-          [
-            "guide",
-            "Plugin or integration",
-            "Build a platform-specific wrapper only if you need a connector or app interface. The Portable supplies the workflow, not an installable plugin."
-          ]
-        ],
-        "note": "On AI App Finder, verifying a current free plan still requires web browsing, regardless of how you use or adapt it. The product license still applies."
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer."
       }
     }
   }
