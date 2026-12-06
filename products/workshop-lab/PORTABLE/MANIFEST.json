@@ -1,0 +1,25 @@
+{
+  "id": "workshop-lab",
+  "name": "Workshop Lab",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/WORKED_EXAMPLE.md",
+    "templates/HANDOFF.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "79be5bd5954d1b33f8a33a8fb38b581802ddd5dc91abc547e1396e8c34bf54e2",
+    "MASTER.md": "ea89cf06b7f55604ba36c4acf91f0ebd45544f9e2fbcfe2ae035a81a5ac31ca6",
+    "QUALITY.md": "ba87a9da63219e0ef76cd4f70c92f74cb735cc0ab2139f7a0b3db5995ff38982",
+    "README.md": "7e2759faf945d73b0103e23dc04eb443fdafa2baf4f31306ba51b815aff95a39",
+    "START.md": "f66ffde41bbfe395be023a7bf05eff5238ce08efce3b4e0285079abab61d610c",
+    "examples/WORKED_EXAMPLE.md": "e7e434af1cc1f3e31853bbda02ee859e21b05e26137aa71ccfe3c266f83d31bd",
+    "templates/HANDOFF.md": "9c967347f8981f76ea59b09b7c18a2b7bd0575efc02c229a26512cf288622dcd"
+  }
+}

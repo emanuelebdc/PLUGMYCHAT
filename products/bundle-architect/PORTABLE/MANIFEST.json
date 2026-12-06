@@ -1,0 +1,25 @@
+{
+  "id": "bundle-architect",
+  "name": "Bundle Architect",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/WORKED_EXAMPLE.md",
+    "templates/HANDOFF.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "79be5bd5954d1b33f8a33a8fb38b581802ddd5dc91abc547e1396e8c34bf54e2",
+    "MASTER.md": "d1c3b777d0504d30a8cb45d54a1bda748fb1fac2dd435df40fbfb9e7c8b40471",
+    "QUALITY.md": "ba87a9da63219e0ef76cd4f70c92f74cb735cc0ab2139f7a0b3db5995ff38982",
+    "README.md": "7936404009f481cfb7e54a48dd54d464d2ef1514ff6b088f35b862d3cc50e57d",
+    "START.md": "686710293818ef91c0d5ac27ff9e7368ffc982c429e2a6157ddb69d46c56165e",
+    "examples/WORKED_EXAMPLE.md": "e3e6553ccdea0601ec25b61c4c9227d6ca621f1913f330696f691d5501586a71",
+    "templates/HANDOFF.md": "2ca1d298f3517511b4e0e590043d8f8ca59ced518ff9f1a43b0de3da2d606347"
+  }
+}

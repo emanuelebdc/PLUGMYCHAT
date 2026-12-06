@@ -1,0 +1,213 @@
+{
+  "id": "infographic-studio",
+  "catalogNumber": 22,
+  "name": "Infographic Studio",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Turn verified facts into a clear infographic.",
+  "description": "Turn sourced facts into an infographic, or get a production-ready scene plan when your AI chat cannot render artwork.\n\n- Trace every figure to a source.\n- Choose one clear message.\n- Match the visual to the data.\n- Render only when tools allow.\n- Check every label before export.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Trace every figure to a source.",
+    "Choose one clear message.",
+    "Match the visual to the data."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "An editorial workflow for turning verified source material into an infographic."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Trace every figure to a source.",
+        "Choose one clear message.",
+        "Match the visual to the data."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Explain one result from a school survey.",
+        "Sketch a diagram for a documented process.",
+        "Plan an annual series from one approved sample."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the complete system using Copy or start from the ZIP.",
+    "Provide the input described in MASTER.md.",
+    "Review the resulting handoff and any limits."
+  ],
+  "contents": [
+    {
+      "name": "Activation and master workflow",
+      "description": "START and MASTER guide the end-to-end conversational workflow.",
+      "icon": "prompt"
+    },
+    {
+      "name": "One worked example",
+      "description": "A worked input and expected output or evidence boundary.",
+      "icon": "document"
+    },
+    {
+      "name": "One reusable handoff template",
+      "description": "A compact worksheet for applying the same process to your own task.",
+      "icon": "template"
+    },
+    {
+      "name": "README, quality checks, manifest and license",
+      "description": "Setup, package inventory, limits, and terms.",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the Portable."
+  ],
+  "cover": "products/infographic-studio/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/infographic-studio/infographic-studio.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/infographic-studio/PORTABLE",
+  "purpose": "learning",
+  "summary": "Turn verified facts into a clear infographic.",
+  "searchKeywords": [
+    "Infographic",
+    "Data visualization",
+    "infographic studio"
+  ],
+  "topics": [
+    "Infographic",
+    "Data visualization"
+  ],
+  "descriptionIcons": [
+    "search",
+    "check",
+    "compare",
+    "flag",
+    "file"
+  ],
+  "webPage": {
+    "title": "Infographic Studio | Plug My Chat",
+    "displayName": "Infographic Studio",
+    "claimLine": "Turn verified facts into a clear infographic.",
+    "description": "Turn sourced facts into an infographic, or get a production-ready scene plan when your AI chat cannot render artwork.",
+    "intro": "Turn sourced facts into an infographic, or get a production-ready scene plan when your AI chat cannot render artwork.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "An editorial workflow for turning verified source material into an infographic."
+      ],
+      [
+        "search",
+        "What it does",
+        "Checks evidence, picks a visual structure, and audits labels and figures."
+      ],
+      [
+        "people",
+        "Best for",
+        "Educators, analysts, creators, and communications teams."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "You need a figure to be easy to grasp and faithful to its source."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Trace every figure to a source."
+        ],
+        [
+          "check",
+          "Choose one clear message."
+        ],
+        [
+          "compare",
+          "Match the visual to the data."
+        ],
+        [
+          "flag",
+          "Render only when tools allow."
+        ],
+        [
+          "document",
+          "Check every label before export."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "An editorial workflow for turning verified source material into an infographic."
+          ],
+          [
+            "search",
+            "What it does",
+            "Checks evidence, picks a visual structure, and audits labels and figures."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Educators, analysts, creators, and communications teams."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "You need a figure to be easy to grasp and faithful to its source."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A checked graphic if tools render one; otherwise a NOT_RENDERED scene spec and source ledger."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready system or ZIP"
+          ],
+          [
+            "Runs in",
+            "A chat that can read source text; actual rendering and export require suitable tools."
+          ],
+          [
+            "Tools or constraints",
+            "Capabilities depend on the chat host; no native installation."
+          ],
+          [
+            "Output",
+            "Actual graphic or labeled NOT_RENDERED scene spec, with a source ledger."
+          ],
+          [
+            "Language",
+            "English by default"
+          ]
+        ],
+        "useNote": "This is a conversational workflow, not a native installed plugin.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

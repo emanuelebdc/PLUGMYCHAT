@@ -1,0 +1,213 @@
+{
+  "id": "bundle-architect",
+  "catalogNumber": 23,
+  "name": "Bundle Architect",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Test demand before building a digital toolkit.",
+  "description": "Turn recurring buyer problems into a focused digital toolkit concept. Check demand, compare alternatives, and specify only the files worth building.\n\n- Find tasks buyers repeat weekly.\n- Check evidence before trusting a niche.\n- Compare real offers and gaps.\n- Scope only 4–7 essential files.\n- Reach a clear go, improve, or no-go.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Find tasks buyers repeat weekly.",
+    "Check evidence before trusting a niche.",
+    "Compare real offers and gaps."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A market-research and concept design workflow for practical digital toolkits."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Find tasks buyers repeat weekly.",
+        "Check evidence before trusting a niche.",
+        "Compare real offers and gaps."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Evaluate a quotation template bundle.",
+        "Compare tools for a recurring client handoff.",
+        "Reject an idea before spending time building it."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the complete system using Copy or start from the ZIP.",
+    "Provide the input described in MASTER.md.",
+    "Review the resulting handoff and any limits."
+  ],
+  "contents": [
+    {
+      "name": "Activation and master workflow",
+      "description": "START and MASTER guide the end-to-end conversational workflow.",
+      "icon": "prompt"
+    },
+    {
+      "name": "One worked example",
+      "description": "A worked input and expected output or evidence boundary.",
+      "icon": "document"
+    },
+    {
+      "name": "One reusable handoff template",
+      "description": "A compact worksheet for applying the same process to your own task.",
+      "icon": "template"
+    },
+    {
+      "name": "README, quality checks, manifest and license",
+      "description": "Setup, package inventory, limits, and terms.",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the Portable."
+  ],
+  "cover": "products/bundle-architect/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/bundle-architect/bundle-architect.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/bundle-architect/PORTABLE",
+  "purpose": "business",
+  "summary": "Test demand before building a digital toolkit.",
+  "searchKeywords": [
+    "Market research",
+    "Product design",
+    "bundle architect"
+  ],
+  "topics": [
+    "Market research",
+    "Product design"
+  ],
+  "descriptionIcons": [
+    "search",
+    "check",
+    "compare",
+    "flag",
+    "file"
+  ],
+  "webPage": {
+    "title": "Bundle Architect | Plug My Chat",
+    "displayName": "Bundle Architect",
+    "claimLine": "Test demand before building a digital toolkit.",
+    "description": "Turn recurring buyer problems into a focused digital toolkit concept. Check demand, compare alternatives, and specify only the files worth building.",
+    "intro": "Turn recurring buyer problems into a focused digital toolkit concept. Check demand, compare alternatives, and specify only the files worth building.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A market-research and concept design workflow for practical digital toolkits."
+      ],
+      [
+        "search",
+        "What it does",
+        "Screens niches, compares competing offers, and turns recurring friction into a short asset plan."
+      ],
+      [
+        "people",
+        "Best for",
+        "Creators planning templates, toolkits, and done-for-you digital bundles."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "You need to test whether a bundle solves a recurring problem before building it."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Find tasks buyers repeat weekly."
+        ],
+        [
+          "check",
+          "Check evidence before trusting a niche."
+        ],
+        [
+          "compare",
+          "Compare real offers and gaps."
+        ],
+        [
+          "flag",
+          "Scope only 4–7 essential files."
+        ],
+        [
+          "document",
+          "Reach a clear go, improve, or no-go."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A market-research and concept design workflow for practical digital toolkits."
+          ],
+          [
+            "search",
+            "What it does",
+            "Screens niches, compares competing offers, and turns recurring friction into a short asset plan."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Creators planning templates, toolkits, and done-for-you digital bundles."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "You need to test whether a bundle solves a recurring problem before building it."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A cited concept brief or shortlist, a 4–7-file plan, and a reasoned decision."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready system or ZIP"
+          ],
+          [
+            "Runs in",
+            "A text chat; live web research is required to call results market-validated."
+          ],
+          [
+            "Tools or constraints",
+            "Capabilities depend on the chat host; no native installation."
+          ],
+          [
+            "Output",
+            "Toolkit concept and decision; no proposed files built or published."
+          ],
+          [
+            "Language",
+            "English by default"
+          ]
+        ],
+        "useNote": "This is a conversational workflow, not a native installed plugin.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

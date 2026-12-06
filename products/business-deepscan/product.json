@@ -1,0 +1,213 @@
+{
+  "id": "business-deepscan",
+  "catalogNumber": 24,
+  "name": "Business DeepScan",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Know which company facts you can actually verify.",
+  "description": "Turn a company name into a cited dossier on the legal entity, five years of revenue, staffing and business contacts.\n\n- Resolve the exact legal entity.\n- Trace revenue across five fiscal years.\n- Separate subsidiary and group figures.\n- Verify identifiers and official contacts.\n- Mark gaps instead of guessing.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Resolve the exact legal entity.",
+    "Trace revenue across five fiscal years.",
+    "Separate subsidiary and group figures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A company-research workflow that builds a cited dossier from public corporate records."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Resolve the exact legal entity.",
+        "Trace revenue across five fiscal years.",
+        "Separate subsidiary and group figures."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Separate group results from subsidiary results.",
+        "Prepare a source list before a business meeting.",
+        "Check reported figures across fiscal years."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the complete system using Copy or start from the ZIP.",
+    "Provide the input described in MASTER.md.",
+    "Review the resulting handoff and any limits."
+  ],
+  "contents": [
+    {
+      "name": "Activation and master workflow",
+      "description": "START and MASTER guide the end-to-end conversational workflow.",
+      "icon": "prompt"
+    },
+    {
+      "name": "One worked example",
+      "description": "A worked input and expected output or evidence boundary.",
+      "icon": "document"
+    },
+    {
+      "name": "One reusable handoff template",
+      "description": "A compact worksheet for applying the same process to your own task.",
+      "icon": "template"
+    },
+    {
+      "name": "README, quality checks, manifest and license",
+      "description": "Setup, package inventory, limits, and terms.",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the Portable."
+  ],
+  "cover": "products/business-deepscan/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/business-deepscan/business-deepscan.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/business-deepscan/PORTABLE",
+  "purpose": "research",
+  "summary": "Know which company facts you can actually verify.",
+  "searchKeywords": [
+    "Company research",
+    "Verification",
+    "business deepscan"
+  ],
+  "topics": [
+    "Company research",
+    "Verification"
+  ],
+  "descriptionIcons": [
+    "search",
+    "check",
+    "compare",
+    "flag",
+    "file"
+  ],
+  "webPage": {
+    "title": "Business DeepScan | Plug My Chat",
+    "displayName": "Business DeepScan",
+    "claimLine": "Know which company facts you can actually verify.",
+    "description": "Turn a company name into a cited dossier on the legal entity, five years of revenue, staffing and business contacts.",
+    "intro": "Turn a company name into a cited dossier on the legal entity, five years of revenue, staffing and business contacts.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A company-research workflow that builds a cited dossier from public corporate records."
+      ],
+      [
+        "search",
+        "What it does",
+        "Resolves the entity and links each verified figure, identifier and commercial email to evidence."
+      ],
+      [
+        "people",
+        "Best for",
+        "Analysts, consultants and teams preparing a documented company profile."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "You need to compare filings without mixing a company’s figures with its group’s."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Resolve the exact legal entity."
+        ],
+        [
+          "check",
+          "Trace revenue across five fiscal years."
+        ],
+        [
+          "compare",
+          "Separate subsidiary and group figures."
+        ],
+        [
+          "flag",
+          "Verify identifiers and official contacts."
+        ],
+        [
+          "document",
+          "Mark gaps instead of guessing."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A company-research workflow that builds a cited dossier from public corporate records."
+          ],
+          [
+            "search",
+            "What it does",
+            "Resolves the entity and links each verified figure, identifier and commercial email to evidence."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Analysts, consultants and teams preparing a documented company profile."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "You need to compare filings without mixing a company’s figures with its group’s."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A compact evidence table, source list, and clear markers for gaps or conflicts."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready system or ZIP"
+          ],
+          [
+            "Runs in",
+            "Live browsing is required to issue a verified dossier; no credentials or private data supplied."
+          ],
+          [
+            "Tools or constraints",
+            "Capabilities depend on the chat host; no native installation."
+          ],
+          [
+            "Output",
+            "Cited company dossier or an unverified worksheet, not legal certification."
+          ],
+          [
+            "Language",
+            "English by default"
+          ]
+        ],
+        "useNote": "This is a conversational workflow, not a native installed plugin.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

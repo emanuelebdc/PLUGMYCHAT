@@ -1,0 +1,25 @@
+{
+  "id": "infographic-studio",
+  "name": "Infographic Studio",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/WORKED_EXAMPLE.md",
+    "templates/HANDOFF.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "79be5bd5954d1b33f8a33a8fb38b581802ddd5dc91abc547e1396e8c34bf54e2",
+    "MASTER.md": "b584fa79035bd8605bf72eb4d528666ad6952b59786845a1a12b06e0ce11e9c6",
+    "QUALITY.md": "ba87a9da63219e0ef76cd4f70c92f74cb735cc0ab2139f7a0b3db5995ff38982",
+    "README.md": "512959fc45b38acb8d3d429a4928b479ccb1b4178d367d68b42d3a680d489a16",
+    "START.md": "3b1fa2a135f5dc5609a5705adf257059784bd24668834f67bf8654613619c6f4",
+    "examples/WORKED_EXAMPLE.md": "2eef93f6593280aa6a07cd4333544a6359399dce588ab06ca1933c7060a1103e",
+    "templates/HANDOFF.md": "7561bd7a7d06da03bcbab204d671e05318b5282e1d6185f04a1c3f31e8e5dfb1"
+  }
+}

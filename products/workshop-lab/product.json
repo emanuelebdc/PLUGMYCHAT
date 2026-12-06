@@ -1,0 +1,213 @@
+{
+  "id": "workshop-lab",
+  "catalogNumber": 25,
+  "name": "Workshop Lab",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Lead a hands-on AI workshop from one brief.",
+  "description": "Turn one learning goal into a hands-on AI workshop with a concrete deliverable, practice prompts, starter materials, and a final check.\n\n- Define one mission and deliverable.\n- Make five learning outcomes explicit.\n- Guide practice with 3–8 steps.\n- Give learners real starter materials.\n- Check the work and save progress.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Define one mission and deliverable.",
+    "Make five learning outcomes explicit.",
+    "Guide practice with 3–8 steps."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A portable lesson-design workflow for hands-on AI workshops."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Define one mission and deliverable.",
+        "Make five learning outcomes explicit.",
+        "Guide practice with 3–8 steps."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Design a guided exercise for an AI training session.",
+        "Turn a lecture objective into one hands-on deliverable.",
+        "Give learners a self-check before group review."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the complete system using Copy or start from the ZIP.",
+    "Provide the input described in MASTER.md.",
+    "Review the resulting handoff and any limits."
+  ],
+  "contents": [
+    {
+      "name": "Activation and master workflow",
+      "description": "START and MASTER guide the end-to-end conversational workflow.",
+      "icon": "prompt"
+    },
+    {
+      "name": "One worked example",
+      "description": "A worked input and expected output or evidence boundary.",
+      "icon": "document"
+    },
+    {
+      "name": "One reusable handoff template",
+      "description": "A compact worksheet for applying the same process to your own task.",
+      "icon": "template"
+    },
+    {
+      "name": "README, quality checks, manifest and license",
+      "description": "Setup, package inventory, limits, and terms.",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the Portable."
+  ],
+  "cover": "products/workshop-lab/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/workshop-lab/workshop-lab.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/workshop-lab/PORTABLE",
+  "purpose": "learning",
+  "summary": "Lead a hands-on AI workshop from one brief.",
+  "searchKeywords": [
+    "AI training",
+    "Workshop design",
+    "workshop lab"
+  ],
+  "topics": [
+    "AI training",
+    "Workshop design"
+  ],
+  "descriptionIcons": [
+    "search",
+    "check",
+    "compare",
+    "flag",
+    "file"
+  ],
+  "webPage": {
+    "title": "Workshop Lab | Plug My Chat",
+    "displayName": "Workshop Lab",
+    "claimLine": "Lead a hands-on AI workshop from one brief.",
+    "description": "Turn one learning goal into a hands-on AI workshop with a concrete deliverable, practice prompts, starter materials, and a final check.",
+    "intro": "Turn one learning goal into a hands-on AI workshop with a concrete deliverable, practice prompts, starter materials, and a final check.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A portable lesson-design workflow for hands-on AI workshops."
+      ],
+      [
+        "search",
+        "What it does",
+        "Sequences practice, prepares materials and checkpoints, and creates a recoverable session plan."
+      ],
+      [
+        "people",
+        "Best for",
+        "Trainers, teachers, and facilitators designing applied AI practice."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "You want learners to complete a real artifact, rather than only watch a demonstration."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Define one mission and deliverable."
+        ],
+        [
+          "check",
+          "Make five learning outcomes explicit."
+        ],
+        [
+          "compare",
+          "Guide practice with 3–8 steps."
+        ],
+        [
+          "flag",
+          "Give learners real starter materials."
+        ],
+        [
+          "document",
+          "Check the work and save progress."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A portable lesson-design workflow for hands-on AI workshops."
+          ],
+          [
+            "search",
+            "What it does",
+            "Sequences practice, prepares materials and checkpoints, and creates a recoverable session plan."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Trainers, teachers, and facilitators designing applied AI practice."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "You want learners to complete a real artifact, rather than only watch a demonstration."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A facilitator plan, student instructions and prompts, starter material, and a quality checklist."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready system or ZIP"
+          ],
+          [
+            "Runs in",
+            "Markdown default; downloadable files require host file tools. No original HTML, skins, LMS, or native install."
+          ],
+          [
+            "Tools or constraints",
+            "Capabilities depend on the chat host; no native installation."
+          ],
+          [
+            "Output",
+            "One workshop plan, its starter material and assessment checklist."
+          ],
+          [
+            "Language",
+            "English by default"
+          ]
+        ],
+        "useNote": "This is a conversational workflow, not a native installed plugin.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

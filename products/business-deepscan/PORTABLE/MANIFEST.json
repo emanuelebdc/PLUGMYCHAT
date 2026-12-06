@@ -1,0 +1,25 @@
+{
+  "id": "business-deepscan",
+  "name": "Business DeepScan",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/WORKED_EXAMPLE.md",
+    "templates/HANDOFF.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "79be5bd5954d1b33f8a33a8fb38b581802ddd5dc91abc547e1396e8c34bf54e2",
+    "MASTER.md": "3719a095e48ae3941377896d03f75b216b19d69328fbcf8c18f3218082dec150",
+    "QUALITY.md": "ba87a9da63219e0ef76cd4f70c92f74cb735cc0ab2139f7a0b3db5995ff38982",
+    "README.md": "927f493c6e0039e5410c4b65605e873c93200293a433156459de20a185d0b287",
+    "START.md": "72ae155a9a1a13c47ab0f08ec512f11cd0c56f9868ed668cb157bd6f68a27f43",
+    "examples/WORKED_EXAMPLE.md": "3e19428ae83d3b42342dceaa1b4a2376ba31bb5ec85735dfa1f6b5b22f5170fd",
+    "templates/HANDOFF.md": "961577ab0fe1127d3f96a25b5613eca3a9d7efc6854923e7318adcc7872fa757"
+  }
+}
