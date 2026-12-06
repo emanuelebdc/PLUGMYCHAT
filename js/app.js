@@ -105,6 +105,18 @@ function makeHomeTile(p,detailed=false){
  }else b.append(make('strong','',catalogProductName(p)));
  return b
 }
+function fullSheetAction(p){
+ const el=make(p.webPage?'a':'button','tile-quick full-sheet-action');setCatalogTileDestination(el,p);delete el.dataset.productId;
+ el.setAttribute('aria-label','Open full sheet for '+catalogProductName(p));
+ el.append(make('span','quick-action-label','Full Sheet'));
+ return el;
+}
+function makeCompactCard(p,detailed){
+ const row=make('article','catalog-compact-entry'),link=makeHomeTile(p,detailed),more=make('button','catalog-more-action','···');
+ more.type='button';more.dataset.quickFor=p.id;more.title='Quick actions';more.setAttribute('aria-label','Quick actions for '+catalogProductName(p));more.setAttribute('aria-haspopup','dialog');more.setAttribute('aria-controls','catalogQuick');
+ more.onclick=()=>{const index=filtered.findIndex(x=>x.id===p.id);if(index>=0){finishHomeGuide();more.focus({preventScroll:true});showQuickAt(index);}};
+ row.append(link,more);return row;
+}
 function makeMagazineTile(p){
  const article=make('article','magazine-entry'),art=make('div','magazine-art'),body=make('div','magazine-body');
  const cover=typeof p.cover==='string'?safeURL(p.cover):null;
@@ -120,7 +132,7 @@ function makeMagazineTile(p){
  const saved=favorites.has(p.id),fav=quickAction('favorite',saved?'Remove from favorites':'Add to favorites',p,null,e=>toggleFavorite(p,e));
  c.classList.add('magazine-copy-action');c.append(make('span','magazine-action-label','Copy'));d.append(make('span','magazine-action-label','ZIP'));
  fav.classList.add('magazine-favorite-action');fav.setAttribute('aria-pressed',String(saved));
- tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d,fav);body.append(tools);article.append(art,body);return article;
+ tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d,fav,fullSheetAction(p));body.append(tools);article.append(art,body);return article;
 }
 function nextHomeView(){return homeViews[(homeViews.indexOf(homeView)+1)%homeViews.length];}
 function renderHomeSystems(home){
@@ -136,7 +148,7 @@ function renderHomeSystems(home){
  if(section.hidden)return;
  items.classList.toggle('is-detailed',homeView==='details');
  items.classList.toggle('is-covers',homeView==='covers');
- items.replaceChildren(...filtered.map(p=>homeView==='covers'?makeMagazineTile(p):makeHomeTile(p,homeView==='details')));
+ items.replaceChildren(...filtered.map(p=>homeView==='covers'?makeMagazineTile(p):makeCompactCard(p,homeView==='details')));
 }
 $('homeViewToggle').onclick=()=>{homeView=nextHomeView();try{localStorage.setItem(homeViewKey,homeView)}catch{};renderHomeSystems(true);notify(homeViewLabels[homeView]+' view');};
 
@@ -159,7 +171,7 @@ function renderSavedSystems(visible,q=''){
   });
   c.classList.add('saved-copy-action');remove.classList.add('saved-remove-action');
   c.append(make('span','saved-action-label','Copy'));d.append(make('span','saved-action-label','ZIP'));
-  tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d,remove);row.append(entry,tools);return row;
+  tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d,remove,fullSheetAction(p));row.append(entry,tools);return row;
  });
  $('savedRows').replaceChildren(...rows);
 }
@@ -183,7 +195,7 @@ function currentSlug(){try{return decodeURIComponent(location.hash.slice(1))}cat
 function rememberCatalogFocus(id){
  const focus=document.activeElement,grid=$('grid'),source=grid.hidden?$(favoritesOnly?'savedRows':'homeSystemTiles'):grid;
  const tile=[...source.querySelectorAll('[data-product-id]')].find(x=>x.dataset.productId===id);
- catalogReturn={y:window.scrollY,target:focus===$('aboutMobile')||focus?.matches?.('[data-product-id]')?focus:tile||grid}
+ catalogReturn={y:window.scrollY,target:focus===$('aboutMobile')||focus?.matches?.('[data-product-id],[data-quick-for]')?focus:tile||grid}
 }
 function restoreCatalogFocus(){
  const saved=catalogReturn;catalogReturn=null;if(!saved)return;
@@ -209,7 +221,11 @@ function applyCatalogRoute(state){
 function makeCatalogActions(p,details){
  const tools=make('div','tile-quick-actions'),released=p.status==='Released',download=released&&p.links?.download?safeURL(p.links.download):null;
  const fav=quickAction('favorite',favorites.has(p.id)?'Remove from favorites':'Add to favorites',p,null,el=>toggleFavorite(p,el));fav.setAttribute('aria-pressed',String(favorites.has(p.id)));
- tools.append(quickAction('copy','Copy AI system',p,null,()=>copy(p.prompt),!released||!p.prompt),quickAction('download','Download',p,download,()=>{},!download),fav);if(details)tools.append(quickAction('details','Open product details',p,null,details));return tools
+ const append=(el,caption)=>{el.append(make('span','quick-action-label',caption));tools.append(el);};
+ const copyButton=quickAction('copy','Copy AI system',p,null,()=>copy(p.prompt),!released||!p.prompt);
+ copyButton.classList.add('quick-copy-action');append(copyButton,'Copy');
+ append(quickAction('download','Download ZIP',p,download,()=>{},!download),'ZIP');append(fav,'Favorite');
+ if(details)append(quickAction('details','Open full sheet',p,null,details),'Full Sheet');return tools
 }
 function showQuickAt(index,fromSwipe=false,fromHistory=false){
  if(index<0||index>=filtered.length)return;

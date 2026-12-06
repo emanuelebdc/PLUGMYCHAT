@@ -601,3 +601,21 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
  .magazine-entry,.magazine-entry:nth-child(even){grid-template-columns:minmax(0,1fr)}
  .magazine-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,3rem),1fr));max-width:none}
 }
+
+/* Shortcuts beside the tile, never nested inside its product link. */
+.catalog-compact-entry{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:stretch;border:1px solid #bbb;background:#fff}
+.home-system-tiles .catalog-compact-entry .favorite-shelf-item{width:100%;border:0;min-width:0}
+.home-system-tiles .catalog-compact-entry .favorite-shelf-item strong{display:block;-webkit-line-clamp:unset;overflow:visible}
+.home-system-tiles.is-detailed .catalog-compact-entry{border:0;border-bottom:1px solid #ddd;align-items:center}
+.home-system-tiles.is-detailed .catalog-compact-entry .detailed-tile{border:0}
+.catalog-compact-entry .detailed-tile-arrow{display:none}
+.catalog-more-action{display:grid;place-items:center;min-width:44px;min-height:44px;align-self:center;cursor:pointer;background:#fff;border:0;border-inline-start:1px solid #ddd;color:#111;font-size:1.45rem;font-weight:700;line-height:1;padding:0}
+.catalog-more-action:hover{background:#eee}.catalog-more-action:focus-visible{outline:2px solid #111;outline-offset:-3px}
+.catalog-quick-actions .tile-quick-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.1rem),1fr))}
+.catalog-quick-actions .tile-quick{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:48px;height:auto;padding:.22rem}
+.catalog-quick-actions .quick-copy-action{background:#242424;color:#fff;border-color:#242424}.catalog-quick-actions .quick-copy-action:focus-visible{outline-color:#fff}
+.quick-action-label{display:block;color:inherit;font-size:.76rem;font-weight:750;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.magazine-actions .full-sheet-action,.saved-system-actions .full-sheet-action{grid-column:1/-1;min-height:44px;padding:.3rem .35rem;text-decoration:none}
+.saved-system-actions{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr))}
+.saved-system-actions .full-sheet-action{width:100%}
+@container saved (max-width:18rem){.saved-system-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
