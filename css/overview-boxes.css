@@ -1,10 +1,12 @@
-.pm-overview-boxes{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:14px}
-#detail .pm-overview-box,.detail-body .pm-overview-box{min-width:0;margin:0;padding:10px 11px;border:1px solid #d5d5d5;border-radius:0;background:#f8f8f7;color:#222;font-size:.875rem;line-height:1.45}
-#detail .pm-overview-box .pm-box-heading,.detail-body .pm-overview-box .pm-box-heading{display:flex;align-items:center;gap:7px;margin:0 0 8px;padding:0;border:0;color:#111;font-size:1rem;font-weight:750;line-height:1.25}
-.pm-box-heading svg{width:18px;height:18px;flex:none}
+.pm-overview-boxes{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:8px;border-top:1px solid #e4e4e4}
+#detail .pm-overview-box,.detail-body .pm-overview-box{position:relative;min-width:0;margin:0;padding:8px 0 8px 28px;border:0;border-bottom:1px solid #e4e4e4;border-radius:0;background:transparent;color:#333;font-size:1rem;line-height:1.45}
+#detail .pm-overview-box:last-child,.detail-body .pm-overview-box:last-child{border-bottom:0;padding-bottom:2px}
+#detail .pm-overview-box .pm-box-heading,.detail-body .pm-overview-box .pm-box-heading{display:block;margin:0;padding:0;border:0;color:#111;font-size:1rem;font-weight:700;line-height:1.45}
+.pm-box-heading svg{position:absolute;left:0;top:11px;width:18px;height:18px;color:#444}
 #detail .pm-overview-box .product-rights,.detail-body .pm-overview-box .license-terms{font-size:inherit;line-height:inherit;color:inherit;margin:0}
-#detail .pm-overview-box .overview-credit,.detail-body .pm-overview-box .license-credit{margin:8px 0 0;padding:0;border:0;font-size:inherit}
-#detail .pm-spec-rows,.detail-body .pm-spec-rows{padding:0;margin:0;display:grid;gap:5px}
+#detail .pm-overview-box .overview-credit,.detail-body .pm-overview-box .license-credit{margin:6px 0 0;padding:0;border:0;font-size:inherit}
+#detail .pm-overview-box .copyright-notice,.detail-body .pm-overview-box .copyright-notice{margin:0 0 3px}
+#detail .pm-spec-rows,.detail-body .pm-spec-rows{padding:0;margin:3px 0 0;display:grid;gap:3px;font-size:.875rem}
 .pm-spec-rows div{min-width:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:6px;align-items:baseline}
 #detail .pm-spec-rows dt,.detail-body .pm-spec-rows dt{font-weight:650;color:#333}
 #detail .pm-spec-rows dd,.detail-body .pm-spec-rows dd{margin:0;text-align:right;overflow-wrap:anywhere}
