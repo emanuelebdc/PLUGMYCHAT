@@ -148,6 +148,16 @@
     },
     "showHighlights": true,
     "storeSheet": {
+      "persuasion": {
+        "label": "Why AntiFuffa?",
+        "headline": "Don’t build for applause.",
+        "paragraphs": [
+          "“I’d buy that” feels like a green light. It isn’t a booking, a deposit, or a sale. The expensive mistake is treating interest as demand and spending a week building something no one has committed to.",
+          "AntiFuffa gives your AI a different job: challenge the offer, not cheer it on. Bring the idea you’re closest to committing to. It helps you find the assumption most likely to cost you time or money, then design one test that fits the budget you actually have.",
+          "Thinking about running a workshop? Test whether people will reserve a seat at your proposed price before writing the slides. Pick your success threshold first, so you know what would justify moving ahead.",
+          "Start with one idea. By the end, you’ll have a test to run, not a promise that the idea will work."
+        ]
+      },
       "highlights": [
         [
           "flag",
