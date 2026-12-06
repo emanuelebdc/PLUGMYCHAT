@@ -29,6 +29,10 @@ Open with one or two short sentences that say what the reader’s AI can do with
 
 In the product sheet, the first sentence of the description sits below the cover and title and says what the Portable helps the reader do. The claim is only a fallback. The icon bullets add specifics without a second introduction. Do not repeat these in Overview: expand on the functions, give concrete use cases, and show how to start. The intro flows directly into the disclosures, without a technical-data table. Keep package inventory and licensing in their own disclosures. Repository links belong in About, never in the product sheet.
 
+### Standalone web page pilot
+
+Only AntiFuffa has a `webPage` entry. The catalog build generates its public HTML, metadata, FAQ and sitemap automatically. Keep ZIP/runtime data shared with the catalog, and preserve legacy hash links. Do not opt another product into the standalone routing until its page is reviewed.
+
 ### Product-sheet pilot
 
 Only AntiFuffa, File Glance, and BDC AI Team Builder use `editorialSheet` during this trial. Show one concise product introduction before the disclosures. Inside Overview use Best For, Use It When, a labeled illustrative input/output example, and a starter message. Copy starter copies only the starter; the top Copy action remains the full system. Keep contents and licensing in separate disclosures. Do not roll this format out to other products until the pilot is approved.
