@@ -82,7 +82,7 @@ function productPagePath(p){return '/portable/'+encodeURIComponent(p.id)+'/';}
 function rememberBrowseOrder(){try{sessionStorage.setItem('plugmychat-browse-order',JSON.stringify(filtered.map(p=>p.id)))}catch{}}
 function resumeBrowseOrder(slug){try{const ids=JSON.parse(sessionStorage.getItem('plugmychat-browse-order')||'[]');if(!Array.isArray(ids)||!ids.includes(slug))return;const byId=new Map(products.map(p=>[p.id,p]));const order=[...new Set(ids)].map(id=>byId.get(id)).filter(Boolean);if(order.length)filtered=order}catch{}}
 const homeViewKey='plugmychat-home-view';
-const homeViews=['mini','details','covers'],homeViewLabels={mini:'Mini',details:'List',covers:'Cover'};
+const homeViews=['mini','details','covers'],homeViewLabels={mini:'Mini',details:'List',covers:'Swipe'};
 const homeViewIcons={mini:'<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/>',details:'<path d="M8 5h12M8 12h12M8 19h12M4 5h.01M4 12h.01M4 19h.01"/>',covers:'<rect x="4" y="3" width="16" height="18" rx="1"/><circle cx="9" cy="8" r="1.3"/><path d="m4 17 5-5 3 3 3-4 5 6"/>'};
 let homeView='mini';try{const saved=localStorage.getItem(homeViewKey);if(homeViews.includes(saved))homeView=saved}catch{}
 const catalogTypeLabels={'Plugins':['plugin','Plugin'],'Skills':['skill','Skill'],'Prompts':['prompt','Prompt'],'Portable Systems':['package','Portable AI System'],'Agents':['agent','AI Agent'],'Bundles':['bundle','Bundle']};
@@ -104,9 +104,38 @@ function makeHomeTile(p,detailed=false,covers=false){
  if(!p.webPage)b.onclick=()=>{const index=filtered.findIndex(x=>x.id===p.id);if(index>=0){finishHomeGuide();show(index)}};return b
 }
 function nextHomeView(){return homeViews[(homeViews.indexOf(homeView)+1)%homeViews.length];}
+let coverIndex=0,coverScrollTimer;
+function updateCoverPager(index){
+ const rail=$('homeSystemTiles'),count=rail.children.length;
+ coverIndex=Math.max(0,Math.min(index,count-1));
+ $('coverPosition').textContent=count?(coverIndex+1)+' / '+count:'';
+ $('coverPrevious').setAttribute('aria-disabled',String(coverIndex===0));
+ $('coverNext').setAttribute('aria-disabled',String(coverIndex>=count-1));
+ [...rail.children].forEach((tile,i)=>{tile.tabIndex=i===coverIndex?0:-1;});
+}
+function moveCover(index,focusTile=false){
+ const rail=$('homeSystemTiles');
+ if(homeView!=='covers'||$('coverPager').hidden||index<0||index>=rail.children.length)return;
+ updateCoverPager(index);
+ rail.scrollTo({left:index*rail.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ if(focusTile)rail.children[index]?.focus({preventScroll:true});
+}
+$('coverPrevious').onclick=()=>moveCover(coverIndex-1);
+$('coverNext').onclick=()=>moveCover(coverIndex+1);
+$('homeSystemTiles').addEventListener('scroll',()=>{
+ if(homeView!=='covers'||$('coverPager').hidden)return;
+ clearTimeout(coverScrollTimer);
+ coverScrollTimer=setTimeout(()=>{const rail=$('homeSystemTiles');if(homeView==='covers'&&rail.clientWidth&&!$('coverPager').hidden)updateCoverPager(Math.round(rail.scrollLeft/rail.clientWidth));},115);
+},{passive:true});
+$('homeSystemTiles').addEventListener('keydown',e=>{
+ if(homeView!=='covers'||$('coverPager').hidden||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const target=e.key==='ArrowRight'?coverIndex+1:e.key==='ArrowLeft'?coverIndex-1:e.key==='Home'?0:e.key==='End'?$('homeSystemTiles').children.length-1:null;
+ if(target===null)return;e.preventDefault();moveCover(target,true);
+});
 function renderHomeSystems(home){
  const section=$('homeSystems'),items=$('homeSystemTiles'),toggle=$('homeViewToggle');
  section.hidden=!home||!filtered.length;
+ $('coverPager').hidden=section.hidden||homeView!=='covers';
  toggle.hidden=favoritesOnly;toggle.disabled=!products.length;
  toggle.setAttribute('aria-label','View: '+homeViewLabels[homeView]+'. Switch to '+homeViewLabels[nextHomeView()]+' view');
  toggle.title='Switch to '+homeViewLabels[nextHomeView()]+' view';
@@ -118,6 +147,8 @@ function renderHomeSystems(home){
  items.classList.toggle('is-detailed',homeView==='details');
  items.classList.toggle('is-covers',homeView==='covers');
  items.replaceChildren(...filtered.map(p=>makeHomeTile(p,homeView==='details',homeView==='covers')));
+ clearTimeout(coverScrollTimer);
+ if(homeView==='covers'){items.scrollLeft=0;updateCoverPager(0);}
 }
 $('homeViewToggle').onclick=()=>{homeView=nextHomeView();try{localStorage.setItem(homeViewKey,homeView)}catch{};renderHomeSystems(true);notify(homeViewLabels[homeView]+' view');};
 
