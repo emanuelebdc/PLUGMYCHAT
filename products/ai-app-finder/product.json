@@ -223,21 +223,21 @@
         "steps": [
           [
             "prompt",
-            "Start a new chat",
-            "Tap Copy, then paste the full system into a new AI chat. If you download the ZIP instead, extract it and start with START.md."
+            "Load AI App Finder",
+            "Tap Copy in the product toolbar and paste the full system into a new AI chat. Using the ZIP? Extract it and open START.md."
           ],
           [
             "flag",
-            "Give it the job and your limits",
-            "Describe what you need to do, how much you need to process, and what you won’t accept: a trial, a card requirement, or a missing export format."
+            "Ask for one job",
+            "Say what you need, how much you need to process, and what rules a tool out: a trial, a card requirement, or a missing export format."
           ],
           [
             "check",
-            "Check before you sign up",
-            "Compare the shortlist and open the official plan links to confirm the feature and limits. If browsing is unavailable, treat the results as unverified starting points."
+            "Check before signing up",
+            "Open the official links in the shortlist. Confirm that the free plan covers the feature and volume you need."
           ]
         ],
-        "example": "Find a free AI tool to extract text from five scanned PDFs, up to 10 MB each. No payment card, no expiring trials. Verify the limits on official pages.",
+        "example": "Find free tools to extract text from five scanned PDFs, up to 10 MB each. Exclude expiring trials and tools that require a card. List the usable limits and link to each official plan.",
         "method": [
           [
             "search",
@@ -276,7 +276,8 @@
             "Output",
             "Up to five matches in a comparison table with official links"
           ]
-        ]
+        ],
+        "note": "Without web browsing, AI App Finder can suggest where to look, but it can’t verify current pricing, plan features, or usage limits."
       }
     }
   }

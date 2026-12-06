@@ -4,8 +4,8 @@ const id=document.body.dataset.portable;
 let messageTimer,payload;
 function notify(s){clearTimeout(messageTimer);q('page-status').textContent=s;q('page-status').hidden=false;messageTimer=setTimeout(()=>q('page-status').hidden=true,3000)}
 async function copy(s){
- try{await navigator.clipboard.writeText(s);notify('Copied to clipboard')}
- catch{const d=q('manual-copy'),t=q('manual-text');t.value=s;d.showModal();t.focus();t.select()}
+ try{await navigator.clipboard.writeText(s);notify('Copied to clipboard');return true}
+ catch{const d=q('manual-copy'),t=q('manual-text');t.value=s;d.showModal();t.focus();t.select();return false}
 }
 function saved(){try{const a=JSON.parse(localStorage.getItem('plugmychat-favorites')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return []}}
 const favorite=q('favorite-system'),share=q('share-system'),copyButton=q('copy-system');
@@ -147,3 +147,15 @@ function startStoreMotion(){
  targets.forEach(target=>observer.observe(target));
 }
 startStoreMotion();
+
+const starterButton=q('copy-starter-prompt');
+if(starterButton){
+ let starterTimer;
+ starterButton.addEventListener('click',async()=>{
+  if(!await copy(q('usage-example-text').textContent))return;
+  const label=starterButton.querySelector('span');
+  label.textContent='Copied';
+  clearTimeout(starterTimer);
+  starterTimer=setTimeout(()=>{label.textContent='Copy prompt'},2000);
+ });
+}
