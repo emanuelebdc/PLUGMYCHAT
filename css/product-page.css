@@ -159,3 +159,5 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 .store-catalog-overview .overview-group ul{margin:.36rem 0 0;padding-inline-start:1.2em;line-height:1.48;color:#151515;overflow-wrap:anywhere}.store-catalog-overview .overview-group li+li{margin-top:.34rem}.store-catalog-overview .store-guide-specs{margin-top:.45rem}.store-catalog-overview .store-guide-example{margin-top:.65rem}.store-catalog-overview>summary{min-height:48px}
 
 .store-catalog-overview .store-overview-profile{margin:0 0 .75rem}.store-catalog-overview .store-overview-profile+.overview-group{border-top:1px solid #b9aeaa;padding-top:.7rem}.store-catalog-overview .store-overview-profile .inventory-row-copy{line-height:1.45}
+
+.store-catalog-overview .store-overview-profile{padding:0 .7rem;border:1px solid #aaa19e;border-radius:7px;background:#faf8f7}.store-catalog-overview .store-overview-profile>li{padding:.55rem 0}.store-catalog-overview .store-overview-profile>li+li{border-top:1px solid #b9aeaa}.store-catalog-overview .store-overview-profile>li>.page-icon{color:#6e1019}.store-catalog-overview .store-overview-profile .inventory-row-copy{color:#151515}
