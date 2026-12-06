@@ -90,9 +90,12 @@ function setCatalogTileDestination(b,p){
  b.dataset.productId=p.id;if(p.webPage){b.href=productPagePath(p);b.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){if(navigator.onLine===false){const i=filtered.findIndex(x=>x.id===p.id);if(i>=0){e.preventDefault();finishHomeGuide();show(i);return;}}rememberBrowseOrder()}})}else{b.type='button';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','detail');}
  if(!p.webPage)b.onclick=()=>{const index=filtered.findIndex(x=>x.id===p.id);if(index>=0){finishHomeGuide();show(index)}};
 }
-function makeHomeTile(p,detailed=false){
- const b=make(p.webPage?'a':'button','favorite-shelf-item'+(detailed?' detailed-tile':'')),cover=typeof p.cover==='string'?safeURL(p.cover):null;
- setCatalogTileDestination(b,p);
+function makeHomeTile(p,detailed=false,quick=false){
+ const b=make(!quick&&p.webPage?'a':'button','favorite-shelf-item'+(detailed?' detailed-tile':'')),cover=typeof p.cover==='string'?safeURL(p.cover):null;
+ if(quick){
+  b.type='button';b.dataset.productId=p.id;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','catalogQuick');
+  b.onclick=()=>{const index=filtered.findIndex(x=>x.id===p.id);if(index>=0){finishHomeGuide();b.focus({preventScroll:true});showQuickAt(index);}};
+ }else setCatalogTileDestination(b,p);
  if(cover){const im=make('img');im.alt='';im.width=detailed?58:34;im.height=detailed?87:34;im.loading='lazy';im.decoding='async';im.addEventListener('error',()=>{if(detailed){const fallback=inventoryIcon('package');fallback.classList.add('home-tile-fallback');im.replaceWith(fallback)}else im.remove()},{once:true});im.src=cover;b.append(im)}
  else {const icon=inventoryIcon('package');icon.classList.add('home-tile-fallback');b.append(icon)}
  if(detailed){
@@ -110,12 +113,6 @@ function fullSheetAction(p){
  el.setAttribute('aria-label','Open full sheet for '+catalogProductName(p));
  el.append(make('span','quick-action-label','Full Sheet'));
  return el;
-}
-function makeCompactCard(p,detailed){
- const row=make('article','catalog-compact-entry'),link=makeHomeTile(p,detailed),more=make('button','catalog-more-action','···');
- more.type='button';more.dataset.quickFor=p.id;more.title='Quick actions';more.setAttribute('aria-label','Quick actions for '+catalogProductName(p));more.setAttribute('aria-haspopup','dialog');more.setAttribute('aria-controls','catalogQuick');
- more.onclick=()=>{const index=filtered.findIndex(x=>x.id===p.id);if(index>=0){finishHomeGuide();more.focus({preventScroll:true});showQuickAt(index);}};
- row.append(link,more);return row;
 }
 function makeMagazineTile(p){
  const article=make('article','magazine-entry'),art=make('div','magazine-art'),body=make('div','magazine-body');
@@ -152,7 +149,7 @@ function renderHomeSystems(home){
  if(section.hidden)return;
  items.classList.toggle('is-detailed',homeView==='details');
  items.classList.toggle('is-covers',homeView==='covers');
- items.replaceChildren(...filtered.map(p=>homeView==='covers'?makeMagazineTile(p):makeCompactCard(p,homeView==='details')));
+ items.replaceChildren(...filtered.map(p=>homeView==='covers'?makeMagazineTile(p):makeHomeTile(p,homeView==='details',true)));
 }
 $('homeViewToggle').onclick=()=>{homeView=nextHomeView();try{localStorage.setItem(homeViewKey,homeView)}catch{};renderHomeSystems(true);notify(homeViewLabels[homeView]+' view');};
 
@@ -199,7 +196,7 @@ function currentSlug(){try{return decodeURIComponent(location.hash.slice(1))}cat
 function rememberCatalogFocus(id){
  const focus=document.activeElement,grid=$('grid'),source=grid.hidden?$(favoritesOnly?'savedRows':'homeSystemTiles'):grid;
  const tile=[...source.querySelectorAll('[data-product-id]')].find(x=>x.dataset.productId===id);
- catalogReturn={y:window.scrollY,target:focus===$('aboutMobile')||focus?.matches?.('[data-product-id],[data-quick-for]')?focus:tile||grid}
+ catalogReturn={y:window.scrollY,target:focus===$('aboutMobile')||focus?.matches?.('[data-product-id]')?focus:tile||grid}
 }
 function restoreCatalogFocus(){
  const saved=catalogReturn;catalogReturn=null;if(!saved)return;
