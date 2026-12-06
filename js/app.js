@@ -91,7 +91,7 @@ function makeHomeTile(p,detailed=false){
  if(detailed){
   const copy=make('span','detailed-tile-copy'),facts=make('span','detailed-tile-facts'),type=make('span','detailed-tile-type');
   const [key,label]=catalogTypeLabels[p.type]||['document',p.type];
-  type.append(inventoryIcon(key),make('span','',label));facts.append(type,make('span','detailed-tile-badge',p.status==='Released'?'FREE':'PREVIEW'));
+  type.append(inventoryIcon(key),make('span','',label));facts.append(make('span','detailed-tile-badge'+(p.status==='Released'?' is-free':''),p.status==='Released'?'FREE':'PREVIEW'),type);
   copy.append(make('strong','detailed-tile-title',p.editorialSheet?.headline||p.name),facts);b.append(copy);
   b.setAttribute('aria-label',p.name+', '+label);
  }else b.append(make('strong','',p.name));
