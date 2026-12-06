@@ -1,0 +1,27 @@
+{
+  "id": "visual-asset-factory",
+  "name": "Visual Asset Factory",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/ACCEPTANCE.md",
+    "examples/SAMPLE_BRIEF.md",
+    "templates/DESIGN_HANDOFF.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "2f139cdcb8c6871598d57fa8e3f7d7ee60bca2fcd8292dcea158415928334ae2",
+    "MASTER.md": "002716a7ed46cec0a9ee0a67909ba53a781bf493a08ac90cfdc545d8be618ec9",
+    "QUALITY.md": "84bbfc3940148923d95794b58e5b21343df0fec0fa196be884447e49ef812097",
+    "README.md": "3bc71ad87cced38cf0a4486c652e597a962425cd7ef7abc4042c19057ed0ec72",
+    "START.md": "ac559023e9874a3d6e01e0610937a609f2fe18b0779bbe8957904a29adad9e7d",
+    "examples/ACCEPTANCE.md": "0eb1c6deec2a24fa968dfcf6043e69221120e9db68245cf6ee8596bd020bcece",
+    "examples/SAMPLE_BRIEF.md": "6ef9979335c7c540d70c0adaac66934f55d04d955eacf8c8a1fed23403b75ae2",
+    "templates/DESIGN_HANDOFF.md": "396263b260c27e279467de06f4261ea732b572c02c42afcb268343e38881fd39"
+  }
+}

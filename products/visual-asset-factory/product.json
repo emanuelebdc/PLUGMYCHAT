@@ -1,0 +1,216 @@
+{
+  "id": "visual-asset-factory",
+  "catalogNumber": 20,
+  "name": "Visual Asset Factory",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Turn a visual reference into a design system you can build.",
+  "description": "Turn a screenshot or moodboard into a design system for a website or app. Your AI converts visual references into UI rules, reusable tokens, and a focused asset plan.\n\n- Extract design rules without tracing.\n- Build reusable UI tokens.\n- Plan only necessary assets.\n- Prototype when tools allow.\n- Check the evidence before handoff.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Extract design rules without tracing.",
+    "Build reusable UI tokens.",
+    "Plan only necessary assets."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A Portable for turning visual references into implementable website and app design systems."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Extract design rules without tracing.",
+        "Build reusable UI tokens.",
+        "Plan only necessary assets."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Translate a moodboard into reusable UI rules.",
+        "Plan a coherent illustration and icon inventory.",
+        "Build a responsive demo from an approved visual direction."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the complete system using Copy or start from the ZIP.",
+    "Supply a reference and the target product's main task.",
+    "Review the resulting handoff and evidence."
+  ],
+  "contents": [
+    {
+      "name": "Activation and master workflow",
+      "description": "START and MASTER guide the reference-to-design process.",
+      "icon": "prompt"
+    },
+    {
+      "name": "Design handoff template",
+      "description": "Reusable design DNA, token and asset inventory worksheet.",
+      "icon": "template"
+    },
+    {
+      "name": "Sample brief and five acceptance scenarios",
+      "description": "Fictional ceramics studio exercise and explicit limits.",
+      "icon": "document"
+    },
+    {
+      "name": "README, quality notes, manifest and license",
+      "description": "Setup, package inventory, safeguards and terms.",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before running the Portable."
+  ],
+  "cover": "products/visual-asset-factory/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/visual-asset-factory/visual-asset-factory.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/visual-asset-factory/PORTABLE",
+  "purpose": "design",
+  "summary": "Turn visual references into UI tokens, asset plans and implementation rules.",
+  "searchKeywords": [
+    "design tokens",
+    "visual reference",
+    "UI asset plan",
+    "moodboard",
+    "sistema di design",
+    "direzione artistica"
+  ],
+  "topics": [
+    "Design systems",
+    "Art direction"
+  ],
+  "descriptionIcons": [
+    "search",
+    "copy",
+    "list",
+    "tool",
+    "check"
+  ],
+  "webPage": {
+    "title": "Visual Asset Factory | Plug My Chat",
+    "displayName": "Visual Asset Factory",
+    "claimLine": "Turn a visual reference into a design system you can build.",
+    "description": "Turn a screenshot or moodboard into a design system for a website or app. Your AI converts visual references into UI rules, reusable tokens, and a focused asset plan.",
+    "intro": "Turn a screenshot or moodboard into a design system for a website or app. Your AI converts visual references into UI rules, reusable tokens, and a focused asset plan.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A Portable for turning visual references into implementable website and app design systems."
+      ],
+      [
+        "search",
+        "What it does",
+        "Maps reference traits to tokens, components, asset decisions, and optional responsive prototypes."
+      ],
+      [
+        "people",
+        "Best for",
+        "Designers, creators and developers working from screenshots or moodboards."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "A visual direction looks right but is too vague to build from."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Extract design rules without tracing."
+        ],
+        [
+          "copy",
+          "Build reusable UI tokens."
+        ],
+        [
+          "list",
+          "Plan only necessary assets."
+        ],
+        [
+          "tool",
+          "Prototype when tools allow."
+        ],
+        [
+          "check",
+          "Check the evidence before handoff."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A Portable for turning visual references into implementable website and app design systems."
+          ],
+          [
+            "search",
+            "What it does",
+            "Maps reference traits to tokens, components, asset decisions, and optional responsive prototypes."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Designers, creators and developers working from screenshots or moodboards."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "A visual direction looks right but is too vague to build from."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A design handoff with rules, tokens, asset inventory and QA; real files only where supported."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready system or ZIP"
+          ],
+          [
+            "Runs in",
+            "Compatible AI chat; use text description if image input is unavailable."
+          ],
+          [
+            "Tools or constraints",
+            "Images, files and browser checks depend on host tools."
+          ],
+          [
+            "Output",
+            "Design handoff, asset plan and optional actual demo."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "This is a conversational workflow, not an installed design app.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}
