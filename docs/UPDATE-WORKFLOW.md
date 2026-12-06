@@ -86,3 +86,7 @@ Set an `audiences` array on new `product.json` files when a fit is clear (one or
 ### Mobile navigation
 
 Home starts with search and Mini cards. **Filters** in the bottom navigation is the single place for Category, Audience, Sort and View. Filters are staged until **Show results**; resetting Home restores Mini and the category overview. No under-search toolbar or view switch. The dedicated Favorites page keeps its tap-to-copy Mini cards and uses the same Filters entry point for category and audience only. Quick previews focus on summary and direct actions; full product sheets keep existing access, swipe and content.
+
+### Editorial home experiment (branch only)
+
+The default homepage leads with the latest release and three more posts, selected by permanent publication order from actual released Portable sheets. The category archive, search, Filters, Favorites and the existing product pages stay in place. Do not rank releases by edit time or invent publication dates.

@@ -731,3 +731,23 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 .catalog-filter-actions button[type=submit]:focus-visible{outline-color:#fff;outline-offset:-4px}
 
 .catalog-claim{margin:.22rem 0 0;color:#222;font-size:.95rem;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+
+/* Editorial home prototype. Leave search results and product sheets on their existing layouts. */
+.editorial-home{margin:.8rem 0 1.15rem;min-width:0}
+.editorial-home[hidden]{display:none}
+.editorial-section-title{margin:0 0 .45rem;font-weight:800;font-size:1.04rem;line-height:1.3}
+.editorial-feed{display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-width:0}
+.editorial-post{min-width:0;border-bottom:1px solid #d5d5d5}
+.editorial-post-link{display:grid;grid-template-columns:clamp(2.6rem,13vw,3.8rem) minmax(0,1fr);gap:.65rem;align-items:center;padding:.5rem 0;color:#111;text-decoration:none}
+.editorial-post-link:focus-visible{outline:2px solid #6e1019;outline-offset:2px}
+.editorial-post-link:hover .editorial-post-title{text-decoration:underline;text-underline-offset:.14em}
+.editorial-post-lead{border-top:2px solid #111}
+.editorial-post-lead .editorial-post-link{grid-template-columns:clamp(4.4rem,25vw,8rem) minmax(0,1fr);gap:.8rem;padding:.7rem 0}
+.editorial-post-cover{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;align-self:start;border-radius:4px;background:#ededed}
+.editorial-post-copy{min-width:0;overflow-wrap:anywhere}
+.editorial-post-category{margin:0 0 .17rem;color:#6e1019;font-weight:750;font-size:.78rem;line-height:1.25}
+.editorial-post-title{margin:0;color:#111;font-weight:800;font-size:1rem;line-height:1.2}
+.editorial-post-lead .editorial-post-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.34rem,5.5vw,2.4rem);line-height:1.1}
+.editorial-post-description{margin:.2rem 0 0;color:#373737;font-size:.88rem;line-height:1.35}
+@media(min-width:720px){.editorial-feed{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:1.25rem}.editorial-post-lead{grid-row:span 3}.editorial-post-lead .editorial-post-link{min-height:100%;box-sizing:border-box}.editorial-post-lead .editorial-post-cover{align-self:center}}
+@media(max-width:359px){.editorial-post-link,.editorial-post-lead .editorial-post-link{gap:.5rem}}

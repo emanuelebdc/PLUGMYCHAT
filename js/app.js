@@ -127,7 +127,8 @@ function productPagePath(p){return '/portable/'+encodeURIComponent(p.id)+'/';}
 function visibleCatalogIds(){
  const grid=$('homeSystemTiles');
  if(!$('homeSystems').hidden&&grid.classList.contains('is-grouped')){
-  const ids=[...new Set([...grid.querySelectorAll('[data-product-id]')].map(e=>e.dataset.productId))];
+  const editorial=$('editorialHome').hidden?[]:[...$('editorialFeed').querySelectorAll('[data-product-id]')];
+  const ids=[...new Set([...editorial,...grid.querySelectorAll('[data-product-id]')].map(e=>e.dataset.productId))];
   if(ids.length)return ids;
  }
  return filtered.map(p=>p.id);
@@ -278,6 +279,27 @@ function renderSavedSystems(visible,q=''){
  });
  $('savedRows').replaceChildren(...rows);
 }
+let editorialFeedIds='';
+function renderEditorialHome(visible){
+ const section=$('editorialHome');section.hidden=!visible;
+ if(!visible)return;
+ const recent=products.filter(p=>p.status==='Released'&&p.webPage).sort((a,b)=>(b.catalogNumber??0)-(a.catalogNumber??0)).slice(0,4);
+ if(!recent.length){section.hidden=true;return}
+ const signature=recent.map(p=>p.id).join(',');
+ if(signature===editorialFeedIds)return;
+ editorialFeedIds=signature;
+ $('editorialFeed').replaceChildren(...recent.map((p,i)=>{
+  const post=make('article','editorial-post'+(i===0?' editorial-post-lead':'')),link=make('a','editorial-post-link'),copy=make('div','editorial-post-copy');
+  setCatalogTileDestination(link,p);
+  const cover=typeof p.cover==='string'?safeURL(p.cover):null;
+  if(cover){const img=make('img','editorial-post-cover');img.src=cover;img.alt='';img.width=1200;img.height=1800;img.decoding='async';if(i>0)img.loading='lazy';link.append(img)}
+  const title=make('h3','editorial-post-title',catalogProductName(p));title.id='editorial-title-'+p.id;link.setAttribute('aria-labelledby',title.id);
+  copy.append(make('p','editorial-post-category',purposeLabels[purposeOf(p)]),title);
+  const summary=String(p.summary||p.webPage.claimLine||p.claim||'').trim();
+  if(summary)copy.append(make('p','editorial-post-description',summary));
+  link.append(copy);post.append(link);return post;
+ }));
+}
 function showCatalogResults(q){
  const home=!favoritesOnly,has=filtered.length>0,nav=$('homeMobile'),search=$('search');
  if(home)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
@@ -285,7 +307,11 @@ function showCatalogResults(q){
  $('catalogBrand').hidden=favoritesOnly;$('savedHeading').hidden=!favoritesOnly;
  search.placeholder=favoritesOnly?'Search favorites':pageCategory!=='all'?'Search this category':'Find a workflow for your AI';
  search.setAttribute('aria-label',favoritesOnly?'Search favorites':pageCategory!=='all'?'Search '+purposeLabels[pageCategory]:'Search AI systems');
- $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':'All systems';
+ const editorial=pageCategory==='all'&&isSearchHome(q)&&catalogSort==='category'&&homeView==='mini';
+ renderEditorialHome(editorial);
+ $('homeSystemsTitle').textContent=editorial?'Browse by category':favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':'All systems';
+ $('homeSystemsTitle').classList.toggle('home-sr-only',!editorial);
+ $('homeSystemsTitle').classList.toggle('editorial-section-title',editorial);
  renderHomeSystems(has&&!favoritesOnly);renderSavedSystems(favoritesOnly,q);$('grid').hidden=has||favoritesOnly;$('pages').hidden=true;
  const context=[
   active!==pageCategory?purposeLabels[active]:null,audience!=='all'?(audienceShort[audience]||audienceLabels[audience]):null,
