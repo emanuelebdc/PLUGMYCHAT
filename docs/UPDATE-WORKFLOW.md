@@ -23,19 +23,16 @@ Use this runbook to resume work from GitHub without relying on a previous conver
 
 Give new products one primary `purpose` in product.json: `research`, `writing`, `learning`, `business`, `design`, or `workflow`. This is the use case, distinct from the package `type`. A missing value appears under Other until classified. Add a plain-English `summary` (one short sentence, max 100 characters) for the expanded list item and focused `searchKeywords` in English and Italian (up to 16 phrases). Keep them faithful to the full product sheet. Add up to three short English `topics` for more specific cross-category terms (reuse labels such as Prompting, Verification, AI assistants, or Document review where they apply). Do not use the format itself as a topic. Search is performed locally; keywords and topics are public metadata.
 
-### Product description
+### Product-page standard
 
-Open with one or two short sentences that say what the reader’s AI can do with this Portable: the role or job it takes on, what the reader gives it, and the result they get. Describe a real capability, not a generic promise; vary the phrasing between products. Avoid slogan or question openings. Then add five distinct, concrete capabilities, outputs or benefits on separate lines starting with `- `. Keep the complete English description under 70 words and don't promise tools or results the Portable does not provide. Aim for 45–65 words. Optional `descriptionIcons` uses one relevant icon key per bullet: search, check, compare, people, steps, file, tool, clock, link, test, copy, list, flag, bundle, edit, or numbers.
+Use [AI App Finder](https://plugmychat.emagumroad.workers.dev/portable/ai-app-finder/) as the reference. Each approved release has a canonical static product page, generated from `products/<slug>/product.json`. Preserve the legacy hash URL and the app’s offline dialog fallback.
 
-In the product sheet, the first sentence of the description sits below the cover and title and says what the Portable helps the reader do. The claim is only a fallback. The icon bullets add specifics without a second introduction. Do not repeat these in Overview: expand on the functions, give concrete use cases, and show how to start. The intro flows directly into the disclosures, without a technical-data table. Keep package inventory in its own disclosure. Put credits and license terms at the bottom of Overview without repeating them in a separate panel. Repository links belong in About, never in the product sheet.
+1. **Visible first:** one short English description that says what job the Portable gives the AI, followed immediately by exactly five distinct, product-specific checkmark lines. No separate TL;DR title. Keep all six parts together at 70 words or fewer.
+2. **Overview:** one five-row profile: **What it is**, **What it does**, **Best for**, **Use it when**, and **What you get**. Keep the text brief, without a separate use-case or how-to block.
+3. **Portable Details:** actual package contents, then the technical table (version, package, host requirements, tools or constraints, output, language), then copyright where established and the existing license or credit. Do not invent a copyright notice, compatibility guarantee, or new license term. Keep the distinction between copying the workflow into a chat and adapting it into a native skill, project, agent, or integration.
+4. Keep both disclosures closed by default. Keep the English copy, cover, activation, ZIP, navigation, and terms distinct; a layout change must not change the underlying package or its approval state. Project-wide FAQs belong in About.
 
-### Standalone web page pilot
-
-Only AntiFuffa has a `webPage` entry. The catalog build generates its public HTML, metadata and sitemap automatically. Keep the introduction self-contained and visible; keep Overview to four short icon-led points: what it is, what it does, best for, and when to use it. End with the five standard FAQs on the project and getting started. Do not duplicate those instructions in another disclosure or duplicate the intro in a TL;DR. Keep the license terms and notice consistent with the distributed file. Keep ZIP/runtime data shared with the catalog, and preserve legacy hash links. Do not opt another product into the standalone routing until its page is reviewed.
-
-### Product-sheet pilot
-
-Only AntiFuffa, File Glance, and BDC AI Team Builder use `editorialSheet` during this trial. Show one concise product introduction before the disclosures. Inside Overview use Best For, Use It When, a labeled illustrative input/output example, and a starter message. Copy starter copies only the starter; the top Copy action remains the full system. Keep contents and licensing in separate disclosures. Do not roll this format out to other products until the pilot is approved.
+For the generated page, use `webPage.storeSheet.simpleSheet` with `catalogOverview`, `descriptionChecklist`, `hideUsage`, `hideUseCases` and `legalInDetails` enabled. Keep the package and official catalog metadata intact. Run the catalog build, verify the permanent URL and navigation on a narrow mobile viewport, and verify behaviors before calling the release live.
 
 ### Portable package and backup
 

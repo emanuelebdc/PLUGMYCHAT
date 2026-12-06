@@ -94,5 +94,120 @@
     "search",
     "edit",
     "check"
-  ]
+  ],
+  "webPage": {
+    "title": "Quality Gate | Plug My Chat",
+    "headline": "Quality Gate - Catch release blockers before you hand work over",
+    "description": "Give your AI the brief and a draft. It acts as a release reviewer and tells you what needs fixing before delivery.",
+    "intro": "Give your AI the brief and a draft. It acts as a release reviewer and tells you what needs fixing before delivery.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "An independent pre-delivery check built around seven criteria from God Mode."
+      ],
+      [
+        "search",
+        "What it does",
+        "Applies seven review criteria and separates demonstrated defects from missing evidence."
+      ],
+      [
+        "people",
+        "Best for",
+        "Creators, trainers, and teams reviewing a draft before handoff."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When there’s a brief and draft, but you need to know what would block delivery."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Check your draft against seven criteria and the brief."
+        ],
+        [
+          "document",
+          "Separate real defects from evidence that’s still missing."
+        ],
+        [
+          "flag",
+          "Find the issues that would block delivery."
+        ],
+        [
+          "compare",
+          "Get actionable repairs instead of vague feedback."
+        ],
+        [
+          "check",
+          "See whether the deliverable is ready to send."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "An independent pre-delivery check built around seven criteria from God Mode."
+          ],
+          [
+            "search",
+            "What it does",
+            "Applies seven review criteria and separates demonstrated defects from missing evidence."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Creators, trainers, and teams reviewing a draft before handoff."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When there’s a brief and draft, but you need to know what would block delivery."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A release verdict and a short list of fixes that would change it."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat with the brief, draft, and evidence. Attachments need file access."
+          ],
+          [
+            "Tools or constraints",
+            "A brief, draft, and available evidence are needed for a meaningful verdict."
+          ],
+          [
+            "Output",
+            "Release verdict, blockers, and actionable fixes tied to the brief."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
 }

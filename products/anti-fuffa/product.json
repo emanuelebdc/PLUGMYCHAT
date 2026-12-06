@@ -118,193 +118,117 @@
   },
   "webPage": {
     "title": "AntiFuffa: AI Business Idea Validator | Plug My Chat",
+    "headline": "AntiFuffa - Test demand before you build",
     "description": "Turn your AI chat into a business idea reviewer. Use AntiFuffa to design one low-cost demand test and decide whether to build, revise, or stop.",
-    "intro": "AntiFuffa turns your AI chat into a skeptical business coach. Give it an idea and a target buyer to find out what’s worth testing before you build.",
+    "intro": "Make your AI a skeptical business coach: give it an idea and get a low-cost way to test it.",
     "overviewPoints": [
       [
         "info",
-        "What It Is",
-        "A guided review for an offer you haven’t built yet."
+        "What it is",
+        "A portable AI workflow for stress-testing early business ideas."
       ],
       [
-        "spark",
-        "What It Does",
-        "Separates buyer evidence from assumptions and turns the biggest risk into a test."
+        "search",
+        "What it does",
+        "Separates assumptions from buyer evidence and turns the biggest uncertainty into a demand test."
       ],
       [
         "people",
-        "Best For",
-        "Freelancers, consultants, course creators, and small teams."
+        "Best for",
+        "Freelancers, consultants, course creators, and small product teams."
       ],
       [
         "clock",
-        "When to Use It",
-        "Before you build, or when people show interest but won’t commit."
+        "Use it when",
+        "Before building, pricing, or pitching an idea that has interest but no commitment."
       ]
     ],
     "copyright": {
       "year": "2026",
       "holder": "Emanuele BDC"
     },
-    "showHighlights": true,
     "storeSheet": {
-      "persuasion": {
-        "label": "Why AntiFuffa?",
-        "headline": "Don’t build for applause.",
-        "lead": "A promising idea can get plenty of compliments and still fail to sell. AntiFuffa helps you choose a small test before you commit to the expensive part.",
-        "sections": [
-          {
-            "title": "Use AI to challenge the plan",
-            "copy": "Most chats will help you write the pitch. AntiFuffa makes your chat ask what must be true for the offer to work. Bring your idea, buyer, and budget. It helps you pick the assumption to test first and decide what would count as a useful result."
-          },
-          {
-            "title": "Three ways to use it",
-            "scenarios": [
-              {
-                "icon": "guide",
-                "title": "Launch a paid workshop",
-                "test": "Offer a small paid pilot before making the slides.",
-                "signal": "Paid reservations at the price you plan to charge."
-              },
-              {
-                "icon": "flag",
-                "title": "Try a new service",
-                "test": "Pitch a fixed-price audit to a handful of target clients.",
-                "signal": "Who pays, what scope they ask for, and why others pass."
-              },
-              {
-                "icon": "compare",
-                "title": "Choose between two ideas",
-                "test": "Ask comparable buyers for the same commitment on each offer.",
-                "signal": "Which offer earns more paid commitments, not just compliments."
-              }
-            ]
-          },
-          {
-            "title": "Leave with a decision brief",
-            "copy": "You’ll have the assumption to test, an experiment that fits your constraints, and a threshold for deciding whether to build, revise, or stop. AI won’t prove demand. The people you put the offer in front of will give you the evidence."
-          }
-        ],
-        "close": "Pick the idea you’re about to spend money on. Copy AntiFuffa into a new AI chat and start there.",
-        "steps": [
-          [
-            "prompt",
-            "Offer"
-          ],
-          [
-            "test",
-            "Small test"
-          ],
-          [
-            "check",
-            "Decision"
-          ]
-        ]
-      },
       "highlights": [
         [
-          "flag",
-          "Find the assumption that could sink your offer."
-        ],
-        [
           "search",
-          "Distinguish a compliment from a buying signal."
-        ],
-        [
-          "test",
-          "Pick one test: a paid pilot, pre-order, or another small experiment."
-        ],
-        [
-          "compare",
-          "Set a budget and a success threshold."
-        ],
-        [
-          "check",
-          "Use the result to build, revise, or stop."
-        ]
-      ],
-      "details": [
-        [
-          "people",
-          "Best for",
-          "Freelancers, consultants, course creators, and small product teams."
-        ],
-        [
-          "clock",
-          "Use it when",
-          "You’re about to pitch a new offer, price a service, or pilot a workshop."
-        ],
-        [
-          "arrow",
-          "What you get",
-          "A short decision brief with the biggest assumption, the test to run, and the result that would justify moving ahead."
-        ],
-        [
-          "prompt",
-          "How to use it",
-          "Tap Copy and paste the complete system into a new AI chat. Share your offer, target buyer, and time or budget. If you download the ZIP instead, open START.md."
-        ]
-      ]
-    },
-    "salesSheet": {
-      "audience": "Freelancers, consultants, course creators, and small teams.",
-      "timing": "You’re about to build an offer, but interest hasn’t turned into bookings or payments.",
-      "useCases": [
-        "Validate a paid workshop before recording the lessons.",
-        "Choose which of two services to pitch first."
-      ],
-      "faq": [
-        [
-          "people",
-          "Who’s behind Plug My Chat?",
-          "I’m Emanuele BDC. I teach AI and work with businesses in Milan. Plug My Chat is where I share the AI workflows I build and want to keep using."
-        ],
-        [
-          "info",
-          "Why did you build this?",
-          "I wanted one place for the tools I make, without leaving them buried in old chats or tied to a single AI platform."
-        ],
-        [
-          "package",
-          "What do you mean by a “Portable”?",
-          "It’s a way of working you can take into an AI chat. I give the AI a job, a method, and a result to aim for, not just a clever sentence."
-        ],
-        [
-          "prompt",
-          "How do I try one?",
-          "Tap Copy, paste the system into a fresh AI chat, and give it a real task. For AntiFuffa, bring an offer you’re actually thinking about launching."
-        ],
-        [
-          "guide",
-          "Do I have to install anything?",
-          "No. Start in your AI chat. Installing Plug My Chat as a web app is optional."
-        ],
-        [
-          "spark",
-          "Which AI do I use?",
-          "Start with the one you already use. Check Specifications if the Portable needs something extra, such as file reading or browsing."
+          "Check what buyers already pay for."
         ],
         [
           "document",
-          "Why is there a ZIP as well as a Copy button?",
-          "Copy is for trying it now. The ZIP is the version you can keep. Open START.md if you need to set it up from the files."
+          "Pick which of two offers to test first."
         ],
         [
-          "compare",
-          "Will another AI give me the same answer?",
-          "Not necessarily. The Portable gives it the same method; it doesn’t make two models think alike."
+          "flag",
+          "Spot weak evidence before you commit."
         ],
         [
-          "clock",
-          "What if this site goes away?",
-          "Keep the ZIP. I built Portables so the workflow doesn’t have to live on this site forever."
+          "test",
+          "Plan a small demand test or paid pilot."
         ],
         [
-          "shield",
-          "Can I share the ZIP or use it for clients?",
-          "You’re welcome to use AntiFuffa for personal, non-commercial work. For client work or redistribution, check Copyright & License before using it."
+          "check",
+          "Set a clear rule for going ahead or stopping."
         ]
-      ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A portable AI workflow for stress-testing early business ideas."
+          ],
+          [
+            "search",
+            "What it does",
+            "Separates assumptions from buyer evidence and turns the biggest uncertainty into a demand test."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Freelancers, consultants, course creators, and small product teams."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "Before building, pricing, or pitching an idea that has interest but no commitment."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A decision brief with one low-cost trial and a rule for proceeding, revising, or stopping."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A chat that accepts pasted instructions. Browsing is needed for current market checks."
+          ],
+          [
+            "Tools or constraints",
+            "Supplied evidence works without browsing. Current market checks require web access."
+          ],
+          [
+            "Output",
+            "One proposed experiment with its decision rule; not a claim that demand has been validated."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
     }
   }
 }

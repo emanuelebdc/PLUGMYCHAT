@@ -88,5 +88,117 @@
     "tool",
     "list",
     "check"
-  ]
+  ],
+  "webPage": {
+    "title": "God Mode | Plug My Chat",
+    "headline": "God Mode - Make AI work more rigorous from brief to final check",
+    "description": "Give your AI a working protocol for taking a brief through research, execution and review before it hands work over.",
+    "intro": "Give your AI a working protocol for taking a brief through research, execution and review before it hands work over.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A complete portable operating protocol for evidence-aware AI work and quality control."
+      ],
+      [
+        "search",
+        "What it does",
+        "Matches the depth of research and review to the task, then checks the result against the brief."
+      ],
+      [
+        "people",
+        "Best for",
+        "People using AI for research, production, or review where mistakes matter."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When a deliverable needs evidence checks and a final comparison with the brief."
+      ]
+    ],
+    "copyright": null,
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Match the effort to the stakes of the task."
+        ],
+        [
+          "document",
+          "Check sources before basing a decision on them."
+        ],
+        [
+          "flag",
+          "See which actions depend on tools your AI actually has."
+        ],
+        [
+          "compare",
+          "Compare the deliverable with your original brief."
+        ],
+        [
+          "check",
+          "Catch material errors before handing the work over."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A complete portable operating protocol for evidence-aware AI work and quality control."
+          ],
+          [
+            "search",
+            "What it does",
+            "Matches the depth of research and review to the task, then checks the result against the brief."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "People using AI for research, production, or review where mistakes matter."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When a deliverable needs evidence checks and a final comparison with the brief."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A task-specific process and deliverable, with limits or unverified points called out."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat. Browsing, files, and execution depend on available host tools."
+          ],
+          [
+            "Tools or constraints",
+            "Browsing and file operations are limited to tools already available in the host."
+          ],
+          [
+            "Output",
+            "Task-dependent deliverable with checks and limitations; no tools are added by the protocol."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
 }

@@ -88,5 +88,120 @@
     "flag",
     "compare",
     "check"
-  ]
+  ],
+  "webPage": {
+    "title": "Evidence-Based Reasoning | Plug My Chat",
+    "headline": "Evidence-Based Reasoning - Know which conclusions your evidence actually supports",
+    "description": "Put your AI in the analyst’s seat: give it notes and numbers and get a decision brief you can defend.",
+    "intro": "Put your AI in the analyst’s seat: give it notes and numbers and get a decision brief you can defend.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A reasoning workflow for decisions involving incomplete evidence and numbers."
+      ],
+      [
+        "search",
+        "What it does",
+        "Separates what was observed, calculated, estimated, and inferred before drawing a conclusion."
+      ],
+      [
+        "people",
+        "Best for",
+        "Analysts, consultants, and teams weighing a decision with partial evidence."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When a recommendation depends on observations, estimates, or uncertain numbers."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Turn a messy evidence pile into a decision brief."
+        ],
+        [
+          "document",
+          "Show the numbers and units behind a calculation."
+        ],
+        [
+          "flag",
+          "Label estimates before they start reading like facts."
+        ],
+        [
+          "compare",
+          "Separate what you observed from what you inferred."
+        ],
+        [
+          "check",
+          "Identify the next check that could change your decision."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A reasoning workflow for decisions involving incomplete evidence and numbers."
+          ],
+          [
+            "search",
+            "What it does",
+            "Separates what was observed, calculated, estimated, and inferred before drawing a conclusion."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Analysts, consultants, and teams weighing a decision with partial evidence."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When a recommendation depends on observations, estimates, or uncertain numbers."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A decision brief showing assumptions, supporting evidence, and the next useful check."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat and the relevant evidence. External claim checks need accessible sources."
+          ],
+          [
+            "Tools or constraints",
+            "Evidence supplied in the chat or accessible through authorized tools."
+          ],
+          [
+            "Output",
+            "Decision brief with evidence, assumptions, calculations where relevant, and proposed checks."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
 }

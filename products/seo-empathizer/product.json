@@ -89,5 +89,120 @@
     "flag",
     "compare",
     "edit"
-  ]
+  ],
+  "webPage": {
+    "title": "SEO Empathizer | Plug My Chat",
+    "headline": "SEO Empathizer - Turn real audience questions into useful content",
+    "description": "Give your AI an audience and topic. It acts as an editorial researcher, mapping questions worth answering.",
+    "intro": "Give your AI an audience and topic. It acts as an editorial researcher, mapping questions worth answering.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A portable editorial research workflow built around audience questions and search intent."
+      ],
+      [
+        "search",
+        "What it does",
+        "Groups questions by audience need and search intent while marking unsupported hypotheses."
+      ],
+      [
+        "people",
+        "Best for",
+        "Writers, educators, and editorial teams planning content for a named audience."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Before drafting a page or article when the audience’s real questions are still unclear."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Find the questions your audience needs answered."
+        ],
+        [
+          "document",
+          "Group questions by need and search intent."
+        ],
+        [
+          "flag",
+          "Keep sourced questions separate from hypotheses."
+        ],
+        [
+          "compare",
+          "Decide which questions deserve your attention first."
+        ],
+        [
+          "check",
+          "Turn priorities into an article outline or content cluster."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A portable editorial research workflow built around audience questions and search intent."
+          ],
+          [
+            "search",
+            "What it does",
+            "Groups questions by audience need and search intent while marking unsupported hypotheses."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Writers, educators, and editorial teams planning content for a named audience."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "Before drafting a page or article when the audience’s real questions are still unclear."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A prioritized question map that can become an outline or a content cluster."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat. Verified research requires sources you supply or web access."
+          ],
+          [
+            "Tools or constraints",
+            "Web access or supplied evidence for current search claims."
+          ],
+          [
+            "Output",
+            "Prioritized question map, evidence labels, and editorial directions; no ranking guarantee."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
 }

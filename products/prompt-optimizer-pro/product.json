@@ -88,5 +88,120 @@
     "copy",
     "compare",
     "steps"
-  ]
+  ],
+  "webPage": {
+    "title": "Prompt Optimizer Pro | Plug My Chat",
+    "headline": "Prompt Optimizer Pro - Turn an existing prompt into one you can test and reuse",
+    "description": "Use your AI as a prompt editor: hand it a draft and get a clearer version that keeps the original goal.",
+    "intro": "Use your AI as a prompt editor: hand it a draft and get a clearer version that keeps the original goal.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A revision workflow for prompts that already exist."
+      ],
+      [
+        "search",
+        "What it does",
+        "Restructures ambiguous instructions without changing the original objective or constraints."
+      ],
+      [
+        "people",
+        "Best for",
+        "Prompt writers and teams maintaining instructions that others need to reuse."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When a draft prompt is vague, inconsistent, or hard for someone else to run."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Keep your original goal and constraints intact."
+        ],
+        [
+          "document",
+          "Replace vague instructions with a clearer working structure."
+        ],
+        [
+          "flag",
+          "Get an English prompt ready to copy into your AI."
+        ],
+        [
+          "compare",
+          "See what changed and why before adopting the rewrite."
+        ],
+        [
+          "check",
+          "Use the short guide to put the prompt to work."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A revision workflow for prompts that already exist."
+          ],
+          [
+            "search",
+            "What it does",
+            "Restructures ambiguous instructions without changing the original objective or constraints."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Prompt writers and teams maintaining instructions that others need to reuse."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When a draft prompt is vague, inconsistent, or hard for someone else to run."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A revised English prompt, a change log, and short usage guidance."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat and an existing prompt. Live cross-model testing is separate."
+          ],
+          [
+            "Tools or constraints",
+            "A source prompt is required; the workflow does not claim cross-model validation."
+          ],
+          [
+            "Output",
+            "Copy-ready English prompt, revision notes, and usage guidance."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
 }

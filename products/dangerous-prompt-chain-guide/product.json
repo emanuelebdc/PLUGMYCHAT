@@ -88,5 +88,120 @@
     "flag",
     "copy",
     "test"
-  ]
+  ],
+  "webPage": {
+    "title": "Dangerous Prompt Chain Guide | Plug My Chat",
+    "headline": "Dangerous Prompt Chain Guide - Build a reusable AI assistant one decision at a time",
+    "description": "Use your AI as an interview designer: give it an assistant brief and get a prompt sequence to run in another chat.",
+    "intro": "Use your AI as an interview designer: give it an assistant brief and get a prompt sequence to run in another chat.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A portable workflow that writes a guided prompt chain for building a custom assistant."
+      ],
+      [
+        "search",
+        "What it does",
+        "Writes a guided interview with decision points for retrying, continuing, or stopping."
+      ],
+      [
+        "people",
+        "Best for",
+        "Educators, prompt designers, and teams documenting a repeatable assistant setup."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When building an assistant is easier as a guided interview than as one long prompt."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Build a starter prompt and four to six follow-ups."
+        ],
+        [
+          "document",
+          "Turn assistant design into an interview you can run."
+        ],
+        [
+          "flag",
+          "Define when to retry an answer, continue, or stop."
+        ],
+        [
+          "compare",
+          "Consolidate your decisions into one reusable activation prompt."
+        ],
+        [
+          "check",
+          "Check the finished assistant with practice scenarios."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A portable workflow that writes a guided prompt chain for building a custom assistant."
+          ],
+          [
+            "search",
+            "What it does",
+            "Writes a guided interview with decision points for retrying, continuing, or stopping."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Educators, prompt designers, and teams documenting a repeatable assistant setup."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When building an assistant is easier as a guided interview than as one long prompt."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A starter, four to six follow-ups, and a reusable activation prompt."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat. Run the generated interview in a fresh chat."
+          ],
+          [
+            "Tools or constraints",
+            "A fresh chat for running the generated sequence."
+          ],
+          [
+            "Output",
+            "Prompt sequence, final activation prompt, and practice scenarios."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
 }

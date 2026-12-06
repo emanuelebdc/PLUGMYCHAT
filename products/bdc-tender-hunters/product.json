@@ -105,5 +105,120 @@
     "flag",
     "file",
     "clock"
-  ]
+  ],
+  "webPage": {
+    "title": "BDC Tender Hunters | Plug My Chat",
+    "headline": "BDC Tender Hunters - Your AI-powered tender office",
+    "description": "Use your AI as a bid planner: give it a tender notice and get a checklist for deciding how to apply.",
+    "intro": "Use your AI as a bid planner: give it a tender notice and get a checklist for deciding how to apply.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A portable AI workflow with five fictional procurement colleagues."
+      ],
+      [
+        "search",
+        "What it does",
+        "Uses supplied notices or accessible official sources to organize a bid decision."
+      ],
+      [
+        "people",
+        "Best for",
+        "Procurement teams and consultants organizing bid preparation."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When a tender notice needs a bid/no-bid review or a document checklist."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Find tender notices when official sources are accessible."
+        ],
+        [
+          "document",
+          "Screen eligibility before investing time in a bid."
+        ],
+        [
+          "flag",
+          "Spot missing evidence that could block submission."
+        ],
+        [
+          "compare",
+          "Turn the notice into a document checklist."
+        ],
+        [
+          "check",
+          "Give the bid team a plan for meeting deadlines."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A portable AI workflow with five fictional procurement colleagues."
+          ],
+          [
+            "search",
+            "What it does",
+            "Uses supplied notices or accessible official sources to organize a bid decision."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Procurement teams and consultants organizing bid preparation."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When a tender notice needs a bid/no-bid review or a document checklist."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A bid brief with eligibility gaps, missing evidence, deadlines, and next tasks."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat. Tender searches need web access; file review needs readable documents."
+          ],
+          [
+            "Tools or constraints",
+            "Web access for tender searches; readable files for document review."
+          ],
+          [
+            "Output",
+            "Bid/no-bid brief and checklist. Verify official documents and eligibility independently."
+          ],
+          [
+            "Language",
+            "Italian"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
 }

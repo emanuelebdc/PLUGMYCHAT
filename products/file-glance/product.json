@@ -124,5 +124,120 @@
       ]
     ],
     "starter": "Index the files I just attached in their original order. Give me at most 20 words per readable file, and flag anything you can’t open."
+  },
+  "webPage": {
+    "title": "File Glance | Plug My Chat",
+    "headline": "File Glance - See what’s inside a batch of files",
+    "description": "Give your AI a batch of attachments and get an index that tells you what’s inside each readable file.",
+    "intro": "Give your AI a batch of attachments and get an index that tells you what’s inside each readable file.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A compact workflow that identifies what a readable file contains in twenty words or fewer."
+      ],
+      [
+        "search",
+        "What it does",
+        "Uses file contents rather than filenames to produce one short entry per attachment."
+      ],
+      [
+        "people",
+        "Best for",
+        "Teachers, researchers, and teams sorting mixed attachments."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When filenames don’t tell you which documents to open first."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Identify each readable attachment in 20 words or fewer."
+        ],
+        [
+          "document",
+          "Keep the index in the same order as the uploads."
+        ],
+        [
+          "flag",
+          "Find the relevant file without relying on its name."
+        ],
+        [
+          "compare",
+          "Spot files your AI couldn’t read instead of guessing."
+        ],
+        [
+          "check",
+          "Triage a mixed folder before opening longer reports."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A compact workflow that identifies what a readable file contains in twenty words or fewer."
+          ],
+          [
+            "search",
+            "What it does",
+            "Uses file contents rather than filenames to produce one short entry per attachment."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Teachers, researchers, and teams sorting mixed attachments."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When filenames don’t tell you which documents to open first."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "An ordered index, with up to 20 words for each readable file and clear unreadable-file flags."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "Use an AI chat that can read the files, or paste their contents with separate labels."
+          ],
+          [
+            "Tools or constraints",
+            "File access for attachments; labeled pasted text is the fallback."
+          ],
+          [
+            "Output",
+            "Ordered file index; unreadable items are marked rather than guessed."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
   }
 }

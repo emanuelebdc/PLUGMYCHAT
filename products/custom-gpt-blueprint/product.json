@@ -93,5 +93,120 @@
     "tool",
     "people",
     "test"
-  ]
+  ],
+  "webPage": {
+    "title": "Custom GPT Blueprint | Plug My Chat",
+    "headline": "Custom GPT Blueprint - Design the whole assistant before configuring it",
+    "description": "Give your AI an assistant idea and use it as a GPT designer, with a blueprint you can set up yourself.",
+    "intro": "Give your AI an assistant idea and use it as a GPT designer, with a blueprint you can set up yourself.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A structured, manual configuration blueprint for a Custom GPT."
+      ],
+      [
+        "search",
+        "What it does",
+        "Turns an assistant brief into configuration text, tool boundaries, and fallback behavior."
+      ],
+      [
+        "people",
+        "Best for",
+        "Creators, trainers, and teams planning a Custom GPT."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Before setting up a GPT in a builder or handing the work to someone else."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Name your GPT and draft its public description."
+        ],
+        [
+          "document",
+          "Get system instructions ready to paste into the builder."
+        ],
+        [
+          "flag",
+          "Specify the files, tools and fallback behavior it needs."
+        ],
+        [
+          "compare",
+          "Preview its behavior with sample conversations."
+        ],
+        [
+          "check",
+          "Test the configuration before handing it to users."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A structured, manual configuration blueprint for a Custom GPT."
+          ],
+          [
+            "search",
+            "What it does",
+            "Turns an assistant brief into configuration text, tool boundaries, and fallback behavior."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Creators, trainers, and teams planning a Custom GPT."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "Before setting up a GPT in a builder or handing the work to someone else."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A manual blueprint with instructions, file and tool requirements, and test conversations."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible chat drafts the blueprint. Manual setup in the target builder is separate."
+          ],
+          [
+            "Tools or constraints",
+            "No native installer. The target builder is needed only for manual setup."
+          ],
+          [
+            "Output",
+            "Public description, draft instructions, dependencies, and sample tests."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
 }

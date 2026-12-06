@@ -94,5 +94,120 @@
     "people",
     "file",
     "tool"
-  ]
+  ],
+  "webPage": {
+    "title": "Quiz Factory | Plug My Chat",
+    "headline": "Quiz Factory - Turn a lesson into practice with useful feedback",
+    "description": "Turn your AI into a quiz writer that turns lesson notes into practice questions for the learners you teach.",
+    "intro": "Turn your AI into a quiz writer that turns lesson notes into practice questions for the learners you teach.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A portable learning edition of Quiz Factory for short classroom practice."
+      ],
+      [
+        "search",
+        "What it does",
+        "Uses lesson objectives to set difficulty and explain the misconception behind distractors."
+      ],
+      [
+        "people",
+        "Best for",
+        "Teachers, course creators, and facilitators designing short practice."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "After a lesson, when you want questions and feedback matched to the learners."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Turn lesson objectives into questions your learners can practice."
+        ],
+        [
+          "document",
+          "Explain the right answer and the misconception behind distractors."
+        ],
+        [
+          "flag",
+          "Match question difficulty to the group you teach."
+        ],
+        [
+          "compare",
+          "Reuse structured quiz data in another format."
+        ],
+        [
+          "check",
+          "Try the included HTML example offline."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A portable learning edition of Quiz Factory for short classroom practice."
+          ],
+          [
+            "search",
+            "What it does",
+            "Uses lesson objectives to set difficulty and explain the misconception behind distractors."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Teachers, course creators, and facilitators designing short practice."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "After a lesson, when you want questions and feedback matched to the learners."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "Practice questions, answer explanations, and structured quiz data where requested."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat for writing. The bundled HTML demo opens locally in a browser."
+          ],
+          [
+            "Tools or constraints",
+            "A local web browser is only needed for the bundled offline demo."
+          ],
+          [
+            "Output",
+            "Questions, answers, and feedback; the included offline demo and sample JSON are separate."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
 }
