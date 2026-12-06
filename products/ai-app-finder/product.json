@@ -388,6 +388,44 @@
           ]
         },
         "label": "Technical Details"
+      },
+      "adaptation": {
+        "intro": "A Portable is a workflow you can run in a compatible AI chat or reuse as the starting point for another AI setup. The ZIP is not a native installer.",
+        "run": [
+          [
+            "prompt",
+            "Copy into a new AI chat",
+            "Tap Copy to load the full workflow, then send it your task and constraints."
+          ],
+          [
+            "package",
+            "Start from the ZIP",
+            "Attach it if your chat can read archives. Otherwise extract it and paste the complete ACTIVATE.md into a new chat."
+          ]
+        ],
+        "adapt": [
+          [
+            "document",
+            "Project",
+            "Use the workflow as project instructions and add the comparison template as a reference, if the platform supports project files."
+          ],
+          [
+            "spark",
+            "Skill",
+            "Package the core method and its template in the target platform’s skill format."
+          ],
+          [
+            "people",
+            "Agent",
+            "Use the workflow as the agent’s research instructions. Configure web access with the minimum permissions needed and test it before relying on it."
+          ],
+          [
+            "guide",
+            "Plugin or integration",
+            "Build a platform-specific wrapper only if you need a connector or app interface. The Portable supplies the workflow, not an installable plugin."
+          ]
+        ],
+        "note": "On AI App Finder, verifying a current free plan still requires web browsing, regardless of how you use or adapt it. The product license still applies."
       }
     }
   }
