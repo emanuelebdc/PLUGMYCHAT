@@ -219,18 +219,18 @@
         "steps": [
           [
             "prompt",
-            "Load AI App Finder",
-            "Tap Copy in the product toolbar and paste the full system into a new AI chat. Using the ZIP? Extract it and open START.md."
+            "Start with Copy or ZIP",
+            "Tap Copy and paste the full system into a new AI chat. If your chat can inspect archives, attach the ZIP. Otherwise extract it and paste the complete ACTIVATE.md into a new chat."
           ],
           [
             "flag",
-            "Ask for one job",
-            "Say what you need, how much you need to process, and what rules a tool out: a trial, a card requirement, or a missing export format."
+            "Send one task",
+            "Describe the job, file type or volume, and hard limits such as no card, no trial, or a required export format. If you have no task yet, it asks you to choose a category."
           ],
           [
             "check",
-            "Check before signing up",
-            "Open the official links in the shortlist. Confirm that the free plan covers the feature and volume you need."
+            "Inspect the shortlist",
+            "Open the cited official plan pages and verify the feature and quota before creating an account."
           ]
         ],
         "example": "Find free tools to extract text from five scanned PDFs, up to 10 MB each. Exclude expiring trials and tools that require a card. List the usable limits and link to each official plan.",
@@ -274,7 +274,84 @@
           ]
         ],
         "note": "Without web browsing, AI App Finder can suggest where to look, but it can’t verify current pricing, plan features, or usage limits.",
-        "combineWithStory": true
+        "combineWithStory": true,
+        "readme": {
+          "title": "AI App Finder: User Guide",
+          "summary": "Find up to five AI tools for a specific job, compare what their free plans actually include, and check the official evidence before you sign up.",
+          "requirements": [
+            "An AI chat that accepts pasted text. Archive-reading support is optional if you use Copy or extract the ZIP yourself.",
+            "Live web browsing to confirm current plans, prices, and limits. No native plugin or API key is required to load the workflow.",
+            "A task or category to start with. Include your volume, file type, market, or card constraint if it affects the choice."
+          ],
+          "outputs": [
+            [
+              "App and official link",
+              "Each qualifying app links to its official product. Use the cited plan or help page to verify the relevant feature."
+            ],
+            [
+              "Description",
+              "A short explanation of what the app does, in up to eight words."
+            ],
+            [
+              "Price",
+              "Free or freemium status, relevant limits, and verified pricing when available. Paid prices that could not be verified stay unconfirmed."
+            ],
+            [
+              "Evidence and limits",
+              "Look for the check date, source links, and any account, card, market, or eligibility conditions. Fewer than five results is normal when fewer qualify."
+            ]
+          ],
+          "commands": [
+            [
+              "/ideas",
+              "Suggests search scenarios when you’re not sure where to start."
+            ],
+            [
+              "/author",
+              "Shows the original creator credit."
+            ]
+          ],
+          "troubleshooting": [
+            [
+              "The chat cannot browse",
+              "Use the checklist or unverified starting points only. To confirm current plans, use a browsing-capable chat or inspect the official sources yourself."
+            ],
+            [
+              "The ZIP did not load",
+              "Extract it and paste the full ACTIVATE.md into a new chat. If files are missing, download a fresh ZIP."
+            ],
+            [
+              "The shortlist is empty",
+              "Keep hard constraints such as no card. Relax a quota or export format only if the result still solves your task."
+            ],
+            [
+              "An option turns out to be a trial",
+              "Exclude it and recheck the official plan. A demo, paid-only plan, or temporary trial does not qualify."
+            ]
+          ],
+          "files": [
+            [
+              "ACTIVATE.md",
+              "Complete system for pasting into a chat."
+            ],
+            [
+              "START.md · MASTER.md",
+              "Startup instructions and workflow rules."
+            ],
+            [
+              "MANIFEST.json · QUALITY.md",
+              "Package requirements, file hashes, and quality checks."
+            ],
+            [
+              "templates/COMPARISON.md · examples/TRIALS.md",
+              "Expected response format and manual test cases."
+            ],
+            [
+              "README.md · LICENSE.md",
+              "Offline guide and usage terms."
+            ]
+          ]
+        }
       }
     }
   }

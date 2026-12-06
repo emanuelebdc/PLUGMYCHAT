@@ -65,6 +65,9 @@ export async function writeProductPages(products){
   const stepHeading=combinedGuide?'h4':'h3';
   const validSpec=row=>Array.isArray(row)&&row.length===2&&str(row[0],42)&&str(row[1],160);
   if(userGuide&&(!Array.isArray(userGuide.steps)||userGuide.steps.length!==3||!userGuide.steps.every(validRow)||!str(userGuide.example,260)||(userGuide.combineWithStory!==undefined&&typeof userGuide.combineWithStory!=='boolean')||(userGuide.note!==undefined&&!str(userGuide.note,220))||(userGuide.method!==undefined&&(!Array.isArray(userGuide.method)||userGuide.method.length!==3||!userGuide.method.every(validRow)))||(userGuide.specs!==undefined&&(!Array.isArray(userGuide.specs)||userGuide.specs.length<3||userGuide.specs.length>7||!userGuide.specs.every(validSpec)))))throw Error(p.id+': invalid usage guide');
+  const readme=userGuide?.readme;
+  const validReadmeRows=rows=>Array.isArray(rows)&&rows.length>=2&&rows.length<=7&&rows.every(row=>Array.isArray(row)&&row.length===2&&str(row[0],110)&&str(row[1],280));
+  if(readme&&(!combinedGuide||!str(readme.title,80)||!str(readme.summary,260)||!Array.isArray(readme.requirements)||readme.requirements.length!==3||!readme.requirements.every(v=>str(v,240))||!['outputs','commands','troubleshooting','files'].every(key=>validReadmeRows(readme[key]))))throw Error(p.id+': invalid README guide');
   const validHighlight=row=>Array.isArray(row)&&row.length>=2&&row.length<=3&&Object.hasOwn(glyphs,row[0])&&str(row[1],80)&&(row.length===2||str(row[2],240));
   if(store&&(!Array.isArray(store.highlights)||store.highlights.length!==5||![...store.highlights].every(validHighlight)||[w.intro,...store.highlights.flatMap(row=>row.slice(1))].join(' ').trim().split(/\s+/).length>70||!Array.isArray(store.details)||store.details.length!==4||!store.details.every(validRow)))throw Error(p.id+': invalid compact store sheet');
   if(sales&&(!str(sales.audience,160)||!str(sales.timing,180)||!Array.isArray(sales.useCases)||sales.useCases.length!==2||!sales.useCases.every(s=>str(s,125))||!Array.isArray(sales.faq)||sales.faq.length!==10||!sales.faq.every(row=>Array.isArray(row)&&row.length===3&&Object.hasOwn(glyphs,row[0])&&str(row[1],110)&&str(row[2],240))))throw Error(p.id+': invalid sales sheet');
@@ -112,8 +115,20 @@ export async function writeProductPages(products){
   const usagePanel=userGuide&&!combinedGuide?disclosure('How to Use','guide','store-usage-panel',guideSteps+guideExample+guideNote+guideMethod+guideSpecs):'';
   const storyIntro=persuasion?'<header><h2>'+esc(persuasion.headline)+'</h2><p class="store-story-lead">'+esc(persuasion.lead)+'</p></header>':'';
   const storySections=persuasion?persuasion.sections.map(part=>'<section class="store-story-section"><h3>'+esc(part.title)+'</h3>'+(part.scenarios?scenarioList(part.scenarios):'<p>'+esc(part.copy)+'</p>')+'</section>').join(''):'';
+  const readmeNav=[['usage-requirements','Requirements'],['usage-quick-title','Quick Start'],['usage-method-title','How It Works'],['usage-output','Reading Results'],['usage-examples','Examples'],['usage-commands','Commands'],['usage-troubleshooting','Troubleshooting'],['usage-files','Package Files'],['usage-specs-title','Technical Details']];
+  const readmeSection=(id,label,body)=>'<section class="store-guide-extra" aria-labelledby="'+id+'"><h3 id="'+id+'">'+label+'</h3>'+body+'</section>';
+  const readmeRows=(rows,codes=false)=>'<dl class="store-readme-list">'+rows.map(([label,copy])=>'<div><dt>'+(codes?'<code>'+esc(label)+'</code>':esc(label))+'</dt><dd>'+esc(copy)+'</dd></div>').join('')+'</dl>';
+  const readmeIndex='<nav class="store-readme-index" aria-label="On this guide"><h3>On this page</h3><ul role="list">'+readmeNav.map(([id,label])=>'<li><a href="#'+id+'">'+label+'</a></li>').join('')+'</ul></nav>';
+  const quickStart='<section class="store-guide-extra" aria-labelledby="usage-quick-title"><h3 id="usage-quick-title">Quick Start</h3>'+guideSteps+guideExample+guideNote+'</section>';
+  const readmeBody=readme?'<div class="store-story store-guide-article store-readme"><header><h2>'+esc(readme.title)+'</h2><p class="store-story-lead">'+esc(readme.summary)+'</p></header>'+readmeIndex+
+   readmeSection('usage-requirements','Requirements','<ul class="store-readme-bullets">'+readme.requirements.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>')+
+   quickStart+guideMethod+readmeSection('usage-output','Reading Results',readmeRows(readme.outputs))+
+   readmeSection('usage-examples','Examples',persuasion.sections.filter(part=>part.scenarios).map(part=>scenarioList(part.scenarios)).join(''))+
+   readmeSection('usage-commands','Commands',readmeRows(readme.commands,true))+
+   readmeSection('usage-troubleshooting','Troubleshooting',readmeRows(readme.troubleshooting))+
+   readmeSection('usage-files','Package Files',readmeRows(readme.files,true))+guideSpecs+'</div>':'';
   const storeStory=persuasion?combinedGuide
-   ?disclosure('User Guide','guide','store-story-panel store-usage-panel','<div class="store-story store-guide-article">'+storyIntro+storySteps+'<section class="store-guide-extra" aria-labelledby="usage-quick-title"><h3 id="usage-quick-title">Quick Start</h3>'+guideSteps+guideExample+guideNote+'</section>'+storySections+guideMethod+guideSpecs+'</div>')
+   ?disclosure('User Guide','guide','store-story-panel store-usage-panel',readme?readmeBody:'<div class="store-story store-guide-article">'+storyIntro+storySteps+quickStart+storySections+guideMethod+guideSpecs+'</div>')
    :disclosure(esc(persuasion.label),'spark','store-story-panel','<div class="store-story">'+storyIntro+storySteps+storySections+'<p class="store-story-close">'+esc(persuasion.close)+'</p></div>'):'';
   const faqInventory=sales?inventoryRows(sales.faq,'faq-inventory'):'';
   const overviewLicense='<section class="overview-license pm-overview-box" aria-labelledby="overview-license-title"><h2 class="pm-box-heading" id="overview-license-title">'+icon('shield')+'<span>Credits &amp; License</span></h2>'+rights+'</section>';
