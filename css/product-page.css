@@ -123,3 +123,18 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 @keyframes pm-icon-mark{0%{transform:scale(.88);box-shadow:0 0 0 0 rgba(166,12,20,.18)}55%{transform:scale(1.1);box-shadow:0 0 0 5px rgba(166,12,20,.04)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(166,12,20,0)}}
 @keyframes pm-flow-step{from{opacity:.43;transform:translateY(7px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes pm-flow-link{from{opacity:.15}to{opacity:1}}
+
+/* Stronger visual hierarchy; no layout or motion changes. */
+.product-summary .store-highlights{background:#faf8f7;border-color:#aaa19e}
+.store-highlights li{color:#151515}.store-highlights li+li{border-top-color:#b9aeaa}
+.store-point-icon,.store-scenario-icon{background:#f1d8d4;color:#651017}
+.store-story p,.store-scenario-split dd{color:#151515}
+.store-story-flow li{background:#faf8f7;border-color:#aaa19e}
+.store-story-flow li .page-icon{color:#6e1019}
+.store-story-flow li:last-child{background:#2a1718;border-color:#2a1718;color:#fff}
+.store-story-flow li:last-child .page-icon{color:#fff}
+.store-story-section{border-top-color:#b9aeaa}
+.store-story-scenarios{border-color:#aaa19e;background:#fcfbfa}
+.store-story-scenarios li+li{border-top-color:#b9aeaa}
+.store-scenario-split dt{color:#6e1019}
+.store-story-panel>summary:focus-visible{outline:2px solid #6e1019;outline-offset:-3px}
