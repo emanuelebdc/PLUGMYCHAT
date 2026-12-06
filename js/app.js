@@ -244,7 +244,7 @@ function renderProductDescription(value,iconKeys=[],subtitle=''){
   }
   list=null;if(!leadText&&!nodes.length)leadText=line;else nodes.push(make('p','description-paragraph',line))
  }
- const lead=$('claim'),body=$('description');lead.textContent=leadText||subtitle;lead.hidden=!lead.textContent;body.replaceChildren(...nodes);body.hidden=!nodes.length
+ const lead=$('claim'),body=$('description');lead.textContent=leadText||subtitle;lead.hidden=!lead.textContent;body.replaceChildren(...nodes);body.hidden=!nodes.length;$('product-benefits-title').hidden=!body.querySelector('.description-points');
 }
 function renderEditorialSheet(p){
  const sheet=p.editorialSheet,editorial=$('editorialOverview'),standard=$('standardOverview');
