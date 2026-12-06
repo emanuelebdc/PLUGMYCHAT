@@ -119,37 +119,27 @@
   "webPage": {
     "title": "AntiFuffa: AI Business Idea Validator | Plug My Chat",
     "description": "Turn your AI chat into a business idea reviewer. Use AntiFuffa to design one low-cost demand test and decide whether to build, revise, or stop.",
-    "intro": "AntiFuffa turns your AI chat into a skeptical business coach. Share an offer, a target buyer, and a time or budget limit. It identifies the assumption that matters most and gives you one affordable test, plus a clear rule for deciding whether to build, revise, or stop.",
+    "intro": "Turn your AI into a skeptical business coach. Share an offer, a target buyer, and a budget. Get one low-cost demand test and a clear rule for deciding whether to build, revise, or stop.",
     "overviewPoints": [
       [
-        "people",
-        "Buyer",
-        "Pin down who would pay and what problem they’d pay to solve."
-      ],
-      [
-        "document",
-        "Evidence",
-        "Separate real customer signals from assumptions."
+        "info",
+        "What It Is",
+        "A guided review for an offer you haven’t built yet."
       ],
       [
         "spark",
-        "Risk",
-        "Find the assumption most likely to sink the idea."
+        "What It Does",
+        "Separates buyer evidence from assumptions and turns the biggest risk into a test."
+      ],
+      [
+        "people",
+        "Best For",
+        "Freelancers, consultants, course creators, and small teams."
       ],
       [
         "clock",
-        "Test",
-        "Design one experiment within your time and budget."
-      ],
-      [
-        "check",
-        "Decision",
-        "Set a threshold for building, revising, or stopping."
-      ],
-      [
-        "guide",
-        "Best for",
-        "Freelancers, consultants, course creators, and small teams testing a new offer."
+        "When to Use It",
+        "Before you build, or when people show interest but won’t commit."
       ]
     ],
     "copyright": {

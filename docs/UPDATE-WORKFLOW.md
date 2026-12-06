@@ -31,7 +31,7 @@ In the product sheet, the first sentence of the description sits below the cover
 
 ### Standalone web page pilot
 
-Only AntiFuffa has a `webPage` entry. The catalog build generates its public HTML, metadata and sitemap automatically. Keep the introduction self-contained and visible; cap Overview at 100 words in five or six icon-led points. Use the standard ten FAQs on the project and getting started. Do not duplicate those instructions in another disclosure or duplicate the intro in a TL;DR. Keep the license terms and notice consistent with the distributed file. Keep ZIP/runtime data shared with the catalog, and preserve legacy hash links. Do not opt another product into the standalone routing until its page is reviewed.
+Only AntiFuffa has a `webPage` entry. The catalog build generates its public HTML, metadata and sitemap automatically. Keep the introduction self-contained and visible; keep Overview to four short icon-led points: what it is, what it does, best for, and when to use it. End with the five standard FAQs on the project and getting started. Do not duplicate those instructions in another disclosure or duplicate the intro in a TL;DR. Keep the license terms and notice consistent with the distributed file. Keep ZIP/runtime data shared with the catalog, and preserve legacy hash links. Do not opt another product into the standalone routing until its page is reviewed.
 
 ### Product-sheet pilot
 
