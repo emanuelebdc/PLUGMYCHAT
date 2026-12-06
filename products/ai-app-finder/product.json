@@ -173,17 +173,17 @@
           [
             "people",
             "Best for",
-            "Creators, educators, freelancers, and small teams looking for tools on a budget."
+            "Creators, educators, freelancers, and small teams working on a budget."
           ],
           [
             "clock",
             "Use it when",
-            "You need one tool for a specific job, or want to check the free tier before signing up."
+            "You know the task and want to check what a free plan covers before signing up."
           ],
           [
             "arrow",
             "What you get",
-            "Up to five options, ranked by fit and backed by official sources when browsing is available."
+            "Up to five ranked matches, with official links, pricing notes, and relevant limits."
           ]
         ],
         "example": "Find a free tool that can extract text from five scanned PDFs. No payment card and no expiring trial. Check the official plan limits.",
@@ -215,14 +215,48 @@
           [
             "info",
             "What it is",
-            "A portable AI research workflow for finding tools with usable free plans."
+            "An AI workflow for finding tools with usable free plans."
           ],
           [
             "search",
             "What it does",
-            "Checks official plan pages for your required feature, quotas, and card requirements. It filters out expiring trials and ranks the tools that fit."
+            "Checks the feature and plan limits against official sources. Excludes trials and paid-only access."
           ]
-        ]
+        ],
+        "overviewSections": {
+          "scenarios": [
+            [
+              "document",
+              "Scan five PDFs",
+              "Look for OCR that covers your file sizes without asking for a card."
+            ],
+            [
+              "guide",
+              "Caption a weekly video",
+              "Check that the free plan covers your total minutes and allows caption export."
+            ],
+            [
+              "people",
+              "Choose a tool for a class",
+              "Check that students can use the required feature without starting a trial."
+            ]
+          ],
+          "steps": [
+            [
+              "Load the system",
+              "Tap Copy and paste it into a new AI chat. For the ZIP, attach it if your chat can read it; otherwise extract it and paste ACTIVATE.md."
+            ],
+            [
+              "Give it one task",
+              "Include how much you need to process and what rules a tool out."
+            ],
+            [
+              "Check the result",
+              "Open the cited official plan pages before signing up. Without web browsing, current plans aren’t verified."
+            ]
+          ],
+          "adaptation": "You can reuse the workflow in a project, skill, agent, or integration by adapting it to the target platform. The ZIP is not a native installer."
+        }
       }
     }
   }
