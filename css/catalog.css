@@ -672,3 +672,17 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 
 .home-purpose-header{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;flex-wrap:wrap;margin:0 0 .4rem}.home-purpose-header .home-purpose-title{margin:0}.home-purpose-all{min-width:44px;min-height:44px;padding:.18rem .3rem;border:0;border-bottom:1px solid transparent;background:transparent;color:#6e1019;cursor:pointer;font:inherit;font-size:.81rem;font-weight:750;line-height:1.2}.home-purpose-all:hover{text-decoration:underline}.home-purpose-all:focus-visible{outline:2px solid #6e1019;outline-offset:-2px}
 #catalogFavoritesFilter{display:inline-flex;align-items:center;gap:.32rem}#catalogFavoritesFilter .ui-icon{width:1em;height:1em;flex:none}#catalogFavoritesFilter[aria-pressed=true] .ui-icon{fill:currentColor}
+
+/* Category wayfinding and audience filters */
+.home-purpose-heading{min-width:0;flex:1}
+.home-purpose-title,.category-title-row{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+.category-title-link{color:inherit;text-decoration:underline;text-decoration-color:#8b8b8b;text-underline-offset:.18em}
+.category-title-link:hover,.category-title-link:focus-visible{color:#6e1019;text-decoration-color:currentColor}
+.category-count{display:inline-flex;align-items:center;justify-content:center;min-width:1.55rem;padding:.13em .35em;border-radius:4px;background:#111;color:#fff;font-size:.78rem;font-weight:750;line-height:1.3;font-variant-numeric:tabular-nums}
+.home-purpose-description,.category-page-heading p{margin:.25rem 0 0;color:#363636;font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.home-purpose-all,.category-back{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.category-page-heading{padding:.35rem 0 .72rem}
+.category-back{min-height:44px;color:#6e1019;font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:.15em}
+.category-title-row h1{margin:0;color:#111;line-height:1.15;font-size:clamp(1.35rem,5vw,2rem);overflow-wrap:anywhere}
+.audience-filter-section{border-top:1px solid #d5d5d5;margin-top:1rem;padding-top:.7rem}
+.audience-filter-section h3{margin:0 0 .35rem;font-size:1rem}

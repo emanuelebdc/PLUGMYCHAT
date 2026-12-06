@@ -72,3 +72,9 @@ python3 -m http.server 8000 --directory dist
 ```text
 Resume work on emanuelebdc/PLUGMYCHAT. Read docs/UPDATE-WORKFLOW.md, PUBLISHING.md and the current main revision. Identify whether my request affects the app, a product, or only a cover. Preserve unrelated behavior and private backups. Implement the authorized change, state the checks you ran, and verify the exact Cloudflare deployment before reporting it live.
 ```
+
+### Category pages and audiences
+
+The category model lives in `config/catalog-taxonomy.json`. Category titles and eligible View all links open standalone pages at `/category/<slug>/`; their descriptions, counts and sitemap entries are generated from the same catalog. Homepage category previews still stop at four; category pages show all released products in that category. Keep stable category slugs.
+
+Set an `audiences` array on new `product.json` files when a fit is clear (one or more of `educators`, `creators`, `business`, `researchers`, `builders`). Existing assignments are in the taxonomy; explicit product data takes precedence. Audience is independent of purpose and works together with search and other filters.

@@ -1,0 +1,110 @@
+{
+  "categories": {
+    "research": {
+      "label": "Research & Evidence",
+      "slug": "research-evidence",
+      "description": "Find reliable sources, verify claims and compare the evidence."
+    },
+    "business": {
+      "label": "Business & Decisions",
+      "slug": "business-decisions",
+      "description": "Test business ideas, evaluate opportunities and choose what to do next."
+    },
+    "design": {
+      "label": "Prompts & Assistants",
+      "slug": "prompts-assistants",
+      "description": "Write better prompts and design AI assistants for specific jobs."
+    },
+    "workflow": {
+      "label": "Workflow & Quality",
+      "slug": "workflow-quality",
+      "description": "Organize repeatable work, keep track of decisions and catch errors before delivery."
+    },
+    "learning": {
+      "label": "Content & Learning",
+      "slug": "content-learning",
+      "description": "Create clearer content, quizzes, infographics and hands-on workshops."
+    },
+    "uncategorized": {
+      "label": "Other",
+      "slug": "other",
+      "description": "Explore Portable AI systems for tasks beyond the main categories."
+    }
+  },
+  "audiences": {
+    "educators": {
+      "label": "Teachers & Trainers",
+      "products": [
+        "ai-app-finder",
+        "custom-gpt-blueprint",
+        "dangerous-prompt-chain-guide",
+        "deep-dialogue",
+        "file-glance",
+        "infographic-studio",
+        "prompt-optimizer-pro",
+        "quiz-factory",
+        "source-fidelity",
+        "workshop-lab"
+      ]
+    },
+    "creators": {
+      "label": "Creators & Marketers",
+      "products": [
+        "ai-app-finder",
+        "bundle-architect",
+        "dangerous-prompt-chain-guide",
+        "deep-dialogue",
+        "idea-mixer",
+        "infographic-studio",
+        "prompt-optimizer-pro",
+        "seo-empathizer",
+        "source-fidelity",
+        "visual-asset-factory"
+      ]
+    },
+    "business": {
+      "label": "Founders & Teams",
+      "products": [
+        "anti-fuffa",
+        "bdc-ai-team-builder",
+        "bdc-tender-hunters",
+        "bundle-architect",
+        "business-deepscan",
+        "evidence-based-reasoning",
+        "god-mode",
+        "idea-mixer",
+        "memory-continuity",
+        "protocol-router",
+        "quality-gate"
+      ]
+    },
+    "researchers": {
+      "label": "Researchers & Analysts",
+      "products": [
+        "ai-app-finder",
+        "bdc-tender-hunters",
+        "business-deepscan",
+        "evidence-based-reasoning",
+        "file-glance",
+        "infographic-studio",
+        "source-fidelity"
+      ]
+    },
+    "builders": {
+      "label": "Designers & Developers",
+      "products": [
+        "bdc-ai-team-builder",
+        "custom-gpt-blueprint",
+        "dangerous-prompt-chain-guide",
+        "god-mode",
+        "memory-continuity",
+        "prompt-optimizer-pro",
+        "protocol-router",
+        "quality-gate",
+        "repair-regression",
+        "skill-to-web-app",
+        "visual-asset-factory"
+      ]
+    }
+  }
+}

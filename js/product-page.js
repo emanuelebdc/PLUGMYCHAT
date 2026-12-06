@@ -13,7 +13,19 @@ function sync(){const on=saved().includes(id);favorite.setAttribute('aria-presse
 favorite.disabled=false;share.disabled=false;copyButton.disabled=false;sync();
 favorite.addEventListener('click',()=>{try{const set=new Set(saved());if(set.has(id))set.delete(id);else set.add(id);localStorage.setItem('plugmychat-favorites',JSON.stringify([...set]));sync()}catch{notify('Favorites could not be saved on this device.')}});
 window.addEventListener('storage',e=>{if(e.key==='plugmychat-favorites')sync()});
-q('catalog-back').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!document.referrer)return;const from=new URL(document.referrer);if(from.origin===location.origin&&from.pathname==='/'&&history.length>1){e.preventDefault();history.back()}});
+const catalogBack=q('catalog-back');
+const referrer=(()=>{try{const url=new URL(document.referrer);return url.origin===location.origin?url:null}catch{return null}})();
+const isCategoryPath=p=>/^\/category\/[a-z-]+\/$/.test(p);
+if(referrer&&isCategoryPath(referrer.pathname))catalogBack.href=referrer.pathname;
+else if(referrer?.pathname.startsWith('/portable/'))try{
+ const path=sessionStorage.getItem('plugmychat-browse-category');
+ const order=JSON.parse(sessionStorage.getItem('plugmychat-browse-order')||'[]');
+ if(isCategoryPath(path)&&Array.isArray(order)&&order.includes(id))catalogBack.href=path;
+}catch{}
+catalogBack.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!referrer)return;
+ if((referrer.pathname==='/'||isCategoryPath(referrer.pathname))&&history.length>1){e.preventDefault();history.back()}
+});
 share.addEventListener('click',async()=>{const url=document.querySelector('link[rel="canonical"]').href;if(navigator.share){try{await navigator.share({title:document.querySelector('h1').textContent,url});return}catch(e){if(e.name==='AbortError')return}}await copy(url)});
 let catalogPromise;
 function loadCatalog(){
