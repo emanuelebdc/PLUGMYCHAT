@@ -178,12 +178,12 @@
           [
             "people",
             "Best for",
-            "Creators, educators, and freelancers looking for tools on a budget."
+            "Creators, educators, freelancers, and small teams looking for tools on a budget."
           ],
           [
             "clock",
             "Use it when",
-            "You need one tool for a specific job, not another list of popular apps."
+            "You need one tool for a specific job, or want to check the free tier before signing up."
           ],
           [
             "arrow",
@@ -215,7 +215,19 @@
           ]
         ],
         "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
-        "catalogOverview": true
+        "catalogOverview": true,
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A portable AI research workflow for finding tools with usable free plans."
+          ],
+          [
+            "search",
+            "What it does",
+            "Checks official plan pages for your required feature, quotas, and card requirements. It filters out expiring trials and ranks the tools that fit."
+          ]
+        ]
       }
     }
   }

@@ -157,3 +157,5 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 .store-simple-about>summary,.store-simple-tech>summary{min-height:48px}.store-simple-note{margin:.75rem 0 0;color:#242424;line-height:1.5;overflow-wrap:anywhere}.store-simple-rights{margin-top:.75rem;padding-top:.7rem;border-top:1px solid #b9aeaa;overflow-wrap:anywhere}.store-simple-rights .copyright-notice,.store-simple-rights .license-terms,.store-simple-rights .license-credit{margin:0 0 .35rem;line-height:1.45}
 
 .store-catalog-overview .overview-group ul{margin:.36rem 0 0;padding-inline-start:1.2em;line-height:1.48;color:#151515;overflow-wrap:anywhere}.store-catalog-overview .overview-group li+li{margin-top:.34rem}.store-catalog-overview .store-guide-specs{margin-top:.45rem}.store-catalog-overview .store-guide-example{margin-top:.65rem}.store-catalog-overview>summary{min-height:48px}
+
+.store-catalog-overview .store-overview-profile{margin:0 0 .75rem}.store-catalog-overview .store-overview-profile+.overview-group{border-top:1px solid #b9aeaa;padding-top:.7rem}.store-catalog-overview .store-overview-profile .inventory-row-copy{line-height:1.45}
