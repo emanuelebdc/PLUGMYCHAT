@@ -161,16 +161,22 @@
             "title": "Three ways to use it",
             "scenarios": [
               {
+                "icon": "guide",
                 "title": "Launch a paid workshop",
-                "copy": "Offer a small pilot at your intended price before making the slides. Count paid reservations, not likes or waitlist sign-ups."
+                "test": "Offer a small paid pilot before making the slides.",
+                "signal": "Paid reservations at the price you plan to charge."
               },
               {
+                "icon": "flag",
                 "title": "Try a new service",
-                "copy": "Pitch a fixed-price audit to a handful of target clients. Record who pays, who asks for a different scope, and what stops the rest."
+                "test": "Pitch a fixed-price audit to a handful of target clients.",
+                "signal": "Who pays, what scope they ask for, and why others pass."
               },
               {
+                "icon": "compare",
                 "title": "Choose between two ideas",
-                "copy": "Put both offers in front of comparable buyers. Ask for the same commitment, such as a paid pilot, so you’re comparing buying behavior rather than enthusiasm."
+                "test": "Ask comparable buyers for the same commitment on each offer.",
+                "signal": "Which offer earns more paid commitments, not just compliments."
               }
             ]
           },
@@ -179,7 +185,21 @@
             "copy": "You’ll have the assumption to test, an experiment that fits your constraints, and a threshold for deciding whether to build, revise, or stop. AI won’t prove demand. The people you put the offer in front of will give you the evidence."
           }
         ],
-        "close": "Pick the idea you’re about to spend money on. Copy AntiFuffa into a new AI chat and start there."
+        "close": "Pick the idea you’re about to spend money on. Copy AntiFuffa into a new AI chat and start there.",
+        "steps": [
+          [
+            "prompt",
+            "Offer"
+          ],
+          [
+            "test",
+            "Small test"
+          ],
+          [
+            "check",
+            "Decision"
+          ]
+        ]
       },
       "highlights": [
         [
