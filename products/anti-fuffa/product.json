@@ -151,23 +151,35 @@
       "persuasion": {
         "label": "Why AntiFuffa?",
         "headline": "Don’t build for applause.",
-        "lead": "“I’d buy that” isn’t a sale. Before you spend a week building, give the right people a real chance to say yes.",
+        "lead": "A promising idea can get plenty of compliments and still fail to sell. AntiFuffa helps you choose a small test before you commit to the expensive part.",
         "sections": [
           {
-            "title": "Give your AI a different job",
-            "copy": "Ask it to challenge the offer, not polish the pitch. AntiFuffa spots the assumption you’re leaning on hardest and helps you test it within the budget you actually have."
+            "title": "Use AI to challenge the plan",
+            "copy": "Most chats will help you write the pitch. AntiFuffa makes your chat ask what must be true for the offer to work. Bring your idea, buyer, and budget. It helps you pick the assumption to test first and decide what would count as a useful result."
           },
           {
-            "title": "Picture the first test",
-            "copy": "Planning a paid workshop? Offer a seat at your intended price before you make the slides. Decide in advance how many bookings would justify running it.",
-            "example": true
+            "title": "Three ways to use it",
+            "scenarios": [
+              {
+                "title": "Launch a paid workshop",
+                "copy": "Offer a small pilot at your intended price before making the slides. Count paid reservations, not likes or waitlist sign-ups."
+              },
+              {
+                "title": "Try a new service",
+                "copy": "Pitch a fixed-price audit to a handful of target clients. Record who pays, who asks for a different scope, and what stops the rest."
+              },
+              {
+                "title": "Choose between two ideas",
+                "copy": "Put both offers in front of comparable buyers. Ask for the same commitment, such as a paid pilot, so you’re comparing buying behavior rather than enthusiasm."
+              }
+            ]
           },
           {
-            "title": "Make the call",
-            "copy": "If the test clears your threshold, move ahead. If it doesn’t, decide what to change before you spend more."
+            "title": "Leave with a decision brief",
+            "copy": "You’ll have the assumption to test, an experiment that fits your constraints, and a threshold for deciding whether to build, revise, or stop. AI won’t prove demand. The people you put the offer in front of will give you the evidence."
           }
         ],
-        "close": "Start with the idea you’re closest to spending money on."
+        "close": "Pick the idea you’re about to spend money on. Copy AntiFuffa into a new AI chat and start there."
       },
       "highlights": [
         [

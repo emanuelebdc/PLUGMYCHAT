@@ -81,3 +81,5 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 .store-story-section{margin:0;padding:.85rem 0 0;border-top:1px solid #ddd}.store-story-section h3{margin:0 0 .26rem;font-size:1rem;font-weight:750;line-height:1.3;color:#111}
 .store-story-section+.store-story-section{margin-top:.85rem}.store-story-example{padding:.75rem .8rem;border:0;border-inline-start:3px solid #bd0c12;background:#f7f5f4}
 .store-story .store-story-close{margin-top:.95rem;color:#111;font-weight:700}
+
+.store-story-scenarios{list-style:none;padding:0;margin:.55rem 0 0;border:1px solid #e1dddd;border-radius:6px;background:#faf8f7}.store-story-scenarios li{display:grid;grid-template-columns:1.55rem minmax(0,1fr);align-items:start;gap:.45rem;padding:.65rem .65rem .7rem}.store-story-scenarios li+li{border-top:1px solid #e1dddd}.store-scenario-number{font-size:.875rem;line-height:1.5;font-weight:750;color:#a60c14;font-variant-numeric:tabular-nums}.store-story-scenarios h4{margin:0 0 .23rem;font-size:1rem;font-weight:750;line-height:1.25;color:#111}.store-story .store-story-close{border-inline-start:3px solid #bd0c12;padding-inline-start:.6rem}
