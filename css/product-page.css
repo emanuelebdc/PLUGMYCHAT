@@ -72,7 +72,7 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 
 .product-summary .store-intro{font-size:1rem;font-weight:600;line-height:1.45;margin:0 0 11px;color:#242424;overflow-wrap:anywhere}
 .store-benefits-title{display:flex;align-items:center;gap:7px;margin:12px 0 0;padding:0;border:0;color:#111;font-size:1rem;font-weight:750;line-height:1.28}.store-benefits-title .page-icon{width:1rem;height:1rem}
-.product-summary .store-highlights{list-style:none;padding:0;margin:6px 0 0}.store-highlights li{display:grid;grid-template-columns:19px minmax(0,1fr);align-items:start;gap:7px;color:#222;font-size:.95rem;font-weight:400;line-height:1.34;overflow-wrap:anywhere}.store-highlights li+li{margin-top:6px}.store-point-icon{display:inline-flex;align-items:center;justify-content:center;min-height:20px;color:#444}.store-point-icon .page-icon{width:16px;height:16px}
+.product-summary .store-highlights{list-style:none;padding:0;margin:6px 0 0}.store-highlights li{display:grid;grid-template-columns:19px minmax(0,1fr);align-items:start;gap:7px;color:#222;font-size:.95rem;font-weight:400;line-height:1.34;overflow-wrap:anywhere}.store-highlights li+li{margin-top:7px;padding-top:7px;border-top:1px solid #dedede}.store-point-icon{display:inline-flex;align-items:center;justify-content:center;min-height:20px;color:#444}.store-point-icon .page-icon{width:16px;height:16px}
 
 .store-details .creator-link{display:inline-block;margin-top:.25rem;color:#111}
 .store-story{max-width:54ch;padding:.45rem .15rem .65rem;overflow-wrap:anywhere}
