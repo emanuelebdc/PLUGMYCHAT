@@ -125,6 +125,10 @@ function makeMagazineTile(p){
   const im=make('img');im.alt='';im.width=1200;im.height=1800;im.loading='lazy';im.decoding='async';im.addEventListener('error',missing,{once:true});im.src=cover;art.append(im);
  }else missing();
  const heading=make('h3','magazine-heading'),link=make(p.webPage?'a':'button','magazine-title',catalogProductName(p));setCatalogTileDestination(link,p);heading.append(link);body.append(heading);
+ const facts=make('div','magazine-facts'),type=make('span','magazine-type'),[key,label]=catalogTypeLabels[p.type]||['document',p.type];
+ type.append(inventoryIcon(key),make('span','',label));
+ facts.append(make('span','magazine-price'+(p.status==='Released'?' is-free':''),p.status==='Released'?'FREE':'PREVIEW'),type);
+ body.append(facts);
  const summary=typeof p.summary==='string'&&p.summary.trim()?p.summary.trim():String(p.webPage?.intro||p.description||'').split(/\r?\n/)[0].trim();
  if(summary)body.append(make('p','magazine-summary',summary));
  const tools=make('div','magazine-actions'),released=p.status==='Released',url=released&&p.links?.download?safeURL(p.links.download):null;

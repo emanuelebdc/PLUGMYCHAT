@@ -619,3 +619,5 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 .saved-system-actions{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr))}
 .saved-system-actions .full-sheet-action{width:100%}
 @container saved (max-width:18rem){.saved-system-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.magazine-facts{display:flex;flex-wrap:wrap;align-items:center;gap:.24rem .4rem;min-width:0}.magazine-price{display:inline-flex;align-items:center;padding:.1rem .26rem;border-radius:3px;background:#ededed;color:#111;font-size:.6875rem;font-weight:800;line-height:1.2}.magazine-price.is-free{background:#a60c14;color:#fff}.magazine-type{display:inline-flex;align-items:flex-start;gap:3px;min-width:0;color:#242424;font-size:.75rem;font-weight:650;line-height:1.25;overflow-wrap:anywhere}.magazine-type .inventory-icon-wrap{padding:0;flex:none}.magazine-type .inventory-icon{width:14px;height:14px}
