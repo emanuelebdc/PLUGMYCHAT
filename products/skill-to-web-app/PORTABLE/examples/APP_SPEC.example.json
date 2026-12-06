@@ -1,0 +1,38 @@
+{
+  "schema": "bdc.app-spec/1.0",
+  "generator": "Skill to Web App",
+  "source": {
+    "type": "brief",
+    "name": "Workshop checklist",
+    "text": "A facilitator turns workshop steps into a checklist locally."
+  },
+  "app": {
+    "name": "Workshop Checklist",
+    "goal": "Turn pasted workshop steps into a checklist.",
+    "mainAction": "Create checklist",
+    "output": "An editable checklist",
+    "notes": "No network calls. Support keyboard navigation and a clear reset action.",
+    "runtime": "local",
+    "mode": "agent"
+  },
+  "design": {
+    "theme": "minimal",
+    "size": "normal",
+    "mobile_first": true,
+    "layout": "single-primary-action"
+  },
+  "safety": {
+    "sensitive_action_approval": true,
+    "no_client_side_secrets": true
+  },
+  "build": {
+    "status": "AGENT_REQUIRED",
+    "template": null,
+    "automated_agent_integration": false
+  },
+  "acceptance": [
+    "Paste a list and receive one checkbox per valid item.",
+    "Empty input shows a recoverable error.",
+    "All controls are reachable by keyboard at a narrow viewport."
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "memory-continuity",
+  "name": "Memory Continuity",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Carry decisions into the next chat.",
+  "description": "Turn your AI into a project handoff editor. Give it your latest notes and artifacts, and it returns a state file you can reuse without relying on chat memory.\n\n- Capture decisions and approved constraints.\n- Keep artifact versions and dates together.\n- Flag conflicting or missing context.\n- Assign a concrete next action.\n- Resume from a state file you control.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Capture decisions and approved constraints.",
+    "Keep artifact versions and dates together.",
+    "Flag conflicting or missing context."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A portable project-state and handoff workflow for restarting work across sessions."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Capture decisions and approved constraints.",
+        "Keep artifact versions and dates together.",
+        "Flag conflicting or missing context."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Resume a workshop draft from a decision log.",
+        "Reconcile two versions of an approved brief.",
+        "Prepare a one-message handoff for a new chat."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the complete system using Copy or start from the ZIP.",
+    "Provide the input described in START.md and MASTER.md.",
+    "Review the result and any limits before relying on it."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "The complete workflow and embedded activation instructions.",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 working template",
+      "description": "PROJECT_STATE.md",
+      "icon": "template"
+    },
+    {
+      "name": "5 test scenarios",
+      "description": "Acceptance checks and cases that must not be reported as verified without evidence.",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "See START.md for activation in a compatible AI chat."
+  ],
+  "cover": "products/memory-continuity/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/memory-continuity/memory-continuity.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/memory-continuity/PORTABLE",
+  "purpose": "workflow",
+  "summary": "Preserve decisions and resume work with a handoff document you control.",
+  "searchKeywords": [
+    "project handoff",
+    "resume chat",
+    "project memory",
+    "passaggio consegne",
+    "riprendere progetto"
+  ],
+  "topics": [
+    "Handoff",
+    "Project state"
+  ],
+  "descriptionIcons": [
+    "search",
+    "check",
+    "compare",
+    "flag",
+    "file"
+  ],
+  "webPage": {
+    "title": "Memory Continuity | Plug My Chat",
+    "displayName": "Memory Continuity",
+    "claimLine": "Carry decisions into the next chat.",
+    "description": "Turn your AI into a project handoff editor. Give it your latest notes and artifacts, and it returns a state file you can reuse without relying on chat memory.",
+    "intro": "Turn your AI into a project handoff editor. Give it your latest notes and artifacts, and it returns a state file you can reuse without relying on chat memory.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A portable project-state and handoff workflow for restarting work across sessions."
+      ],
+      [
+        "search",
+        "What it does",
+        "Builds a traceable ledger from authorized notes, preserves prior decisions, and separates confirmed state from unknowns."
+      ],
+      [
+        "people",
+        "Best for",
+        "People handing work between chats, colleagues, or authorized AI workspaces."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "A project needs to resume without repeating decisions or assuming access to earlier conversations."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Capture decisions and approved constraints."
+        ],
+        [
+          "check",
+          "Keep artifact versions and dates together."
+        ],
+        [
+          "compare",
+          "Flag conflicting or missing context."
+        ],
+        [
+          "flag",
+          "Assign a concrete next action."
+        ],
+        [
+          "document",
+          "Resume from a state file you control."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A portable project-state and handoff workflow for restarting work across sessions."
+          ],
+          [
+            "search",
+            "What it does",
+            "Builds a traceable ledger from authorized notes, preserves prior decisions, and separates confirmed state from unknowns."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "People handing work between chats, colleagues, or authorized AI workspaces."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "A project needs to resume without repeating decisions or assuming access to earlier conversations."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A state document with decisions, versioned artifacts, blockers, and the next owner or action."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A chat that accepts pasted text. File-reading support is optional."
+          ],
+          [
+            "Tools or constraints",
+            "Authorized project notes or an earlier state file; no persistent model memory is required."
+          ],
+          [
+            "Output",
+            "A Markdown state ledger and a paste-ready handoff; saving files depends on host tools."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. Native skills, projects, agents, or plugins require adaptation to the target platform.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "memory-continuity",
+  "name": "Memory Continuity",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/ACCEPTANCE.md",
+    "templates/PROJECT_STATE.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "14fe9d418d8bbb5156b480fb36fbf2667d4afb6a36cdaa00b14eb38f701b04da",
+    "QUALITY.md": "64241a1707bca1ec0d8d247828469d67013f1baa5d1028a669ba567f0b4c8b94",
+    "README.md": "3ca7df35175f0c7737677a7bd1f221a486683886ceb3558ce2fc6b3713fdfc60",
+    "START.md": "40a8bff4a2f291251757dd1378dbdb2200bf6076d40b7497489205db980b351f",
+    "examples/ACCEPTANCE.md": "1caaa0af974b7c44e3d3d24e704e557254141a1bd3d03866e60aa7b8970dba56",
+    "templates/PROJECT_STATE.md": "5ab502a29a070b5ff40d135814e7f9192ce40fc9e7fc3f7fbcb2611016bfe035"
+  }
+}

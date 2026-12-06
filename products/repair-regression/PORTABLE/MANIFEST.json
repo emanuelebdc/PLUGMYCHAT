@@ -1,0 +1,25 @@
+{
+  "id": "repair-regression",
+  "name": "Repair & Regression",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/ACCEPTANCE.md",
+    "templates/REPAIR_REPORT.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "e7acfeacf6ebdc5bedd3602ff9394b8c8028acc589b2bbe0c72a034a6e31ddee",
+    "QUALITY.md": "64241a1707bca1ec0d8d247828469d67013f1baa5d1028a669ba567f0b4c8b94",
+    "README.md": "d444d206602354fb197b5319e16d3de0bb9bd4842db970e41e4f9fa6b94d7daa",
+    "START.md": "ae71f693f713d9069ac84c4a3371ab43846948262522189ce5ae0bb3e2083a49",
+    "examples/ACCEPTANCE.md": "269b5a6ad403171660cc4fc2a59084d2e2f6d9eada272cd917714a6fdd409c83",
+    "templates/REPAIR_REPORT.md": "b27407522af678227f061fcb1d0b82de068c8ab273b7b50cfd3b63b7a306ccd2"
+  }
+}

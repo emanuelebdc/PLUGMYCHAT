@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bdc.local/contracts/APP_SPEC.schema.json",
+  "title": "BDC Skill to Web App — Shared Application Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source",
+    "app",
+    "design",
+    "safety",
+    "build",
+    "acceptance"
+  ],
+  "properties": {
+    "schema": {
+      "const": "bdc.app-spec/1.0"
+    },
+    "generator": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "type",
+        "name",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "brief",
+            "markdown",
+            "skill_archive",
+            "app_spec"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 750000
+        }
+      },
+      "additionalProperties": false
+    },
+    "app": {
+      "type": "object",
+      "required": [
+        "name",
+        "goal",
+        "mainAction",
+        "output",
+        "notes",
+        "runtime",
+        "mode"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 90
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 14000
+        },
+        "mainAction": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "output": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 6000
+        },
+        "runtime": {
+          "enum": [
+            "local",
+            "web",
+            "server"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "agent",
+            "checklist"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "design": {
+      "type": "object",
+      "required": [
+        "theme",
+        "size",
+        "mobile_first",
+        "layout"
+      ],
+      "properties": {
+        "theme": {
+          "enum": [
+            "minimal",
+            "dark",
+            "editorial"
+          ]
+        },
+        "size": {
+          "enum": [
+            "normal",
+            "xxl"
+          ]
+        },
+        "mobile_first": {
+          "type": "boolean"
+        },
+        "layout": {
+          "const": "single-primary-action"
+        }
+      },
+      "additionalProperties": false
+    },
+    "safety": {
+      "type": "object",
+      "required": [
+        "sensitive_action_approval",
+        "no_client_side_secrets"
+      ],
+      "properties": {
+        "sensitive_action_approval": {
+          "type": "boolean"
+        },
+        "no_client_side_secrets": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "build": {
+      "type": "object",
+      "required": [
+        "status",
+        "template",
+        "automated_agent_integration"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "TEMPLATE_SUPPORTED",
+            "AGENT_REQUIRED"
+          ]
+        },
+        "template": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "automated_agent_integration": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

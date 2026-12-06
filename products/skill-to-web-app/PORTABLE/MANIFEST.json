@@ -1,0 +1,29 @@
+{
+  "id": "skill-to-web-app",
+  "name": "Skill to Web App",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "LICENSE.md",
+    "MASTER.md",
+    "QUALITY.md",
+    "README.md",
+    "START.md",
+    "examples/ACCEPTANCE.md",
+    "examples/APP_SPEC.example.json",
+    "references/APP_SPEC.schema.json",
+    "templates/APP_HANDOFF.md"
+  ],
+  "sha256": {
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "5b0abd5504622c52e98cbc08e81431108877ba5289551e85238e9895b86b1b78",
+    "QUALITY.md": "64241a1707bca1ec0d8d247828469d67013f1baa5d1028a669ba567f0b4c8b94",
+    "README.md": "7a0e7d0fb568f54c9c773186af549e4aa1da3e85eca61af5878a667b802d3971",
+    "START.md": "a9ebf6ed2ef23f2831001fb875ee6b8e146a4173d81298b66cd7dca793380344",
+    "examples/ACCEPTANCE.md": "594830e14732204bebd91b23bba2fd03f2d263fcc0b7d7b35c8569b844fff7b6",
+    "examples/APP_SPEC.example.json": "1b50d47d99e3ab6da0cdaf068168dfa4fa977ff56b5a5c9b4c07cdf514971ecc",
+    "references/APP_SPEC.schema.json": "b9b635464c6291e42cb16027f0c216f402844778643a5f3af23a95183760b14f",
+    "templates/APP_HANDOFF.md": "1b25b25e02898689c31b217718fc6235438ea8db8cbf4fb3c62b64d69500f2d7"
+  }
+}

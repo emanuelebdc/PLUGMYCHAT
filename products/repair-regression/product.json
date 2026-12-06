@@ -1,0 +1,209 @@
+{
+  "id": "repair-regression",
+  "name": "Repair & Regression",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Fix the defect without breaking what already works.",
+  "description": "Turn your AI into a repair reviewer. Give it a failing behavior and the relevant files, then use a baseline and focused checks to verify the smallest fix.\n\n- Record what fails before changing anything.\n- Keep the patch focused on the root cause.\n- Re-run the failing check after the patch.\n- Check the nearest unaffected behaviors.\n- Mark tests you could not run.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Record what fails before changing anything.",
+    "Keep the patch focused on the root cause.",
+    "Re-run the failing check after the patch."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A portable debugging and release-check workflow for ordinary software and UX defects."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Record what fails before changing anything.",
+        "Keep the patch focused on the root cause.",
+        "Re-run the failing check after the patch."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "A saved view resets on refresh.",
+        "Check a display fix without changing unrelated navigation.",
+        "Document a missing browser test as NOT_RUN."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the complete system using Copy or start from the ZIP.",
+    "Provide the input described in START.md and MASTER.md.",
+    "Review the result and any limits before relying on it."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "The complete workflow and embedded activation instructions.",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 working template",
+      "description": "REPAIR_REPORT.md",
+      "icon": "template"
+    },
+    {
+      "name": "5 test scenarios",
+      "description": "Acceptance checks and cases that must not be reported as verified without evidence.",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "See START.md for activation in a compatible AI chat."
+  ],
+  "cover": "products/repair-regression/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/repair-regression/repair-regression.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/repair-regression/PORTABLE",
+  "purpose": "workflow",
+  "summary": "Fix a functional defect with a before-and-after check and a targeted regression pass.",
+  "searchKeywords": [
+    "bug repair",
+    "regression testing",
+    "fix defect",
+    "correggere bug",
+    "test regressione"
+  ],
+  "topics": [
+    "Regression",
+    "Debugging"
+  ],
+  "descriptionIcons": [
+    "search",
+    "check",
+    "compare",
+    "flag",
+    "file"
+  ],
+  "webPage": {
+    "title": "Repair & Regression | Plug My Chat",
+    "displayName": "Repair & Regression",
+    "claimLine": "Fix the defect without breaking what already works.",
+    "description": "Turn your AI into a repair reviewer. Give it a failing behavior and the relevant files, then use a baseline and focused checks to verify the smallest fix.",
+    "intro": "Turn your AI into a repair reviewer. Give it a failing behavior and the relevant files, then use a baseline and focused checks to verify the smallest fix.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A portable debugging and release-check workflow for ordinary software and UX defects."
+      ],
+      [
+        "search",
+        "What it does",
+        "Pins a baseline, scopes and checks a small repair, then records adjacent regressions and rollback."
+      ],
+      [
+        "people",
+        "Best for",
+        "Developers, solo builders, and QA reviewers fixing a reported functional defect."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "A known feature stopped behaving as expected and changes need a before-and-after check."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Record what fails before changing anything."
+        ],
+        [
+          "check",
+          "Keep the patch focused on the root cause."
+        ],
+        [
+          "compare",
+          "Re-run the failing check after the patch."
+        ],
+        [
+          "flag",
+          "Check the nearest unaffected behaviors."
+        ],
+        [
+          "document",
+          "Mark tests you could not run."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A portable debugging and release-check workflow for ordinary software and UX defects."
+          ],
+          [
+            "search",
+            "What it does",
+            "Pins a baseline, scopes and checks a small repair, then records adjacent regressions and rollback."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Developers, solo builders, and QA reviewers fixing a reported functional defect."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "A known feature stopped behaving as expected and changes need a before-and-after check."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A patch or proposed diff, before-and-after evidence, and a regression status table."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A chat with pasted inputs; code or browser tools only if available and authorized."
+          ],
+          [
+            "Tools or constraints",
+            "Editable files and a test environment for an applied, verified patch."
+          ],
+          [
+            "Output",
+            "Patch or proposed diff, reproduction record, checks by status, and rollback notes."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. Native skills, projects, agents, or plugins require adaptation to the target platform.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "id": "skill-to-web-app",
+  "name": "Skill to Web App",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Turn an AI workflow into an app specification.",
+  "description": "Give your AI a prompt, skill, or brief and get a mobile-first app specification, including what can run locally and what needs a build environment.\n\n- Find the one action worth turning into an app.\n- Separate browser behavior from AI dependencies.\n- Generate an APP_SPEC.json against the bundled schema.\n- Define permissions and expected outputs.\n- Hand off acceptance tests without claiming a build.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Find the one action worth turning into an app.",
+    "Separate browser behavior from AI dependencies.",
+    "Generate an APP_SPEC.json against the bundled schema."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A portable design workflow for turning prompts, skills, or briefs into a focused web app specification."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Find the one action worth turning into an app.",
+        "Separate browser behavior from AI dependencies.",
+        "Generate an APP_SPEC.json against the bundled schema."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Turn a workshop checklist workflow into a local tool.",
+        "Classify a live AI feature as agent-required.",
+        "Preserve approved settings when revising an APP_SPEC."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the complete system using Copy or start from the ZIP.",
+    "Provide the input described in START.md and MASTER.md.",
+    "Review the result and any limits before relying on it."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "The complete workflow and embedded activation instructions.",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 working template",
+      "description": "APP_HANDOFF.md",
+      "icon": "template"
+    },
+    {
+      "name": "5 test scenarios",
+      "description": "Acceptance checks and cases that must not be reported as verified without evidence.",
+      "icon": "document"
+    },
+    {
+      "name": "1 JSON schema and 1 example",
+      "description": "The APP_SPEC contract and an illustrative handoff, not a built app.",
+      "icon": "template"
+    }
+  ],
+  "guide": [
+    "See START.md for activation in a compatible AI chat."
+  ],
+  "cover": "products/skill-to-web-app/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/skill-to-web-app/skill-to-web-app.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/skill-to-web-app/PORTABLE",
+  "purpose": "design",
+  "summary": "Turn a prompt or skill into a schema-backed web app brief and developer handoff.",
+  "searchKeywords": [
+    "skill to web app",
+    "PWA specification",
+    "app spec",
+    "convertire skill",
+    "specifica web app"
+  ],
+  "topics": [
+    "App design",
+    "Prototyping"
+  ],
+  "descriptionIcons": [
+    "search",
+    "check",
+    "compare",
+    "flag",
+    "file"
+  ],
+  "webPage": {
+    "title": "Skill to Web App | Plug My Chat",
+    "displayName": "Skill to Web App",
+    "claimLine": "Turn an AI workflow into an app specification.",
+    "description": "Give your AI a prompt, skill, or brief and get a mobile-first app specification, including what can run locally and what needs a build environment.",
+    "intro": "Give your AI a prompt, skill, or brief and get a mobile-first app specification, including what can run locally and what needs a build environment.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A portable design workflow for turning prompts, skills, or briefs into a focused web app specification."
+      ],
+      [
+        "search",
+        "What it does",
+        "Defines the main interaction, runtime, privacy limits, and acceptance checks; packages a schema-backed handoff."
+      ],
+      [
+        "people",
+        "Best for",
+        "Creators and product teams turning reusable AI instructions into a focused web tool."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "You want to agree on the real job and constraints before writing code or building a PWA."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Find the one action worth turning into an app."
+        ],
+        [
+          "check",
+          "Separate browser behavior from AI dependencies."
+        ],
+        [
+          "compare",
+          "Generate an APP_SPEC.json against the bundled schema."
+        ],
+        [
+          "flag",
+          "Define permissions and expected outputs."
+        ],
+        [
+          "document",
+          "Hand off acceptance tests without claiming a build."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A portable design workflow for turning prompts, skills, or briefs into a focused web app specification."
+          ],
+          [
+            "search",
+            "What it does",
+            "Defines the main interaction, runtime, privacy limits, and acceptance checks; packages a schema-backed handoff."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Creators and product teams turning reusable AI instructions into a focused web tool."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "You want to agree on the real job and constraints before writing code or building a PWA."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "An APP_SPEC.json and developer handoff with requirements and acceptance checks."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A chat that accepts the source prompt, brief, or readable archive."
+          ],
+          [
+            "Tools or constraints",
+            "File tools are optional for export; building and testing an app require a separate suitable environment."
+          ],
+          [
+            "Output",
+            "APP_SPEC.json, a project brief, and acceptance tests; not an installed or deployed application."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Run it in chat with Copy or ZIP. Native skills, projects, agents, or plugins require adaptation to the target platform.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}
