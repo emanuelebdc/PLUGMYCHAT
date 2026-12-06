@@ -21,3 +21,5 @@ main{overflow-x:clip}.page-guide{position:sticky;top:53px;z-index:2;display:flex
 .product-highlights{list-style:none;padding:0;margin:-7px 0 15px;display:grid;gap:6px;max-width:65ch}.product-highlights li{display:flex;align-items:flex-start;gap:8px;font-size:.94rem;line-height:1.35;color:#242424}.product-highlights .page-icon{width:17px;height:17px;margin-top:1px;color:#444}
 
 .detail-body .overview-license{border-top:1px solid #ddd;margin-top:12px;padding-top:12px}.detail-body .overview-license h2{display:flex;align-items:center;gap:7px;margin:0 0 7px;padding:0;border:0}.detail-body .overview-license h2 .page-icon{width:18px;height:18px}.detail-body .overview-license .license-credit{margin-top:8px;padding:0;border:0}
+
+.detail-body .overview-license{border-color:#d5d5d5;color:#333}.detail-body .overview-license h2{color:#111}.detail-body .overview-license .license-terms{line-height:1.45}

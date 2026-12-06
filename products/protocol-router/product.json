@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Choose the few checks a task actually needs.",
-  "description": "Make your AI a workflow planner that turns a brief into a short plan using only the methods the task needs.\n\n- Starts from your intended result and available inputs.\n- Chooses one to three methods instead of stacking protocols.\n- Gathers missing information in one pass.\n- Returns one plan you can follow.\n- Defines a concrete check for when you’re done.",
+  "description": "Make your AI a workflow planner that turns a brief into a short plan using only the methods the task needs.\n\n- Start from the output you need, not a random method.\n- Pick one to three methods instead of stacking protocols.\n- Gather missing inputs before doing unnecessary work.\n- Turn the chosen methods into one plan.\n- Define a concrete check for when you’re done.",
   "format": "ZIP",
   "language": "EN",
   "features": [

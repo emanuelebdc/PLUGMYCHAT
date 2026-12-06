@@ -5,7 +5,7 @@
   "version": "0.2.0",
   "status": "Released",
   "claim": "Test the idea before you build it.",
-  "description": "Make your AI a skeptical business coach: give it an idea and get a low-cost way to test it.\n\n- Checks whether you’ve picked a specific buyer.\n- Separates observed demand from assumptions.\n- Challenges whether buyers would actually pay.\n- Designs one low-cost experiment before you build.\n- Sets a pass/fail threshold before you run the test.",
+  "description": "Make your AI a skeptical business coach: give it an idea and get a low-cost way to test it.\n\n- Check demand before you build or launch.\n- Compare two offers before picking one.\n- Find out what buyers already pay for.\n- Test a workshop with a paid pilot.\n- Decide whether to build, revise, or stop.",
   "format": "ZIP",
   "language": "EN",
   "features": [

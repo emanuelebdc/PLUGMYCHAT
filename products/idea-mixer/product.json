@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Find new product ideas in materials you already own.",
-  "description": "Bring your notes, templates and workflows to your AI. It acts as a product designer, finding combinations worth testing.\n\n- Inventories useful notes, templates and workflows you already own.\n- Combines assets into distinct product ideas.\n- Compares the ideas against a real buyer need.\n- Spots rights or feasibility problems before you build.\n- Picks a prototype you can test with what’s available.",
+  "description": "Bring your notes, templates and workflows to your AI. It acts as a product designer, finding combinations worth testing.\n\n- Take stock of notes, templates and workflows you own.\n- Combine two existing assets into a useful product concept.\n- Compare concepts against a specific buyer’s need.\n- Catch rights or feasibility problems before building.\n- Pick something you can prototype with what’s available.",
   "format": "ZIP",
   "language": "EN",
   "features": [

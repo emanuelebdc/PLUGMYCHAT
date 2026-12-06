@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Catch release blockers before you hand work over.",
-  "description": "Give your AI the brief and a draft. It acts as a release reviewer and tells you what needs fixing before delivery.\n\n- Checks seven quality criteria against your actual brief.\n- Separates defects from evidence that’s merely missing.\n- Surfaces problems that could block delivery.\n- Suggests specific repairs rather than vague feedback.\n- Gives a clear verdict on whether to send it.",
+  "description": "Give your AI the brief and a draft. It acts as a release reviewer and tells you what needs fixing before delivery.\n\n- Check your draft against seven criteria and the brief.\n- Separate real defects from evidence that’s still missing.\n- Find the issues that would block delivery.\n- Get actionable repairs instead of vague feedback.\n- See whether the deliverable is ready to send.",
   "format": "ZIP",
   "language": "EN",
   "features": [

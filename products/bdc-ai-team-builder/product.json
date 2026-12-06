@@ -5,7 +5,7 @@
   "version": "0.2.0",
   "status": "Released",
   "claim": "Create your own AI workforce.",
-  "description": "Turn one chat into a team designer that translates your brief into AI roles, handoffs and review steps.\n\n- Assigns a coordinator, coach and three or five specialists.\n- Defines each role’s job and expected output.\n- Sets who hands work to whom.\n- Adds review checkpoints before the team delivers.\n- Packages the role instructions for reuse.",
+  "description": "Turn one chat into a team designer that translates your brief into AI roles, handoffs and review steps.\n\n- Build a team of AI roles around a real brief.\n- Give each specialist a job and a concrete deliverable.\n- Map who takes over after each step.\n- Put a reviewer between the draft and the final handoff.\n- Package your team’s role instructions for reuse.",
   "format": "ZIP",
   "language": "EN / IT",
   "features": [

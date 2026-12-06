@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn real audience questions into useful content.",
-  "description": "Give your AI an audience and topic. It acts as an editorial researcher, mapping questions worth answering.\n\n- Finds questions around your audience and topic.\n- Groups questions by practical need and search intent.\n- Distinguishes sourced questions from hypotheses.\n- Prioritizes questions before you start drafting.\n- Turns priorities into an article or topic cluster on request.",
+  "description": "Give your AI an audience and topic. It acts as an editorial researcher, mapping questions worth answering.\n\n- Find the questions your audience needs answered.\n- Group questions by need and search intent.\n- Keep sourced questions separate from hypotheses.\n- Decide which questions deserve your attention first.\n- Turn priorities into an article outline or content cluster.",
   "format": "ZIP",
   "language": "EN",
   "features": [

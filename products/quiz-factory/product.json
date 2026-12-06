@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Turn a lesson into practice with useful feedback.",
-  "description": "Turn your AI into a quiz writer that turns lesson notes into practice questions for the learners you teach.\n\n- Writes questions tied to the learning objectives.\n- Explains correct answers and plausible misconceptions.\n- Uses the learner level you specify.\n- Returns structured quiz data for reuse.\n- Includes an offline HTML demo to try locally.",
+  "description": "Turn your AI into a quiz writer that turns lesson notes into practice questions for the learners you teach.\n\n- Turn lesson objectives into questions your learners can practice.\n- Explain the right answer and the misconception behind distractors.\n- Match question difficulty to the group you teach.\n- Reuse structured quiz data in another format.\n- Try the included HTML example offline.",
   "format": "ZIP",
   "language": "EN",
   "features": [

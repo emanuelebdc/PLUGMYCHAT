@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Know what each file is without opening a long report.",
-  "description": "Give your AI a batch of attachments and get an index that tells you what’s inside each readable file.\n\n- Describes each readable file in 20 words or fewer.\n- Keeps results in the order you provided.\n- Uses the actual contents, not guesses from filenames.\n- Marks inaccessible files instead of inventing a description.\n- Lets you scan the batch without opening a long report.",
+  "description": "Give your AI a batch of attachments and get an index that tells you what’s inside each readable file.\n\n- Identify each readable attachment in 20 words or fewer.\n- Keep the index in the same order as the uploads.\n- Find the relevant file without relying on its name.\n- Spot files your AI couldn’t read instead of guessing.\n- Triage a mixed folder before opening longer reports.",
   "format": "ZIP",
   "language": "EN",
   "features": [

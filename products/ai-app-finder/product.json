@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Find free AI tools that fit the job.",
-  "description": "Give your AI a task. It becomes a tool scout that looks for free plans you can actually use.\n\n- Shortlists up to five tools for your specific task.\n- Checks free tiers against official plan pages.\n- Separates ongoing free plans from time-limited trials.\n- Compares usage caps and card requirements side by side.\n- Flags what it can’t verify without browsing.",
+  "description": "Give your AI a task. It becomes a tool scout that looks for free plans you can actually use.\n\n- Find free AI tools for a job you actually do.\n- Check each free plan on its official page.\n- Skip trials that expire before your project ends.\n- Compare card requirements and usage limits side by side.\n- See which terms couldn’t be verified without browsing.",
   "format": "ZIP",
   "language": "EN",
   "features": [

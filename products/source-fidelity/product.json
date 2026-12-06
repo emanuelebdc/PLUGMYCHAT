@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "status": "Released",
   "claim": "Trace consequential claims to what the source actually says.",
-  "description": "Use your AI as a fact-checker for your draft: give it the references and see which claims they actually support.\n\n- Finds important claims that need evidence.\n- Matches them to sources it actually consulted.\n- Records dates, versions and context where they matter.\n- Flags claims the references don’t support.\n- Suggests wording the available evidence can back up.",
+  "description": "Use your AI as a fact-checker for your draft: give it the references and see which claims they actually support.\n\n- Find the important claims in a draft before publishing.\n- Trace them to the references actually consulted.\n- Record the dates and versions that affect the interpretation.\n- Flag claims the sources don’t support.\n- Rewrite unsupported wording to match the available evidence.",
   "format": "ZIP",
   "language": "EN",
   "features": [

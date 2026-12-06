@@ -5,7 +5,7 @@
   "version": "0.1.1",
   "status": "Released",
   "claim": "Your AI-powered tender office.",
-  "description": "Use your AI as a bid planner: give it a tender notice and get a checklist for deciding how to apply.\n\n- Finds notices from accessible official sources.\n- Screens eligibility before you commit to a bid.\n- Spots missing evidence that could block submission.\n- Turns requirements into a document checklist.\n- Maps tasks and deadlines for the bid team.",
+  "description": "Use your AI as a bid planner: give it a tender notice and get a checklist for deciding how to apply.\n\n- Find relevant tender notices from accessible official sources.\n- Screen eligibility before investing time in a bid.\n- Spot missing evidence that could block submission.\n- Turn the notice into a document checklist.\n- Give the bid team a plan for meeting deadlines.",
   "format": "ZIP",
   "language": "IT",
   "features": [
