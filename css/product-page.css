@@ -61,15 +61,3 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 .detail-body .page-inventory>li>div{min-width:0;overflow-wrap:anywhere}.detail-body .page-inventory>li strong{display:block;color:#111;line-height:1.35}.detail-body .page-inventory .inventory-row-copy{margin-top:3px}.detail-body .page-inventory .inventory-row-copy+.inventory-row-copy{margin-top:4px}.detail-body .rights-inventory .creator-link{display:inline-block;margin-top:3px;color:#111}
 
 .install-page-app{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;margin-top:5px;padding:3px 8px;border:1px solid #ccc;border-radius:4px;background:#fff;color:#111;font:inherit;font-weight:650;font-size:.81rem;line-height:1.2;text-align:left;overflow-wrap:anywhere;cursor:pointer}.install-page-app .page-icon{width:17px;height:17px}.install-page-app:hover{background:#f4f4f3}.install-page-app:disabled{opacity:.65;cursor:default}.install-page-help{margin:8px 0 0;padding:7px 9px;border-left:2px solid #444;color:#333;background:#f6f6f5;font-size:.875rem;line-height:1.4}
-
-.portable-actions{border-block:1px solid #ddd;margin:12px 0 16px;padding:12px 0}
-.portable-actions button,.portable-actions a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:5px 8px;line-height:1.25;color:#111;background:#fff;font:inherit;font-weight:700;font-size:.81rem;border:1px solid #ccc;border-radius:4px;text-align:center;text-decoration:none;overflow-wrap:anywhere;cursor:pointer}
-.portable-actions button:disabled{opacity:.55;cursor:default}
-.portable-actions .cta-primary{width:100%;background:#b70808;color:#fff;border-color:#b70808;font-size:1rem}
-.portable-actions .cta-primary:hover:not(:disabled){background:#a20707}
-.portable-actions .page-icon{width:18px;height:18px}
-.cta-hint{margin:6px 0 9px;color:#444;font-size:.81rem;line-height:1.4}
-.cta-secondary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6em),1fr));gap:7px;font-size:.81rem}
-.cta-utilities{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:8px}.cta-icons{display:flex;gap:6px;margin-inline-start:auto}.cta-icons button{min-width:44px}
-.cta-utilities .install-page-app{margin:0}.cta-icons [aria-pressed=true] .page-icon{fill:currentColor}
-#manual-next{margin:5px 0 9px;color:#333}
