@@ -87,7 +87,6 @@ export async function writeProductPages(products){
   const actionBar=`<nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete portable system, then paste into your AI" disabled>${toolbarIcon('copy')}<span>Copy</span></button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP">${toolbarIcon('download')}<span>ZIP</span></a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}<span>Favorite</span></button><button id="share-system" type="button" disabled>${toolbarIcon('share')}<span>Share</span></button></nav>`;
   const installButton=`<button id="install-page-app" class="install-page-app" type="button" aria-describedby="install-page-help" disabled><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8v7m-3-3 3 3 3-3"/></svg><span>Install App</span></button>`;
   const installHelp=`<p id="install-page-help" class="install-page-help" role="status" hidden></p>`;
-  const openChatGPT='<a class="open-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" title="Open ChatGPT in a new tab. Use Copy first to take the Portable with you.">'+icon('prompt')+'<span>Open in ChatGPT</span></a>';
   const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <title>${esc(w.title)}</title><meta name="description" content="${esc(w.description)}"><link rel="canonical" href="${esc(url)}">
@@ -95,7 +94,7 @@ export async function writeProductPages(products){
 <link rel="icon" href="/icons/plug.svg"><link rel="apple-touch-icon" href="/icons/plug-192.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css"><link rel="stylesheet" href="/css/overview-boxes.css"><script defer src="/js/product-page.js"></script>
 </head><body data-portable="${esc(p.id)}">
 <header class="catalog-head"><nav aria-label="Site"><a href="/" id="catalog-back">← Catalog</a><a class="catalog-brand" href="/">Plug My Chat</a>${pages}</nav></header>
-${sales?'<div class="inline-product-controls top-product-controls">'+actionBar+'<div class="secondary-product-actions">'+openChatGPT+installButton+'</div>'+installHelp+'</div>':actionBar}
+${actionBar}
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
 <main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${sales?'':installButton}</div></header>${sales?'':installHelp}
 <div class="product-summary"><p class="intro">${titleAndCopy}</p>${!sales&&highlights.length?'<h2 id="product-benefits-title" class="product-benefits-title">'+icon('spark')+'<span>Key Benefits</span></h2>'+highlightList('product-highlights','aria-labelledby="product-benefits-title"'):''}</div>

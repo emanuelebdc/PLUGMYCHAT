@@ -62,8 +62,5 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 
 .install-page-app{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;margin-top:5px;padding:3px 8px;border:1px solid #ccc;border-radius:4px;background:#fff;color:#111;font:inherit;font-weight:650;font-size:.81rem;line-height:1.2;text-align:left;overflow-wrap:anywhere;cursor:pointer}.install-page-app .page-icon{width:17px;height:17px}.install-page-app:hover{background:#f4f4f3}.install-page-app:disabled{opacity:.65;cursor:default}.install-page-help{margin:8px 0 0;padding:7px 9px;border-left:2px solid #444;color:#333;background:#f6f6f5;font-size:.875rem;line-height:1.4}
 
-.inline-product-controls{margin:0 0 16px}.inline-product-controls .actions{position:static;z-index:auto;margin:0;padding:4px 0;border-top:1px solid #ddd}.inline-product-controls .install-page-app{margin-top:7px}
 
-.secondary-product-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px}.inline-product-controls .secondary-product-actions .install-page-app{margin:0}.open-chatgpt{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;padding:3px 8px;border:1px solid #ccc;border-radius:4px;background:#fff;color:#111;font-size:.81rem;font-weight:650;line-height:1.2;text-decoration:none;overflow-wrap:anywhere}.open-chatgpt .page-icon{width:17px;height:17px}.open-chatgpt:hover{background:#f4f4f3}
 
-.top-product-controls{width:min(100%,920px);margin:0 auto;padding:0 7px 7px;border-bottom:1px solid #ddd}.top-product-controls .actions{border-top:0}.top-product-controls .secondary-product-actions{margin-top:5px}

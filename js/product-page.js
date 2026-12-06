@@ -110,6 +110,7 @@ q('page-guide-close').addEventListener('click',()=>{markTip(tip);copyButton.focu
 setTimeout(()=>{if(traveling||scrollY>45||q('manual-copy').open)return;const seen=seenTips();tip=!seen.has('swipe')&&(target(-1)||target(1))?'swipe':!seen.has('copy')?'copy':null;if(!tip)return;q('page-guide-text').textContent=tip==='swipe'?'Swipe left or right to browse.':'Tap Copy, then paste into your AI chat.';tipBox.hidden=false;tipTimer=setTimeout(()=>markTip(tip),10000);},1400);
 startAnimation();
 
+if(q('install-page-app')){
 const installButton=q('install-page-app'),installHelp=q('install-page-help');
 let installPrompt,appInstalled=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function syncInstall(){
@@ -130,4 +131,5 @@ installButton.addEventListener('click',async()=>{
  catch{showInstallHelp();}
 });
 syncInstall();
+}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
