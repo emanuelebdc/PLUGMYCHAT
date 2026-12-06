@@ -147,6 +147,57 @@
       "holder": "Emanuele BDC"
     },
     "showHighlights": true,
+    "storeSheet": {
+      "highlights": [
+        [
+          "spark",
+          "Turn your AI into a skeptical business coach.",
+          "Give it an offer and a buyer to challenge."
+        ],
+        [
+          "search",
+          "Separate interest from intent.",
+          "Compliments aren’t bookings or payments."
+        ],
+        [
+          "flag",
+          "Spot the biggest risk.",
+          "Is it the buyer, the problem, or the offer?"
+        ],
+        [
+          "test",
+          "Test demand before you build.",
+          "Plan one experiment that fits your time and budget."
+        ],
+        [
+          "check",
+          "Set the bar in advance.",
+          "Decide what result means build, revise, or stop."
+        ]
+      ],
+      "details": [
+        [
+          "people",
+          "Best for",
+          "Freelancers, consultants, course creators, and small product teams."
+        ],
+        [
+          "clock",
+          "Use it when",
+          "You’re about to pitch a new offer, price a service, or pilot a workshop."
+        ],
+        [
+          "arrow",
+          "What you get",
+          "A short decision brief with the biggest assumption, the test to run, and the result that would justify moving ahead."
+        ],
+        [
+          "prompt",
+          "How to use it",
+          "Tap Copy and paste the complete system into a new AI chat. Share your offer, target buyer, and time or budget. If you download the ZIP instead, open START.md."
+        ]
+      ]
+    },
     "salesSheet": {
       "audience": "Freelancers, consultants, course creators, and small teams.",
       "timing": "You’re about to build an offer, but interest hasn’t turned into bookings or payments.",

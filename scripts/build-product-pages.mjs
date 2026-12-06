@@ -51,6 +51,9 @@ export async function writeProductPages(products){
   const validCopyright=typeof w?.copyright?.year==='string'&&/^\d{4}$/.test(w.copyright.year)&&str(w.copyright.holder,100);
   if(p.status!=='Released'||!w||!str(w.title,80)||!str(w.description,165)||!str(w.intro,400)||!validPoints||!validCopyright)throw Error(p.id+': invalid public product page');
   const sales=w.salesSheet;
+  const store=w.storeSheet;
+  const validRow=row=>Array.isArray(row)&&row.length===3&&Object.hasOwn(glyphs,row[0])&&str(row[1],80)&&str(row[2],240);
+  if(store&&(!sales||!Array.isArray(store.highlights)||store.highlights.length!==5||!store.highlights.every(validRow)||store.highlights.flatMap(row=>row.slice(1)).join(' ').trim().split(/\s+/).length>70||!Array.isArray(store.details)||store.details.length!==4||!store.details.every(validRow)))throw Error(p.id+': invalid compact store sheet');
   if(sales&&(!str(sales.audience,160)||!str(sales.timing,180)||!Array.isArray(sales.useCases)||sales.useCases.length!==2||!sales.useCases.every(s=>str(s,125))||!Array.isArray(sales.faq)||sales.faq.length!==10||!sales.faq.every(row=>Array.isArray(row)&&row.length===3&&Object.hasOwn(glyphs,row[0])&&str(row[1],110)&&str(row[2],240))))throw Error(p.id+': invalid sales sheet');
   const highlights=w.showHighlights===true?p.description.split(/\r?\n/).flatMap(line=>{const match=line.trim().match(/^[-•]\s+(.+)$/);return match?[match[1]]:[];}):[];
   if(w.showHighlights===true&&(highlights.length!==5||p.descriptionIcons?.length!==5||!p.descriptionIcons.every(key=>Object.hasOwn(glyphs,key))))throw Error(p.id+': expected five public highlights with icons');
@@ -80,6 +83,8 @@ export async function writeProductPages(products){
    ['document','Usage terms',terms],
    ['people','Creator',null,'<a class="creator-link" href="https://linktr.ee/emaf205">Emanuele BDC</a>']
   ],'rights-inventory'):'';
+  const storeSummary=store?inventoryRows(store.highlights,'store-highlights'):'';
+  const storeDetails=store?inventoryRows([...store.details,['shield','Copyright & License',null,rights]],'store-details'):'';
   const faqInventory=sales?inventoryRows(sales.faq,'faq-inventory'):'';
   const overviewLicense='<section class="overview-license pm-overview-box" aria-labelledby="overview-license-title"><h2 class="pm-box-heading" id="overview-license-title">'+icon('shield')+'<span>Credits &amp; License</span></h2>'+rights+'</section>';
   const actionBar=`<nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete portable system, then paste into your AI" disabled>${toolbarIcon('copy')}<span>Copy</span></button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP">${toolbarIcon('download')}<span>ZIP</span></a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}<span>Favorite</span></button><button id="share-system" type="button" disabled>${toolbarIcon('share')}<span>Share</span></button></nav>`;
@@ -95,8 +100,8 @@ export async function writeProductPages(products){
 ${actionBar}
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
 <main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${sales?'':installButton}</div></header>${sales?'':installHelp}
-<div class="product-summary"><p class="intro">${titleAndCopy}</p>${!sales&&highlights.length?'<h2 id="product-benefits-title" class="product-benefits-title">'+icon('spark')+'<span>Key Benefits</span></h2>'+highlightList('product-highlights','aria-labelledby="product-benefits-title"'):''}</div>
-${sales?disclosure('Key Benefits','spark','benefits-panel',benefitsInventory)+disclosure('What’s Inside','package','inventory-panel',items)+disclosure('Specifications','info','specifications-panel',specs)+disclosure('Copyright &amp; License','shield','license-panel',licenseInventory)+disclosure('FAQ','faq','faq-panel',faqInventory):disclosure('Overview','info','overview-panel',overview+'<div class="pm-overview-boxes">'+overviewLicense+'</div>')+disclosure('What’s Inside','package','inventory-panel',items)+disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
+<div class="product-summary">${store?storeSummary:'<p class="intro">'+titleAndCopy+'</p>'}${!sales&&highlights.length?'<h2 id="product-benefits-title" class="product-benefits-title">'+icon('spark')+'<span>Key Benefits</span></h2>'+highlightList('product-highlights','aria-labelledby="product-benefits-title"'):''}</div>
+${store?disclosure('At a Glance','spark','benefits-panel store-glance',storeDetails)+disclosure('What’s Inside','package','inventory-panel',items):sales?disclosure('Key Benefits','spark','benefits-panel',benefitsInventory)+disclosure('What’s Inside','package','inventory-panel',items)+disclosure('Specifications','info','specifications-panel',specs)+disclosure('Copyright &amp; License','shield','license-panel',licenseInventory)+disclosure('FAQ','faq','faq-panel',faqInventory):disclosure('Overview','info','overview-panel',overview+'<div class="pm-overview-boxes">'+overviewLicense+'</div>')+disclosure('What’s Inside','package','inventory-panel',items)+disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
 </article></main>${bottomNav}
 <p id="page-status" role="status" hidden></p>
 <dialog id="manual-copy" aria-label="Copy manually"><label for="manual-text">Select and copy the text</label><textarea id="manual-text" readonly rows="8"></textarea><form method="dialog"><button>Close</button></form></dialog>
