@@ -53,7 +53,7 @@ export async function writeProductPages(products){
   const sales=w.salesSheet;
   const store=w.storeSheet;
   const persuasion=store?.persuasion;
-  if(persuasion&&(!str(persuasion.label,60)||!str(persuasion.headline,80)||!Array.isArray(persuasion.paragraphs)||persuasion.paragraphs.length<2||persuasion.paragraphs.length>5||!persuasion.paragraphs.every(part=>str(part,360))))throw Error(p.id+': invalid sales copy');
+  if(persuasion&&(!str(persuasion.label,60)||!str(persuasion.headline,80)||!str(persuasion.lead,260)||!str(persuasion.close,140)||!Array.isArray(persuasion.sections)||persuasion.sections.length<2||persuasion.sections.length>5||!persuasion.sections.every(part=>str(part?.title,64)&&str(part?.copy,360)&&(part.example===undefined||typeof part.example==='boolean'))))throw Error(p.id+': invalid sales copy');
   const validRow=row=>Array.isArray(row)&&row.length===3&&Object.hasOwn(glyphs,row[0])&&str(row[1],80)&&str(row[2],240);
   const validHighlight=row=>Array.isArray(row)&&row.length>=2&&row.length<=3&&Object.hasOwn(glyphs,row[0])&&str(row[1],80)&&(row.length===2||str(row[2],240));
   if(store&&(!sales||!Array.isArray(store.highlights)||store.highlights.length!==5||![...store.highlights].every(validHighlight)||[w.intro,...store.highlights.flatMap(row=>row.slice(1))].join(' ').trim().split(/\s+/).length>70||!Array.isArray(store.details)||store.details.length!==4||!store.details.every(validRow)))throw Error(p.id+': invalid compact store sheet');
@@ -92,7 +92,7 @@ export async function writeProductPages(products){
    ['shield','Copyright',notice,'<a class="creator-link" href="https://linktr.ee/emaf205">'+esc(w.copyright.holder)+'</a>'],
    ['document','License',terms]
   ],'store-details'):'';
-  const storeStory=persuasion?disclosure(esc(persuasion.label),'spark','store-story-panel','<div class="store-story"><h2>'+esc(persuasion.headline)+'</h2>'+persuasion.paragraphs.map(part=>'<p>'+esc(part)+'</p>').join('')+'</div>'):'';
+  const storeStory=persuasion?disclosure(esc(persuasion.label),'spark','store-story-panel','<div class="store-story"><header><h2>'+esc(persuasion.headline)+'</h2><p class="store-story-lead">'+esc(persuasion.lead)+'</p></header>'+persuasion.sections.map(part=>'<section class="store-story-section'+(part.example?' store-story-example':'')+'"><h3>'+esc(part.title)+'</h3><p>'+esc(part.copy)+'</p></section>').join('')+'<p class="store-story-close">'+esc(persuasion.close)+'</p></div>'):'';
   const faqInventory=sales?inventoryRows(sales.faq,'faq-inventory'):'';
   const overviewLicense='<section class="overview-license pm-overview-box" aria-labelledby="overview-license-title"><h2 class="pm-box-heading" id="overview-license-title">'+icon('shield')+'<span>Credits &amp; License</span></h2>'+rights+'</section>';
   const actionBar=`<nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete portable system, then paste into your AI" disabled>${toolbarIcon('copy')}<span>Copy</span></button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP">${toolbarIcon('download')}<span>ZIP</span></a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}<span>Favorite</span></button><button id="share-system" type="button" disabled>${toolbarIcon('share')}<span>Share</span></button></nav>`;

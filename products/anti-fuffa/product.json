@@ -151,12 +151,23 @@
       "persuasion": {
         "label": "Why AntiFuffa?",
         "headline": "Don’t build for applause.",
-        "paragraphs": [
-          "“I’d buy that” feels like a green light. It isn’t a booking, a deposit, or a sale. The expensive mistake is treating interest as demand and spending a week building something no one has committed to.",
-          "AntiFuffa gives your AI a different job: challenge the offer, not cheer it on. Bring the idea you’re closest to committing to. It helps you find the assumption most likely to cost you time or money, then design one test that fits the budget you actually have.",
-          "Thinking about running a workshop? Test whether people will reserve a seat at your proposed price before writing the slides. Pick your success threshold first, so you know what would justify moving ahead.",
-          "Start with one idea. By the end, you’ll have a test to run, not a promise that the idea will work."
-        ]
+        "lead": "“I’d buy that” isn’t a sale. Before you spend a week building, give the right people a real chance to say yes.",
+        "sections": [
+          {
+            "title": "Give your AI a different job",
+            "copy": "Ask it to challenge the offer, not polish the pitch. AntiFuffa spots the assumption you’re leaning on hardest and helps you test it within the budget you actually have."
+          },
+          {
+            "title": "Picture the first test",
+            "copy": "Planning a paid workshop? Offer a seat at your intended price before you make the slides. Decide in advance how many bookings would justify running it.",
+            "example": true
+          },
+          {
+            "title": "Make the call",
+            "copy": "If the test clears your threshold, move ahead. If it doesn’t, decide what to change before you spend more."
+          }
+        ],
+        "close": "Start with the idea you’re closest to spending money on."
       },
       "highlights": [
         [
