@@ -20,7 +20,7 @@ function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(e=>{catalogPromise=null;throw e;});
  return catalogPromise;
 }
-copyButton.addEventListener('click',async()=>{copyButton.disabled=true;try{if(!payload){const p=(await loadCatalog()).find(x=>x.id===id);if(!p?.prompt||p.status!=='Released')throw Error('not released');payload=p.prompt}await copy(payload)}catch{notify('Could not load the complete system. Try again or use ZIP.')}finally{copyButton.disabled=false}});
+copyButton.addEventListener('click',async()=>{markTip('copy');copyButton.disabled=true;try{if(!payload){const p=(await loadCatalog()).find(x=>x.id===id);if(!p?.prompt||p.status!=='Released')throw Error('not released');payload=p.prompt}await copy(payload)}catch{notify('Could not load the complete system. Try again or use ZIP.')}finally{copyButton.disabled=false}});
 const browseKey='plugmychat-browse-order';
 function browseOrder(catalog){
  try{
@@ -43,25 +43,70 @@ loadCatalog().then(catalog=>{
  try{sessionStorage.setItem(browseKey,JSON.stringify(order.map(p=>p.id)))}catch{}
  link(order[i-1],prev);link(order[i+1],next);q('product-position').textContent=(i+1)+' / '+order.length;
 }).catch(()=>{});
-const surface=document.querySelector('main');
-let gesture;
+const surface=document.querySelector('main'), product=surface.querySelector('article');
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canAnimate=()=>!reduce()&&typeof product.animate==='function';
+let gesture,dragX=0,flight,traveling=false;
 const control='a,button,summary,input,textarea,select,[contenteditable]';
+function clearDrag(){dragX=0;product.style.transform='';product.style.opacity='';product.style.willChange='';}
+function snapBack(){
+ const x=dragX,opacity=product.style.opacity||'1';clearDrag();
+ if(x&&canAnimate()){flight?.cancel();flight=product.animate([{transform:'translateX('+x+'px)',opacity},{transform:'translateX(0)',opacity:1}],{duration:155,easing:'ease-out'});}
+}
+function startAnimation(){
+ let direction=0;
+ try{const entry=JSON.parse(sessionStorage.getItem('plugmychat-entry-motion')||'null');if(entry?.path===location.pathname){sessionStorage.removeItem('plugmychat-entry-motion');if(Date.now()-entry.at<3500)direction=Math.sign(entry.direction);}}catch{}
+ if(!canAnimate())return;
+ const initial=direction?'translateX('+(direction*60)+'px)':'translateY(12px)';
+ flight=product.animate([{transform:initial,opacity:.35},{transform:'translate(0,0)',opacity:1}],{duration:direction?245:220,easing:'cubic-bezier(.15,.77,.25,1)'});
+}
+function target(direction){const anchor=direction>0?next:prev;return !anchor.hidden&&anchor.hasAttribute('href')?anchor:null;}
+function go(direction,fromSwipe=false){
+ const anchor=target(direction);if(!anchor||traveling)return false;
+ traveling=true;if(fromSwipe)markTip('swipe');
+ const url=new URL(anchor.href);
+ if(url.pathname.startsWith('/portable/'))try{sessionStorage.setItem('plugmychat-entry-motion',JSON.stringify({path:url.pathname,direction,at:Date.now()}))}catch{}
+ const jump=()=>location.assign(url.href);
+ if(!canAnimate()){clearDrag();jump();return true;}
+ const x=dragX;flight?.cancel();
+ flight=product.animate([{transform:'translateX('+x+'px)',opacity:product.style.opacity||1},{transform:'translateX('+(-direction*105)+'px)',opacity:.3}],{duration:145,easing:'ease-in',fill:'forwards'});
+ flight.finished.then(jump,jump);return true;
+}
+for(const [anchor,dir] of [[prev,-1],[next,1]])anchor.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!target(dir))return;e.preventDefault();go(dir);});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.target.closest?.(control)||q('manual-copy').open)return;const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(dir&&go(dir)){e.preventDefault();}});
 surface.addEventListener('touchstart',e=>{
- gesture=null;if(e.touches.length!==1||e.target.closest(control))return;
- const t=e.touches[0];gesture={id:t.identifier,x:t.clientX,y:t.clientY,at:Date.now()};
+ gesture=null;if(traveling||e.touches.length!==1||e.target.closest(control)||window.getSelection()?.toString())return;
+ flight?.cancel();clearDrag();const t=e.touches[0];gesture={id:t.identifier,x:t.clientX,y:t.clientY,at:Date.now(),locked:false};
 },{passive:true});
 surface.addEventListener('touchmove',e=>{
  if(!gesture)return;
- const t=[...e.touches].find(x=>x.identifier===gesture.id);if(e.touches.length!==1||!t){gesture=null;return;}
- const x=Math.abs(t.clientX-gesture.x),y=Math.abs(t.clientY-gesture.y);
- if(y>12&&y>x)gesture=null;
+ const t=[...e.touches].find(x=>x.identifier===gesture.id);if(e.touches.length!==1||!t){gesture=null;snapBack();return;}
+ const dx=t.clientX-gesture.x,dy=t.clientY-gesture.y,x=Math.abs(dx),y=Math.abs(dy);
+ if(!gesture.locked&&y>12&&y>=x){gesture=null;return;}
+ if(x>10&&x>1.3*y)gesture.locked=true;
+ if(gesture.locked&&!reduce()){
+  dragX=Math.max(-120,Math.min(120,dx*(target(dx<0?1:-1)? .65:.23)));
+  product.style.willChange='transform, opacity';product.style.transform='translateX('+dragX+'px)';product.style.opacity=String(1-Math.min(.25,Math.abs(dragX)/420));
+ }
 },{passive:true});
 surface.addEventListener('touchend',e=>{
  if(!gesture)return;const start=gesture;gesture=null;
- const t=[...e.changedTouches].find(x=>x.identifier===start.id);if(!t||Date.now()-start.at>800)return;
+ const t=[...e.changedTouches].find(x=>x.identifier===start.id);
+ if(!t||Date.now()-start.at>800){snapBack();return;}
  const dx=t.clientX-start.x,dy=t.clientY-start.y;
- if(Math.abs(dx)<55||Math.abs(dx)<1.35*Math.abs(dy))return;
- const action=dx<0?next:prev;if(!action.hidden&&action.hasAttribute('href'))location.assign(action.href);
+ if(Math.abs(dx)>=55&&Math.abs(dx)>=1.35*Math.abs(dy)&&go(dx<0?1:-1,true))return;
+ snapBack();
 },{passive:true});
-surface.addEventListener('touchcancel',()=>{gesture=null},{passive:true});
+surface.addEventListener('touchcancel',()=>{gesture=null;snapBack();},{passive:true});
+window.addEventListener('pageshow',e=>{if(e.persisted){traveling=false;flight?.cancel();clearDrag();}});
+const tipBox=q('page-guide'), tipKey='plugmychat-guide-v1';let tip=null,tipTimer=null;
+function seenTips(){try{const values=JSON.parse(localStorage.getItem(tipKey)||'[]');return new Set(Array.isArray(values)?values:[])}catch{return new Set()}}
+function markTip(key){
+ if(!key)return;
+ try{const values=seenTips();values.add(key);localStorage.setItem(tipKey,JSON.stringify([...values]))}catch{}
+ if(tip===key){clearTimeout(tipTimer);tipBox.hidden=true;tip=null;}
+}
+q('page-guide-close').addEventListener('click',()=>{markTip(tip);copyButton.focus({preventScroll:true});});
+setTimeout(()=>{if(traveling||scrollY>45||q('manual-copy').open)return;const seen=seenTips();tip=!seen.has('swipe')&&(target(-1)||target(1))?'swipe':!seen.has('copy')?'copy':null;if(!tip)return;q('page-guide-text').textContent=tip==='swipe'?'Swipe left or right to browse.':'Tap Copy, then paste into your AI chat.';tipBox.hidden=false;tipTimer=setTimeout(()=>markTip(tip),10000);},1400);
+startAnimation();
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(()=>{});

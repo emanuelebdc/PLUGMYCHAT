@@ -54,7 +54,7 @@ export async function writeProductPages(products){
   const items='<ul class="page-inventory" role="list">'+p.contents.map(r=>'<li>'+icon(r.icon)+'<div><strong>'+esc(r.name)+'</strong><span>'+esc(r.description)+'</span></div></li>').join('')+'</ul>';
   const notice='© '+w.copyright.year+' '+w.copyright.holder+'. All rights reserved.';
   const terms=p.rights.replace(/\s+Copyright \d{4} Emanuele BDC \/ EmaF205\.$/,'');
-  const rights='<p class="copyright-notice"><strong>'+esc(notice)+'</strong></p><p class="license-terms">'+esc(terms)+'</p><p class="license-credit">Published by <a href="https://linktr.ee/emaf205">Emanuele BDC / EmaF205</a> · Made with ♥ in Milan.</p>';
+  const rights='<p class="copyright-notice"><strong>'+esc(notice)+'</strong></p><p class="license-terms">'+esc(terms)+'</p><p class="license-credit"><a class="creator-link" href="https://linktr.ee/emaf205">'+icon('people')+'<span>Emanuele BDC</span></a></p>';
   const at=products.indexOf(p);
   const pager=(neighbor,id,label,arrow)=>neighbor?'<a class="pager-link" id="'+id+'" href="'+esc(neighbor.webPage?pathFor(neighbor):'/#'+neighbor.id)+'" aria-label="'+label+'">'+arrow+'</a>':'<a class="pager-link" id="'+id+'" hidden aria-label="'+label+'">'+arrow+'</a>';
   const pages='<div class="page-pager" aria-label="Browse Portable systems">'+pager(products[at-1],'previous-product','Previous product','‹')+'<span id="product-position">'+(at+1)+' / '+products.length+'</span>'+pager(products[at+1],'next-product','Next product','›')+'</div>';
@@ -68,6 +68,7 @@ export async function writeProductPages(products){
 </head><body data-portable="${esc(p.id)}">
 <header class="catalog-head"><nav aria-label="Site"><a href="/" id="catalog-back">← Catalog</a><a class="catalog-brand" href="/">Plug My Chat</a>${pages}</nav></header>
 <nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete portable system, then paste into your AI" disabled>${toolbarIcon('copy')}<span>Copy</span></button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP">${toolbarIcon('download')}<span>ZIP</span></a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}<span>Favorite</span></button><button id="share-system" type="button" disabled>${toolbarIcon('share')}<span>Share</span></button></nav>
+<aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
 <main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div></div></header>
 <p class="intro">${esc(intro)}</p>
 ${disclosure('Overview','info','overview-panel',overview)}${disclosure('What’s Inside','package','inventory-panel',items)}${disclosure('Copyright &amp; License','shield','license-panel',rights)}${disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
