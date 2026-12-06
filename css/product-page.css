@@ -25,3 +25,22 @@ main{overflow-x:clip}.page-guide{position:sticky;top:53px;z-index:2;display:flex
 .detail-body .overview-license{border-color:#d5d5d5;color:#333}.detail-body .overview-license h2{color:#111}.detail-body .overview-license .license-terms{line-height:1.45}
 
 .product-summary{max-width:65ch;margin:15px 0 17px;padding-top:13px;border-top:1px solid #ddd}.product-summary .intro{padding:0;margin:0;border:0;max-width:60ch}.intro-lead{display:block;color:#111;font-size:clamp(1rem,4.35vw,1.19rem);line-height:1.28;font-weight:750;letter-spacing:-.015em}.intro-copy{display:block;margin-top:5px;color:#444;font-size:.94rem;line-height:1.45;font-weight:400}.product-summary .product-highlights{margin:12px 0 0;gap:6px}.product-summary .product-highlights li{align-items:center;gap:8px;line-height:1.35}.highlight-icon{display:inline-flex;flex:0 0 24px;height:24px;align-items:center;justify-content:center;border-radius:4px;background:#f1f1ef}.product-summary .highlight-icon .page-icon{width:15px;height:15px;margin-top:0;color:#333}.highlight-copy{min-width:0;overflow-wrap:anywhere}
+
+/* Keep the standalone page in the PWA’s neutral palette. Red marks actions and the open state. */
+body[data-portable]{--product-accent:#d20b0b;--product-paper:#f6f6f4;--product-rule:#ddd}
+body[data-portable] .product-summary .product-benefits-title>.page-icon{color:var(--product-accent)}
+body[data-portable] .product-summary .highlight-icon{background:var(--product-paper)}
+body[data-portable] article>details{border-color:var(--product-rule)}
+body[data-portable] article>details>summary{border-inline-start:2px solid transparent;padding-inline-start:9px}
+body[data-portable] article>details[open]>summary{border-inline-start-color:var(--product-accent);background:var(--product-paper)}
+body[data-portable] article>details[open]>summary>.page-icon{color:var(--product-accent)}
+body[data-portable] article>details>summary:focus-visible{outline-offset:-2px}
+body[data-portable] article>details>summary:active{background:#eee}
+@media (hover:hover){body[data-portable] article>details>summary:hover{background:var(--product-paper)}}
+@media (prefers-reduced-motion:no-preference){
+ body[data-portable] article>details>summary{transition:background-color .15s ease,border-color .15s ease}
+ body[data-portable] article>details[open]>.detail-body{animation:portable-panel-enter 175ms cubic-bezier(.15,.7,.35,1) both}
+ body[data-portable] .actions>:not(:disabled){transition:background-color .14s ease,transform .12s ease}
+ body[data-portable] .actions>:not(:disabled):active>.page-icon{transform:scale(.88)}
+}
+@keyframes portable-panel-enter{from{opacity:.42;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
