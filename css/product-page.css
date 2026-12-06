@@ -140,3 +140,5 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 .store-story-panel>summary:focus-visible{outline:2px solid #6e1019;outline-offset:-3px}
 
 .store-guide-example{margin:.75rem 0 .1rem;padding:.65rem .7rem;border-inline-start:3px solid #6e1019;background:#faf8f7;overflow-wrap:anywhere}.store-guide-example h2{margin:0 0 .3rem;color:#6e1019;font-size:1rem;line-height:1.3}.store-guide-example p{margin:0;color:#151515;font-size:1rem;line-height:1.5}.store-usage-panel>summary{min-height:48px}
+
+.store-guide-extra{margin-top:1rem;padding-top:.85rem;border-top:1px solid #b9aeaa;overflow-wrap:anywhere}.store-guide-extra h2{margin:0 0 .45rem;color:#111;font-size:1.04rem;line-height:1.3}.store-guide-specs{margin:0;border:1px solid #aaa19e;border-radius:6px;background:#fcfbfa}.store-guide-specs>div{display:grid;grid-template-columns:minmax(5.5ch,.65fr) minmax(0,1.35fr);gap:.45rem;padding:.45rem .6rem;color:#151515;line-height:1.42}.store-guide-specs>div+div{border-top:1px solid #b9aeaa}.store-guide-specs dt{font-weight:750}.store-guide-specs dd{margin:0}
