@@ -201,6 +201,11 @@
       }
     },
     "displayName": "God Mode",
-    "claimLine": "Check your AI’s work from brief to handoff."
+    "claimLine": "Check your AI’s work from brief to handoff.",
+    "credit": {
+      "label": "Original protocol",
+      "name": "Dangerous Prompts",
+      "link": "https://linktr.ee/dangerousprompts"
+    }
   }
 }

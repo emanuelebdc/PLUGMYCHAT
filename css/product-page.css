@@ -176,3 +176,5 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 .store-portable-legal .creator-link{display:inline-block;margin-top:.25rem;color:#111;line-height:1.4}
 
 .masthead .masthead-claim{max-width:38ch;margin:.32rem 0 0;color:#242424;font-size:1rem;font-weight:600;line-height:1.28;overflow-wrap:anywhere}.masthead:has(.masthead-claim) .product-badges{margin-top:.55rem}
+
+.store-split-contents>summary,.store-split-technical>summary,.store-split-legal>summary{min-height:48px}.store-split-technical .store-split-specs{overflow-wrap:anywhere}.store-split-legal .store-portable-legal .creator-link{display:inline-block;margin-top:.18rem;color:#111;line-height:1.4}
