@@ -9,7 +9,7 @@ async function copy(s){
 }
 function saved(){try{const a=JSON.parse(localStorage.getItem('plugmychat-favorites')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return []}}
 const favorite=q('favorite-system'),share=q('share-system'),copyButton=q('copy-system');
-function sync(){favorite.setAttribute('aria-pressed',String(saved().includes(id)))}
+function sync(){const on=saved().includes(id);favorite.setAttribute('aria-pressed',String(on));favorite.title=on?'Remove from favorites':'Add to favorites';favorite.setAttribute('aria-label',favorite.title+' · '+document.querySelector('h1').textContent);}
 favorite.disabled=false;share.disabled=false;copyButton.disabled=false;sync();
 favorite.addEventListener('click',()=>{try{const set=new Set(saved());if(set.has(id))set.delete(id);else set.add(id);localStorage.setItem('plugmychat-favorites',JSON.stringify([...set]));sync()}catch{notify('Favorites could not be saved on this device.')}});
 window.addEventListener('storage',e=>{if(e.key==='plugmychat-favorites')sync()});
