@@ -151,28 +151,28 @@
       "highlights": [
         [
           "spark",
-          "Turn your AI into a skeptical business coach.",
-          "Give it an offer and a buyer to challenge."
+          "An AI workflow for testing business ideas.",
+          "Turn your chat into a skeptical business coach."
         ],
         [
           "search",
-          "Separate interest from intent.",
-          "Compliments aren’t bookings or payments."
+          "Check if people would actually pay.",
+          "Separate compliments from bookings and payments."
         ],
         [
           "flag",
-          "Spot the biggest risk.",
+          "Find what could sink the idea.",
           "Is it the buyer, the problem, or the offer?"
         ],
         [
           "test",
-          "Test demand before you build.",
-          "Plan one experiment that fits your time and budget."
+          "Plan one low-cost demand test.",
+          "Fit it to your time and budget."
         ],
         [
           "check",
-          "Set the bar in advance.",
-          "Decide what result means build, revise, or stop."
+          "Decide what to do next.",
+          "Set a threshold to build, revise, or stop."
         ]
       ],
       "details": [
