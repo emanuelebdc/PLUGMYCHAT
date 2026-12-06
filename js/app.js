@@ -114,7 +114,7 @@ function fullSheetAction(p){
  el.append(make('span','quick-action-label','Full Sheet'));
  return el;
 }
-function makeMagazineTile(p){
+function makeMagazineTile(p,onFavorite=null){
  const article=make('article','magazine-entry'),art=make('div','magazine-art'),body=make('div','magazine-body');
  const cover=typeof p.cover==='string'?safeURL(p.cover):null;
  const missing=()=>{const glyph=inventoryIcon('package');glyph.classList.add('magazine-image-fallback');art.replaceChildren(glyph);};
@@ -130,7 +130,7 @@ function makeMagazineTile(p){
  if(summary)body.append(make('p','magazine-summary',summary));
  const tools=make('div','magazine-actions'),released=p.status==='Released',url=released&&p.links?.download?safeURL(p.links.download):null;
  const c=quickAction('copy','Copy AI system',p,null,()=>copy(p.prompt),!released||!p.prompt),d=quickAction('download','Download ZIP',p,url,()=>{},!url);
- const saved=favorites.has(p.id),fav=quickAction('favorite',saved?'Remove from favorites':'Add to favorites',p,null,e=>toggleFavorite(p,e));
+ const saved=favorites.has(p.id),fav=quickAction('favorite',saved?'Remove from favorites':'Add to favorites',p,null,e=>onFavorite?onFavorite(e):toggleFavorite(p,e));
  c.classList.add('magazine-copy-action');c.append(make('span','magazine-action-label','Copy'));d.append(make('span','magazine-action-label','ZIP'));
  fav.classList.add('magazine-favorite-action');fav.setAttribute('aria-pressed',String(saved));
  tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d,fav,fullSheetAction(p));body.append(tools);article.append(art,body);return article;
@@ -139,7 +139,7 @@ function nextHomeView(){return homeViews[(homeViews.indexOf(homeView)+1)%homeVie
 function renderHomeSystems(home){
  const section=$('homeSystems'),items=$('homeSystemTiles'),toggle=$('homeViewToggle');
  section.hidden=!home||!filtered.length;
- toggle.hidden=favoritesOnly;toggle.disabled=!products.length;
+ toggle.hidden=false;toggle.disabled=!products.length;
  toggle.setAttribute('aria-label','View: '+homeViewLabels[homeView]+'. Switch to '+homeViewLabels[nextHomeView()]+' view');
  toggle.title='Switch to '+homeViewLabels[nextHomeView()]+' view';
  if(toggle.dataset.view!==homeView){
@@ -151,7 +151,7 @@ function renderHomeSystems(home){
  items.classList.toggle('is-covers',homeView==='covers');
  items.replaceChildren(...filtered.map(p=>homeView==='covers'?makeMagazineTile(p):makeHomeTile(p,homeView==='details',true)));
 }
-$('homeViewToggle').onclick=()=>{homeView=nextHomeView();try{localStorage.setItem(homeViewKey,homeView)}catch{};renderHomeSystems(true);notify(homeViewLabels[homeView]+' view');};
+$('homeViewToggle').onclick=()=>{homeView=nextHomeView();try{localStorage.setItem(homeViewKey,homeView)}catch{};render();notify(homeViewLabels[homeView]+' view');};
 
 function renderSavedSystems(visible,q=''){
  const section=$('savedSystems');section.hidden=!visible;if(!visible)return;
@@ -161,15 +161,18 @@ function renderSavedSystems(visible,q=''){
  $('savedEmptyText').textContent=count?(q?'No favorites match this search.':'No favorites match this filter.'):'No favorites yet. Tap the star on a Portable to save it here.';
  browse.hidden=Boolean(count);
  browse.onclick=showSearchHome;
+ const list=$('savedRows');list.classList.toggle('is-mini',homeView==='mini');list.classList.toggle('is-detailed',homeView==='details');list.classList.toggle('is-magazine',homeView==='covers');
  const rows=filtered.map((p,i)=>{
-  const row=make('article','saved-row'),entry=makeHomeTile(p),tools=make('div','saved-system-actions'),released=p.status==='Released',url=released&&p.links?.download?safeURL(p.links.download):null;
-  const c=quickAction('copy','Copy AI system',p,null,()=>copy(p.prompt),!released||!p.prompt),d=quickAction('download','Download ZIP',p,url,()=>{},!url);
-  const remove=quickAction('favorite','Remove from favorites',p,null,button=>{
+  const removeSaved=button=>{
    const neighbor=filtered[i+1]?.id??filtered[i-1]?.id;
    toggleFavorite(p,button);notify('Removed from Favorites');
-   const target=[...$('savedRows').querySelectorAll('[data-product-id]')].find(tile=>tile.dataset.productId===neighbor);
+   const target=[...list.querySelectorAll('[data-product-id]')].find(tile=>tile.dataset.productId===neighbor);
    (target||(!$('savedBrowse').hidden?$('savedBrowse'):$('search'))).focus({preventScroll:true});
-  });
+  };
+  if(homeView==='covers')return makeMagazineTile(p,removeSaved);
+  const row=make('article','saved-row'),entry=makeHomeTile(p,homeView==='details',true),tools=make('div','saved-system-actions'),released=p.status==='Released',url=released&&p.links?.download?safeURL(p.links.download):null;
+  const c=quickAction('copy','Copy AI system',p,null,()=>copy(p.prompt),!released||!p.prompt),d=quickAction('download','Download ZIP',p,url,()=>{},!url);
+  const remove=quickAction('favorite','Remove from favorites',p,null,removeSaved);
   c.classList.add('saved-copy-action');remove.classList.add('saved-remove-action');
   c.append(make('span','saved-action-label','Copy'));d.append(make('span','saved-action-label','ZIP'));
   tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d,remove,fullSheetAction(p));row.append(entry,tools);return row;
