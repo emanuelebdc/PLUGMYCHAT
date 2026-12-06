@@ -258,7 +258,9 @@
           "adaptation": "You can reuse the workflow in a project, skill, agent, or integration by adapting it to the target platform. The ZIP is not a native installer."
         },
         "descriptionChecklist": true,
-        "hideUsage": true
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
       }
     }
   }

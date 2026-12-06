@@ -172,3 +172,5 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 .store-overview-section+.store-overview-section{margin-top:.95rem;padding-top:.78rem;border-top:1px solid #b9aeaa}.store-catalog-overview .store-overview-section .store-guide-steps{margin:.15rem 0 0}.store-catalog-overview .store-overview-section .store-guide-example{margin-top:.65rem}.store-catalog-overview .store-overview-section .inventory-row-copy{overflow-wrap:anywhere}
 
 .product-summary .store-description-checks{padding:0;margin:.55rem 0 0;border:0;border-radius:0;background:transparent}.store-description-checks li{grid-template-columns:19px minmax(0,1fr);gap:8px;align-items:flex-start;padding:6px 0}.store-description-checks li+li{padding-top:6px}.store-description-checks .store-point-icon{width:19px;min-height:1.35em;background:transparent;color:#6e1019}.store-description-checks .store-point-icon .page-icon{width:16px;height:16px}
+
+.store-portable-legal .creator-link{display:inline-block;margin-top:.25rem;color:#111;line-height:1.4}
