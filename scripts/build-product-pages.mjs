@@ -52,6 +52,8 @@ export async function writeProductPages(products){
   const highlights=w.showHighlights===true?p.description.split(/\r?\n/).flatMap(line=>{const match=line.trim().match(/^[-•]\s+(.+)$/);return match?[match[1]]:[];}):[];
   if(w.showHighlights===true&&(highlights.length!==5||p.descriptionIcons?.length!==5||!p.descriptionIcons.every(key=>Object.hasOwn(glyphs,key))))throw Error(p.id+': expected five public highlights with icons');
   const cover=site+local(p.cover), url=site+pathFor(p), title=p.editorialSheet?.headline||p.name, intro=w.intro||p.editorialSheet?.intro||p.description.split(/\r?\n/)[0];
+  const copyParts=intro.match(/^([^.!?]+[.!?])\s+([\s\S]+)$/);
+  const titleAndCopy=copyParts?'<strong class="intro-lead">'+esc(copyParts[1])+'</strong> <span class="intro-copy">'+esc(copyParts[2])+'</span>':esc(intro);
   const overview='<ul class="overview-points" role="list">'+w.overviewPoints.map(([key,label,copy])=>'<li>'+icon(key)+'<div><strong>'+esc(label)+'</strong><span>'+esc(copy)+'</span></div></li>').join('')+'</ul>';
   const items='<ul class="page-inventory" role="list">'+p.contents.map(r=>'<li>'+icon(r.icon)+'<div><strong>'+esc(r.name)+'</strong><span>'+esc(r.description)+'</span></div></li>').join('')+'</ul>';
   const notice='© '+w.copyright.year+' '+w.copyright.holder+'. All rights reserved.';
@@ -74,7 +76,7 @@ export async function writeProductPages(products){
 <nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete portable system, then paste into your AI" disabled>${toolbarIcon('copy')}<span>Copy</span></button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP">${toolbarIcon('download')}<span>ZIP</span></a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}<span>Favorite</span></button><button id="share-system" type="button" disabled>${toolbarIcon('share')}<span>Share</span></button></nav>
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
 <main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div></div></header>
-<p class="intro">${esc(intro)}</p>${highlights.length?'<ul class="product-highlights" aria-label="Key benefits" role="list">'+highlights.map((copy,i)=>'<li>'+icon(p.descriptionIcons[i])+'<span>'+esc(copy)+'</span></li>').join('')+'</ul>':''}
+<div class="product-summary"><p class="intro">${titleAndCopy}</p>${highlights.length?'<ul class="product-highlights" aria-label="Key benefits" role="list">'+highlights.map((copy,i)=>'<li><span class="highlight-icon">'+icon(p.descriptionIcons[i])+'</span><span class="highlight-copy">'+esc(copy)+'</span></li>').join('')+'</ul>':''}</div>
 ${disclosure('Overview','info','overview-panel',overview+'<div class="pm-overview-boxes">'+specs+overviewLicense+'</div>')}${disclosure('What’s Inside','package','inventory-panel',items)}${disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
 </article><footer>${footer}</footer></main>${bottomNav}
 <p id="page-status" role="status" hidden></p>
