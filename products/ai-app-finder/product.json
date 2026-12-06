@@ -168,8 +168,8 @@
       ],
       "persuasion": {
         "label": "Why AI App Finder?",
-        "headline": "Free to sign up isn’t free to use.",
-        "lead": "A promising app can still put the one feature you need behind an upgrade. Check the plan against your actual job before creating another account.",
+        "headline": "How to find a free AI tool that actually fits",
+        "lead": "Start with the task you need done, not a list of trending apps. AI App Finder checks which free plans can handle your job before you create another account.",
         "steps": [
           [
             "prompt",
@@ -185,10 +185,6 @@
           ]
         ],
         "sections": [
-          {
-            "title": "Start with the job, not the app list",
-            "copy": "Say what you need to do and what would rule a tool out: no card, long files, or a recurring project. With browsing, AI App Finder checks official pricing and help pages for the details that make or break the fit."
-          },
           {
             "title": "Three ways to use it",
             "scenarios": [
@@ -213,8 +209,8 @@
             ]
           },
           {
-            "title": "Know what’s confirmed",
-            "copy": "You get a shortlist, not a pile of links. Compare the trade-offs and follow the official sources. Without browsing, AI App Finder flags the prices and plan terms it couldn’t verify instead of guessing."
+            "title": "If nothing fits",
+            "copy": "Keep hard limits such as no payment card. Try a smaller batch or a different export format only if that still solves the job. A shortlist with no matches is better than a list of trials you can’t use."
           }
         ],
         "close": "Bring one task and one non-negotiable constraint. Use Copy to start in your AI chat."
@@ -277,7 +273,8 @@
             "Up to five matches in a comparison table with official links"
           ]
         ],
-        "note": "Without web browsing, AI App Finder can suggest where to look, but it can’t verify current pricing, plan features, or usage limits."
+        "note": "Without web browsing, AI App Finder can suggest where to look, but it can’t verify current pricing, plan features, or usage limits.",
+        "combineWithStory": true
       }
     }
   }
