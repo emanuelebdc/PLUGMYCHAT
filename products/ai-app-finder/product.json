@@ -89,5 +89,136 @@
     "flag",
     "compare",
     "check"
-  ]
+  ],
+  "webPage": {
+    "title": "AI App Finder: Find Free AI Tools for a Task | Plug My Chat",
+    "headline": "AI App Finder - Find free AI tools that fit the job",
+    "description": "Find AI apps with usable free plans. Compare limits, payment-card requirements, and official sources before you sign up.",
+    "intro": "Turn your AI into a tool scout. Give it a task and your constraints, and it checks which apps actually let you do the job on a free plan.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A portable research workflow for finding AI apps with usable free plans."
+      ],
+      [
+        "search",
+        "What it does",
+        "Compares current official plan terms, limits and signup requirements when browsing is available."
+      ],
+      [
+        "people",
+        "Best for",
+        "Creators, educators, freelancers, and anyone looking for tools on a budget."
+      ],
+      [
+        "clock",
+        "When to use it",
+        "Before opening an account or committing a project to a tool you haven’t checked."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Find apps by task, not popularity."
+        ],
+        [
+          "document",
+          "Check free plans against official sources."
+        ],
+        [
+          "flag",
+          "Separate ongoing free plans from expiring trials."
+        ],
+        [
+          "compare",
+          "Compare feature limits and card requirements."
+        ],
+        [
+          "check",
+          "See what the AI couldn’t verify."
+        ]
+      ],
+      "details": [
+        [
+          "people",
+          "Best for",
+          "Teachers, creators, freelancers, and small teams with a task to get done on a budget."
+        ],
+        [
+          "clock",
+          "Use it when",
+          "You need one tool for a specific job, or want to check a free plan before signing up."
+        ],
+        [
+          "arrow",
+          "What you get",
+          "Up to five options, ranked by fit, with official links, pricing, and limits. It returns fewer if fewer qualify."
+        ],
+        [
+          "prompt",
+          "How to use it",
+          "Tap Copy and paste into a new AI chat. Give it the task and any hard limits. Current checks require web browsing. With the ZIP, open START.md."
+        ]
+      ],
+      "persuasion": {
+        "label": "Why AI App Finder?",
+        "headline": "Free to sign up isn’t free to use.",
+        "lead": "A promising app can still put the one feature you need behind an upgrade. Check the plan against your actual job before creating another account.",
+        "steps": [
+          [
+            "prompt",
+            "Task"
+          ],
+          [
+            "search",
+            "Plan check"
+          ],
+          [
+            "check",
+            "Shortlist"
+          ]
+        ],
+        "sections": [
+          {
+            "title": "Start with the job, not the app list",
+            "copy": "Say what you need to do and what would rule a tool out: no card, long files, or a recurring project. With browsing, AI App Finder checks official pricing and help pages for the details that make or break the fit."
+          },
+          {
+            "title": "Three ways to use it",
+            "scenarios": [
+              {
+                "icon": "document",
+                "title": "Extract text from five PDFs",
+                "test": "Ask for OCR on five scanned files without entering a card.",
+                "signal": "A continuing free plan includes OCR and allows at least five files at the sizes you need."
+              },
+              {
+                "icon": "guide",
+                "title": "Subtitle videos every week",
+                "test": "Give the AI your weekly video count and average length.",
+                "signal": "The free allowance covers your minutes and lets you export captions in the format you need."
+              },
+              {
+                "icon": "compare",
+                "title": "Standardize a tool for a class",
+                "test": "Ask for options your students can use without payment details.",
+                "signal": "The required feature is included, with no paid trial or card required to start."
+              }
+            ]
+          },
+          {
+            "title": "Know what’s confirmed",
+            "copy": "You get a shortlist, not a pile of links. Compare the trade-offs and follow the official sources. Without browsing, AI App Finder flags the prices and plan terms it couldn’t verify instead of guessing."
+          }
+        ],
+        "close": "Bring one task and one non-negotiable constraint. Use Copy to start in your AI chat."
+      }
+    }
+  }
 }
