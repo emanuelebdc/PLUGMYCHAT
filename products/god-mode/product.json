@@ -199,6 +199,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "God Mode",
+    "claimLine": "Check your AI’s work from brief to handoff."
   }
 }

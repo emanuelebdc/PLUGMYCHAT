@@ -229,6 +229,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "AntiFuffa",
+    "claimLine": "Test demand before you build."
   }
 }

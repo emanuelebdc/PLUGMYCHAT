@@ -208,6 +208,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "Quality Gate",
+    "claimLine": "Catch what could block delivery before you send."
   }
 }

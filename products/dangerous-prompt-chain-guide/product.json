@@ -202,6 +202,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "Dangerous Prompt Chain Guide",
+    "claimLine": "Build an AI assistant one decision at a time."
   }
 }

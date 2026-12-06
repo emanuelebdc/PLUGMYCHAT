@@ -219,6 +219,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "BDC Tender Hunters",
+    "claimLine": "Turn a tender notice into a bid/no-bid brief."
   }
 }

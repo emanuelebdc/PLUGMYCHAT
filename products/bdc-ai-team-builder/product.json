@@ -266,6 +266,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "BDC AI Team Builder",
+    "claimLine": "Turn one brief into specialist roles and handoffs."
   }
 }

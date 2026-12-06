@@ -262,6 +262,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "AI App Finder",
+    "claimLine": "Find free plans that cover your task."
   }
 }

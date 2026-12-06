@@ -207,6 +207,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "Custom GPT Blueprint",
+    "claimLine": "Draft a build-ready Custom GPT specification."
   }
 }

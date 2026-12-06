@@ -207,6 +207,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "Protocol Router",
+    "claimLine": "Choose the smallest set of checks for the task."
   }
 }

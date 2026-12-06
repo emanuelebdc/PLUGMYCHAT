@@ -204,6 +204,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "Source Fidelity",
+    "claimLine": "Check which claims your sources actually support."
   }
 }

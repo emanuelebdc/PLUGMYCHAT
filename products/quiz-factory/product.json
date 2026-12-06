@@ -208,6 +208,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "Quiz Factory",
+    "claimLine": "Turn lesson notes into practice with feedback."
   }
 }

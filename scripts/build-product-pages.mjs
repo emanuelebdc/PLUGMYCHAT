@@ -49,7 +49,7 @@ export async function writeProductPages(products){
   const points=w?.overviewPoints;
   const validPoints=Array.isArray(points)&&points.length===4&&points.every(row=>Array.isArray(row)&&row.length===3&&Object.hasOwn(glyphs,row[0])&&str(row[1],40)&&str(row[2],160))&&points.flatMap(row=>row.slice(1)).join(' ').trim().split(/\s+/).length<=100;
   const validCopyright=(w?.copyright===null&&w.storeSheet?.simpleSheet?.legalInDetails===true)||(typeof w?.copyright?.year==='string'&&/^\d{4}$/.test(w.copyright.year)&&str(w.copyright.holder,100));
-  if(p.status!=='Released'||!w||!str(w.title,80)||(w.headline!==undefined&&!str(w.headline,95))||!str(w.description,165)||!str(w.intro,400)||!validPoints||!validCopyright)throw Error(p.id+': invalid public product page');
+  if(p.status!=='Released'||!w||!str(w.title,80)||(w.headline!==undefined&&!str(w.headline,95))||(w.displayName!==undefined&&!str(w.displayName,55))||(w.claimLine!==undefined&&!str(w.claimLine,82))||!str(w.description,165)||!str(w.intro,400)||!validPoints||!validCopyright)throw Error(p.id+': invalid public product page');
   const sales=w.salesSheet;
   const store=w.storeSheet;
   const persuasion=store?.persuasion;
@@ -83,7 +83,7 @@ export async function writeProductPages(products){
   if(sales&&(!str(sales.audience,160)||!str(sales.timing,180)||!Array.isArray(sales.useCases)||sales.useCases.length!==2||!sales.useCases.every(s=>str(s,125))||!Array.isArray(sales.faq)||sales.faq.length!==10||!sales.faq.every(row=>Array.isArray(row)&&row.length===3&&Object.hasOwn(glyphs,row[0])&&str(row[1],110)&&str(row[2],240))))throw Error(p.id+': invalid sales sheet');
   const highlights=w.showHighlights===true?p.description.split(/\r?\n/).flatMap(line=>{const match=line.trim().match(/^[-•]\s+(.+)$/);return match?[match[1]]:[];}):[];
   if(w.showHighlights===true&&(highlights.length!==5||p.descriptionIcons?.length!==5||!p.descriptionIcons.every(key=>Object.hasOwn(glyphs,key))))throw Error(p.id+': expected five public highlights with icons');
-  const cover=site+local(p.cover), url=site+pathFor(p), title=w.headline||p.editorialSheet?.headline||p.name, intro=w.intro||p.editorialSheet?.intro||p.description.split(/\r?\n/)[0];
+  const cover=site+local(p.cover), url=site+pathFor(p), displayName=w.displayName||p.name, title=w.displayName||w.headline||p.editorialSheet?.headline||p.name, intro=w.intro||p.editorialSheet?.intro||p.description.split(/\r?\n/)[0];
   const copyParts=intro.match(/^([^.!?]+[.!?])\s+([\s\S]+)$/);
   const titleAndCopy=copyParts?'<strong class="intro-lead">'+esc(copyParts[1])+'</strong> <span class="intro-copy">'+esc(copyParts[2])+'</span>':esc(intro);
   const overview='<ul class="overview-points" role="list">'+w.overviewPoints.map(([key,label,copy])=>'<li>'+icon(key)+'<div><strong>'+esc(label)+'</strong><span>'+esc(copy)+'</span></div></li>').join('')+'</ul>';
@@ -168,10 +168,10 @@ export async function writeProductPages(products){
 <meta property="og:type" content="website"><meta property="og:site_name" content="Plug My Chat"><meta property="og:title" content="${esc(w.title)}"><meta property="og:description" content="${esc(w.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(cover)}">
 <link rel="icon" href="/icons/plug.svg"><link rel="apple-touch-icon" href="/icons/plug-192.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css"><link rel="stylesheet" href="/css/overview-boxes.css"><script defer src="/js/product-page.js"></script>
 </head><body data-portable="${esc(p.id)}">
-<header class="catalog-head"><nav aria-label="Product navigation"><a href="/" id="catalog-back" aria-label="Close and return to catalog" title="Close and return to catalog"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></a><span class="product-tab-title" aria-hidden="true">${esc(p.name)}</span>${pages}</nav></header>
+<header class="catalog-head"><nav aria-label="Product navigation"><a href="/" id="catalog-back" aria-label="Close and return to catalog" title="Close and return to catalog"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></a><span class="product-tab-title" aria-hidden="true">${esc(displayName)}</span>${pages}</nav></header>
 ${actionBar}
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
-<main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${compactLayout?'':installButton}</div></header>${compactLayout?'':installHelp}
+<main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1>${w.claimLine?'<p class="masthead-claim">'+esc(w.claimLine)+'</p>':''}<div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${compactLayout?'':installButton}</div></header>${compactLayout?'':installHelp}
 <div class="product-summary">${store?'<p class="intro store-intro">'+esc(intro)+'</p>'+storeSummary:'<p class="intro">'+titleAndCopy+'</p>'}${!sales&&highlights.length?'<h2 id="product-benefits-title" class="product-benefits-title">'+icon('spark')+'<span>Key Benefits</span></h2>'+highlightList('product-highlights','aria-labelledby="product-benefits-title"'):''}</div>
 ${catalogOverview?compactOverview+disclosure('Portable Details','package','inventory-panel store-portable-details','<section aria-labelledby="portable-contents-title"><h2 id="portable-contents-title">What’s inside the ZIP</h2>'+items+'</section>'+catalogDetails+catalogLegal):simpleSheet?simpleAbout+disclosure('What’s Inside','package','inventory-panel',items)+simpleTech:store?disclosure('At a Glance','spark','benefits-panel store-glance',storeDetails)+usagePanel+disclosure('What’s Inside','package','inventory-panel',items)+adaptationPanel+storeStory:sales?disclosure('Key Benefits','spark','benefits-panel',benefitsInventory)+disclosure('What’s Inside','package','inventory-panel',items)+disclosure('Specifications','info','specifications-panel',specs)+disclosure('Copyright &amp; License','shield','license-panel',licenseInventory)+disclosure('FAQ','faq','faq-panel',faqInventory):disclosure('Overview','info','overview-panel',overview+'<div class="pm-overview-boxes">'+overviewLicense+'</div>')+disclosure('What’s Inside','package','inventory-panel',items)+disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
 </article></main>${bottomNav}
@@ -182,7 +182,7 @@ ${catalogOverview?compactOverview+disclosure('Portable Details','package','inven
  }
  const home=await readFile('dist/index.html','utf8');
  if(selected.length){
-  const links=selected.map(p=>'<li><a href="'+esc(pathFor(p))+'">'+esc(p.name)+'</a></li>').join('');
+  const links=selected.map(p=>'<li><a href="'+esc(pathFor(p))+'">'+esc(p.webPage.displayName||p.name)+'</a></li>').join('');
   const anchor='<noscript><nav aria-label="Portable product pages"><ul>'+links+'</ul></nav></noscript>';
   if(!home.includes('<main class="swiss-main">'))throw Error('Missing root catalog main');
   await writeFile('dist/index.html',home.replace('<main class="swiss-main">','<main class="swiss-main">'+anchor));

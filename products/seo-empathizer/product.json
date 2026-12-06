@@ -203,6 +203,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "SEO Empathizer",
+    "claimLine": "Turn audience questions into a useful content plan."
   }
 }

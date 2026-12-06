@@ -208,6 +208,8 @@
         "hideUseCases": true,
         "legalInDetails": true
       }
-    }
+    },
+    "displayName": "Idea Mixer",
+    "claimLine": "Turn materials you already own into product ideas."
   }
 }
