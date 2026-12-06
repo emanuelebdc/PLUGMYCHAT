@@ -588,3 +588,16 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 /* Keep favorites a compact, actionable list regardless of catalogue view. */
 .saved-systems{container:saved / inline-size}.saved-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.28rem .7rem;margin:0 0 9px}.saved-heading h2{margin:0}.saved-count{color:#444;font-size:.875rem;line-height:1.35}.saved-rows{gap:7px}.saved-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;padding:4px 5px}.saved-row .favorite-shelf-item{width:100%;min-height:44px;text-decoration:none}.saved-row .favorite-shelf-item strong{display:block;overflow:visible;-webkit-line-clamp:unset;font-size:.94rem;line-height:1.2}.saved-system-actions{justify-self:end;align-items:center}.saved-system-actions .tile-quick{width:46px;min-width:44px;height:auto;min-height:44px;padding:3px}.saved-system-actions .saved-copy-action{background:#242424;color:#fff;border-color:#242424}.saved-system-actions .saved-copy-action:hover{background:#000}.saved-system-actions .saved-remove-action{width:44px;color:#6e1019}.saved-remove-action svg{fill:currentColor}.saved-system-actions .saved-copy-action:focus-visible{outline-color:#fff}.saved-empty{padding:.8rem;border:1px solid #aaa19e;border-radius:6px;background:#faf8f7}.saved-empty[hidden],.saved-browse[hidden]{display:none}.saved-empty p{margin:0 0 .45rem;font-size:1rem;line-height:1.45}.saved-browse{min-height:44px;padding:.4rem .65rem;border:1px solid #111;border-radius:5px;background:#fff;color:#111;cursor:pointer;font:inherit;font-weight:650}.saved-browse:focus-visible{outline:2px solid #111;outline-offset:2px}
 @container saved (max-width:18rem){.saved-row{grid-template-columns:minmax(0,1fr)}.saved-system-actions{justify-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.saved-system-actions .tile-quick{width:100%;min-width:0}}
+
+/* Align the editorial copy with the cover and keep the shortcut row consistent. */
+.magazine-entry{align-items:start;grid-template-columns:minmax(0,1.08fr) minmax(140px,1fr)}
+.magazine-entry:nth-child(even){grid-template-columns:minmax(140px,1fr) minmax(0,1.08fr)}
+.magazine-body{align-self:start;display:grid;align-content:start;gap:.45rem}
+.magazine-summary{margin:0}
+.magazine-actions{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:4px;width:100%;max-width:176px;margin:.16rem 0 0}
+.magazine-actions .tile-quick{width:100%;min-width:44px}
+.magazine-action-label{max-width:100%;overflow-wrap:anywhere}
+@container catalog-magazine (max-width:15rem){
+ .magazine-entry,.magazine-entry:nth-child(even){grid-template-columns:minmax(0,1fr)}
+ .magazine-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,3rem),1fr));max-width:none}
+}
