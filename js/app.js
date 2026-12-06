@@ -7,7 +7,7 @@ function safeURL(value){try{const u=new URL(value,location.href);return ['http:'
 function setPurpose(key){const previous=$('detail').open?lastFullId:null;active=key;filters();render();if(previous)refreshExpanded(previous)}
 function purposeTrigger(){return $($('detail').open?'purposeExpanded':'purposeMobile')}
 let filterReturnFocus=null;
-const catalogSortKey='plugmychat-catalog-sort',catalogSortOptions={category:'Category',nameAsc:'Name A–Z',nameDesc:'Name Z–A'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+const catalogSortKey='plugmychat-catalog-sort',catalogSortOptions={category:'Category',nameAsc:'Name A–Z',nameDesc:'Name Z–A',newest:'Newest'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
 let catalogSort='category';try{const saved=localStorage.getItem(catalogSortKey);if(Object.hasOwn(catalogSortOptions,saved))catalogSort=saved}catch{}
 function scopeIsFavorites(){return favoritesOnly||catalogFavoritesOnly}
 function syncCatalogSort(){
@@ -324,7 +324,9 @@ function showQuickProduct(p,cover,tools,released){
  if(!d.open){d.showModal();d.scrollTop=0}
 }
 function render(){if(favoritesOnly&&active!=='all'&&!products.some(p=>favorites.has(p.id)&&purposeOf(p)===active)){active='all';filters();}const q=$('search').value.trim(),matches=products.filter(p=>(!scopeIsFavorites()||favorites.has(p.id))&&(active==='all'||purposeOf(p)===active));const savedRank=favoritesOnly&&!q?new Map([...favorites].reverse().map((id,i)=>[id,i])):null;filtered=rankCatalog(savedRank?[...matches].sort((a,b)=>savedRank.get(a.id)-savedRank.get(b.id)):matches,q);if(!favoritesOnly){
- if(catalogSort!=='category'){const dir=catalogSort==='nameAsc'?1:-1;filtered=[...filtered].sort((a,b)=>dir*catalogNameCollator.compare(catalogProductName(a),catalogProductName(b)));}
+ // Permanent catalog numbers are allocated in publication order, not edit order.
+ if(catalogSort==='newest'){filtered=[...filtered].sort((a,b)=>(b.catalogNumber??0)-(a.catalogNumber??0)||catalogNameCollator.compare(catalogProductName(a),catalogProductName(b)));}
+ else if(catalogSort!=='category'){const dir=catalogSort==='nameAsc'?1:-1;filtered=[...filtered].sort((a,b)=>dir*catalogNameCollator.compare(catalogProductName(a),catalogProductName(b)));}
  else if(isSearchHome(q))filtered=homePurposeOrder(filtered);
  }showCatalogResults(q);const grid=$('grid');if(filtered.length){grid.replaceChildren();return}const empty=scopeIsFavorites()&&!products.some(p=>favorites.has(p.id))?'No favorites yet. Tap the star on a product to save it.':q?'No systems match. Try a shorter search or reset your filters.':active!=='all'?'No results in this category. Try resetting the filters.':catalogFavoritesOnly?'No favorites match. Turn off Favorites to see all systems.':'No systems are available.';grid.replaceChildren(make('p','empty-search-state',empty))}
 function fillList(id,arr){$(id).replaceChildren(...arr.map(x=>make('li','',x)))}
