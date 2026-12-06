@@ -138,6 +138,11 @@ function makeMagazineTile(p,onFavorite=null){
  tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d,fav,fullSheetAction(p));body.append(tools);article.append(art,body);return article;
 }
 function nextHomeView(){return homeViews[(homeViews.indexOf(homeView)+1)%homeViews.length];}
+function homePurposeOrder(records){
+ const rank=new Map(Object.keys(purposeLabels).map((key,i)=>[key,i]));
+ return [...records].sort((a,b)=>(rank.get(purposeOf(a))??rank.size)-(rank.get(purposeOf(b))??rank.size));
+}
+function makeHomeEntry(p){return homeView==='covers'?makeMagazineTile(p):makeHomeTile(p,homeView==='details',true);}
 function renderHomeSystems(home){
  const section=$('homeSystems'),items=$('homeSystemTiles'),toggle=$('homeViewToggle');
  section.hidden=!home||!filtered.length;
@@ -149,9 +154,19 @@ function renderHomeSystems(home){
   toggle.innerHTML='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+homeViewIcons[homeView]+'</svg>';
  }
  if(section.hidden)return;
- items.classList.toggle('is-detailed',homeView==='details');
- items.classList.toggle('is-covers',homeView==='covers');
- items.replaceChildren(...filtered.map(p=>homeView==='covers'?makeMagazineTile(p):makeHomeTile(p,homeView==='details',true)));
+ const grouped=isSearchHome($('search').value.trim());
+ items.classList.toggle('is-grouped',grouped);
+ items.classList.toggle('is-detailed',!grouped&&homeView==='details');
+ items.classList.toggle('is-covers',!grouped&&homeView==='covers');
+ if(!grouped){items.replaceChildren(...filtered.map(makeHomeEntry));return;}
+ const groups=new Map();
+ for(const p of filtered){const key=purposeOf(p);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);}
+ items.replaceChildren(...[...groups].map(([key,records])=>{
+  const section=make('section','home-purpose-section'),heading=make('h3','home-purpose-title',purposeLabels[key]||'Other'),grid=make('div','home-system-tiles purpose-product-tiles');
+  heading.id='home-purpose-'+key;section.setAttribute('aria-labelledby',heading.id);
+  if(homeView==='covers')grid.classList.add('is-covers');else if(homeView==='details')grid.classList.add('is-detailed');
+  grid.replaceChildren(...records.map(makeHomeEntry));section.append(heading,grid);return section;
+ }));
 }
 $('homeViewToggle').onclick=()=>{homeView=nextHomeView();try{localStorage.setItem(homeViewKey,homeView)}catch{};render();notify(homeViewLabels[homeView]+' view');};
 
@@ -275,7 +290,7 @@ function showQuickProduct(p,cover,tools,released){
  $('quickToast').hidden=true;$('quickSummary').textContent=p.summary||p.description;const topics=$('quickTopics');topics.textContent=(p.topics||[]).join(' · ');topics.hidden=!topics.textContent;$('quickActions').replaceChildren(tools);$('quickHint').hidden=!(released&&p.prompt);
  if(!d.open){d.showModal();d.scrollTop=0}
 }
-function render(){if(favoritesOnly&&active!=='all'&&!products.some(p=>favorites.has(p.id)&&purposeOf(p)===active)){active='all';filters();}const q=$('search').value.trim(),matches=products.filter(p=>(!favoritesOnly||favorites.has(p.id))&&(active==='all'||purposeOf(p)===active));const savedRank=favoritesOnly&&!q?new Map([...favorites].reverse().map((id,i)=>[id,i])):null;filtered=rankCatalog(savedRank?[...matches].sort((a,b)=>savedRank.get(a.id)-savedRank.get(b.id)):matches,q);showCatalogResults(q);const grid=$('grid');if(filtered.length){grid.replaceChildren();return}const empty=favoritesOnly&&!favorites.size?'No favorites yet. Tap the star on a product to save it.':q?'No systems match. Try a shorter search or reset your filters.':active!=='all'?'No results in this category. Try resetting the filters.':'No systems are available.';grid.replaceChildren(make('p','empty-search-state',empty))}
+function render(){if(favoritesOnly&&active!=='all'&&!products.some(p=>favorites.has(p.id)&&purposeOf(p)===active)){active='all';filters();}const q=$('search').value.trim(),matches=products.filter(p=>(!favoritesOnly||favorites.has(p.id))&&(active==='all'||purposeOf(p)===active));const savedRank=favoritesOnly&&!q?new Map([...favorites].reverse().map((id,i)=>[id,i])):null;filtered=rankCatalog(savedRank?[...matches].sort((a,b)=>savedRank.get(a.id)-savedRank.get(b.id)):matches,q);if(isSearchHome(q))filtered=homePurposeOrder(filtered);showCatalogResults(q);const grid=$('grid');if(filtered.length){grid.replaceChildren();return}const empty=favoritesOnly&&!favorites.size?'No favorites yet. Tap the star on a product to save it.':q?'No systems match. Try a shorter search or reset your filters.':active!=='all'?'No results in this category. Try resetting the filters.':'No systems are available.';grid.replaceChildren(make('p','empty-search-state',empty))}
 function fillList(id,arr){$(id).replaceChildren(...arr.map(x=>make('li','',x)))}
 let toastTimer;function notify(msg){const toast=$('detail').open?$('productToast'):$('catalogQuick').open?$('quickToast'):null;if(toast){const t=toast;clearTimeout(toastTimer);t.textContent=msg;t.hidden=false;toastTimer=setTimeout(()=>t.hidden=true,3000);return}const e=make('div','swiss-toast',msg);$('toast').replaceChildren(e);setTimeout(()=>e.remove(),3000)}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);notify('Copied to clipboard')}catch{const d=make('dialog');const t=make('textarea');t.value=txt;t.readOnly=true;t.style.cssText='width:min(80vw,700px);height:45vh;font-size:16px';const close=make('button','','Close');close.onclick=()=>d.close();d.append(make('p','','Select and copy the complete text manually.'),t,close);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();t.focus();t.select()}}
