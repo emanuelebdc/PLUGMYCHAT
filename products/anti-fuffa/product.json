@@ -169,6 +169,17 @@
         "What if the results are mixed?",
         "Use the threshold you set before the test. Revise the offer or run a narrower test rather than changing the threshold after the fact."
       ]
+    ],
+    "intro": "Turn your AI into a skeptical business coach before you spend time building the wrong offer.",
+    "quickSummary": [
+      [
+        "Bring",
+        "Your offer, target buyer, and testing budget."
+      ],
+      [
+        "Get",
+        "One low-cost experiment and a rule for deciding whether to build, revise, or stop."
+      ]
     ]
   }
 }

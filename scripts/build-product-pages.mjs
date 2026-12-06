@@ -17,8 +17,9 @@ export async function writeProductPages(products){
  const selected=products.filter(p=>p.webPage!==undefined);
  for(const p of selected){
   const w=p.webPage;
-  if(p.status!=='Released'||!w||!str(w.title,80)||!str(w.description,165)||!pairs(w.idealFor,4,50,130)||!textList(w.when,4,165)||!textList(w.tips,2,190)||!str(w.example,240)||!pairs(w.faq,5,120,280))throw Error(p.id+': invalid public product page');
-  const cover=site+local(p.cover), url=site+pathFor(p), title=p.editorialSheet?.headline||p.name, intro=p.editorialSheet?.intro||p.description.split(/\r?\n/)[0];
+  if(p.status!=='Released'||!w||!str(w.title,80)||!str(w.description,165)||!pairs(w.idealFor,4,50,130)||!textList(w.when,4,165)||!textList(w.tips,2,190)||!str(w.example,240)||!pairs(w.faq,5,120,280)||(w.intro!==undefined&&!str(w.intro,300))||(w.quickSummary!==undefined&&!pairs(w.quickSummary,2,18,125)))throw Error(p.id+': invalid public product page');
+  const cover=site+local(p.cover), url=site+pathFor(p), title=p.editorialSheet?.headline||p.name, intro=w.intro||p.editorialSheet?.intro||p.description.split(/\r?\n/)[0];
+  const quick=w.quickSummary?'<section class="quick-scan" aria-labelledby="quick-scan-title"><h2 id="quick-scan-title">'+icon('clock')+'<span>TL;DR</span></h2>'+labeled(w.quickSummary,'quick-scan-lines')+'</section>':'';
   const overview=group('Ideal For','people',labeled(w.idealFor,'audience-list'))+group('Use It When','clock',bullet(w.when,'arrow'))+group('Get a Better Result','spark',bullet(w.tips,'check')+'<aside class="example">'+icon('document')+'<div><strong>Example output</strong><p>'+esc(w.example.replace(/^Illustrative output:\s*/,''))+'</p></div></aside>');
   const items='<ul class="page-inventory" role="list">'+p.contents.map(r=>'<li>'+icon(r.icon)+'<div><strong>'+esc(r.name)+'</strong><span>'+esc(r.description)+'</span></div></li>').join('')+'</ul>';
   const rights='<p class="license-terms">'+esc(p.rights)+'</p><p class="license-credit">Published by <a href="https://linktr.ee/emaf205">Emanuele BDC / EmaF205</a> · Made with ♥ in Milan.</p>';
@@ -33,7 +34,7 @@ export async function writeProductPages(products){
 <header class="catalog-head"><nav aria-label="Site"><a href="/" id="catalog-back">← Catalog</a><a href="/">Plug My Chat</a>${about}</nav></header>
 <nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" disabled>Copy</button><a class="zip" href="${esc(local(p.links.download))}" download>ZIP</a><button id="favorite-system" type="button" aria-pressed="false" disabled>Favorite</button><button id="share-system" type="button" disabled>Share</button></nav>
 <main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><p class="type">Portable AI System</p></div></header>
-<p class="intro">${esc(intro)}</p>
+<p class="intro">${esc(intro)}</p>${quick}
 ${disclosure('Overview','info','overview-panel',overview)}${disclosure('What’s Inside','package','inventory-panel',items)}${disclosure('FAQ','faq','faq-panel',labeled(w.faq,'page-faq'))}${disclosure('Copyright &amp; License','shield','license-panel',rights)}
 </article><footer>${footer}</footer></main>
 <p id="page-status" role="status" hidden></p>
