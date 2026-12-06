@@ -692,3 +692,17 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 #catalogAudienceFilter[data-active=true]{border-color:#111;background:#111;color:#fff}
 .filter-screen-options[hidden],#audienceFilterTitle[hidden]{display:none}
 .audience-filter-section.is-standalone{border:0;margin:0;padding:0}
+
+/* Three compact catalog controls; less-used sort choices live one tap away. */
+.home-header .catalog-sort-options{gap:4px 8px}
+.home-header .catalog-sort-options>.catalog-sort-option{display:inline-flex;align-items:center;justify-content:center;gap:.24rem;border-color:transparent;background:transparent;padding-inline:.38rem}
+.home-header .catalog-sort-options>.catalog-sort-option .ui-icon{height:1em;width:1em;flex:none}
+.home-header .catalog-sort-options>.catalog-sort-option:hover{background:#f1f1f1}
+.home-header .catalog-sort-options>.catalog-sort-option[data-active=true],.home-header .catalog-sort-options>.catalog-sort-option[aria-pressed=true]{background:#111;border-color:#111;color:#fff}
+.catalog-sort-dialog{width:min(calc(100% - 24px),22rem);max-height:calc(100% - 24px);box-sizing:border-box;margin:auto;padding:.65rem .8rem .85rem;border:1px solid #111;border-radius:10px;background:#fff;color:#111;overflow:auto}
+.catalog-sort-dialog::backdrop{background:#0007}
+.catalog-sort-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.3rem}
+.catalog-sort-dialog-heading h2{margin:0;font-size:1.05rem}
+.catalog-sort-close{min-width:44px;min-height:44px;border:0;border-radius:4px;background:none;color:#111;font:inherit;font-size:1.35rem;cursor:pointer}
+.catalog-sort-choices{display:grid;gap:.22rem}
+.catalog-sort-choices .catalog-sort-option{text-align:left}

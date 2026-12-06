@@ -23,12 +23,25 @@ function syncCatalogSort(){
  audienceButton.setAttribute('aria-label',label?'Audience filter: '+label:'Filter by audience');
  $('catalogFavoritesFilter').setAttribute('aria-pressed',String(catalogFavoritesOnly));
  $('catalogSortSection').hidden=favoritesOnly||!products.length;
- for(const b of $('catalogSortOptions').querySelectorAll('[data-sort]'))b.setAttribute('aria-pressed',String(catalogSort===b.dataset.sort));
+ const sortTrigger=$('catalogSortTrigger'),sortLabel=catalogSortOptions[catalogSort];
+ $('catalogSortLabel').textContent=catalogSort==='category'?'Sort':sortLabel.replace(/^Name /,'');
+ sortTrigger.setAttribute('aria-label','Sort catalog: '+sortLabel);
+ sortTrigger.dataset.active=String(catalogSort!=='category');
+ for(const b of $('catalogSortChoices').querySelectorAll('[data-sort]'))b.setAttribute('aria-pressed',String(catalogSort===b.dataset.sort));
 }
-$('catalogSortOptions').addEventListener('click',e=>{
- const button=e.target.closest('button[data-sort]'),key=button?.dataset.sort;
- if(!button||!Object.hasOwn(catalogSortOptions,key)||catalogSort===key)return;
- catalogSort=key;try{localStorage.setItem(catalogSortKey,key)}catch{}render();
+const sortDialog=$('catalogSortDialog'),sortTrigger=$('catalogSortTrigger');
+sortTrigger.addEventListener('click',()=>{
+ if(sortDialog.open)return;
+ hideHomeGuide();hideSearchSuggestions();sortDialog.showModal();sortTrigger.setAttribute('aria-expanded','true');
+ $('catalogSortChoices').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+});
+sortDialog.addEventListener('click',e=>{if(e.target===sortDialog)sortDialog.close()});
+sortDialog.addEventListener('close',()=>{sortTrigger.setAttribute('aria-expanded','false');sortTrigger.focus({preventScroll:true})});
+$('catalogSortChoices').addEventListener('click',e=>{
+ const key=e.target.closest('button[data-sort]')?.dataset.sort;
+ if(!Object.hasOwn(catalogSortOptions,key))return;
+ if(catalogSort!==key){catalogSort=key;try{localStorage.setItem(catalogSortKey,key)}catch{}render()}
+ sortDialog.close();
 });
 $('catalogFavoritesFilter').addEventListener('click',()=>{
  hideHomeGuide();hideSearchSuggestions();catalogFavoritesOnly=!catalogFavoritesOnly;render();
@@ -271,7 +284,7 @@ function showCatalogResults(q){
  search.setAttribute('aria-label',favoritesOnly?'Search favorites':pageCategory!=='all'?'Search '+purposeLabels[pageCategory]:'Search AI systems');
  $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':catalogFavoritesOnly?'Favorites':'All systems';
  renderHomeSystems(has&&!favoritesOnly);renderSavedSystems(favoritesOnly,q);$('grid').hidden=has||favoritesOnly;$('pages').hidden=true;
- const context=[active!==pageCategory?purposeLabels[active]:null,audience!=='all'?audienceLabels[audience]:null,scopeIsFavorites()?'Favorites':null].filter(Boolean).join(' · ');
+ const context=[active!==pageCategory?purposeLabels[active]:null,favoritesOnly&&audience!=='all'?audienceLabels[audience]:null,favoritesOnly?'Favorites':null].filter(Boolean).join(' · ');
  $('catalogResults').hidden=!q&&active===pageCategory&&audience==='all'&&!catalogFavoritesOnly;
  const total=products.filter(p=>(pageCategory==='all'||purposeOf(p)===pageCategory&&p.status==='Released')&&(!scopeIsFavorites()||favorites.has(p.id))).length;
  $('count').textContent=filtered.length.toLocaleString('en')+' of '+total.toLocaleString('en');

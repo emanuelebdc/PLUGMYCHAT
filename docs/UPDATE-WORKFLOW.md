@@ -80,3 +80,5 @@ The category model lives in `config/catalog-taxonomy.json`. Category titles and 
 Set an `audiences` array on new `product.json` files when a fit is clear (one or more of `educators`, `creators`, `business`, `researchers`, `builders`). Existing assignments are in the taxonomy; explicit product data takes precedence. Audience is independent of purpose and works together with search and other filters.
 
 The **Audience** button under search opens just the audience choices on the catalog and category pages. It shares the same filter as **Who it’s for** in the full Filters dialog. The selected label stays on the button; choose **Everyone** to clear just that filter.
+
+Keep the toolbar below search to three controls: **Sort**, **Audience**, **Favorites**. Sort exposes Category, Newest first, Name A–Z and Name Z–A in a compact dialog. The other two retain their quick-access behavior.
