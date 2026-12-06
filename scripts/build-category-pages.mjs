@@ -17,7 +17,7 @@ export async function writeCategoryPages(products,taxonomy){
   const headline='<section class="category-page-heading" aria-labelledby="categoryTitle"><a class="category-back" href="/">← All Portables</a><div class="category-title-row"><h1 id="categoryTitle">'+esc(c.label)+'</h1><span class="category-count" aria-label="'+items.length+' Portables">'+items.length+'</span></div><p>'+esc(c.description)+'</p></section>';
   const page=home.replace('<head>','<head><base href="/"><link rel="canonical" href="'+url+'">')
    .replace(/<title>[^<]*<\/title>/,'<title>'+esc(c.label)+' | Plug My Chat</title>')
-   .replace('<meta name="description" content="Independent AI tools by EmaF205">','<meta name="description" content="'+esc(c.description)+'">')
+   .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(c.description)+'">')
    .replace('<body>','<body data-category="'+key+'">')
    .replace('<h1 class="brand-title">','<div class="brand-title">')
    .replace('class="catalog-available" hidden></span></h1>','class="catalog-available" hidden></span></div>')
