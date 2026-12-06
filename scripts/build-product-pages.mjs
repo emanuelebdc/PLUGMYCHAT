@@ -65,7 +65,6 @@ export async function writeProductPages(products){
   const about='<a href="/#about">About the project</a>';
   const footer='<p>Part of <a href="/">Plug My Chat</a>, Emanuele BDC’s library of reusable workflows for AI chats. '+about+'.</p>';
   const overviewLicense='<section class="overview-license pm-overview-box" aria-labelledby="overview-license-title"><h2 class="pm-box-heading" id="overview-license-title">'+icon('shield')+'<span>Credits &amp; License</span></h2>'+rights+'</section>';
-  const specs='<section class="pm-overview-box" aria-labelledby="page-specs-title"><h2 class="pm-box-heading" id="page-specs-title">'+icon('document')+'<span>Specifications</span></h2><dl class="pm-spec-rows">'+p.specifications.map(([key,value])=>'<div><dt>'+esc(key)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></section>';
   const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <title>${esc(w.title)}</title><meta name="description" content="${esc(w.description)}"><link rel="canonical" href="${esc(url)}">
@@ -77,7 +76,7 @@ export async function writeProductPages(products){
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
 <main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div></div></header>
 <div class="product-summary"><p class="intro">${titleAndCopy}</p>${highlights.length?'<ul class="product-highlights" aria-label="Key benefits" role="list">'+highlights.map((copy,i)=>'<li><span class="highlight-icon">'+icon(p.descriptionIcons[i])+'</span><span class="highlight-copy">'+esc(copy)+'</span></li>').join('')+'</ul>':''}</div>
-${disclosure('Overview','info','overview-panel',overview+'<div class="pm-overview-boxes">'+specs+overviewLicense+'</div>')}${disclosure('What’s Inside','package','inventory-panel',items)}${disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
+${disclosure('Overview','info','overview-panel',overview+'<div class="pm-overview-boxes">'+overviewLicense+'</div>')}${disclosure('What’s Inside','package','inventory-panel',items)}${disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
 </article><footer>${footer}</footer></main>${bottomNav}
 <p id="page-status" role="status" hidden></p>
 <dialog id="manual-copy" aria-label="Copy manually"><label for="manual-text">Select and copy the text</label><textarea id="manual-text" readonly rows="8"></textarea><form method="dialog"><button>Close</button></form></dialog>

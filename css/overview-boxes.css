@@ -6,7 +6,3 @@
 #detail .pm-overview-box .product-rights,.detail-body .pm-overview-box .license-terms{font-size:inherit;line-height:inherit;color:inherit;margin:0}
 #detail .pm-overview-box .overview-credit,.detail-body .pm-overview-box .license-credit{margin:6px 0 0;padding:0;border:0;font-size:inherit}
 #detail .pm-overview-box .copyright-notice,.detail-body .pm-overview-box .copyright-notice{margin:0 0 3px}
-#detail .pm-spec-rows,.detail-body .pm-spec-rows{padding:0;margin:3px 0 0;display:grid;gap:3px;font-size:.875rem}
-.pm-spec-rows div{min-width:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:6px;align-items:baseline}
-#detail .pm-spec-rows dt,.detail-body .pm-spec-rows dt{font-weight:650;color:#333}
-#detail .pm-spec-rows dd,.detail-body .pm-spec-rows dd{margin:0;text-align:right;overflow-wrap:anywhere}

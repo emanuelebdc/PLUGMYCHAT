@@ -98,9 +98,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  }
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
  const compatibility=isText(p.compatibility)?p.compatibility.trim():p.activationRoot?'AI chat with text input':'See Overview';
- const fileSize=Number.isFinite(downloadBytes)&&downloadBytes>0?(downloadBytes<1024?downloadBytes+' B':downloadBytes<1048576?(downloadBytes/1024).toFixed(1)+' KiB':(downloadBytes/1048576).toFixed(2)+' MiB'):null;
- const specifications=[['Version',version],['Format',format],[/^ZIP$/i.test(format)?'ZIP size':'File size',fileSize],['Language',/^EN$/i.test(language)?'English':language],['Works with',compatibility==='See Overview'?null:compatibility]].filter(([,v])=>isText(v));
- products.push({id,name,type,purpose,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,specifications,contents,overview,usage});
+ products.push({id,name,type,purpose,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});
