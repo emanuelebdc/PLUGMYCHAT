@@ -5,3 +5,13 @@
 .detail-body .overview-points{list-style:none;padding:0;margin:0}.detail-body .overview-points>li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;margin:0;border-bottom:1px solid #e4e4e4}.detail-body .overview-points>li:first-child{padding-top:2px}.detail-body .overview-points>li:last-child{padding-bottom:2px;border-bottom:0}.overview-points .page-icon{width:18px;height:18px;margin-top:3px;color:#444}.overview-points strong{display:block}.overview-points span{color:#333}.detail-body .copyright-notice{margin:0 0 7px}.intro{font-weight:500;max-width:65ch}
 
 .detail-body .page-faq dt{display:flex;align-items:flex-start;gap:7px}.detail-body .page-faq dt .page-icon{width:16px;height:16px;margin-top:3px;color:#444}.detail-body .page-faq dd{margin-inline-start:23px}
+
+main{touch-action:pan-y;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+#page-status{bottom:calc(62px + env(safe-area-inset-bottom))}
+.catalog-head nav .catalog-brand{font-weight:800;text-decoration:none}
+.page-pager{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:.73rem;font-weight:700}
+.catalog-head nav .pager-link{box-sizing:border-box;min-width:44px;min-height:44px;justify-content:center;text-decoration:none;font-size:1.75rem;line-height:1}
+.catalog-head nav .pager-link[hidden]{display:none}
+.product-badges{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:8px}.product-badges .type{display:inline-flex;align-items:center;gap:4px;margin:0;font-size:.75rem;color:#111;line-height:1.25}.product-badges .type .page-icon{width:16px;height:16px}.badge-free{display:inline-flex;align-items:center;min-height:25px;border-radius:4px;padding:3px 6px;background:#b70808;color:#fff;font-size:.75rem;font-weight:800;line-height:1}
+.standalone-bottom-nav{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;box-sizing:border-box;width:min(100%,920px);margin-inline:auto;padding:3px 7px calc(3px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d5d5d5;color:#111}
+.standalone-bottom-nav a{min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px 2px;color:#111;border-radius:6px;background:#fff;text-decoration:none;font-weight:700;font-size:.6875rem;line-height:1.12}.standalone-bottom-nav a:hover,.standalone-bottom-nav a:focus-visible{background:#eee}.standalone-bottom-nav a:focus-visible{outline:2px solid #111;outline-offset:-2px}.standalone-bottom-nav .page-icon{width:21px;height:21px;stroke-width:1.8}

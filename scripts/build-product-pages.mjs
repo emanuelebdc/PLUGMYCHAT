@@ -36,6 +36,10 @@ export async function writeProductPages(products){
  const icon=(key)=>'<svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(Object.hasOwn(glyphs,key)?glyphs[key]:glyphs.document)+'</svg>';
  const faqList=values=>'<dl class="page-faq">'+values.map(([key,question,answer])=>'<div><dt>'+icon(key)+'<span>'+esc(question)+'</span></dt><dd>'+esc(answer)+'</dd></div>').join('')+'</dl>';
  const disclosure=(title,key,cls,body)=>'<details class="'+cls+'"><summary>'+icon(key)+'<span>'+title+'</span></summary><div class="detail-body">'+body+'</div></details>';
+ const navGlyphs={home:'<path d="m3 11 9-7 9 7M5 10v10h5v-6h4v6h5V10"/>',favorite:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>',filters:'<path d="M3 5h18l-7 8v5l-4 2v-7z"/>'};
+ const navIcon=(key)=>navGlyphs[key]?'<svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+navGlyphs[key]+'</svg>':icon(key);
+ const navItem=(key,label,url)=>'<a href="'+esc(url)+'">'+navIcon(key)+'<span>'+label+'</span></a>';
+ const bottomNav='<nav class="standalone-bottom-nav" aria-label="Catalog navigation">'+navItem('home','Home','/')+navItem('favorite','Favorites','/?view=favorites')+navItem('filters','Filters','/?view=filters')+navItem('info','About','/#about')+'</nav>';
  const selected=products.filter(p=>p.webPage!==undefined);
  for(const p of selected){
   const w=p.webPage;
@@ -49,6 +53,9 @@ export async function writeProductPages(products){
   const notice='© '+w.copyright.year+' '+w.copyright.holder+'. All rights reserved.';
   const terms=p.rights.replace(/\s+Copyright \d{4} Emanuele BDC \/ EmaF205\.$/,'');
   const rights='<p class="copyright-notice"><strong>'+esc(notice)+'</strong></p><p class="license-terms">'+esc(terms)+'</p><p class="license-credit">Published by <a href="https://linktr.ee/emaf205">Emanuele BDC / EmaF205</a> · Made with ♥ in Milan.</p>';
+  const at=products.indexOf(p);
+  const pager=(neighbor,id,label,arrow)=>neighbor?'<a class="pager-link" id="'+id+'" href="'+esc(neighbor.webPage?pathFor(neighbor):'/#'+neighbor.id)+'" aria-label="'+label+'">'+arrow+'</a>':'<a class="pager-link" id="'+id+'" hidden aria-label="'+label+'">'+arrow+'</a>';
+  const pages='<div class="page-pager" aria-label="Browse Portable systems">'+pager(products[at-1],'previous-product','Previous product','‹')+'<span id="product-position">'+(at+1)+' / '+products.length+'</span>'+pager(products[at+1],'next-product','Next product','›')+'</div>';
   const about='<a href="/#about">About the project</a>';
   const footer='<p>Part of <a href="/">Plug My Chat</a>, Emanuele BDC’s library of reusable workflows for AI chats. '+about+'.</p>';
   const html=`<!doctype html>
@@ -57,12 +64,12 @@ export async function writeProductPages(products){
 <meta property="og:type" content="website"><meta property="og:site_name" content="Plug My Chat"><meta property="og:title" content="${esc(w.title)}"><meta property="og:description" content="${esc(w.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(cover)}">
 <link rel="icon" href="/icons/plug.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css"><script defer src="/js/product-page.js"></script>
 </head><body data-portable="${esc(p.id)}">
-<header class="catalog-head"><nav aria-label="Site"><a href="/" id="catalog-back">← Catalog</a><a href="/">Plug My Chat</a>${about}</nav></header>
+<header class="catalog-head"><nav aria-label="Site"><a href="/" id="catalog-back">← Catalog</a><a class="catalog-brand" href="/">Plug My Chat</a>${pages}</nav></header>
 <nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" disabled>Copy</button><a class="zip" href="${esc(local(p.links.download))}" download>ZIP</a><button id="favorite-system" type="button" aria-pressed="false" disabled>Favorite</button><button id="share-system" type="button" disabled>Share</button></nav>
-<main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><p class="type">Portable AI System</p></div></header>
+<main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div></div></header>
 <p class="intro">${esc(intro)}</p>
 ${disclosure('Overview','info','overview-panel',overview)}${disclosure('What’s Inside','package','inventory-panel',items)}${disclosure('Copyright &amp; License','shield','license-panel',rights)}${disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
-</article><footer>${footer}</footer></main>
+</article><footer>${footer}</footer></main>${bottomNav}
 <p id="page-status" role="status" hidden></p>
 <dialog id="manual-copy" aria-label="Copy manually"><label for="manual-text">Select and copy the text</label><textarea id="manual-text" readonly rows="8"></textarea><form method="dialog"><button>Close</button></form></dialog>
 </body></html>`;
