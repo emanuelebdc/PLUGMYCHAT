@@ -109,4 +109,25 @@ function markTip(key){
 q('page-guide-close').addEventListener('click',()=>{markTip(tip);copyButton.focus({preventScroll:true});});
 setTimeout(()=>{if(traveling||scrollY>45||q('manual-copy').open)return;const seen=seenTips();tip=!seen.has('swipe')&&(target(-1)||target(1))?'swipe':!seen.has('copy')?'copy':null;if(!tip)return;q('page-guide-text').textContent=tip==='swipe'?'Swipe left or right to browse.':'Tap Copy, then paste into your AI chat.';tipBox.hidden=false;tipTimer=setTimeout(()=>markTip(tip),10000);},1400);
 startAnimation();
+
+const installButton=q('install-page-app'),installHelp=q('install-page-help');
+let installPrompt,appInstalled=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function syncInstall(){
+ installButton.disabled=appInstalled;
+ installButton.querySelector('span').textContent=appInstalled?'App installed':'Install App';
+}
+function showInstallHelp(){
+ const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ installHelp.textContent=apple?'In Safari, open Share, then Add to Home Screen.':'In your browser menu, choose Install app or Add to Home Screen, if available.';
+ installHelp.hidden=false;
+}
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installHelp.hidden=true;syncInstall();});
+window.addEventListener('appinstalled',()=>{appInstalled=true;installPrompt=null;installHelp.hidden=true;syncInstall();});
+installButton.addEventListener('click',async()=>{
+ if(!installPrompt){showInstallHelp();return;}
+ const prompt=installPrompt;installPrompt=null;installHelp.hidden=true;
+ try{await prompt.prompt();const picked=await prompt.userChoice;if(picked.outcome==='accepted'&&!appInstalled)notify('Install requested.');}
+ catch{showInstallHelp();}
+});
+syncInstall();
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
