@@ -706,3 +706,12 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 .catalog-sort-close{min-width:44px;min-height:44px;border:0;border-radius:4px;background:none;color:#111;font:inherit;font-size:1.35rem;cursor:pointer}
 .catalog-sort-choices{display:grid;gap:.22rem}
 .catalog-sort-choices .catalog-sort-option{text-align:left}
+
+/* The audience heading is the link to the complete group. */
+.audience-catalog-group .audience-group-title{width:100%;margin:0}
+.audience-group-open{display:flex;align-items:center;gap:.45rem;width:100%;min-height:44px;padding:.2rem .2rem .2rem 0;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.audience-group-name{min-width:0;overflow-wrap:anywhere}
+.audience-group-open .category-count{flex:none}
+.audience-group-arrow{width:.42em;height:.42em;flex:none;margin-inline-start:auto;border-top:solid .12em currentColor;border-right:solid .12em currentColor;transform:rotate(45deg);color:#333}
+.audience-group-open:hover .audience-group-name{text-decoration:underline;text-underline-offset:.18em}
+.audience-group-open:focus-visible{outline:2px solid #6e1019;outline-offset:0}

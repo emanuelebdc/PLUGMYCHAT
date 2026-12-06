@@ -216,13 +216,18 @@ function renderAudienceGroups(container){
  container.replaceChildren(...[...groups].filter(([,records])=>records.length).map(([key,records])=>{
   const label=audienceShort[key]||audienceLabels[key]||'Other Portables',section=make('section','home-purpose-section audience-catalog-group'),header=make('div','home-purpose-header'),title=make('h3','home-purpose-title',label),grid=make('div','home-system-tiles purpose-product-tiles');
   section.dataset.audienceGroup=key;title.id='home-audience-'+key;section.setAttribute('aria-labelledby',title.id);
-  const badge=make('span','category-count',records.length);badge.setAttribute('aria-label',records.length+' Portables');title.append(badge);header.append(title);
+  const badge=make('span','category-count',records.length);badge.setAttribute('aria-hidden','true');
+  title.textContent='';title.classList.add('audience-group-title');header.append(title);
+  const name=make('span','audience-group-name',label);
   const limit=browsePreview&&key!=='other'?4:records.length;
-  if(records.length>limit){
-   const all=make('button','home-purpose-all','View all');all.type='button';all.dataset.viewAudience=key;
-   all.setAttribute('aria-label','View all '+records.length+' · '+label);
-   all.onclick=()=>{audience=key;filters();render();window.scrollTo(0,0);$('catalogAudienceFilter').focus({preventScroll:true})};
-   header.append(all);
+  if(key!=='other'){
+   const open=make('button','audience-group-open');open.type='button';open.dataset.viewAudience=key;
+   open.setAttribute('aria-label',label+', '+records.length+(records.length===1?' Portable.':' Portables.')+' Show all');
+   const down=make('span','audience-group-arrow');down.setAttribute('aria-hidden','true');
+   open.append(name,badge,down);title.append(open);
+   open.onclick=()=>{audience=key;filters();render();window.scrollTo(0,0);$('catalogAudienceFilter').focus({preventScroll:true})};
+  }else{
+   badge.removeAttribute('aria-hidden');badge.setAttribute('aria-label',records.length+' Portables');title.append(name,badge);
   }
   if(homeView==='covers')grid.classList.add('is-covers');else if(homeView==='details')grid.classList.add('is-detailed');
   grid.replaceChildren(...records.slice(0,limit).map(makeHomeEntry));section.append(header,grid);return section;

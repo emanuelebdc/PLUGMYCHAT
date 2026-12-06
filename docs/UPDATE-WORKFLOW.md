@@ -83,4 +83,4 @@ The **Audience** button under search opens just the audience choices on the cata
 
 Keep the toolbar below search to three controls: **Sort**, **Audience**, **Favorites**. Sort exposes Category, Newest first, Name A–Z and Name Z–A in a compact dialog. The other two retain their quick-access behavior.
 
-**By audience** groups the current catalog into profiles. A Portable can appear in more than one group, but quick-sheet and product browse sequences deduplicate IDs. On the unfiltered homepage show at most four previews per profile; **View all** applies the existing Audience filter. Search, category and favorites scopes retain all matches. Unclassified products remain discoverable in Other Portables.
+**By audience** groups the current catalog into profiles. A Portable can appear in more than one group, but quick-sheet and product browse sequences deduplicate IDs. On the unfiltered homepage show at most four previews per profile; Tapping the profile heading applies the existing Audience filter, without a separate View all control. Search, category and favorites scopes retain all matches. Unclassified products remain discoverable in Other Portables.
