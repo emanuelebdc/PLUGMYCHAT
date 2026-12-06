@@ -119,67 +119,42 @@
   "webPage": {
     "title": "AntiFuffa: AI Business Idea Validator | Plug My Chat",
     "description": "Turn your AI chat into a business idea reviewer. Use AntiFuffa to design one low-cost demand test and decide whether to build, revise, or stop.",
-    "idealFor": [
+    "intro": "AntiFuffa turns your AI chat into a skeptical business coach. Share an offer, a target buyer, and a time or budget limit. It identifies the assumption that matters most and gives you one affordable test, plus a clear rule for deciding whether to build, revise, or stop.",
+    "overviewPoints": [
       [
-        "Freelancers",
-        "Choose what to offer beyond your usual work."
+        "people",
+        "Buyer",
+        "Pin down who would pay and what problem they’d pay to solve."
       ],
       [
-        "Consultants",
-        "Test the same service with a new kind of client."
+        "document",
+        "Evidence",
+        "Separate real customer signals from assumptions."
       ],
       [
-        "Course creators",
-        "Decide whether to presell a workshop."
+        "spark",
+        "Risk",
+        "Find the assumption most likely to sink the idea."
       ],
       [
-        "Small teams",
-        "Pick which idea gets the next sprint."
+        "clock",
+        "Test",
+        "Design one experiment within your time and budget."
+      ],
+      [
+        "check",
+        "Decision",
+        "Set a threshold for building, revising, or stopping."
+      ],
+      [
+        "guide",
+        "Best for",
+        "Freelancers, consultants, course creators, and small teams testing a new offer."
       ]
     ],
-    "when": [
-      "Your evidence is “three people said they’d buy it.”",
-      "Someone wants a free trial, but nobody has discussed a price.",
-      "People disagree on whether the problem is urgent or just annoying.",
-      "Your next step is a landing page, a prototype, or a full weekend of work."
-    ],
-    "tips": [
-      "Quote what a buyer actually said or did. Label the rest as a guess.",
-      "Pick a signal that matches your decision. A paid reservation is stronger evidence of willingness to pay than a compliment."
-    ],
-    "example": "Illustrative output: offer ten architecture studios a pilot at a stated price. If two make a paid reservation, run the pilot; if people reply but don’t pay, revise the offer.",
-    "faq": [
-      [
-        "Everyone says they’d buy it. What should I test?",
-        "Ask for a commitment, such as a reservation at the proposed price. Compare that with what people said they’d do."
-      ],
-      [
-        "Can I compare two ideas on one budget?",
-        "Yes. Describe both offers and apply the same evidence standard to decide which uncertainty to test first."
-      ],
-      [
-        "Do I need a landing page?",
-        "No. Direct outreach with a clear offer, price and response deadline can be enough for a first test."
-      ],
-      [
-        "What if nobody replies?",
-        "Check whether you reached the right buyers and whether the offer was clear. Silence alone doesn’t tell you which part failed."
-      ],
-      [
-        "What if the results are mixed?",
-        "Use the threshold you set before the test. Revise the offer or run a narrower test rather than changing the threshold after the fact."
-      ]
-    ],
-    "intro": "Turn your AI into a skeptical business coach before you spend time building the wrong offer.",
-    "quickSummary": [
-      [
-        "Bring",
-        "Your offer, target buyer, and testing budget."
-      ],
-      [
-        "Get",
-        "One low-cost experiment and a rule for deciding whether to build, revise, or stop."
-      ]
-    ]
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    }
   }
 }
