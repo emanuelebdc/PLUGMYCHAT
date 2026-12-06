@@ -88,9 +88,15 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
 
   }else p.prompt=null;
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');
+ const editorialSheet=p.editorialSheet;
+ if(editorialSheet!==undefined){
+  const validText=(s,max)=>isText(s)&&s.length<=max;
+  const validList=(a,max)=>Array.isArray(a)&&a.length>=2&&a.length<=5&&a.every(s=>validText(s,max));
+  assert(editorialSheet&&validText(editorialSheet.headline,95)&&validText(editorialSheet.tagline,145)&&validText(editorialSheet.intro,300)&&validList(editorialSheet.whatItDoes,180)&&validText(editorialSheet.whyItWorks,320)&&validList(editorialSheet.howToUse,180)&&validText(editorialSheet.whoItsFor,320),slug+': invalid editorial sheet');
+ }
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
  const compatibility=isText(p.compatibility)?p.compatibility.trim():p.activationRoot?'AI chat with text input':'See Overview';
- products.push({id,name,type,purpose,summary,searchKeywords,topics,descriptionIcons,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
+ products.push({id,name,type,purpose,summary,searchKeywords,topics,descriptionIcons,editorialSheet,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});
