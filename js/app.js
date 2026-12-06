@@ -230,19 +230,32 @@ function renderProductDescription(value,iconKeys=[],subtitle=''){
  const lead=$('claim'),body=$('description');lead.textContent=leadText||subtitle;lead.hidden=!lead.textContent;body.replaceChildren(...nodes);body.hidden=!nodes.length
 }
 function renderEditorialSheet(p){
- const sheet=p.editorialSheet,tag=$('editorialTagline'),introHeading=$('editorialIntroHeading'),editorial=$('editorialOverview'),standard=$('standardOverview');
- tag.textContent=sheet?.tagline||'';tag.hidden=!sheet;introHeading.hidden=!sheet;editorial.hidden=!sheet;standard.hidden=!!sheet;
+ const sheet=p.editorialSheet,editorial=$('editorialOverview'),standard=$('standardOverview');
+ editorial.hidden=!sheet;standard.hidden=!!sheet;
  $('productTitle').textContent=sheet?.headline||p.name;
  renderProductDescription(sheet?.intro||p.description,sheet?[]:p.descriptionIcons,p.claim);
  if(!sheet){editorial.replaceChildren();return;}
- function section(title,value,listTag=''){
-  const group=make('section','overview-section');
-  group.append(make('h3','overview-heading',title));
-  if(listTag){const list=make(listTag);list.append(...value.map(item=>make('li','',item)));group.append(list);}
-  else group.append(make('p','',value));
-  return group;
+ function section(title){
+  const block=make('section','overview-section');
+  block.append(make('h3','overview-heading',title));
+  return block;
  }
- editorial.replaceChildren(section('What It Does',sheet.whatItDoes,'ul'),section('Why It Works',sheet.whyItWorks),section('How to Use It',sheet.howToUse,'ol'),section('Who It’s For',sheet.whoItsFor));
+ function list(items,cls=''){
+  const el=make('ul',cls);el.setAttribute('role','list');el.append(...items.map(item=>make('li','',item)));return el;
+ }
+ const audience=section('Best For');audience.append(list(sheet.bestFor,'product-audience'));
+ const timing=section('Use It When');timing.append(list(sheet.useWhen));
+ const demo=section('See It in Action'),example=make('div','product-example');
+ example.append(make('p','example-label','Illustrative example'),make('p','example-input',sheet.demoInput));
+ const result=make('dl','example-output');
+ result.append(...sheet.demoOutput.map(([label,value])=>{
+  const row=make('div','example-output-row');row.append(make('dt','',label),make('dd','',value));return row;
+ }));
+ example.append(result);demo.append(example);
+ const start=section('Try It in Your AI');
+ start.append(make('p','starter-help','Tap Copy to load the system into your AI chat. Then send this message in the same chat.'),make('p','product-starter',sheet.starter));
+ const button=make('button','starter-copy','Copy starter');button.type='button';button.addEventListener('click',()=>copy(sheet.starter));start.append(button);
+ editorial.replaceChildren(audience,timing,demo,start);
 }
 function show(i,fromSwipe=false,fromHistory=false){if(i<0||i>=filtered.length)return;const detail=$('detail'),quick=$('catalogQuick'),wasOpen=detail.open,direction=wasOpen?Math.sign(i-selected):0,p=filtered[i],released=p.status==='Released';selected=i;lastFullId=p.id;
  const from=wasOpen||fromHistory?(history.state?.pmFrom||'catalog'):(quick.open?'quick':'catalog');

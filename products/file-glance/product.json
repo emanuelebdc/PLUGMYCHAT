@@ -94,5 +94,35 @@
     "search",
     "flag",
     "clock"
-  ]
+  ],
+  "editorialSheet": {
+    "headline": "File Glance - See what’s inside a batch of files",
+    "intro": "Turn your AI into a file indexer. Give it a batch of attachments and get a short, ordered description of what each readable file contains, with no guesses about inaccessible files.",
+    "bestFor": [
+      "Educators",
+      "Project coordinators",
+      "Researchers",
+      "Document reviewers"
+    ],
+    "useWhen": [
+      "You inherit a folder of attachments and don’t know which file to open first.",
+      "You need to sort teaching materials, briefs, or spreadsheets without producing a full summary."
+    ],
+    "demoInput": "Three example files from a workshop folder, kept in the order they were uploaded.",
+    "demoOutput": [
+      [
+        "01_intro.pdf",
+        "Workshop outline with objectives, exercises, and a schedule."
+      ],
+      [
+        "02_sheet.xlsx",
+        "Attendance tracker with names, dates, and completion fields."
+      ],
+      [
+        "03_scan.pdf",
+        "Unreadable in this chat; contents not inferred."
+      ]
+    ],
+    "starter": "Index the files I just attached in their original order. Give me at most 20 words per readable file, and flag anything you can’t open."
+  }
 }

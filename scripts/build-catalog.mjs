@@ -92,7 +92,8 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  if(editorialSheet!==undefined){
   const validText=(s,max)=>isText(s)&&s.length<=max;
   const validList=(a,max)=>Array.isArray(a)&&a.length>=2&&a.length<=5&&a.every(s=>validText(s,max));
-  assert(editorialSheet&&validText(editorialSheet.headline,95)&&validText(editorialSheet.tagline,145)&&validText(editorialSheet.intro,300)&&validList(editorialSheet.whatItDoes,180)&&validText(editorialSheet.whyItWorks,320)&&validList(editorialSheet.howToUse,180)&&validText(editorialSheet.whoItsFor,320),slug+': invalid editorial sheet');
+  const validDemo=Array.isArray(editorialSheet?.demoOutput)&&editorialSheet.demoOutput.length>=2&&editorialSheet.demoOutput.length<=4&&editorialSheet.demoOutput.every(row=>Array.isArray(row)&&row.length===2&&validText(row[0],65)&&validText(row[1],200));
+  assert(editorialSheet&&validText(editorialSheet.headline,95)&&validText(editorialSheet.intro,300)&&validList(editorialSheet.bestFor,50)&&validList(editorialSheet.useWhen,180)&&validText(editorialSheet.demoInput,210)&&validDemo&&validText(editorialSheet.starter,360),slug+': invalid editorial sheet');
  }
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
  const compatibility=isText(p.compatibility)?p.compatibility.trim():p.activationRoot?'AI chat with text input':'See Overview';

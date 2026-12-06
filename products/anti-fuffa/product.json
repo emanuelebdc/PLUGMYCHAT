@@ -91,20 +91,29 @@
     "flag"
   ],
   "editorialSheet": {
-    "headline": "AntiFuffa - Turn business ideas into low-cost experiments",
-    "tagline": "Make your AI the skeptical business coach you want before you build.",
-    "intro": "A guided review for an offer you haven’t built yet. Give it your idea, your target customer, and a budget. It helps you decide what to test before you commit time or money.",
-    "whatItDoes": [
-      "Separates real customer signals from assumptions about demand.",
-      "Pinpoints the uncertainty that could change your decision.",
-      "Proposes one experiment and a threshold for continuing, revising, or stopping."
+    "headline": "AntiFuffa - Test demand before you build",
+    "intro": "Turn your AI into a skeptical business coach. Share an offer, a target customer, and a budget. Get one experiment and a clear rule for deciding whether to build, revise, or stop.",
+    "bestFor": [
+      "Freelancers",
+      "Consultants",
+      "Course creators",
+      "Small product teams"
     ],
-    "whyItWorks": "You decide what counts as evidence before running the test. Five people saying “great idea” and two people paying for a pilot don’t tell you the same thing.",
-    "howToUse": [
-      "Tap Copy and paste AntiFuffa into a new AI chat.",
-      "Describe the offer, who might buy it, and what you’ve learned so far.",
-      "Set a time and budget cap. Run the proposed test and compare the result with your threshold."
+    "useWhen": [
+      "People say they like your offer, but nobody has booked or paid.",
+      "You have two ideas and can only afford to test one."
     ],
-    "whoItsFor": "Freelancers, consultants, and small teams deciding whether to launch a service, course, or product before they have solid evidence of demand."
+    "demoInput": "An AI workshop for small architecture firms. One week, €50, and no bookings yet.",
+    "demoOutput": [
+      [
+        "Test",
+        "Offer ten relevant studios a pilot at a stated price before building the slides."
+      ],
+      [
+        "Decision rule",
+        "Two paid reservations justify running a pilot. Interest without payment means revisiting the offer."
+      ]
+    ],
+    "starter": "I want to sell an AI workshop to small architecture firms. I have one week and €50. What should I test first, and what result would justify moving ahead?"
   }
 }

@@ -129,5 +129,31 @@
     "steps",
     "check",
     "bundle"
-  ]
+  ],
+  "editorialSheet": {
+    "headline": "BDC AI Team Builder - Turn a brief into a team of AI specialists",
+    "intro": "Turn your AI into a team designer. Give it a goal and constraints, and get a coordinator, coach, and specialist roles with clear handoffs. The roles are simulated, not independently running agents.",
+    "bestFor": [
+      "Training teams",
+      "Consultants",
+      "Creative leads",
+      "Workflow designers"
+    ],
+    "useWhen": [
+      "A draft needs several types of expertise before it’s ready to share.",
+      "You want to agree who writes, reviews, and signs off before you start producing."
+    ],
+    "demoInput": "A brief for a 60-minute AI workshop for architecture studios. Here’s one handoff in the proposed five-role team.",
+    "demoOutput": [
+      [
+        "Lesson writer → relevance reviewer",
+        "Send a draft with objectives and one exercise; the reviewer flags anything that doesn’t fit an architecture practice."
+      ],
+      [
+        "Relevance reviewer → materials designer",
+        "Pass the approved exercise and constraints so they can become a student handout."
+      ]
+    ],
+    "starter": "Design a small AI team to build a 60-minute workshop for architecture studios. Name the coordinator, coach, and three specialists. Show what each owns and how the first draft gets reviewed."
+  }
 }
