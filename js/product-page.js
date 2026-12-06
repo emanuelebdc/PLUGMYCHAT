@@ -3,9 +3,10 @@ const q=id=>document.getElementById(id);
 const id=document.body.dataset.portable;
 let messageTimer,payload;
 function notify(s){clearTimeout(messageTimer);q('page-status').textContent=s;q('page-status').hidden=false;messageTimer=setTimeout(()=>q('page-status').hidden=true,3000)}
+function openManualCopy(s,chatgpt=false){const d=q('manual-copy'),t=q('manual-text');q('manual-next').hidden=!chatgpt;t.value=s;d.showModal();t.focus();t.select();}
 async function copy(s){
  try{await navigator.clipboard.writeText(s);notify('Copied to clipboard')}
- catch{const d=q('manual-copy'),t=q('manual-text');t.value=s;d.showModal();t.focus();t.select()}
+ catch{openManualCopy(s)}
 }
 function saved(){try{const a=JSON.parse(localStorage.getItem('plugmychat-favorites')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return []}}
 const favorite=q('favorite-system'),share=q('share-system'),copyButton=q('copy-system');
@@ -21,6 +22,14 @@ function loadCatalog(){
  return catalogPromise;
 }
 copyButton.addEventListener('click',async()=>{markTip('copy');copyButton.disabled=true;try{if(!payload){const p=(await loadCatalog()).find(x=>x.id===id);if(!p?.prompt||p.status!=='Released')throw Error('not released');payload=p.prompt}await copy(payload)}catch{notify('Could not load the complete system. Try again or use ZIP.')}finally{copyButton.disabled=false}});
+const tryChatGPT=q('try-chatgpt');
+if(tryChatGPT)tryChatGPT.addEventListener('click',async()=>{
+ markTip('copy');tryChatGPT.disabled=true;
+ if(!payload)try{const p=(await loadCatalog()).find(x=>x.id===id);if(!p?.prompt||p.status!=='Released')throw Error('not released');payload=p.prompt;}catch{notify('Could not load the complete system. Try again or use ZIP.');tryChatGPT.disabled=false;return;}
+ try{await navigator.clipboard.writeText(payload);location.assign('https://chatgpt.com/');}
+ catch{openManualCopy(payload,true);}
+ finally{tryChatGPT.disabled=false;}
+});
 const browseKey='plugmychat-browse-order';
 function browseOrder(catalog){
  try{
@@ -38,11 +47,12 @@ function link(pr,anchor){
  anchor.href=pr.webPage?'/portable/'+encodeURIComponent(pr.id)+'/':'/?view=browse#'+encodeURIComponent(pr.id);
 }
 loadCatalog().then(catalog=>{
+ if(tryChatGPT){const p=catalog.find(x=>x.id===id);if(p?.status==='Released'&&p.prompt)payload=p.prompt;tryChatGPT.disabled=false;}
  const order=browseOrder(catalog),i=order.findIndex(p=>p.id===id);
  if(i<0)return;
  try{sessionStorage.setItem(browseKey,JSON.stringify(order.map(p=>p.id)))}catch{}
  link(order[i-1],prev);link(order[i+1],next);q('product-position').textContent=(i+1)+' / '+order.length;
-}).catch(()=>{});
+}).catch(()=>{if(tryChatGPT)tryChatGPT.disabled=false;});
 const surface=document.querySelector('main'), product=surface.querySelector('article');
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canAnimate=()=>!reduce()&&typeof product.animate==='function';
@@ -107,7 +117,7 @@ function markTip(key){
  if(tip===key){clearTimeout(tipTimer);tipBox.hidden=true;tip=null;}
 }
 q('page-guide-close').addEventListener('click',()=>{markTip(tip);copyButton.focus({preventScroll:true});});
-setTimeout(()=>{if(traveling||scrollY>45||q('manual-copy').open)return;const seen=seenTips();tip=!seen.has('swipe')&&(target(-1)||target(1))?'swipe':!seen.has('copy')?'copy':null;if(!tip)return;q('page-guide-text').textContent=tip==='swipe'?'Swipe left or right to browse.':'Tap Copy, then paste into your AI chat.';tipBox.hidden=false;tipTimer=setTimeout(()=>markTip(tip),10000);},1400);
+setTimeout(()=>{if(traveling||scrollY>45||q('manual-copy').open)return;const seen=seenTips();tip=!seen.has('swipe')&&(target(-1)||target(1))?'swipe':!seen.has('copy')?'copy':null;if(!tip)return;q('page-guide-text').textContent=tip==='swipe'?'Swipe left or right to browse.':(tryChatGPT?'Try in ChatGPT, or copy the system for another AI.':'Tap Copy, then paste into your AI chat.');tipBox.hidden=false;tipTimer=setTimeout(()=>markTip(tip),10000);},1400);
 startAnimation();
 
 const installButton=q('install-page-app'),installHelp=q('install-page-help');
