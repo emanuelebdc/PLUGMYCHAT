@@ -69,7 +69,7 @@
   },
   "prompt": null,
   "activationRoot": "products/dangerous-prompt-chain-guide/PORTABLE",
-  "purpose": "learning",
+  "purpose": "design",
   "summary": "Turn a sequence of questions into a reusable guide and activation prompt.",
   "searchKeywords": [
     "prompt chain",

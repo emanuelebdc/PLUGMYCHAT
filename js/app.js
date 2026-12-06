@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const purposeLabels={"research":"Research","writing":"Writing & SEO","learning":"Learning","business":"Business","design":"AI Design","workflow":"Quality & Workflow","uncategorized":"Other"};function purposeOf(p){return Object.hasOwn(purposeLabels,p.purpose)?p.purpose:'uncategorized'}
+const purposeLabels={"research":"Research & Evidence","business":"Business & Decisions","design":"Prompts & Assistants","workflow":"Workflow & Quality","learning":"Content & Learning","uncategorized":"Other"};function purposeOf(p){const key=p.purpose==='writing'?'learning':p.purpose;return Object.hasOwn(purposeLabels,key)?key:'uncategorized'}
 let products=[],active='all',filtered=[],selected=-1,deferredInstall=null,lastFullId=null;
 const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 function safeURL(value){try{const u=new URL(value,location.href);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}

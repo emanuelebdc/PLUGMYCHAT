@@ -69,7 +69,7 @@
   },
   "prompt": null,
   "activationRoot": "products/prompt-optimizer-pro/PORTABLE",
-  "purpose": "writing",
+  "purpose": "design",
   "summary": "Rewrite an existing prompt and show what improved without changing its goal.",
   "searchKeywords": [
     "rewrite optimize prompt",

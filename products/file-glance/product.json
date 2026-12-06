@@ -74,7 +74,7 @@
   },
   "prompt": null,
   "activationRoot": "products/file-glance/PORTABLE",
-  "purpose": "research",
+  "purpose": "workflow",
   "summary": "Describe each readable file in one sentence of no more than 20 words.",
   "searchKeywords": [
     "summarize files",
