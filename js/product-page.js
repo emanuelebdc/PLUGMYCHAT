@@ -4,7 +4,7 @@ const id=document.body.dataset.portable;
 let messageTimer,payload;
 function notify(s){clearTimeout(messageTimer);q('page-status').textContent=s;q('page-status').hidden=false;messageTimer=setTimeout(()=>q('page-status').hidden=true,3000)}
 async function copy(s){
- try{await navigator.clipboard.writeText(s);notify('Copied to clipboard');return true}
+ try{await navigator.clipboard.writeText(s);notify(s===payload?'Copied. Paste into your AI chat.':'Link copied');return true}
  catch{const d=q('manual-copy'),t=q('manual-text');t.value=s;d.showModal();t.focus();t.select();return false}
 }
 function saved(){try{const a=JSON.parse(localStorage.getItem('plugmychat-favorites')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return []}}

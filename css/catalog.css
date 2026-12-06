@@ -715,3 +715,17 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 .audience-group-arrow{width:.42em;height:.42em;flex:none;margin-inline-start:auto;border-top:solid .12em currentColor;border-right:solid .12em currentColor;transform:rotate(45deg);color:#333}
 .audience-group-open:hover .audience-group-name{text-decoration:underline;text-underline-offset:.18em}
 .audience-group-open:focus-visible{outline:2px solid #6e1019;outline-offset:0}
+
+/* One entry point for catalog filtering and display, kept consistent on mobile. */
+.catalog-filter-form{display:grid;gap:.85rem;max-width:36rem}
+.catalog-filter-form label{display:grid;gap:.3rem;min-width:0;font-weight:750;line-height:1.35}
+.catalog-filter-form select{display:block;width:100%;min-height:44px;min-width:0;box-sizing:border-box;padding:.38em .56em;border:1px solid #767676;border-radius:4px;background:#fff;color:#111;font:inherit;font-weight:500;cursor:pointer}
+.catalog-filter-form select:focus-visible{outline:2px solid #6e1019;outline-offset:2px}
+.catalog-filter-display{display:grid;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0;padding:.52rem .55rem .65rem;border:1px solid #bbb;border-radius:4px}
+.catalog-filter-display[hidden]{display:none}
+.catalog-filter-display legend{padding:0 .28rem;font-weight:750}
+.catalog-filter-actions{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.catalog-filter-actions button{min-height:44px;padding:.4em .72em;border:1px solid #111;border-radius:4px;background:#111;color:#fff;font:inherit;font-weight:750;cursor:pointer}
+.catalog-filter-actions button[type=submit]{flex:1}
+.catalog-filter-actions button[type=button]{background:white;color:#111}
+.catalog-filter-actions button[type=submit]:focus-visible{outline-color:#fff;outline-offset:-4px}
