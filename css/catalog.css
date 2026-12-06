@@ -686,3 +686,9 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 .category-title-row h1{margin:0;color:#111;line-height:1.15;font-size:clamp(1.35rem,5vw,2rem);overflow-wrap:anywhere}
 .audience-filter-section{border-top:1px solid #d5d5d5;margin-top:1rem;padding-top:.7rem}
 .audience-filter-section h3{margin:0 0 .35rem;font-size:1rem}
+
+#catalogAudienceFilter{display:inline-flex;align-items:center;justify-content:center;gap:.22rem}
+#catalogAudienceFilter .ui-icon{width:1em;height:1em;flex:none}
+#catalogAudienceFilter[data-active=true]{border-color:#111;background:#111;color:#fff}
+.filter-screen-options[hidden],#audienceFilterTitle[hidden]{display:none}
+.audience-filter-section.is-standalone{border:0;margin:0;padding:0}

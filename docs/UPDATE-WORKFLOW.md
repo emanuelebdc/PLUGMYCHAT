@@ -78,3 +78,5 @@ Resume work on emanuelebdc/PLUGMYCHAT. Read docs/UPDATE-WORKFLOW.md, PUBLISHING.
 The category model lives in `config/catalog-taxonomy.json`. Category titles and eligible View all links open standalone pages at `/category/<slug>/`; their descriptions, counts and sitemap entries are generated from the same catalog. Homepage category previews still stop at four; category pages show all released products in that category. Keep stable category slugs.
 
 Set an `audiences` array on new `product.json` files when a fit is clear (one or more of `educators`, `creators`, `business`, `researchers`, `builders`). Existing assignments are in the taxonomy; explicit product data takes precedence. Audience is independent of purpose and works together with search and other filters.
+
+The **Audience** button under search opens just the audience choices on the catalog and category pages. It shares the same filter as **Who it’s for** in the full Filters dialog. The selected label stays on the button; choose **Everyone** to clear just that filter.

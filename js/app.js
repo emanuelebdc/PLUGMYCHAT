@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const taxonomy=JSON.parse($('catalogTaxonomy').textContent),categoryData=taxonomy.categories,audienceLabels=taxonomy.audiences;
+const audienceShort={educators:'For Teachers',creators:'For Creators',business:'For Teams',researchers:'For Researchers',builders:'For Designers'};
 const purposeLabels=Object.fromEntries(Object.entries(categoryData).map(([key,c])=>[key,c.label]));
 const pageCategory=document.body.dataset.category||'all';
 const categoryPath=key=>Object.hasOwn(categoryData,key)?'/category/'+categoryData[key].slug+'/':'/';
@@ -17,6 +18,9 @@ const catalogSortKey='plugmychat-catalog-sort',catalogSortOptions={category:'Cat
 let catalogSort='category';try{const saved=localStorage.getItem(catalogSortKey);if(Object.hasOwn(catalogSortOptions,saved))catalogSort=saved}catch{}
 function scopeIsFavorites(){return favoritesOnly||catalogFavoritesOnly}
 function syncCatalogSort(){
+ const audienceButton=$('catalogAudienceFilter'),label=audienceShort[audience]||audienceLabels[audience];
+ audienceButton.dataset.active=String(Boolean(label));$('catalogAudienceLabel').textContent=label||'Audience';
+ audienceButton.setAttribute('aria-label',label?'Audience filter: '+label:'Filter by audience');
  $('catalogFavoritesFilter').setAttribute('aria-pressed',String(catalogFavoritesOnly));
  $('catalogSortSection').hidden=favoritesOnly||!products.length;
  for(const b of $('catalogSortOptions').querySelectorAll('[data-sort]'))b.setAttribute('aria-pressed',String(catalogSort===b.dataset.sort));
@@ -29,12 +33,15 @@ $('catalogSortOptions').addEventListener('click',e=>{
 $('catalogFavoritesFilter').addEventListener('click',()=>{
  hideHomeGuide();hideSearchSuggestions();catalogFavoritesOnly=!catalogFavoritesOnly;render();
 });
-function setPurposeExpanded(on){for(const id of ['purposeMobile','purposeExpanded','savedFilter'])$(id).setAttribute('aria-expanded',String(on))}
-function openFilterScreen(trigger){
+function setPurposeExpanded(on,audienceOnly=false){for(const id of ['purposeMobile','purposeExpanded','savedFilter'])$(id).setAttribute('aria-expanded',String(on&&!audienceOnly));$('catalogAudienceFilter').setAttribute('aria-expanded',String(on&&audienceOnly))}
+$('catalogAudienceFilter').addEventListener('click',e=>openFilterScreen(e.currentTarget,true));
+function openFilterScreen(trigger,audienceOnly=false){
  const d=$('filterScreen');if(d.open||!products.length)return;
  hideHomeGuide();const saved=scopeIsFavorites(),source=products.filter(p=>!saved||favorites.has(p.id)),q=$('search').value.trim(),base=rankCatalog(source.filter(matchesAudience),q),counts=new Map();
- $('filterScreenTitle').textContent=saved?'Filter favorites':'Filter by purpose';
- $('filterScreenHint').textContent=saved?'Filter your saved systems by category or audience.':'Choose a category, an audience, or both.';
+ $('filterScreenTitle').textContent=audienceOnly?'Who it’s for':saved?'Filter favorites':'Filter by purpose';
+ $('filterScreenHint').textContent=audienceOnly?'Choose who will use the Portable.':saved?'Filter your saved systems by category or audience.':'Choose a category, an audience, or both.';
+ $('filterScreenOptions').hidden=audienceOnly;$('audienceFilterTitle').hidden=audienceOnly;
+ $('audienceFilterSection').classList.toggle('is-standalone',audienceOnly);
  for(const p of base){const key=purposeOf(p);counts.set(key,(counts.get(key)||0)+1)}
  const available=new Set(source.filter(p=>pageCategory==='all'||p.status==='Released').map(p=>purposeOf(p))),keys=['all',...Object.keys(purposeLabels).filter(key=>available.has(key))];
  const icons={all:'gridView',research:'document',writing:'prompt',learning:'guide',business:'bundle',design:'agent',workflow:'script',uncategorized:'info'};
@@ -46,14 +53,14 @@ function openFilterScreen(trigger){
  }));
  const byAudience=rankCatalog(source.filter(p=>active==='all'||purposeOf(p)===active),q);
  $('audienceFilterOptions').replaceChildren(...['all',...Object.keys(audienceLabels)].map(key=>{
-  const label=key==='all'?'Everyone':audienceLabels[key],count=key==='all'?byAudience.length:byAudience.filter(p=>p.audiences?.includes(key)).length;
+  const label=key==='all'?'Everyone':(audienceOnly?audienceShort[key]:null)||audienceLabels[key],count=key==='all'?byAudience.length:byAudience.filter(p=>p.audiences?.includes(key)).length;
   const b=make('button','filter-screen-option');b.type='button';b.dataset.audience=key;
   b.setAttribute('aria-pressed',String(audience===key));b.setAttribute('aria-label',label+', '+count+' systems');
   const check=make('span','filter-screen-check',key===audience?'✓':'');check.setAttribute('aria-hidden','true');
   b.append(inventoryIcon('agent'),make('strong','',label),make('span','filter-screen-count',String(count)),check);
   b.onclick=()=>{audience=key;d.close();filters();render()};return b;
  }));
- filterReturnFocus=trigger;setPurposeExpanded(true);d.showModal();d.scrollTop=0;($('filterScreenOptions').querySelector('[aria-pressed="true"]')||$('filterScreenClose')).focus({preventScroll:true})
+ filterReturnFocus=trigger;setPurposeExpanded(true,audienceOnly);d.showModal();d.scrollTop=0;($(audienceOnly?'audienceFilterOptions':'filterScreenOptions').querySelector('[aria-pressed="true"]')||$('filterScreenClose')).focus({preventScroll:true})
 }
 function finishFilterScreen(){setPurposeExpanded(false);const previous=filterReturnFocus;filterReturnFocus=null;if(previous?.isConnected&&previous.getClientRects().length)previous.focus({preventScroll:true});else purposeTrigger().focus({preventScroll:true})}
 function filters(){const available=new Set(products.map(p=>purposeOf(p)));if(active!=='all'&&!available.has(active))active='all';for(const id of ['purposeMobile','purposeExpanded']){const b=$(id);b.disabled=!products.length;b.dataset.active=String(active!==pageCategory||audience!=='all')}}
