@@ -548,3 +548,9 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 @media(min-width:650px){.home-system-tiles .detailed-tile{min-height:119px;padding:9px 5px}}
 
 #detail .overview-license{border-top:1px solid #d5d5d5;margin-top:12px;padding:12px 0 0;color:#333}#detail .overview-license .overview-heading{display:flex;align-items:center;gap:7px;margin:0 0 7px;font-size:1rem;color:#111}#detail .overview-license .inventory-icon{width:18px;height:18px}#detail .overview-license .product-rights{margin:0;line-height:1.45}#detail .overview-license .overview-credit{margin:8px 0 0;padding:0;border:0}
+
+#detail .product-toolbar-top .product-actions{font-size:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5em),1fr))}
+#detail .product-toolbar-top .product-action{font-size:inherit}
+.catalog-mobile-nav button,#detail .extended-catalog-nav button{font-size:.75rem}
+#detail .product-toolbar-top .product-action span,.catalog-mobile-nav button span{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:center}
+@media(max-width:720px){.swiss-main .gallery-container{padding-bottom:max(30px,2rem)}}

@@ -44,3 +44,14 @@ body[data-portable] article>details>summary:active{background:#eee}
  body[data-portable] .actions>:not(:disabled):active>.page-icon{transform:scale(.88)}
 }
 @keyframes portable-panel-enter{from{opacity:.42;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Allow text-only enlargement without scroll sideways or clipped navigation. */
+.catalog-head nav{flex-wrap:wrap;column-gap:6px;row-gap:0}
+.catalog-head nav #catalog-back,.catalog-head nav .catalog-brand{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.catalog-head nav .page-pager{margin-inline-start:auto}
+.actions{font-size:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5em),1fr))}
+.actions>*{font-size:inherit;min-width:0}
+.actions>*>span,.standalone-bottom-nav a>span{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.standalone-bottom-nav a{font-size:.75rem}
+main{padding-bottom:calc(max(82px,5rem) + env(safe-area-inset-bottom))}
+#page-status{bottom:calc(max(62px,3rem) + env(safe-area-inset-bottom))}
