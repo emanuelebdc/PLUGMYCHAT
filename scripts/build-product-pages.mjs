@@ -62,19 +62,20 @@ export async function writeProductPages(products){
   const pages='<div class="page-pager" aria-label="Browse Portable systems">'+pager(products[at-1],'previous-product','Previous product','‹')+'<span id="product-position">'+(at+1)+' / '+products.length+'</span>'+pager(products[at+1],'next-product','Next product','›')+'</div>';
   const about='<a href="/#about">About the project</a>';
   const footer='<p>Part of <a href="/">Plug My Chat</a>, Emanuele BDC’s library of reusable workflows for AI chats. '+about+'.</p>';
-  const overviewLicense='<section class="overview-license" aria-labelledby="overview-license-title"><h2 id="overview-license-title">'+icon('shield')+'<span>Credits &amp; License</span></h2>'+rights+'</section>';
+  const overviewLicense='<section class="overview-license pm-overview-box" aria-labelledby="overview-license-title"><h2 class="pm-box-heading" id="overview-license-title">'+icon('shield')+'<span>Credits &amp; License</span></h2>'+rights+'</section>';
+  const specs='<section class="pm-overview-box" aria-labelledby="page-specs-title"><h2 class="pm-box-heading" id="page-specs-title">'+icon('document')+'<span>Specifications</span></h2><dl class="pm-spec-rows">'+p.specifications.map(([key,value])=>'<div><dt>'+esc(key)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl></section>';
   const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <title>${esc(w.title)}</title><meta name="description" content="${esc(w.description)}"><link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Plug My Chat"><meta property="og:title" content="${esc(w.title)}"><meta property="og:description" content="${esc(w.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(cover)}">
-<link rel="icon" href="/icons/plug.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css"><script defer src="/js/product-page.js"></script>
+<link rel="icon" href="/icons/plug.svg"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css"><link rel="stylesheet" href="/css/overview-boxes.css"><script defer src="/js/product-page.js"></script>
 </head><body data-portable="${esc(p.id)}">
 <header class="catalog-head"><nav aria-label="Site"><a href="/" id="catalog-back">← Catalog</a><a class="catalog-brand" href="/">Plug My Chat</a>${pages}</nav></header>
 <nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete portable system, then paste into your AI" disabled>${toolbarIcon('copy')}<span>Copy</span></button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP">${toolbarIcon('download')}<span>ZIP</span></a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}<span>Favorite</span></button><button id="share-system" type="button" disabled>${toolbarIcon('share')}<span>Share</span></button></nav>
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
 <main><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(p.name)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1><div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div></div></header>
 <p class="intro">${esc(intro)}</p>${highlights.length?'<ul class="product-highlights" aria-label="Key benefits" role="list">'+highlights.map((copy,i)=>'<li>'+icon(p.descriptionIcons[i])+'<span>'+esc(copy)+'</span></li>').join('')+'</ul>':''}
-${disclosure('Overview','info','overview-panel',overview+overviewLicense)}${disclosure('What’s Inside','package','inventory-panel',items)}${disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
+${disclosure('Overview','info','overview-panel',overview+'<div class="pm-overview-boxes">'+specs+overviewLicense+'</div>')}${disclosure('What’s Inside','package','inventory-panel',items)}${disclosure('FAQ','faq','faq-panel',faqList(standardFaq))}
 </article><footer>${footer}</footer></main>${bottomNav}
 <p id="page-status" role="status" hidden></p>
 <dialog id="manual-copy" aria-label="Copy manually"><label for="manual-text">Select and copy the text</label><textarea id="manual-text" readonly rows="8"></textarea><form method="dialog"><button>Close</button></form></dialog>
