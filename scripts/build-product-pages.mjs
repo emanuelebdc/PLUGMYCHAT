@@ -68,6 +68,9 @@ export async function writeProductPages(products){
   const readme=userGuide?.readme;
   const validReadmeRows=rows=>Array.isArray(rows)&&rows.length>=2&&rows.length<=7&&rows.every(row=>Array.isArray(row)&&row.length===2&&str(row[0],110)&&str(row[1],280));
   if(readme&&(!combinedGuide||!str(readme.title,80)||!str(readme.summary,260)||!Array.isArray(readme.requirements)||readme.requirements.length!==3||!readme.requirements.every(v=>str(v,240))||!['outputs','commands','troubleshooting','files'].every(key=>validReadmeRows(readme[key]))))throw Error(p.id+': invalid README guide');
+  const guideArticle=userGuide?.article;
+  const validArticleSection=part=>str(part?.title,85)&&Array.isArray(part.paragraphs)&&part.paragraphs.length>=1&&part.paragraphs.length<=3&&part.paragraphs.every(v=>str(v,480))&&(part.embed===undefined||['prompt','scenarios'].includes(part.embed));
+  if(guideArticle&&(!combinedGuide||!str(guideArticle.title,90)||!str(guideArticle.lead,320)||!Array.isArray(guideArticle.sections)||guideArticle.sections.length<3||guideArticle.sections.length>6||!guideArticle.sections.every(validArticleSection)||guideArticle.sections.filter(part=>part.embed==='prompt').length>1||guideArticle.sections.filter(part=>part.embed==='scenarios').length>1))throw Error(p.id+': invalid editorial guide');
   const validHighlight=row=>Array.isArray(row)&&row.length>=2&&row.length<=3&&Object.hasOwn(glyphs,row[0])&&str(row[1],80)&&(row.length===2||str(row[2],240));
   if(store&&(!Array.isArray(store.highlights)||store.highlights.length!==5||![...store.highlights].every(validHighlight)||[w.intro,...store.highlights.flatMap(row=>row.slice(1))].join(' ').trim().split(/\s+/).length>70||!Array.isArray(store.details)||store.details.length!==4||!store.details.every(validRow)))throw Error(p.id+': invalid compact store sheet');
   if(sales&&(!str(sales.audience,160)||!str(sales.timing,180)||!Array.isArray(sales.useCases)||sales.useCases.length!==2||!sales.useCases.every(s=>str(s,125))||!Array.isArray(sales.faq)||sales.faq.length!==10||!sales.faq.every(row=>Array.isArray(row)&&row.length===3&&Object.hasOwn(glyphs,row[0])&&str(row[1],110)&&str(row[2],240))))throw Error(p.id+': invalid sales sheet');
@@ -127,8 +130,10 @@ export async function writeProductPages(products){
    readmeSection('usage-commands','Commands',readmeRows(readme.commands,true))+
    readmeSection('usage-troubleshooting','Troubleshooting',readmeRows(readme.troubleshooting))+
    readmeSection('usage-files','Package Files',readmeRows(readme.files,true))+guideSpecs+'</div>':'';
+  const guideArticleBody=guideArticle?'<div class="store-story store-guide-article store-editorial-guide"><header><h2>'+esc(guideArticle.title)+'</h2><p class="store-story-lead">'+esc(guideArticle.lead)+'</p></header>'+
+   guideArticle.sections.map(part=>'<section class="store-editorial-section"><h3>'+esc(part.title)+'</h3>'+part.paragraphs.map(copy=>'<p>'+esc(copy)+'</p>').join('')+(part.embed==='prompt'?guideExample:part.embed==='scenarios'?persuasion.sections.filter(block=>block.scenarios).map(block=>scenarioList(block.scenarios)).join(''):'')+'</section>').join('')+guideSpecs+'</div>':'';
   const storeStory=persuasion?combinedGuide
-   ?disclosure('User Guide','guide','store-story-panel store-usage-panel',readme?readmeBody:'<div class="store-story store-guide-article">'+storyIntro+storySteps+quickStart+storySections+guideMethod+guideSpecs+'</div>')
+   ?disclosure('User Guide','guide','store-story-panel store-usage-panel',guideArticle?guideArticleBody:readme?readmeBody:'<div class="store-story store-guide-article">'+storyIntro+storySteps+quickStart+storySections+guideMethod+guideSpecs+'</div>')
    :disclosure(esc(persuasion.label),'spark','store-story-panel','<div class="store-story">'+storyIntro+storySteps+storySections+'<p class="store-story-close">'+esc(persuasion.close)+'</p></div>'):'';
   const faqInventory=sales?inventoryRows(sales.faq,'faq-inventory'):'';
   const overviewLicense='<section class="overview-license pm-overview-box" aria-labelledby="overview-license-title"><h2 class="pm-box-heading" id="overview-license-title">'+icon('shield')+'<span>Credits &amp; License</span></h2>'+rights+'</section>';

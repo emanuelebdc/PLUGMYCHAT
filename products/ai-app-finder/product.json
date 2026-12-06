@@ -93,7 +93,7 @@
   "webPage": {
     "title": "AI App Finder: Find Free AI Tools for a Task | Plug My Chat",
     "headline": "AI App Finder - Find free AI tools that fit the job",
-    "description": "Find AI apps with usable free plans. Compare limits, payment-card requirements, and official sources before you sign up.",
+    "description": "Find free AI tools that actually fit your task. Learn to compare free plans, spot trials, and check official limits with AI App Finder.",
     "intro": "Turn your AI into a tool scout. Give it a task and your constraints, and it checks which apps actually let you do the job on a free plan.",
     "overviewPoints": [
       [
@@ -350,6 +350,41 @@
               "README.md · LICENSE.md",
               "Offline guide and usage terms."
             ]
+          ]
+        },
+        "article": {
+          "title": "How to find free AI tools that actually do the job",
+          "lead": "A tool can be free to sign up for and still charge for the feature you need. Start with your task, then check whether the free plan covers it. AI App Finder turns that check into a shortlist you can verify before creating an account.",
+          "sections": [
+            {
+              "title": "Describe the job before you search",
+              "paragraphs": [
+                "Open a new AI chat and paste the full system using Copy. Or attach the ZIP if your chat can read archives; otherwise extract it and paste ACTIVATE.md. Once it’s loaded, describe the job in plain English. Say how many files or minutes you need to process and which constraints are non-negotiable.",
+                "For scanned documents, “free OCR” is too broad. “Five PDFs, no card, no trial” gives the AI a way to rule out tools that won’t work."
+              ],
+              "embed": "prompt"
+            },
+            {
+              "title": "Check the free plan, not the pricing headline",
+              "paragraphs": [
+                "The system checks official pricing and help pages to see whether the feature you need is included in a continuing free plan. It looks for quotas, export restrictions, and payment-card requirements. A trial or demo doesn’t count.",
+                "If your chat can’t browse, it can help you plan the search, but it can’t verify current terms. Treat any tools it suggests as leads, not confirmed matches."
+              ]
+            },
+            {
+              "title": "Three examples: PDFs, video, and classroom tools",
+              "paragraphs": [
+                "The same approach works across tasks. What changes is the condition that makes a free plan useful."
+              ],
+              "embed": "scenarios"
+            },
+            {
+              "title": "Read the shortlist before you sign up",
+              "paragraphs": [
+                "You’ll get up to five matches with official links, short descriptions, and pricing notes. Check the source date, plan terms, and limits before uploading files or inviting other people. If only one tool meets the brief, one is a better answer than five.",
+                "If nothing qualifies, keep your hard constraints. Only shrink the batch or change the export format if that still gets the job done. If you haven’t picked a task yet, send /ideas for search suggestions."
+              ]
+            }
           ]
         }
       }
