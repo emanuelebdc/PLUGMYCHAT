@@ -32,6 +32,8 @@ Use [AI App Finder](https://plugmychat.emagumroad.workers.dev/portable/ai-app-fi
 3. **What’s Inside the ZIP:** the actual archive inventory. **Technical Specifications:** one table with version, package, host requirements, tools or constraints, output, and language. **License & Credits:** existing terms, copyright where established, and the documented author or original-source credit. Do not invent a copyright notice, compatibility guarantee, or new license term. Keep the distinction between copying the workflow into a chat and adapting it into a native skill, project, agent, or integration.
 4. Keep all four disclosures closed by default. Keep the English copy, cover, activation, ZIP, navigation, and terms distinct; a layout change must not change the underlying package or its approval state. Project-wide FAQs belong in About.
 
+Assign an immutable `catalogNumber` to each new Released product: the largest assigned number plus one. Never renumber after sorting or filtering, never recycle an identifier, and allocate consecutive values in a batch. The homepage count is the number of Released products, not the last numeric ID.
+
 For the generated page, use `webPage.storeSheet.simpleSheet` with `catalogOverview`, `descriptionChecklist`, `hideUsage`, `hideUseCases` and `legalInDetails` enabled. Keep the package and official catalog metadata intact. Run the catalog build, verify the permanent URL and navigation on a narrow mobile viewport, and verify behaviors before calling the release live.
 
 ### Portable package and backup

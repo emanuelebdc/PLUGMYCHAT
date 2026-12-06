@@ -1,5 +1,6 @@
 {
   "id": "custom-gpt-blueprint",
+  "catalogNumber": 8,
   "name": "Custom GPT Blueprint",
   "type": "Portable Systems",
   "version": "0.1.0",

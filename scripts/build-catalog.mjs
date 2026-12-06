@@ -5,7 +5,7 @@ import { writeProductPages } from './build-product-pages.mjs';
 const types=new Set(['Plugins','Skills','Prompts','Portable Systems','Agents','Bundles']);
 const purposes=new Set(["research","writing","learning","business","design","workflow","uncategorized"]);
 const statuses=new Set(['Preview only','Released']);
-const products=[], assets=new Set();
+const products=[], assets=new Set(), catalogNumbers=new Set();
 const assert=(ok,message)=>{if(!ok)throw new Error(message)};
 const isText=v=>typeof v==='string'&&v.trim().length>0;
 async function asset(path,slug,extensions){
@@ -35,6 +35,11 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  const slug=dir.name;assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),'Invalid product folder '+slug);
  const p=JSON.parse(await readFile(join('products',slug,'product.json'),'utf8'));
  assert(p.id===slug,slug+': id must match folder');
+ const catalogNumber=p.catalogNumber??null;
+ if(p.status==='Released'||catalogNumber!==null){
+  assert(Number.isInteger(catalogNumber)&&catalogNumber>0&&catalogNumber<=99999,slug+': invalid or missing permanent catalog number');
+  assert(!catalogNumbers.has(catalogNumber),slug+': duplicate permanent catalog number');catalogNumbers.add(catalogNumber);
+ }
  for(const k of ['name','version','claim','description','rights','format','language'])assert(isText(p[k]),slug+': missing '+k);
  assert(p.description.trim().split(/\s+/).length<=70,slug+': description exceeds 70 words');
  assert(types.has(p.type)&&statuses.has(p.status),slug+': invalid type or status');
@@ -98,7 +103,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  }
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
  const compatibility=isText(p.compatibility)?p.compatibility.trim():p.activationRoot?'AI chat with text input':'See Overview';
- products.push({id,name,type,purpose,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
+ products.push({id,name,catalogNumber,type,purpose,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});
