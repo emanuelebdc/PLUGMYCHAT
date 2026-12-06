@@ -133,3 +133,17 @@ installButton.addEventListener('click',async()=>{
 syncInstall();
 }
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+function startStoreMotion(){
+ if(!('IntersectionObserver' in window)||!window.matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+ const targets=document.querySelectorAll('.store-highlights,.store-story-scenarios>li');
+ if(!targets.length)return;
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   entry.target.dataset.motion='play';
+   observer.unobserve(entry.target);
+  }
+ },{threshold:.12});
+ targets.forEach(target=>observer.observe(target));
+}
+startStoreMotion();
