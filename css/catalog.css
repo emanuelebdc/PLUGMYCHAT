@@ -650,3 +650,13 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 .saved-rows.is-detailed .saved-system-actions .tile-quick{border-color:#b9b9b9}
 .saved-rows.is-detailed .saved-system-actions .saved-copy-action{border-color:#242424}
 .saved-empty{border:1px dashed #aaa19e;background:#faf9f8}
+
+.saved-copy-hint{margin:0 0 .45rem;color:#242424;font-size:.875rem;line-height:1.35}.saved-copy-hint[hidden]{display:none}
+.saved-rows.saved-copy-grid .saved-card-copy-action{position:relative;align-items:flex-start;min-height:48px}
+.saved-card-copy-action strong{flex:1}
+.saved-card-copy-mark{display:grid;place-items:center;flex:none;margin-top:1px;color:#6e1019}.saved-card-copy-mark .ui-icon{width:15px;height:15px}
+.saved-rows.saved-copy-grid .saved-system-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.saved-rows.saved-copy-grid .saved-system-actions .tile-quick{min-width:44px}
+.saved-rows.saved-copy-grid .saved-system-actions .full-sheet-action{grid-column:auto}
+.saved-full-icon{display:inline-grid;place-items:center}
+@container saved (max-width:17.5rem){.saved-rows.saved-copy-grid{grid-template-columns:minmax(0,1fr)}}

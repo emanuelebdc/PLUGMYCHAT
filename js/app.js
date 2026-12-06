@@ -141,7 +141,7 @@ function nextHomeView(){return homeViews[(homeViews.indexOf(homeView)+1)%homeVie
 function renderHomeSystems(home){
  const section=$('homeSystems'),items=$('homeSystemTiles'),toggle=$('homeViewToggle');
  section.hidden=!home||!filtered.length;
- toggle.hidden=false;toggle.disabled=!products.length;
+ toggle.hidden=favoritesOnly;toggle.disabled=!products.length;
  toggle.setAttribute('aria-label','View: '+homeViewLabels[homeView]+'. Switch to '+homeViewLabels[nextHomeView()]+' view');
  toggle.title='Switch to '+homeViewLabels[nextHomeView()]+' view';
  if(toggle.dataset.view!==homeView){
@@ -167,7 +167,8 @@ function renderSavedSystems(visible,q=''){
  $('savedEmptyText').textContent=count?(q?'No favorites match this search.':'No favorites match this filter.'):'No favorites yet. Tap the star on a Portable to save it here.';
  browse.hidden=Boolean(count);
  browse.onclick=showSearchHome;
- const list=$('savedRows');list.classList.toggle('is-mini',homeView==='mini');list.classList.toggle('is-detailed',homeView==='details');list.classList.toggle('is-magazine',homeView==='covers');
+ const list=$('savedRows');list.classList.add('is-mini','saved-copy-grid');list.classList.remove('is-detailed','is-magazine');
+ $('savedCopyHint').hidden=none;
  const rows=filtered.map((p,i)=>{
   const removeSaved=button=>{
    const neighbor=filtered[i+1]?.id??filtered[i-1]?.id;
@@ -175,15 +176,16 @@ function renderSavedSystems(visible,q=''){
    const target=[...list.querySelectorAll('[data-product-id]')].find(tile=>tile.dataset.productId===neighbor);
    (target||(!$('savedBrowse').hidden?$('savedBrowse'):$('search'))).focus({preventScroll:true});
   };
-  if(homeView==='covers')return makeMagazineTile(p,removeSaved);
-  const row=make('article','saved-row'),entry=makeHomeTile(p,homeView==='details',true),tools=make('div','saved-system-actions'),released=p.status==='Released',url=released&&p.links?.download?safeURL(p.links.download):null;
-  const c=quickAction('copy','Copy AI system',p,null,()=>copy(p.prompt),!released||!p.prompt),d=quickAction('download','Download ZIP',p,url,()=>{},!url);
-  const remove=quickAction('favorite','Remove from favorites',p,null,removeSaved);
-  c.classList.add('saved-copy-action');remove.classList.add('saved-remove-action');
-  c.append(make('span','saved-action-label','Copy'));d.append(make('span','saved-action-label','ZIP'));
-  tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d);
-  if(homeView==='details')tools.append(remove);
-  row.append(entry,tools);return row;
+  const row=make('article','saved-row'),entry=makeHomeTile(p,false,true),tools=make('div','saved-system-actions'),released=p.status==='Released',url=released&&p.links?.download?safeURL(p.links.download):null;
+  entry.classList.add('saved-card-copy-action');
+  entry.removeAttribute('aria-haspopup');entry.removeAttribute('aria-controls');entry.setAttribute('aria-label','Copy AI system for '+catalogProductName(p));entry.title='Copy AI system';
+  entry.disabled=!released||!p.prompt;entry.onclick=()=>copy(p.prompt);
+  const mark=make('span','saved-card-copy-mark');mark.innerHTML='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+icons.copy+'</svg>';entry.append(mark);
+  const zip=quickAction('download','Download ZIP',p,url,()=>{},!url),remove=quickAction('favorite','Remove from favorites',p,null,removeSaved),full=fullSheetAction(p);
+  remove.classList.add('saved-remove-action');
+  const openIcon=make('span','saved-full-icon');openIcon.innerHTML='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+icons.details+'</svg>';
+  full.replaceChildren(openIcon);
+  tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(zip,full,remove);row.append(entry,tools);return row;
  });
  $('savedRows').replaceChildren(...rows);
 }
