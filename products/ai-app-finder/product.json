@@ -23,23 +23,25 @@
     {
       "title": "What it does",
       "items": [
-        "Links directly to the official plan so you can recheck the terms later.",
-        "Puts comparable options in one shortlist instead of mixing trials with free tiers."
+        "Find up to five apps that fit a specific task and its constraints.",
+        "Check official plan pages for free features, quotas, and signup or card requirements. Exclude expiring trials.",
+        "Rank qualifying tools by fit and show their official links, short descriptions, and pricing notes."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Find a free OCR tool for five workshop invoices without entering a card.",
-        "Check whether a free plan can summarize large PDFs.",
-        "Compare tools without entering a payment card."
+        "Extract text from five scanned PDFs without entering a card.",
+        "Find a free captioning tool that covers your weekly video minutes and export format.",
+        "Choose an AI tool a class can use without starting a paid trial."
       ]
     }
   ],
   "usage": [
-    "Paste the full embedded system or attach its ZIP in a compatible AI chat.",
-    "State the exact task and constraints.",
-    "Current plans require browsing; without it, verification is unavailable."
+    "Tap Copy and paste the full system into a new AI chat. Or attach the ZIP if your chat can read it; otherwise extract it and paste ACTIVATE.md.",
+    "Send the task, your expected volume, and any limits you won’t compromise on.",
+    "Use a chat with web browsing to verify current plans. Without browsing, suggestions are unverified.",
+    "You can adapt the workflow into a project, skill, agent, or integration. The ZIP is not a native installer."
   ],
   "contents": [
     {
@@ -212,7 +214,8 @@
             "English by default; follows your requested language"
           ]
         ],
-        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer."
+        "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
+        "catalogOverview": true
       }
     }
   }
