@@ -45,24 +45,19 @@
   ],
   "contents": [
     {
-      "name": "Activation and workflow",
-      "description": "ACTIVATE.md, START.md, and MASTER.md",
+      "name": "1 research workflow",
+      "description": "Activation and instructions for checking free plans against official sources.",
       "icon": "prompt"
     },
     {
-      "name": "Comparison template",
-      "description": "templates/COMPARISON.md",
+      "name": "1 comparison template",
+      "description": "A consistent shortlist format with pricing, limits, and evidence notes.",
       "icon": "template"
     },
     {
-      "name": "Test scenarios",
-      "description": "examples/TRIALS.md",
+      "name": "5 test scenarios",
+      "description": "Examples to check task selection, pricing, trial exclusion, and source handling.",
       "icon": "document"
-    },
-    {
-      "name": "Documentation and license",
-      "description": "README.md, MANIFEST.json, QUALITY.md, and LICENSE.md",
-      "icon": "guide"
     }
   ],
   "guide": [
