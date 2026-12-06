@@ -82,12 +82,14 @@ function productPagePath(p){return '/portable/'+encodeURIComponent(p.id)+'/';}
 function rememberBrowseOrder(){try{sessionStorage.setItem('plugmychat-browse-order',JSON.stringify(filtered.map(p=>p.id)))}catch{}}
 function resumeBrowseOrder(slug){try{const ids=JSON.parse(sessionStorage.getItem('plugmychat-browse-order')||'[]');if(!Array.isArray(ids)||!ids.includes(slug))return;const byId=new Map(products.map(p=>[p.id,p]));const order=[...new Set(ids)].map(id=>byId.get(id)).filter(Boolean);if(order.length)filtered=order}catch{}}
 const homeViewKey='plugmychat-home-view';
-let detailedHome=false;try{detailedHome=localStorage.getItem(homeViewKey)==='details'}catch{}
+const homeViews=['mini','details','covers'],homeViewLabels={mini:'Mini',details:'List',covers:'Cover'};
+const homeViewIcons={mini:'<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/>',details:'<path d="M8 5h12M8 12h12M8 19h12M4 5h.01M4 12h.01M4 19h.01"/>',covers:'<rect x="4" y="3" width="16" height="18" rx="1"/><circle cx="9" cy="8" r="1.3"/><path d="m4 17 5-5 3 3 3-4 5 6"/>'};
+let homeView='mini';try{const saved=localStorage.getItem(homeViewKey);if(homeViews.includes(saved))homeView=saved}catch{}
 const catalogTypeLabels={'Plugins':['plugin','Plugin'],'Skills':['skill','Skill'],'Prompts':['prompt','Prompt'],'Portable Systems':['package','Portable AI System'],'Agents':['agent','AI Agent'],'Bundles':['bundle','Bundle']};
-function makeHomeTile(p,detailed=false){
- const b=make(p.webPage?'a':'button','favorite-shelf-item'+(detailed?' detailed-tile':'')),cover=typeof p.cover==='string'?safeURL(p.cover):null;
+function makeHomeTile(p,detailed=false,covers=false){
+ const b=make(p.webPage?'a':'button','favorite-shelf-item'+(covers?' cover-tile':detailed?' detailed-tile':'')),cover=typeof p.cover==='string'?safeURL(p.cover):null;
  b.dataset.productId=p.id;if(p.webPage){b.href=productPagePath(p);b.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){if(navigator.onLine===false){const i=filtered.findIndex(x=>x.id===p.id);if(i>=0){e.preventDefault();finishHomeGuide();show(i);return;}}rememberBrowseOrder()}})}else{b.type='button';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','detail');}
- if(cover){const im=make('img');im.alt='';im.width=detailed?58:34;im.height=detailed?87:34;im.loading='lazy';im.addEventListener('error',()=>{if(detailed){const fallback=inventoryIcon('package');fallback.classList.add('home-tile-fallback');im.replaceWith(fallback)}else im.remove()},{once:true});im.src=cover;b.append(im)}
+ if(cover){const im=make('img');im.alt='';im.width=covers?1200:detailed?58:34;im.height=covers?1800:detailed?87:34;im.loading='lazy';im.decoding='async';im.addEventListener('error',()=>{if(detailed||covers){const fallback=inventoryIcon('package');fallback.classList.add('home-tile-fallback');im.replaceWith(fallback)}else im.remove()},{once:true});im.src=cover;b.append(im)}
  else {const icon=inventoryIcon('package');icon.classList.add('home-tile-fallback');b.append(icon)}
  if(detailed){
   const copy=make('span','detailed-tile-copy'),facts=make('span','detailed-tile-facts'),type=make('span','detailed-tile-type');
@@ -96,25 +98,65 @@ function makeHomeTile(p,detailed=false){
   copy.append(make('strong','detailed-tile-title',catalogProductName(p)),facts);
   const arrow=inventoryIcon('right');arrow.classList.add('detailed-tile-arrow');b.append(copy,arrow);
   b.setAttribute('aria-label',catalogProductName(p)+', '+label);
+ }else if(covers){
+  const caption=make('span','cover-tile-caption');caption.append(make('strong','',catalogProductName(p)));b.append(caption);
  }else b.append(make('strong','',catalogProductName(p)));
  if(!p.webPage)b.onclick=()=>{const index=filtered.findIndex(x=>x.id===p.id);if(index>=0){finishHomeGuide();show(index)}};return b
 }
+function nextHomeView(){return homeViews[(homeViews.indexOf(homeView)+1)%homeViews.length];}
 function renderHomeSystems(home){
- const section=$('homeSystems'),items=$('homeSystemTiles'),toggle=$('homeViewToggle');section.hidden=!home||!filtered.length;
- toggle.hidden=favoritesOnly;toggle.disabled=!products.length;toggle.setAttribute('aria-pressed',String(detailedHome));if(section.hidden)return;
- items.classList.toggle('is-detailed',detailedHome);
- items.replaceChildren(...filtered.map(p=>makeHomeTile(p,detailedHome)))
+ const section=$('homeSystems'),items=$('homeSystemTiles'),toggle=$('homeViewToggle');
+ section.hidden=!home||!filtered.length;
+ toggle.hidden=favoritesOnly;toggle.disabled=!products.length;
+ toggle.setAttribute('aria-label','View: '+homeViewLabels[homeView]+'. Switch to '+homeViewLabels[nextHomeView()]+' view');
+ toggle.title='Switch to '+homeViewLabels[nextHomeView()]+' view';
+ if(toggle.dataset.view!==homeView){
+  toggle.dataset.view=homeView;
+  toggle.innerHTML='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+homeViewIcons[homeView]+'</svg>';
+ }
+ if(section.hidden)return;
+ items.classList.toggle('is-detailed',homeView==='details');
+ items.classList.toggle('is-covers',homeView==='covers');
+ items.replaceChildren(...filtered.map(p=>makeHomeTile(p,homeView==='details',homeView==='covers')));
 }
-$('homeViewToggle').onclick=()=>{detailedHome=!detailedHome;try{localStorage.setItem(homeViewKey,detailedHome?'details':'mini')}catch{};renderHomeSystems(true);};
+$('homeViewToggle').onclick=()=>{homeView=nextHomeView();try{localStorage.setItem(homeViewKey,homeView)}catch{};renderHomeSystems(true);notify(homeViewLabels[homeView]+' view');};
 
-function renderSavedSystems(visible){
+function renderSavedSystems(visible,q=''){
  const section=$('savedSystems');section.hidden=!visible;if(!visible)return;
- const rows=filtered.map(p=>{const row=make('article','saved-row'),entry=makeHomeTile(p),tools=make('div','saved-system-actions'),released=p.status==='Released',url=released&&p.links?.download?safeURL(p.links.download):null;
- const c=quickAction('copy','Copy AI system',p,null,()=>copy(p.prompt),!released||!p.prompt),d=quickAction('download','Download ZIP',p,url,()=>{},!url);
- c.append(make('span','saved-action-label','Copy'));d.append(make('span','saved-action-label','ZIP'));tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d);row.append(entry,tools);return row});
- $('savedRows').replaceChildren(...rows)
+ const count=products.reduce((n,p)=>n+(favorites.has(p.id)?1:0),0),none=!filtered.length,empty=$('savedEmpty'),browse=$('savedBrowse');
+ $('savedCount').textContent=count+' saved';
+ empty.hidden=!none;
+ $('savedEmptyText').textContent=count?(q?'No favorites match this search.':'No favorites match this filter.'):'No favorites yet. Tap the star on a Portable to save it here.';
+ browse.hidden=Boolean(count);
+ browse.onclick=showSearchHome;
+ const rows=filtered.map((p,i)=>{
+  const row=make('article','saved-row'),entry=makeHomeTile(p),tools=make('div','saved-system-actions'),released=p.status==='Released',url=released&&p.links?.download?safeURL(p.links.download):null;
+  const c=quickAction('copy','Copy AI system',p,null,()=>copy(p.prompt),!released||!p.prompt),d=quickAction('download','Download ZIP',p,url,()=>{},!url);
+  const remove=quickAction('favorite','Remove from favorites',p,null,button=>{
+   const neighbor=filtered[i+1]?.id??filtered[i-1]?.id;
+   toggleFavorite(p,button);notify('Removed from Favorites');
+   const target=[...$('savedRows').querySelectorAll('[data-product-id]')].find(tile=>tile.dataset.productId===neighbor);
+   (target||(!$('savedBrowse').hidden?$('savedBrowse'):$('search'))).focus({preventScroll:true});
+  });
+  c.classList.add('saved-copy-action');remove.classList.add('saved-remove-action');
+  c.append(make('span','saved-action-label','Copy'));d.append(make('span','saved-action-label','ZIP'));
+  tools.setAttribute('role','group');tools.setAttribute('aria-label','Actions for '+catalogProductName(p));tools.append(c,d,remove);row.append(entry,tools);return row;
+ });
+ $('savedRows').replaceChildren(...rows);
 }
-function showCatalogResults(q){const home=isSearchHome(q),has=filtered.length>0,mini=has&&!favoritesOnly,nav=$('homeMobile');if(home)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');$('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':'All systems';renderHomeSystems(mini);renderSavedSystems(favoritesOnly&&has);$('grid').hidden=has;$('pages').hidden=true;const context=[active!=='all'?purposeLabels[active]:null,favoritesOnly?'Favorites':null].filter(Boolean).join(' · ');$('catalogResults').hidden=!q&&!context;$('count').textContent=filtered.length.toLocaleString('en')+' of '+products.length.toLocaleString('en');const el=$('resultsContext');el.hidden=!context;el.textContent=context}
+function showCatalogResults(q){
+ const home=isSearchHome(q),has=filtered.length>0,nav=$('homeMobile'),search=$('search');
+ if(home)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
+ search.placeholder=favoritesOnly?'Search favorites':'What do you want to do?';
+ search.setAttribute('aria-label',favoritesOnly?'Search favorites':'Search AI systems');
+ $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':'All systems';
+ renderHomeSystems(has&&!favoritesOnly);renderSavedSystems(favoritesOnly,q);$('grid').hidden=has||favoritesOnly;$('pages').hidden=true;
+ const context=[active!=='all'?purposeLabels[active]:null,favoritesOnly?'Favorites':null].filter(Boolean).join(' · ');
+ $('catalogResults').hidden=!q&&active==='all';
+ const total=favoritesOnly?products.filter(p=>favorites.has(p.id)).length:products.length;
+ $('count').textContent=filtered.length.toLocaleString('en')+' of '+total.toLocaleString('en');
+ const resultContext=$('resultsContext');resultContext.hidden=!context;resultContext.textContent=context;
+}
 let quickSelected=-1,quickAnimation=null;
 let catalogReturn=null,routePending=false;
 const catalogPath=()=>location.pathname+location.search;
