@@ -731,3 +731,17 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 .catalog-filter-actions button[type=submit]:focus-visible{outline-color:#fff;outline-offset:-4px}
 
 .catalog-claim{margin:.22rem 0 0;color:#222;font-size:.95rem;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+
+/* Search Home, complete Catalog, and browser-local Favorites. */
+.home-header .header-main-row>.archive-link{margin-inline-start:auto;white-space:nowrap;flex:none}
+.home-header .archive-link{border-radius:0;text-decoration:none}
+.home-saved-shelf{margin-top:0}
+.home-saved-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.home-saved-heading h2{color:#111;font-size:1.15rem;letter-spacing:-.02em}
+.home-saved-heading .browse-all{border:0;text-decoration:underline;text-underline-offset:.18em}
+.home-saved-shelf #homeSavedEmpty{color:#555;font-size:.94rem}
+.home-saved-shelf .home-system-tiles{margin-top:8px}
+.project-about-copy>.about-byline{margin-bottom:14px}
+.project-about-copy>.about-byline .about-portrait{width:64px;height:64px}
+.project-about-copy .about-app-section{margin-top:18px}
+@media(max-width:375px){.home-header .header-main-row{flex-wrap:wrap}.home-header .header-main-row>.archive-link{min-height:44px;padding-inline:8px}}
