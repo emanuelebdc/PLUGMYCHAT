@@ -807,3 +807,7 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 .expanded-actions .tile-quick{width:100%;min-height:46px}
 .expanded-actions .tile-quick-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:300px){.expanded-actions .tile-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Three-item dock across catalog and both full-height panels. */
+.catalog-mobile-nav.catalog-view-dock,#detail[open] .extended-catalog-nav.catalog-view-dock,#projectAbout[open] .about-catalog-nav.catalog-view-dock{grid-template-columns:repeat(3,minmax(0,1fr))}
+.catalog-view-dock .catalog-view-button{background:#f3f3f3}
