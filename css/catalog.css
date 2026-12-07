@@ -818,3 +818,7 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 
 .catalog-view-dock button>span,#detail .catalog-view-dock button>span,#projectAbout .catalog-view-dock button>span{display:none}
 .catalog-view-dock button .ui-icon{width:24px;height:24px}
+
+/* Five named icons in the inline and quick-sheet action rows. */
+.catalog-quick-actions .tile-quick-actions,.expanded-actions .tile-quick-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,44px),1fr));gap:4px}
+.catalog-quick-actions .tile-quick{min-height:44px}
