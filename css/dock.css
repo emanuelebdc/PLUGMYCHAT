@@ -4,3 +4,7 @@
 .pm-dock>button,.pm-dock>a{box-sizing:border-box;min-width:0;min-height:50px;display:grid;place-items:center;padding:3px 2px}
 .pm-dock :is(.ui-icon,.page-icon){width:24px;height:24px;flex:none}
 .pm-dock>button>span,.pm-dock>a>span{display:none}
+
+@media (min-width:1024px){
+ .pm-dock.catalog-mobile-nav,.pm-dock.standalone-bottom-nav,#detail[open] .pm-dock.extended-catalog-nav,#projectAbout[open] .pm-dock.about-catalog-nav{width:min(100%,480px)}
+}

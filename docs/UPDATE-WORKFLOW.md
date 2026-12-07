@@ -112,3 +112,5 @@ The install manifest includes standard 192/512 PNGs, a dedicated maskable 512 PN
 See [Final Quality Gate](FINAL-QUALITY-GATE.md) for the release checks and remaining physical-device verification.
 
 The README is a public product landing. Its catalog table is generated from released product metadata via `node scripts/update-readme-catalog.mjs` and refreshed by GitHub Actions on changes under `products/`. Do not edit the generated table by hand. The About source ZIP links to the public repository, not private backups.
+
+Desktop uses the same PWA routes and data. Its CSS expands the Mini grid, keeps Expanded at one product per row with an inline action rail, and limits the fixed dock and product reading width. Retest both desktop and mobile after changing the breakpoints.
