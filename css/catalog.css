@@ -759,17 +759,24 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 .catalog-total{display:inline-grid;place-items:center;min-width:28px;min-height:28px;padding:2px 5px;background:#111;color:#fff;font-size:.875rem;font-weight:750}
 #detail[open] .extended-catalog-nav.catalog-two-tab,#projectAbout[open] .about-catalog-nav.catalog-two-tab{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-/* Native radio groups with compact square touch targets. */
-.catalog-filter-form .filter-choice{border:0;border-bottom:1px solid #ddd;padding:0 0 12px;margin:0;min-width:0}
-.catalog-filter-form .filter-choice legend{padding:0 0 8px;font-size:1rem;font-weight:800}
-.filter-options{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.catalog-filter-form .filter-option{position:relative;display:block;cursor:pointer;min-width:0;max-width:100%}
+/* Explicit selection markers, large labels and a sticky apply row. */
+.catalog-heading .catalog-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:5px}
+.catalog-heading .catalog-meta p{margin:0}
+.catalog-heading .catalog-total{font-size:.8125rem;min-height:25px;padding:2px 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.catalog-filter-form .filter-choice{border:0;border-bottom:1px solid #d5d5d5;padding:0 0 14px;margin:0;min-width:0}
+.catalog-filter-form .filter-choice legend{padding:0 0 8px;font-size:1.04rem;font-weight:800}
+.filter-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+.catalog-filter-form .filter-option{position:relative;display:grid;min-width:0;cursor:pointer}
 .filter-radio{position:absolute;width:1px;height:1px;opacity:0}
-.filter-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:5px 8px;border:1px solid #aaa;color:#111;background:#fff;font-size:.875rem;overflow-wrap:anywhere}
-.filter-chip::before{content:"";width:12px;height:12px;border:1px solid #555;flex:none}
-.filter-radio:checked+.filter-chip{background:#111;color:#fff;border-color:#111}
-.filter-radio:checked+.filter-chip::before{content:"✓";border-color:transparent;font-weight:800;line-height:1}
+.filter-chip{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:8px;min-height:48px;padding:7px 9px;border:1px solid #8a8a8a;color:#111;background:#fff;font-size:.95rem;font-weight:600;line-height:1.2}
+.filter-text{min-width:0;overflow-wrap:anywhere}
+.filter-mark{width:20px;height:20px;display:grid;place-items:center;border:1.5px solid #555;color:#fff}
+.filter-radio:checked+.filter-chip{background:#eee;border-color:#111;box-shadow:inset 0 0 0 1px #111;font-weight:750}
+.filter-radio:checked+.filter-chip .filter-mark{background:#111;border-color:#111}
+.filter-radio:checked+.filter-chip .filter-mark::after{content:"";width:10px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .filter-radio:focus-visible+.filter-chip{outline:2px solid #920909;outline-offset:2px}
-
+.filter-screen .catalog-filter-actions{position:sticky;bottom:0;background:#fff;border-top:1px solid #d5d5d5;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+@media(max-width:380px){.filter-options{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.filter-radio:checked+.filter-chip .filter-mark{background:Highlight;border-color:Highlight;color:HighlightText;forced-color-adjust:none}}
 /* Keep the accessible Favorites heading from affecting horizontal layout. */
 .home-header #savedHeading.home-sr-only{position:absolute;inset:0 auto auto 0;margin:0;padding:0;border:0;width:1px;min-width:0;height:1px;overflow:hidden}

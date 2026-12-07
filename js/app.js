@@ -14,8 +14,8 @@ const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.classNam
 function safeURL(value){try{const u=new URL(value,document.baseURI);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function purposeTrigger(){return $('purposeMobile')}
 let filterReturnFocus=null;
-const catalogSortOptions={category:'Category',audience:'By audience',nameAsc:'Name A–Z',nameDesc:'Name Z–A',newest:'Newest first'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
-let catalogSort=Object.hasOwn(catalogSortOptions,initialOptions.get('order'))?initialOptions.get('order'):'category';
+const catalogSortOptions={nameAsc:'Name A–Z',nameDesc:'Name Z–A',newest:'Newest first',category:'Group by category',audience:'Group by audience'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+let catalogSort=Object.hasOwn(catalogSortOptions,initialOptions.get('order'))?initialOptions.get('order'):'nameAsc';
 function scopeIsFavorites(){return favoritesOnly}
 function setPurposeExpanded(on){for(const id of ['purposeMobile'])$(id).setAttribute('aria-expanded',String(on))}
 const filterNames={filterCategory:'category',filterAudience:'audience',filterSort:'sort'};
@@ -23,7 +23,7 @@ function renderChoices(id,entries,selected){
  const field=$(id);if(!entries.some(([key])=>key===selected))selected=entries[0]?.[0];
  field.replaceChildren(...entries.map(([key,label])=>{
   const option=make('label','filter-option'),radio=make('input','filter-radio');radio.type='radio';radio.name=filterNames[id];radio.value=key;radio.checked=key===selected;
-  option.append(radio,make('span','filter-chip',label));return option;
+  const chip=make('span','filter-chip'),mark=make('span','filter-mark');mark.setAttribute('aria-hidden','true');chip.append(mark,make('span','filter-text',label));option.append(radio,chip);return option;
  }));
 }
 function filterValue(id){return $(id).querySelector('input:checked')?.value}
@@ -41,7 +41,7 @@ function openFilterScreen(trigger){
  renderChoices('filterSort',Object.entries(catalogSortOptions),catalogSort);
  filterReturnFocus=trigger;setPurposeExpanded(true);d.showModal();d.scrollTop=0;$('filterScreenTitle').focus({preventScroll:true});
 }
-$('filterDefaults').onclick=()=>{setFilterChoice('filterCategory',pageCategory);setFilterChoice('filterAudience','all');setFilterChoice('filterSort','category')};
+$('filterDefaults').onclick=()=>{setFilterChoice('filterCategory',pageCategory);setFilterChoice('filterAudience','all');setFilterChoice('filterSort','nameAsc')};
 $('catalogFiltersForm').addEventListener('submit',e=>{
  e.preventDefault();
  const key=filterValue('filterCategory')||pageCategory,nextAudience=filterValue('filterAudience')||'all';
@@ -49,7 +49,7 @@ $('catalogFiltersForm').addEventListener('submit',e=>{
  if(pageCategory!=='all'&&key!==pageCategory){
   const next=new URL(categoryPath(key),location.origin);
   if(nextAudience!=='all')next.searchParams.set('audience',nextAudience);
-  if(nextSort!=='category')next.searchParams.set('order',nextSort);
+  if(nextSort!=='nameAsc')next.searchParams.set('order',nextSort);
   location.assign(next);return;
  }
  clearDisplayQuery();
@@ -67,7 +67,7 @@ function clearDisplayQuery(){
 function finishFilterScreen(){setPurposeExpanded(false);const previous=filterReturnFocus;filterReturnFocus=null;if(previous?.isConnected&&previous.getClientRects().length)previous.focus({preventScroll:true});else purposeTrigger().focus({preventScroll:true})}
 function filters(){
  const available=new Set(products.map(p=>purposeOf(p)));if(active!=='all'&&!available.has(active))active=pageCategory;
- const changed=active!==pageCategory||audience!=='all'||!favoritesOnly&&(catalogSort!=='category'||homeView!=='mini');
+ const changed=active!==pageCategory||audience!=='all'||!favoritesOnly&&(catalogSort!=='nameAsc'||homeView!=='mini');
  for(const id of ['purposeMobile']){const b=$(id);b.disabled=!products.length;b.dataset.active=String(changed);b.setAttribute('aria-label',changed?'Filters, options active':'Filters');}
 }
 let favorites=new Set(),favoritesOnly=false;try{const saved=JSON.parse(localStorage.getItem('plugmychat-favorites')||'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(x=>typeof x==='string'))}catch{}
@@ -279,7 +279,7 @@ function showCatalogResults(q){
  document.body.classList.toggle('favorites-active',favoritesOnly);
  $('catalogBrand').hidden=favoritesOnly||(archiveMode&&pageCategory==='all');$('savedHeading').hidden=!favoritesOnly;
  $('archiveHeading').hidden=!(archiveMode&&pageCategory==='all'&&!favoritesOnly);
- const published=products.filter(p=>p.status==='Released').length,badge=$('archiveCount');badge.textContent=String(published);badge.setAttribute('aria-label',published+' published Portables');badge.hidden=false;
+ const published=products.filter(p=>p.status==='Released').length,badge=$('archiveCount');badge.textContent=published+(published===1?' Portable':' Portables');badge.hidden=false;
  search.placeholder=favoritesOnly?'Search favorites':pageCategory!=='all'?'Search this category':'Find a workflow for your AI';
  search.setAttribute('aria-label',favoritesOnly?'Search favorites':pageCategory!=='all'?'Search '+purposeLabels[pageCategory]:'Search AI systems');
  $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':'All systems';
@@ -287,7 +287,7 @@ function showCatalogResults(q){
  $('grid').hidden=has||favoritesOnly;$('pages').hidden=true;
  const context=[
   active!==pageCategory?purposeLabels[active]:null,audience!=='all'?(audienceShort[audience]||audienceLabels[audience]):null,
-  !favoritesOnly&&catalogSort!=='category'?catalogSortOptions[catalogSort]:null,
+  !favoritesOnly&&catalogSort!=='nameAsc'?catalogSortOptions[catalogSort]:null,
   !favoritesOnly&&homeView!=='mini'?homeViewLabels[homeView]:null
  ].filter(Boolean).join(' · ');
  $('catalogResults').hidden=!q&&!context;
@@ -481,7 +481,7 @@ function returnToMini(){
 function goHomeFromExpanded(){location.assign('/')}
 $('homeExpanded').onclick=goHomeFromExpanded;$('favoritesExpanded').onclick=openSavedList;
 $('favoritesMobile').onclick=openSavedList;
-$('search').oninput=()=>{hideHomeGuide();render();showSearchSuggestions()};$('search').onfocus=showSearchSuggestions;$('search').onkeydown=onCatalogSearchKey;$('search').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('search'))hideSearchSuggestions()},130);for(const id of ['purposeMobile'])$(id).onclick=e=>openFilterScreen(e.currentTarget);$('filterScreenClose').onclick=()=>$('filterScreen').close();$('filterScreen').addEventListener('close',finishFilterScreen);function resetCatalog(returnFocus=true){const search=$('search'),hadQuery=!!search.value.trim();search.value='';hideSearchSuggestions();active=pageCategory;audience='all';catalogSort='category';homeView='mini';clearDisplayQuery();filters();render();if(returnFocus)(hadQuery?search:purposeTrigger()).focus({preventScroll:true})}$('resetCatalog').onclick=()=>resetCatalog();function showSearchHome(){if(pageCategory!=='all'||favoritesOnly){location.assign('/');return}resetCatalog(false);window.scrollTo(0,0)}$('catalogHome').onclick=showSearchHome;$('homeMobile').onclick=showSearchHome;function openProjectAbout(){const d=$('projectAbout');if(!d.open){hideHomeGuide();d.showModal();d.querySelector('.project-about-scroll').scrollTop=0}}
+$('search').oninput=()=>{hideHomeGuide();render();showSearchSuggestions()};$('search').onfocus=showSearchSuggestions;$('search').onkeydown=onCatalogSearchKey;$('search').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('search'))hideSearchSuggestions()},130);for(const id of ['purposeMobile'])$(id).onclick=e=>openFilterScreen(e.currentTarget);$('filterScreenClose').onclick=()=>$('filterScreen').close();$('filterScreen').addEventListener('close',finishFilterScreen);function resetCatalog(returnFocus=true){const search=$('search'),hadQuery=!!search.value.trim();search.value='';hideSearchSuggestions();active=pageCategory;audience='all';catalogSort='nameAsc';homeView='mini';clearDisplayQuery();filters();render();if(returnFocus)(hadQuery?search:purposeTrigger()).focus({preventScroll:true})}$('resetCatalog').onclick=()=>resetCatalog();function showSearchHome(){if(pageCategory!=='all'||favoritesOnly){location.assign('/');return}resetCatalog(false);window.scrollTo(0,0)}$('catalogHome').onclick=showSearchHome;$('homeMobile').onclick=showSearchHome;function openProjectAbout(){const d=$('projectAbout');if(!d.open){hideHomeGuide();d.showModal();d.querySelector('.project-about-scroll').scrollTop=0}}
 function closeProjectAbout(){if($('projectAbout').open)$('projectAbout').close()}
 $('aboutMobile').onclick=openProjectAbout;$('aboutClose').onclick=closeProjectAbout;$('homeGuideClose').onclick=()=>{finishHomeGuide();if(document.activeElement===$('homeGuideClose'))$('homeMobile').focus({preventScroll:true})};
 $('aboutHome').onclick=()=>{closeProjectAbout();if($('detail').open)goHomeFromExpanded();else showSearchHome()};
