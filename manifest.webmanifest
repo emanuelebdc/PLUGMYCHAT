@@ -1,6 +1,6 @@
 {
-  "name": "PLUGMYCHAT",
-  "short_name": "PLUGMYCHAT",
+  "name": "Plug My Chat",
+  "short_name": "Plug My Chat",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -25,6 +25,13 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icons/plug-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "description": "Find, copy and keep ready-to-run AI workflows."
 }

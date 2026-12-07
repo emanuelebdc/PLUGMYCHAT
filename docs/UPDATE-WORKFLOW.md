@@ -104,3 +104,7 @@ Mini quick view and Expanded share the icon row: Copy, ZIP, Favorite, Share and 
 The branded signature belongs to the catalog footer. Complete product pages retain only the compact back/previous/next strip, with a large portrait illustration and no cropping.
 
 The catalog utility icon cycles Name → Category → Audience → Name, including when searching. The browser remembers the catalog grouping. Favorites retains its own filter panel.
+
+In Mini quick view, a committed swipe or next/previous control copies the neighboring Portable; an incomplete swipe and a boundary tap do not. Clipboard feedback is centered, and About contains the project identity, a short usage guide, FAQ, GitHub and installation.
+
+The install manifest includes standard 192/512 PNGs, a dedicated maskable 512 PNG and a 180px Apple touch icon. The service worker precaches the catalog and both shared layouts.

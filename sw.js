@@ -1,1 +1,13 @@
-const CACHE='plugmychat-v7.196';const SHELL=['./','./index.html','./css/style.css','./css/catalog.css','./css/dock.css','./css/overview-boxes.css','./js/app.js','./catalog.json','./manifest.webmanifest','./icons/plug.svg','./icons/plug-192.png','./icons/plug-512.png','./icons/about-emanuele-bdc.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL).then(()=>self.skipWaiting()))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('plugmychat-')&&k!==CACHE).map(k=>caches.delete(k))).then(()=>self.clients.claim()))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(async()=>await caches.match(e.request)||(e.request.mode==='navigate'?await caches.match('./index.html'):Response.error())))})
+const CACHE='plugmychat-v7.197';
+const SHELL=['/','/index.html','/css/style.css','/css/catalog.css','/css/dock.css','/css/overview-boxes.css','/css/product-page.css','/js/app.js','/js/product-page.js','/catalog.json','/manifest.webmanifest','/icons/plug.svg','/icons/plug-192.png','/icons/plug-512.png','/icons/plug-maskable-512.png','/icons/apple-touch-icon.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('plugmychat-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+ const req=event.request;
+ if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin||(req.cache==='only-if-cached'&&req.mode!=='same-origin'))return;
+ const network=fetch(req);
+ event.waitUntil(network.then(r=>r.ok?caches.open(CACHE).then(c=>c.put(req,r.clone())):undefined).catch(()=>{}));
+ event.respondWith(network.catch(async()=>{
+  const cache=await caches.open(CACHE);return await cache.match(req)||(req.mode==='navigate'?await cache.match('/')||Response.error():Response.error());
+ }));
+});

@@ -852,3 +852,16 @@ body.favorites-active .home-header .header-container{padding-top:9px}
 .catalog-footer #archiveTitle{font-size:clamp(20px,5.75vw,28px);line-height:1.04;font-weight:800;letter-spacing:-.05em}
 .catalog-footer .catalog-meta{margin-top:5px}
 .catalog-footer .catalog-total{font-size:.77rem}
+
+/* Clipboard feedback is centered and never intercepts touches. */
+#quickToast,#detail #productToast,.toast-container{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:10000;max-width:calc(100vw - 32px);width:max-content;margin:0;text-align:center;pointer-events:none}
+#quickToast,#detail #productToast{background:#111;color:#fff;border-radius:6px;padding:10px 14px;font-size:.95rem;line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.about-guide{border-top:1px solid #ddd;margin-top:12px;padding-top:10px;max-width:54ch;font-size:.875rem;line-height:1.45;color:#333}
+.about-guide h2{color:#111;font-size:1rem;font-weight:750;margin:0 0 6px}
+.about-guide ol{margin:0 0 8px;padding-inline-start:1.25rem}
+.about-guide li+li{margin-top:4px}
+.about-guide p{margin:0;color:#555}
+
+#projectAbout .catalog-heading{margin-bottom:10px}
+#projectAbout .catalog-heading h3{margin:0;font-size:clamp(23px,6vw,32px);line-height:1.04}
+#projectAbout .about-guide{margin-top:14px}
