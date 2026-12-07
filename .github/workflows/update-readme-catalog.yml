@@ -1,0 +1,40 @@
+name: Refresh README catalog
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'products/**'
+      - 'scripts/update-readme-catalog.mjs'
+      - '.github/workflows/update-readme-catalog.yml'
+permissions:
+  contents: write
+concurrency:
+  group: readme-catalog-main
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Refresh and commit the public catalog
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin main
+            git reset --hard origin/main
+            node scripts/update-readme-catalog.mjs
+            git diff --quiet -- README.md && exit 0
+            git add README.md
+            git commit -m "Sync README with the released Portable catalog"
+            git push origin HEAD:main && exit 0
+          done
+          exit 1

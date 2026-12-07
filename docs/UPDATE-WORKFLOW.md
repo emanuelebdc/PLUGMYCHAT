@@ -110,3 +110,5 @@ In Mini quick view, a committed swipe or next/previous control copies the neighb
 The install manifest includes standard 192/512 PNGs, a dedicated maskable 512 PNG and a 180px Apple touch icon. The service worker precaches the catalog and both shared layouts.
 
 See [Final Quality Gate](FINAL-QUALITY-GATE.md) for the release checks and remaining physical-device verification.
+
+The README is a public product landing. Its catalog table is generated from released product metadata via `node scripts/update-readme-catalog.mjs` and refreshed by GitHub Actions on changes under `products/`. Do not edit the generated table by hand. The About source ZIP links to the public repository, not private backups.
