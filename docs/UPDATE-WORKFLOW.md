@@ -90,3 +90,5 @@ Home starts with search and Mini cards. **Filters** in the bottom navigation is 
 The Filters dialog uses native radio groups for category, audience and order. The square labels are styled controls; keyboard arrow and tab behavior remains native.
 
 Catalog tiles, autocomplete results and saved tiles all open the quick sheet and copy on a deliberate tap when browser permissions allow. Swipe and arrow navigation never write to the clipboard. About shares the Filters panel header styles.
+
+Filters → View switches between Mini and Expanded, shared across Catalog and Favorites and remembered in the browser. Expanded uses one inline product per row with Copy, ZIP, Favorite and Full Sheet; it never opens a quick sheet on card activation.

@@ -790,3 +790,20 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 #projectAbout .project-about-copy .about-byline{border:1px solid #8a8a8a;border-radius:0;background:#fff}
 #projectAbout .about-app-actions .side-link-item{min-height:48px;border-radius:0;border-color:#8a8a8a;font-size:.95rem;font-weight:650}
 #projectAbout .about-disclosure{border-radius:0}
+
+/* Expanded list: the quick controls are in the document, not another dialog. */
+.home-system-tiles.is-detailed{grid-template-columns:minmax(0,1fr)}
+.expanded-entry{min-width:0;border:1px solid #bbb;padding:10px 12px;color:#111;background:#fff}
+.expanded-title{margin:0;font:inherit}
+.expanded-head{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;min-width:0;padding:0;border:0;text-align:left;color:inherit;background:#fff}
+.expanded-head:focus-visible{outline:2px solid #111;outline-offset:3px}
+.expanded-cover{width:48px;height:48px;object-fit:cover;flex:none}
+.expanded-head>.inventory-icon-wrap{flex:none}
+.expanded-name{display:block;min-width:0;font-size:1.04rem;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.expanded-claim{display:block;margin-top:3px;color:#444;font-size:.875rem;line-height:1.25;font-weight:500}
+.expanded-summary{margin:8px 0 0;font-size:.875rem;line-height:1.35;overflow-wrap:anywhere}
+.expanded-tags{margin:8px 0 0}
+.expanded-actions{margin-top:8px;border-top:1px solid #ddd;padding-top:7px}
+.expanded-actions .tile-quick{width:100%;min-height:46px}
+.expanded-actions .tile-quick-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:300px){.expanded-actions .tile-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
