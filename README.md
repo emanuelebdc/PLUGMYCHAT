@@ -4,7 +4,7 @@
 
 <h1 align="center">PLUG MY CHAT</h1>
 <p align="center"><strong>Ready-to-run AI workflows you can keep.</strong></p>
-<p align="center">My public archive of reusable AI workflows. Find one, run it in a compatible chat, or keep the ZIP.</p>
+<p align="center">A public archive of platform-agnostic AI workflows. Run them in a compatible chat, adapt them to another tool, or keep the files for later.</p>
 
 <p align="center">
   <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/open-app.svg" alt="Open the web app" width="204"></a>
@@ -30,6 +30,22 @@ Open [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/)
 **Desktop catalog**
 
 <img src="docs/screenshots/desktop.jpg" width="860" alt="Desktop catalog with a five-column grid">
+
+</details>
+
+<details>
+<summary><strong>What’s a Portable, and where can I use it?</strong></summary>
+
+A Portable is a reusable AI workflow kept in readable files. It defines what the AI should do, what you give it, the steps it follows, and what it should return. The ZIP includes startup instructions and the workflow itself; depending on the package, it may also include templates, examples, tests, and recovery notes.
+
+Platform-agnostic means the workflow is independent of the platform, not that every feature runs everywhere. Use it in compatible chats such as ChatGPT, Claude or Gemini. Check the product page for requirements like browsing, file uploads, tools or enough context to load the workflow. Results can differ across models.
+
+- **Chat or project:** Paste the instructions for a one-off job, or add them to a project alongside its reference files.
+- **Skill:** Use the workflow as a repeatable routine with defined inputs, steps and outputs.
+- **Agent or agentic workflow:** Make it the instructions for one stage, then set the tools, permissions and handoffs on the platform you use.
+- **Plugin:** Use the same workflow as the source for a native plugin. The ZIP itself doesn’t install one.
+
+Keep the Portable as your source. Build a platform-specific version only when you need its native tools.
 
 </details>
 
@@ -77,18 +93,11 @@ Open [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/)
 
 ## Why I built it
 
-I’m **Emanuele BDC**. Over time, I made hundreds of workflows, skills and prompt systems. I’d work out how to do a job well, then a few months later couldn’t find the method in an old chat or on the platform where I first used it. I spent hundreds of hours trying to organize them and build internal search tools. I didn’t need another place to make prompts. I needed a way to get my work back.
+I’m **Emanuele BDC**. I’ve spent hundreds of hours building and testing AI workflows, skills, plugins and assistants. When I wanted to reuse a method, it was often sitting in an old chat or tied to a feature I couldn’t take with me.
 
-**Plug My Chat is my personal backup, shared with the world.** The method is worth more than the wrapper. I wanted to take the instructions, examples and decisions out of any one chat, skill or plugin, and keep them somewhere I could search and reuse.
+That’s the lock-in I’m pushing back against. I’m happy to use a platform’s native tools. I’m not happy to rebuild my work from scratch every time I move to another one.
 
-<details>
-<summary><strong>The long view: why portability matters</strong></summary>
-
-Ten years from now, I’d like to find the workflow that turned a raw transcript into an article with a very particular journalistic angle. Not a screenshot or a chat where it worked once: the actual method, in files I can read, adapt or pass on. I can’t promise that today’s AI tools will run unchanged. I can save the work rather than tie it to one of them.
-
-This public repository started on **4 December 2026**. The hundreds of hours refer to the workflows and attempts to organize them that came before it; I don’t have a separate time log for building the website.
-
-</details>
+**Plug My Chat is my personal backup, shared with the world.** I keep the workflow in files I can read, download and adapt, not just in the app where it first worked. Ten years from now, I’d like to recover the exact method I used to turn a raw transcript into an article with a particular journalistic angle, even if the AI I used back then is gone.
 
 <details>
 <summary><strong>How the archive grows</strong></summary>
