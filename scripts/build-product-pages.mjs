@@ -41,7 +41,7 @@ export async function writeProductPages(products){
  const toolbarGlyphs={"copy":"<rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V4H4v12h4\"/>","download":"<path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"/>","share":"<circle cx=\"18\" cy=\"4\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"20\" r=\"3\"/><path d=\"m8.6 10.4 6.8-4.8M8.6 13.6l6.8 4.8\"/>"};
  const toolbarIcon=(key)=>key==='favorite'?navIcon('favorite'):'<svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+toolbarGlyphs[key]+'</svg>';
  const navItem=(key,label,url)=>'<a href="'+esc(url)+'">'+navIcon(key)+'<span>'+label+'</span></a>';
- const bottomNav='<nav class="standalone-bottom-nav" aria-label="Catalog navigation">'+navItem('home','Home','/')+navItem('favorite','Favorites','/?view=favorites')+navItem('filters','Filters','/?view=filters')+navItem('info','About','/#about')+'</nav>';
+ const bottomNav='<nav class="standalone-bottom-nav" aria-label="Catalog navigation">'+navItem('home','Catalog','/')+navItem('favorite','Favorites','/?view=favorites')+'</nav>';
  const inventoryRows=(rows,variant='')=>'<ul class="page-inventory'+(variant?' '+variant:'')+'" role="list">'+rows.map(([key,title,copy,extra])=>'<li>'+icon(key)+'<div><strong>'+esc(title)+'</strong>'+(copy?'<span class="inventory-row-copy">'+esc(copy)+'</span>':'')+(extra||'')+'</div></li>').join('')+'</ul>';
  const selected=products.filter(p=>p.webPage!==undefined);
  for(const p of selected){

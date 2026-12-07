@@ -749,3 +749,27 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 
 /* Use the exact catalog tile and grid in Favorites. */
 #savedRows.home-system-tiles{margin:0}
+
+/* Catalog heading, compact grouped lists, and the same two destinations in every dock. */
+.home-header .header-main-row.catalog-identity{margin:0}
+.catalog-heading{width:100%;margin:0 0 12px;color:#111}
+.catalog-heading-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catalog-heading h1{font-size:clamp(24px,6vw,34px);line-height:1;letter-spacing:-.045em;font-weight:800}
+.catalog-heading p{margin:4px 0 0;color:#444;font-size:.875rem;line-height:1.3}
+.catalog-total{display:inline-grid;place-items:center;min-width:28px;min-height:28px;padding:2px 5px;background:#111;color:#fff;font-size:.875rem;font-weight:750}
+#detail[open] .extended-catalog-nav.catalog-two-tab,#projectAbout[open] .about-catalog-nav.catalog-two-tab{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Native radio groups with compact square touch targets. */
+.catalog-filter-form .filter-choice{border:0;border-bottom:1px solid #ddd;padding:0 0 12px;margin:0;min-width:0}
+.catalog-filter-form .filter-choice legend{padding:0 0 8px;font-size:1rem;font-weight:800}
+.filter-options{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.catalog-filter-form .filter-option{position:relative;display:block;cursor:pointer;min-width:0;max-width:100%}
+.filter-radio{position:absolute;width:1px;height:1px;opacity:0}
+.filter-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:5px 8px;border:1px solid #aaa;color:#111;background:#fff;font-size:.875rem;overflow-wrap:anywhere}
+.filter-chip::before{content:"";width:12px;height:12px;border:1px solid #555;flex:none}
+.filter-radio:checked+.filter-chip{background:#111;color:#fff;border-color:#111}
+.filter-radio:checked+.filter-chip::before{content:"✓";border-color:transparent;font-weight:800;line-height:1}
+.filter-radio:focus-visible+.filter-chip{outline:2px solid #920909;outline-offset:2px}
+
+/* Keep the accessible Favorites heading from affecting horizontal layout. */
+.home-header #savedHeading.home-sr-only{position:absolute;inset:0 auto auto 0;margin:0;padding:0;border:0;width:1px;min-width:0;height:1px;overflow:hidden}

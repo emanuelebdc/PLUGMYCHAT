@@ -13,7 +13,7 @@ Use this runbook to resume work from GitHub without relying on a previous conver
 
 | Scope | Source files | What to preserve |
 | --- | --- | --- |
-| App design, navigation and actions | `index.html`, `css/`, `js/app.js`, `icons/` | Home is the complete Catalog at `/`, with flat mini cards by default and optional grouping and filters; Favorites at `/?view=favorites` shows saved items only, uses the same mini tiles and bottom quick sheet, copies on tap when the browser permits, and keeps the existing browser storage key. Preserve mini cards, quick actions, deep links, downloads and activation. |
+| App design, navigation and actions | `index.html`, `css/`, `js/app.js`, `icons/` | Home is the complete Catalog at `/`, with a compact title, live total, search and all mini cards grouped by category by default. Keep the dock to Catalog and Favorites in the catalog, About and product sheets; Favorites at `/?view=favorites` shows saved items only, uses the same mini tiles and bottom quick sheet, copies on tap when the browser permits, and keeps the existing browser storage key. Preserve mini cards, quick actions, deep links, downloads and activation. |
 | PWA or caching | `manifest.webmanifest`, `sw.js` | Installability and existing offline behavior; verify both a clean load and an update from the previous service worker. |
 | Product addition or revision | `products/<slug>/product.json`, `README.md`, `cover.webp`, and the approved download | Unique slug, English listing and package, accurate inventory and license, and public access only for approved release assets. |
 | Cover only | `products/<slug>/cover.webp` | Keep the stable path. Do not alter the ZIP, version, runtime, license, or download permissions. |
@@ -86,3 +86,5 @@ Set an `audiences` array on new `product.json` files when a fit is clear (one or
 ### Mobile navigation
 
 Home starts with search and Mini cards. **Filters** in the bottom navigation is the single place for Category, Audience, Sort and View. Filters are staged until **Show results**; resetting Home restores Mini and the category overview. No under-search toolbar or view switch. The dedicated Favorites page keeps its tap-to-copy Mini cards and uses the same Filters entry point for category and audience only. Quick previews focus on summary and direct actions; full product sheets keep existing access, swipe and content.
+
+The Filters dialog uses native radio groups for category, audience and order. The square labels are styled controls; keyboard arrow and tab behavior remains native.
