@@ -179,3 +179,9 @@ body[data-portable] .benefits-panel>summary>.page-icon{color:#d20b0b}.detail-bod
 
 .store-split-contents>summary,.store-split-technical>summary,.store-split-legal>summary{min-height:48px}.store-split-technical .store-split-specs{overflow-wrap:anywhere}.store-split-legal .store-portable-legal .creator-link{display:inline-block;margin-top:.18rem;color:#111;line-height:1.4}
 
+
+.catalog-head .actions .page-icon,body[data-portable] .actions .page-icon{width:22px;height:22px}
+body[data-portable] .actions>*{min-height:44px}
+
+.standalone-bottom-nav a>span{display:none}
+.standalone-bottom-nav .page-icon{width:24px;height:24px}

@@ -92,3 +92,7 @@ The Filters dialog uses native radio groups for category, audience and order. Th
 Catalog tiles, autocomplete results and saved tiles all open the quick sheet and copy on a deliberate tap when browser permissions allow. Swipe and arrow navigation never write to the clipboard. About shares the Filters panel header styles.
 
 The bottom view control cycles Mini → Expanded → Full Sheet → Mini. Both listing modes share the preference across Catalog and Favorites; Full Sheet opens a swipeable view of the current list. Expanded keeps actions inline and never opens a quick sheet on card activation.
+
+Portable action rows use icons with accessible names and titles. Expanded cards omit type and category badges.
+
+The bottom dock is icon-only. Each icon has an accessible name; the view control swaps its icon and describes its current and next views.

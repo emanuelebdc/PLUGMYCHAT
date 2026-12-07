@@ -811,3 +811,10 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 /* Three-item dock across catalog and both full-height panels. */
 .catalog-mobile-nav.catalog-view-dock,#detail[open] .extended-catalog-nav.catalog-view-dock,#projectAbout[open] .about-catalog-nav.catalog-view-dock{grid-template-columns:repeat(3,minmax(0,1fr))}
 .catalog-view-dock .catalog-view-button{background:#f3f3f3}
+
+/* Portable actions are icon-only; nav and filter text stay visible. */
+.catalog-quick-actions .tile-quick .ui-icon,#detail .product-toolbar-top .product-action svg{width:22px;height:22px}
+.catalog-quick-actions .tile-quick,#detail .product-toolbar-top .product-action{min-height:44px}
+
+.catalog-view-dock button>span,#detail .catalog-view-dock button>span,#projectAbout .catalog-view-dock button>span{display:none}
+.catalog-view-dock button .ui-icon{width:24px;height:24px}
