@@ -194,5 +194,34 @@ form.addEventListener('submit',e=>{e.preventDefault();if(!state.ready||!query.va
 selectors.forEach(btn=>btn.addEventListener('click',()=>{hidePicks();if(state.ready)toggleMenu(btn.dataset.menu);}));
 by('reset').addEventListener('click',reset);by('clear').addEventListener('click',reset);
 by('closeQuest').addEventListener('click',()=>{state.mode=query.value.trim()||Object.keys(state.facet).length?'results':'idle';render();});
+const intro=by('introSlides');
+const slides=[
+ ['Find','Start with a task.','Search for what you want to get done. Plug My Chat suggests Portables as you type.'],
+ ['Keep','Make it yours.','Copy the workflow into your AI chat or download the ZIP to keep a local copy.'],
+ ['Explore','Take a challenge.','Follow a short mission in Collections. Try the steps and decide what to do next.']
+];
+let slide=0,startSwipe=null;
+function showSlide(n){
+ slide=Math.min(slides.length-1,Math.max(0,n));
+ const [kicker,title,description]=slides[slide];
+ intro.dataset.slide=String(slide);
+ by('slideCount').textContent='Plug My Chat · '+(slide+1)+' / '+slides.length;
+ by('slideKicker').textContent=kicker;by('slideTitle').textContent=title;
+ by('slideText').textContent=description;by('slidePrev').disabled=slide===0;
+ by('slideNext').textContent=slide===slides.length-1?'Start exploring':'Next';
+ [...by('slideBars').children].forEach((el,i)=>el.classList.toggle('on',i===slide));
+ by('slideTitle').focus({preventScroll:true});
+}
+function finishSlides(){intro.close('explore');}
+by('openSlides').addEventListener('click',()=>{intro.returnValue='';intro.showModal();showSlide(0);});
+by('slideClose').addEventListener('click',()=>intro.close());
+by('slidePrev').addEventListener('click',()=>showSlide(slide-1));
+by('slideNext').addEventListener('click',()=>slide===slides.length-1?finishSlides():showSlide(slide+1));
+intro.addEventListener('close',()=>{(intro.returnValue==='explore'?query:by('openSlides')).focus({preventScroll:true});});
+intro.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&slide<slides.length-1){e.preventDefault();showSlide(slide+1);}else if(e.key==='ArrowLeft'&&slide>0){e.preventDefault();showSlide(slide-1);}});
+intro.addEventListener('touchstart',e=>{const t=e.touches[0];startSwipe=e.touches.length===1&&t?[t.clientX,t.clientY]:null;},{passive:true});
+intro.addEventListener('touchcancel',()=>{startSwipe=null;},{passive:true});
+intro.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(startSwipe&&t){const dx=t.clientX-startSwipe[0],dy=t.clientY-startSwipe[1];if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){const next=slide+(dx<0?1:-1);if(next>=0&&next<slides.length)showSlide(next);}}startSwipe=null;},{passive:true});
+
 fetch('./catalog').then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(data=>{state.items=data.items;state.groups=data.groups;state.ready=true;by('startGuide').hidden=false;render();if(!config())launchOnboarding();}).catch(()=>status('The catalog is unavailable. Try reloading this preview.'));
 })();

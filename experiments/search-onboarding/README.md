@@ -7,6 +7,8 @@ Private preview experiment. This directory is not used by the production build. 
 - Optional three-question onboarding asks about audience, task and preferred starting format. It recommends one tool or a short path; the business path can start the tested mission.
 - The mission tracks manual check-offs and unlocks a user-selected next move. There are no rewards for clicks. Onboarding and mission state are stored only in the current browser.
 
+- Optional full-screen **Intro Slides** explain discovery, reuse and missions. Navigable by buttons, arrow keys and horizontal swipe; the final action returns to search.
+
 ## Build and preview deployment
 
 `node experiments/search-onboarding/build.mjs`
@@ -16,3 +18,5 @@ Deploy `dist/worker.mjs` as the entry point of a separate Workers preview, along
 ## Checks
 
 A Chromium simulation at 320 px exercised first launch, skip, Back, personalized recommendations, mission completion, local decision storage and Italian search regression. The catalog data for these interaction checks used public representative product metadata. The preview uses the live released catalog at runtime.
+
+The optional introduction was tested in Chromium at 320 px for opening, arrow navigation, simulated swipe and focus on return.
