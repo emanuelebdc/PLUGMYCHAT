@@ -1,55 +1,62 @@
-# Plug My Chat
+<p align="center">
+  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/screenshots/plug-my-chat-cover.webp" width="1000" alt="An illustrated archive drawer. One red workflow card is pulled forward and connected by a single cable."></a>
+</p>
 
-![Illustrated card archive with a single red workflow card wired to the outside](docs/screenshots/plug-my-chat-cover.webp)
+<h1 align="center">PLUG MY CHAT</h1>
+<p align="center"><strong>Ready-to-run AI workflows you can keep.</strong></p>
+<p align="center">The AI systems I build, organized in a public archive.<br>Find a workflow, use it in a compatible AI chat, and keep the files for whatever comes next.</p>
 
-## Ready-to-run AI workflows you can keep.
+<p align="center">
+  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/open-app.svg" alt="Open the web app" width="196"></a>
+  <a href="#the-portable-catalog"><img src="docs/readme/browse-portables.svg" alt="Browse all Portables" width="196"></a>
+  <a href="https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip"><img src="docs/readme/download-source.svg" alt="Download the app source ZIP" width="196"></a>
+</p>
 
-**A free, searchable archive of portable AI systems by Emanuele BDC.** Find a workflow for your next task, copy it into a compatible AI chat, or download the ZIP to keep the method in your own files.
+<p align="center"><a href="https://plugmychat.emagumroad.workers.dev/#about">About &amp; FAQ</a> · <a href="https://plugmychat.emagumroad.workers.dev/#about">Install the web app</a> · <a href="docs/FINAL-QUALITY-GATE.md">Quality report</a> · <a href="#for-maintainers">Release workflow</a></p>
 
-**[Open the web app](https://plugmychat.emagumroad.workers.dev/)** · [Browse all Portable downloads](#the-portable-catalog) · [Download the app source ZIP](https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip)
+---
 
-The web app is free to browse and can be installed from **About → Install app** on compatible browsers. Every published Portable has an individual ZIP. The app source ZIP is the public GitHub repository snapshot, not an installer or a copy of my private archive.
+## A quick tour
 
-## Why I built it
+From finding the right workflow to saving a copy you can use years later. These are screenshots from the live mobile app.
 
-I’m **Emanuele BDC**. Over time, I built hundreds of workflows, skills and prompt systems. I’d work out how to do a job well, use the method for a while, and then lose track of it in an old chat, a folder or a platform-specific tool I no longer opened. I spent hundreds of hours trying to build internal search tools and organize the archive. I didn’t need another place to make prompts. I needed a way to find the work I’d already done.
+| 01 · Find a Portable | 02 · Act without leaving the catalog |
+| :---: | :---: |
+| <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/screenshots/catalog.jpg" width="285" alt="Mini catalog with a search field and compact illustrated cards"></a> | <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/screenshots/expanded.jpg" width="285" alt="Expanded catalog with summary, Copy, ZIP, Favorites, Share and Full Sheet buttons"></a> |
+| **Mini** keeps the whole archive easy to scan. Search or group by name, category or audience. | **Expanded** gives each workflow one row, with its description and actions already visible. |
 
-That led to a different question: **does every workflow have to become a plugin or a skill for one particular AI?** That can make sense when you need a platform’s native features. But the method itself is worth keeping separately. The sequence, the judgment calls, the examples and the checks are the work. They’re the product of human ingenuity, even when an AI helps carry them out.
+| 03 · Open the full sheet | 04 · Understand the project |
+| :---: | :---: |
+| <a href="https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/"><img src="docs/screenshots/full-sheet.jpg" width="285" alt="AntiFuffa full sheet with illustrated cover, ZIP action and product details"></a> | <a href="https://plugmychat.emagumroad.workers.dev/#about"><img src="docs/screenshots/about.jpg" width="285" alt="About: project introduction, Install App, View on GitHub and FAQ"></a> |
+| **Full Sheet** gives each Portable a shareable page. Swipe through the current list, or read the contents and requirements. | **About** explains the project, answers common questions and lets you install the web app from a compatible browser. |
 
-Plug My Chat is **my personal backup, shared with the world**. I wanted to take something I’d worked hard to figure out and save it in a form I could search, download and use again. The repository started on **4 December 2026**. The hundreds of hours came before it, in the workflows I built and the attempts to make them findable. I don’t have a separate time log for building the website.
+## What you get
 
-Ten years from now, I’d like to find the workflow that turned a raw transcript into an article with a very particular journalistic angle. Not just find a chat where it worked once, but recover the actual method and try it with whatever AI I’m using then. I can’t promise today’s tools will run unchanged. I can keep the instructions, examples and decisions in files I can still read, adapt or pass on.
+| In the web app | On your computer |
+| --- | --- |
+| A searchable catalog with Mini, Expanded and Full Sheet views. | An individual ZIP for each published Portable. |
+| Quick Copy, ZIP, Favorites and Share actions. Favorites stay in this browser. | The workflow and startup instructions, plus examples, templates or checks when the product includes them. |
+| A standalone page for each Portable with requirements, package contents and terms. | The public **app source ZIP** if you want to inspect or rebuild the catalog. It is not a native installer and does not include my private backups. |
 
-## What a Portable is
+**Try one now:** [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/) tests a business idea · [AI App Finder](https://plugmychat.emagumroad.workers.dev/portable/ai-app-finder/) helps find free AI tools for a task · [Source Fidelity](https://plugmychat.emagumroad.workers.dev/portable/source-fidelity/) checks what the sources actually support.
 
-A **Portable** is a reusable AI workflow packaged as files you can keep. It can start life as a prompt, a skill, a plugin or a process I use in my own work. The portable version separates the parts that make the method work from the interface where I first used it.
+<details>
+<summary><strong>How to use a Portable</strong></summary>
 
-- **The workflow:** what the AI should do, in what order, and what a good result looks like.
-- **The start instructions:** what to paste or attach, what input to supply, and how to get a first result.
-- **The supporting material:** templates, examples or checks when the workflow needs them. Each product page lists what its ZIP contains.
+1. Open a product and read its requirements. Some need a chat that can browse or handle files.
+2. Choose **Copy**, paste the workflow into a compatible AI chat, and tell it what you want to do.
+3. Choose **ZIP** to keep a local copy. Open `START.md` when it’s included, or follow the setup instructions listed in the package.
 
-It’s **not** a native plugin installer and it doesn’t claim universal compatibility. Some workflows need browsing, file access or another capability; others work with pasted text alone. A Portable can be used in a compatible AI chat or adapted into a project, skill, plugin or agent. The value is not a promise that every platform behaves the same. It’s having the method in a form you can take with you.
+A Portable is not a native plugin installer. You can adapt it into a project, skill, plugin or agent where the platform supports that. The workflow is the part you keep; identical results on different AI systems aren’t guaranteed.
 
-## Use the archive
-
-1. **Find a workflow.** Search by what you want to get done, or browse by name, category or audience.
-2. **Try it in a compatible AI chat.** Open a Portable, choose **Copy**, paste the workflow into a new chat, then tell the AI what you want to do. Check the product page for requirements before using a workflow that needs tools.
-3. **Keep a copy.** Download the ZIP and open its starting instructions (typically `START.md`). Once you have the files, you don’t need this website to read them. Running the workflow may still require an AI and whatever capabilities the package lists. The star saves a shortcut in this browser; it’s not a backup.
-
-The catalog has three views. **Mini** is for scanning and quick actions. **Expanded** shows one Portable per row with its actions already there. **Full Sheet** gives each Portable a linkable page and lets you swipe through the current list. For an example, try [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/).
-
-## What you’ll find in the app
-
-**Find it → try it → keep it.** Mini is the fast catalog, Expanded puts useful actions on each row, and Full Sheet explains the workflow in detail. Favorites are saved in your browser. About includes install, project notes and FAQ.
-
-*Screenshots from the live mobile app.*
-
-<p><img src="docs/screenshots/catalog.jpg" alt="Catalog with search and compact cover cards" width="240"> <img src="docs/screenshots/expanded.jpg" alt="Expanded catalog with one workflow and its actions per row" width="240"></p>
-<p><img src="docs/screenshots/full-sheet.jpg" alt="AntiFuffa full sheet with its illustrated cover and download actions" width="240"> <img src="docs/screenshots/about.jpg" alt="About Plug My Chat with project information, app installation and FAQs" width="240"></p>
+</details>
 
 ## The Portable catalog
 
-Open any product sheet to see its requirements and license, or download its ZIP directly. This table is generated from the released product records.
+Every public release is listed here. Open the sheet for requirements and terms, or download the ZIP directly.
+
+<details open>
+<summary><strong>View all published Portables and download links</strong></summary>
 
 <!-- PORTABLES:START -->
 
@@ -86,22 +93,55 @@ Open any product sheet to see its requirements and license, or download its ZIP 
 
 <!-- PORTABLES:END -->
 
-## How it grows
+</details>
 
-I use **ChatGPT** to help turn source material I’m allowed to share into reusable packages and maintain the catalog. A daily workflow looks for new releases. I’d rather ship fewer useful Portables than publish duplicates or fill a quota.
+## Why I built it
 
-Each release needs a clear purpose, a checked package, an honest compatibility note and a cover. Only approved materials go in the public archive. GitHub keeps the source and release history; Cloudflare builds and serves the catalog from it. The daily publishing process is described in the [release workflow](docs/UPDATE-WORKFLOW.md).
+I’m **Emanuele BDC**. Over time, I made hundreds of workflows, skills and prompt systems. I’d work out how to do a job well, then a few months later couldn’t find the method in an old chat or on the platform where I first used it. I spent hundreds of hours trying to organize them and build internal search tools. I didn’t need another place to make prompts. I needed a way to get my work back.
 
-## Site statistics
+**Plug My Chat is my personal backup, shared with the world.** The method is worth more than the wrapper. I wanted to take the instructions, examples and decisions out of any one chat, skill or plugin, and keep them somewhere I could search and reuse.
 
-The public site uses [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) for page views, visits and browser performance. The app does not send search text, saved items or copied workflow contents to Analytics, and it does not track Copy or ZIP clicks as events.
+<details>
+<summary><strong>The long view: why portability matters</strong></summary>
+
+Ten years from now, I’d like to find the workflow that turned a raw transcript into an article with a very particular journalistic angle. Not a screenshot or a chat where it worked once: the actual method, in files I can read, adapt or pass on. I can’t promise that today’s AI tools will run unchanged. I can save the work rather than tie it to one of them.
+
+This public repository started on **4 December 2026**. The hundreds of hours refer to the workflows and attempts to organize them that came before it; I don’t have a separate time log for building the website.
+
+</details>
+
+<details>
+<summary><strong>How the archive grows</strong></summary>
+
+I use ChatGPT to help turn material I’m allowed to share into reusable packages. A daily workflow looks for new releases. I’d rather ship fewer useful Portables than publish duplicates or fill a quota. Before a system goes public, it needs a clear purpose, a checked package, an honest compatibility note and its own cover.
+
+- [Publishing contract](PUBLISHING.md)
+- [Release workflow and quality checks](docs/UPDATE-WORKFLOW.md)
+- [Final usability and accessibility checks](docs/FINAL-QUALITY-GATE.md)
+
+</details>
+
+<details>
+<summary><strong>Licenses and visitor statistics</strong></summary>
+
+The app code is [MIT-licensed](LICENSE). Each Portable has its own license; a public download is not permission to use it commercially or redistribute it. The interface draws on the MIT-licensed FIXYOUREYES design system.
+
+The public site uses [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) for visits, page views and browser performance. The app does not send search text, saved items or copied workflow contents to Analytics. It does not record Copy or ZIP clicks as events.
+
+</details>
 
 ## For maintainers
 
-- Each release lives in `products/<slug>/` with its metadata, cover and approved downloads. See [PUBLISHING.md](PUBLISHING.md) for the contract.
-- To refresh the catalog section of this README, run `node scripts/update-readme-catalog.mjs`. A repository workflow runs the same command after product updates.
-- To build locally: run `node scripts/build-catalog.mjs`, then `python3 -m http.server 8000 --directory dist` and open `http://localhost:8000`.
-- Cloudflare Workers Builds runs `node scripts/build-catalog.mjs` and deploys `dist/` with `npx wrangler deploy`. Commits to `main` trigger deployment.
-- The app code is [MIT-licensed](LICENSE); that does not make every Portable open source or give permission to use a package commercially. Check each release’s license. This interface draws on the MIT-licensed FIXYOUREYES design system.
+<details>
+<summary><strong>Build locally, deploy, and refresh the README catalog</strong></summary>
 
-**Emanuele BDC**
+- Source: `products/<slug>/product.json` plus the cover and approved public assets. See [PUBLISHING.md](PUBLISHING.md).
+- Build the website with `node scripts/build-catalog.mjs`. Preview it with `python3 -m http.server 8000 --directory dist` at `http://localhost:8000`.
+- Run `node scripts/update-readme-catalog.mjs` to regenerate the README table from the released product records. The repository workflow keeps it in sync after product updates.
+- Cloudflare Workers Builds builds `dist/` and deploys it with Wrangler. `main` is the production branch. See the [app update and release workflow](docs/UPDATE-WORKFLOW.md).
+
+</details>
+
+---
+
+<p align="center"><strong>Built by Emanuele BDC</strong><br><a href="https://plugmychat.emagumroad.workers.dev/">Open Plug My Chat</a> · <a href="#the-portable-catalog">Explore the archive</a> · <a href="https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip">Download app source</a></p>
