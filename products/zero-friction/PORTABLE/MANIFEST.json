@@ -1,0 +1,23 @@
+{
+  "id": "zero-friction",
+  "name": "Zero Friction",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "9c666635e67ff4e4493de9928babbbb8dc2a387d66578b7992d8669722c701d3",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "4a44adcdd822b4ca47f00d2f5072a31a9de704049e581b3598126f2ce0df342a",
+    "README.md": "efa1854cf0fae7526546da5d1bedfce155d2948abfa3f3bd90ce3b543f3b7339",
+    "START.md": "171aa8bd61c3c9deac2ea6776745dcff57cdcbb11ba61fd0fde20ae18b41452d",
+    "TEMPLATE.md": "e3e92a9e02cde53e4897fde7fa69e044d0b67e2f894f2da30f4eb3c9dafab434"
+  }
+}

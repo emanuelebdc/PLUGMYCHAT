@@ -1,0 +1,217 @@
+{
+  "id": "zero-friction",
+  "catalogNumber": 26,
+  "name": "Zero Friction",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "purpose": "workflow",
+  "audiences": [
+    "builders",
+    "business"
+  ],
+  "claim": "Remove avoidable steps without skipping the decisions that matter.",
+  "description": "Give your AI an onboarding flow, form, or task and get the shortest safe route to the first useful result.\n\n- Find questions you already answered.\n- Combine dependent steps.\n- Set defaults that users can change.\n- Keep consent and important checks visible.\n- Test the new path with one scenario.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Reuse information already provided.",
+    "Propose a shorter testable route without removing consent."
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/zero-friction/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/zero-friction/zero-friction.zip"
+  },
+  "activationRoot": "products/zero-friction/PORTABLE",
+  "prompt": null,
+  "summary": "Simplify onboarding and forms without skipping consent or critical checks.",
+  "searchKeywords": [
+    "simplify onboarding",
+    "shorten a form",
+    "reduce workflow friction",
+    "semplificare onboarding",
+    "ridurre passaggi",
+    "migliorare un modulo"
+  ],
+  "topics": [
+    "Onboarding",
+    "Workflow design"
+  ],
+  "descriptionIcons": [
+    "search",
+    "steps",
+    "check",
+    "flag",
+    "test"
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "A workflow audit for removing avoidable steps."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Sorts steps by what to keep, remove, combine, default or defer."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Let visitors search before they answer any onboarding questions.",
+        "Remove repeat questions from a request form.",
+        "Shorten a reservation flow while preserving fee disclosure and confirmation."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the copied system or attach its ZIP in a compatible AI chat.",
+    "Give it the current flow and the first result a user should reach."
+  ],
+  "contents": [
+    {
+      "name": "1 master workflow",
+      "description": "The step audit and redesign method",
+      "icon": "prompt"
+    },
+    {
+      "name": "1 output template",
+      "description": "Decision log, simplified path and verification",
+      "icon": "template"
+    },
+    {
+      "name": "3 examples",
+      "description": "A catalog, a paid reservation and an internal handoff",
+      "icon": "document"
+    },
+    {
+      "name": "Startup, guide and license",
+      "description": "Local package instructions and terms",
+      "icon": "guide"
+    }
+  ],
+  "webPage": {
+    "title": "Zero Friction | Plug My Chat",
+    "headline": "Zero Friction - Remove avoidable steps without skipping the decisions that matter.",
+    "description": "Give your AI an onboarding flow, form, or task and get the shortest safe route to the first useful result.",
+    "intro": "Give your AI an onboarding flow, form, or task and get the shortest safe route to the first useful result.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "A workflow audit for removing avoidable steps."
+      ],
+      [
+        "search",
+        "What it does",
+        "Sorts steps by what to keep, remove, combine, default or defer."
+      ],
+      [
+        "people",
+        "Best for",
+        "Designers, product teams and people writing instructions."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "A form or onboarding makes users do unnecessary work."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "displayName": "Zero Friction",
+    "claimLine": "Remove avoidable steps without skipping the decisions that matter.",
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Find questions you already answered."
+        ],
+        [
+          "document",
+          "Combine dependent steps."
+        ],
+        [
+          "compare",
+          "Set defaults that users can change."
+        ],
+        [
+          "flag",
+          "Keep consent and important checks visible."
+        ],
+        [
+          "check",
+          "Test the new path with one scenario."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "A workflow audit for removing avoidable steps."
+          ],
+          [
+            "search",
+            "What it does",
+            "Sorts steps by what to keep, remove, combine, default or defer."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Designers, product teams and people writing instructions."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "A form or onboarding makes users do unnecessary work."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A shorter path, rationale, safeguards and a small check."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat with readable input"
+          ],
+          [
+            "Tools or constraints",
+            "No external tools required if the flow is supplied."
+          ],
+          [
+            "Output",
+            "Revised workflow, decision notes and one test"
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Copy to chat or attach the package. A native skill, project, agent or plugin requires adaptation.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}
