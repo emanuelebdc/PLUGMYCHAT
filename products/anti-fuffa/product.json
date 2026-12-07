@@ -121,7 +121,7 @@
     "title": "AntiFuffa: AI Business Idea Validator | Plug My Chat",
     "headline": "AntiFuffa - Test demand before you build",
     "description": "Turn your AI chat into a business idea reviewer. Use AntiFuffa to design one low-cost demand test and decide whether to build, revise, or stop.",
-    "intro": "Make your AI a skeptical business coach: give it an idea and get a low-cost way to test it.",
+    "intro": "AntiFuffa is a reusable AI workflow for testing a business idea before you spend time or money building it.",
     "overviewPoints": [
       [
         "info",
@@ -152,53 +152,53 @@
       "highlights": [
         [
           "search",
-          "Check what buyers already pay for."
+          "Find signs of demand."
         ],
         [
           "document",
-          "Pick which of two offers to test first."
+          "Compare two offers."
         ],
         [
           "flag",
-          "Spot weak evidence before you commit."
+          "Spot untested assumptions."
         ],
         [
           "test",
-          "Plan a small demand test or paid pilot."
+          "Plan a low-cost trial."
         ],
         [
           "check",
-          "Set a clear rule for going ahead or stopping."
+          "Decide: build, revise, or stop."
         ]
       ],
       "simpleSheet": {
         "profile": [
           [
             "info",
-            "What it is",
-            "A portable AI workflow for stress-testing early business ideas."
+            "What you bring",
+            "An offer, the people you want to sell to, what you already know, and what you can spend testing it."
           ],
           [
             "search",
-            "What it does",
-            "Separates assumptions from buyer evidence and turns the biggest uncertainty into a demand test."
+            "How it works",
+            "AntiFuffa separates signals such as deposits and past purchases from compliments and guesses. It picks the assumption that most affects your decision."
           ]
         ],
         "rows": [
           [
             "people",
-            "Best for",
+            "Who it’s for",
             "Freelancers, consultants, course creators, and small product teams."
           ],
           [
             "clock",
-            "Use it when",
-            "Before building, pricing, or pitching an idea that has interest but no commitment."
+            "When to use it",
+            "Before making slides, building a product, or buying ads for an offer nobody has committed to yet."
           ],
           [
             "arrow",
             "What you get",
-            "A decision brief with one low-cost trial and a rule for proceeding, revising, or stopping."
+            "A short decision brief: what to test, how much to spend, what to measure, and what result would change your mind."
           ]
         ],
         "tech": [
@@ -208,15 +208,15 @@
           ],
           [
             "Runs in",
-            "A chat that accepts pasted instructions. Browsing is needed for current market checks."
+            "A chat that accepts pasted instructions or supported file uploads."
           ],
           [
-            "Tools or constraints",
-            "Supplied evidence works without browsing. Current market checks require web access."
+            "Web access",
+            "Required for current market checks. Without it, use evidence you provide and keep unverified claims as hypotheses."
           ],
           [
-            "Output",
-            "One proposed experiment with its decision rule; not a claim that demand has been validated."
+            "Limit",
+            "A proposed test does not validate demand. Only the results of a real test provide evidence."
           ],
           [
             "Language",
@@ -226,9 +226,44 @@
         "useNote": "Run it in chat with Copy or ZIP. To use it as a skill, project, agent, or plugin, adapt the workflow to the target platform. It isn’t a native installer.",
         "catalogOverview": true,
         "descriptionChecklist": true,
-        "hideUsage": true,
-        "hideUseCases": true,
-        "legalInDetails": true
+        "hideUsage": false,
+        "hideUseCases": false,
+        "legalInDetails": true,
+        "example": "I want to sell an AI workshop to small architecture firms. I have one week, €50, and no bookings. What should I test first, and what result would justify running a pilot?",
+        "overviewSections": {
+          "scenarios": [
+            [
+              "test",
+              "A paid workshop",
+              "Pitch a small paid pilot to ten relevant studios before making the slides. A trial rule could be: two paid bookings justify running the pilot."
+            ],
+            [
+              "document",
+              "Two competing offers",
+              "Pitch both to comparable buyers at a stated price. Compare commitments, not which offer attracts more compliments."
+            ],
+            [
+              "flag",
+              "Interest without sales",
+              "If people sound interested but nobody books, test one change to the buyer, offer, or price before investing more."
+            ]
+          ],
+          "steps": [
+            [
+              "Load AntiFuffa",
+              "Use Copy to paste the full system into a new AI chat, or open START.md in the ZIP."
+            ],
+            [
+              "Give it your idea",
+              "Name the offer, target buyer, evidence you have, and time or budget limit."
+            ],
+            [
+              "Run one real-world test",
+              "Agree on a deadline and a pass/fail threshold before you contact buyers. Use the actual results to make the decision."
+            ]
+          ],
+          "adaptation": "AntiFuffa runs in chat. You can adapt it to a skill, project, or agent, but the ZIP does not install a native plugin."
+        }
       }
     },
     "displayName": "AntiFuffa",
