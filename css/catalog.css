@@ -780,3 +780,13 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 @media(forced-colors:active){.filter-radio:checked+.filter-chip .filter-mark{background:Highlight;border-color:Highlight;color:HighlightText;forced-color-adjust:none}}
 /* Keep the accessible Favorites heading from affecting horizontal layout. */
 .home-header #savedHeading.home-sr-only{position:absolute;inset:0 auto auto 0;margin:0;padding:0;border:0;width:1px;min-width:0;height:1px;overflow:hidden}
+
+/* Match the Filters header and control styling in About. */
+#archiveTitle{display:flex;align-items:center;gap:8px;min-width:0}
+.catalog-wordmark-icon{inline-size:1em;block-size:1em;max-inline-size:30px;flex:none;object-fit:contain}
+#projectAbout{font-family:inherit}
+#projectAbout .about-filter-layout{margin-inline:auto}
+#projectAbout .project-about-copy{max-width:none;padding:14px 0 0;margin:0;font:inherit}
+#projectAbout .project-about-copy .about-byline{border:1px solid #8a8a8a;border-radius:0;background:#fff}
+#projectAbout .about-app-actions .side-link-item{min-height:48px;border-radius:0;border-color:#8a8a8a;font-size:.95rem;font-weight:650}
+#projectAbout .about-disclosure{border-radius:0}

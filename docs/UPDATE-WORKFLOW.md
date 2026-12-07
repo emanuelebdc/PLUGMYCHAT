@@ -88,3 +88,5 @@ Set an `audiences` array on new `product.json` files when a fit is clear (one or
 Home starts with search and Mini cards. **Filters** in the bottom navigation is the single place for Category, Audience, Sort and View. Filters are staged until **Show results**; resetting Home restores Mini and the category overview. No under-search toolbar or view switch. The dedicated Favorites page keeps its tap-to-copy Mini cards and uses the same Filters entry point for category and audience only. Quick previews focus on summary and direct actions; full product sheets keep existing access, swipe and content.
 
 The Filters dialog uses native radio groups for category, audience and order. The square labels are styled controls; keyboard arrow and tab behavior remains native.
+
+Catalog tiles, autocomplete results and saved tiles all open the quick sheet and copy on a deliberate tap when browser permissions allow. Swipe and arrow navigation never write to the clipboard. About shares the Filters panel header styles.

@@ -107,7 +107,7 @@ function rankCatalog(candidates,raw){
 }
 let suggestedProducts=[],suggestionCursor=-1;
 function hideSearchSuggestions(){suggestedProducts=[];suggestionCursor=-1;const list=$('searchSuggestions'),search=$('search');list.hidden=true;list.replaceChildren();search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant')}
-function openSearchSuggestion(i){const p=suggestedProducts[i];if(!p)return;if(p.webPage&&navigator.onLine!==false){rememberBrowseOrder();location.assign(productPagePath(p));return}const at=filtered.findIndex(x=>x.id===p.id);hideSearchSuggestions();if(at>=0)show(at)}
+function openSearchSuggestion(i){const p=suggestedProducts[i];if(!p)return;hideSearchSuggestions();openMini(p,$('search'));}
 function pickSuggestion(i){const list=$('searchSuggestions'),search=$('search');suggestionCursor=i;[...list.children].forEach((el,j)=>el.setAttribute('aria-selected',String(j===i)));const el=list.children[i];if(el)search.setAttribute('aria-activedescendant',el.id);else search.removeAttribute('aria-activedescendant')}
 function showSearchSuggestions(){
  const search=$('search'),list=$('searchSuggestions');if(normalizeSearch(search.value).length<2||!filtered.length){hideSearchSuggestions();return}
@@ -153,10 +153,21 @@ function setCatalogTileDestination(b,p){
  b.dataset.productId=p.id;if(p.webPage){b.href=productPagePath(p);b.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){if(navigator.onLine===false){const i=filtered.findIndex(x=>x.id===p.id);if(i>=0){e.preventDefault();finishHomeGuide();show(i);return;}}rememberBrowseOrder()}})}else{b.type='button';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','detail');}
  if(!p.webPage)b.onclick=()=>{const index=filtered.findIndex(x=>x.id===p.id);if(index>=0){finishHomeGuide();show(index)}};
 }
+function openMini(p,origin){
+ const index=filtered.findIndex(x=>x.id===p.id);if(index<0)return;
+ finishHomeGuide();origin?.focus({preventScroll:true});showQuickAt(index);
+ if(p.status!=='Released'||!p.prompt)return;
+ const report=msg=>{if($('catalogQuick').open&&filtered[quickSelected]?.id===p.id)notify(msg);};
+ try{
+  if(!navigator.clipboard?.writeText){report('Automatic copy unavailable. Tap Copy.');return;}
+  navigator.clipboard.writeText(p.prompt).then(()=>report('Copied to clipboard'),()=>report('Automatic copy unavailable. Tap Copy.'));
+ }catch{report('Automatic copy unavailable. Tap Copy.');}
+}
 function makeHomeTile(p){
  const b=make('button','favorite-shelf-item'),cover=typeof p.cover==='string'?safeURL(p.cover):null;
  b.type='button';b.dataset.productId=p.id;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','catalogQuick');
- b.onclick=()=>{const index=filtered.findIndex(x=>x.id===p.id);if(index>=0){finishHomeGuide();b.focus({preventScroll:true});showQuickAt(index);}};
+ b.setAttribute('aria-description',p.prompt?'Copies the Portable and opens its quick sheet.':'Opens the quick sheet.');
+ b.onclick=()=>openMini(p,b);
  const fallback=()=>{const icon=inventoryIcon('package');icon.classList.add('home-tile-fallback');return icon;};
  if(cover){const im=make('img');im.alt='';im.width=34;im.height=34;im.loading='lazy';im.decoding='async';im.addEventListener('error',()=>im.replaceWith(fallback()),{once:true});im.src=cover;b.append(im)}
  else b.append(fallback());
@@ -257,21 +268,7 @@ function renderSavedSystems(visible,q=''){
  browse.hidden=Boolean(count);
  browse.onclick=()=>location.assign('/');
  const list=$('savedRows');list.hidden=none;
- list.replaceChildren(...filtered.map(p=>{
-  const tile=makeHomeTile(p);
-  tile.setAttribute('aria-description',p.prompt?'Copies the Portable and opens its quick sheet.':'Opens the quick sheet.');
-  tile.onclick=()=>{
-   const index=filtered.findIndex(x=>x.id===p.id);if(index<0)return;
-   tile.focus({preventScroll:true});showQuickAt(index);
-   if(p.status!=='Released'||!p.prompt)return;
-   const report=msg=>{if($('catalogQuick').open&&filtered[quickSelected]?.id===p.id)notify(msg);};
-   try{
-    if(!navigator.clipboard?.writeText){report('Automatic copy unavailable. Tap Copy.');return;}
-    navigator.clipboard.writeText(p.prompt).then(()=>report('Copied to clipboard'),()=>report('Automatic copy unavailable. Tap Copy.'));
-   }catch{report('Automatic copy unavailable. Tap Copy.');}
-  };
-  return tile;
- }));
+ list.replaceChildren(...filtered.map(makeHomeTile));
 }
 function showCatalogResults(q){
  const listing=!favoritesOnly,has=filtered.length>0,nav=$('homeMobile'),search=$('search');
@@ -336,7 +333,7 @@ function makeCatalogActions(p,details){
 }
 function showQuickAt(index,fromSwipe=false,fromHistory=false){
  if(index<0||index>=filtered.length)return;
- const d=$('catalogQuick'),wasOpen=d.open,direction=wasOpen?Math.sign(index-quickSelected):0;quickSelected=index;
+ const d=$('catalogQuick'),wasOpen=d.open,direction=wasOpen?Math.sign(index-quickSelected):0;quickSelected=index;$('quickToast').hidden=true;
  const p=filtered[index],cover=typeof p.cover==='string'&&p.cover.trim()?safeURL(p.cover):null,released=p.status==='Released';
  if(!fromHistory){if(!wasOpen){rememberCatalogFocus(p.id);history.pushState({pmLayer:'quick',pmFrom:'catalog',id:p.id},'',catalogPath())}else history.replaceState({pmLayer:'quick',pmFrom:'catalog',id:p.id},'',catalogPath())}
  const tools=makeCatalogActions(p,()=>show(index));
@@ -481,7 +478,7 @@ function returnToMini(){
 function goHomeFromExpanded(){location.assign('/')}
 $('homeExpanded').onclick=goHomeFromExpanded;$('favoritesExpanded').onclick=openSavedList;
 $('favoritesMobile').onclick=openSavedList;
-$('search').oninput=()=>{hideHomeGuide();render();showSearchSuggestions()};$('search').onfocus=showSearchSuggestions;$('search').onkeydown=onCatalogSearchKey;$('search').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('search'))hideSearchSuggestions()},130);for(const id of ['purposeMobile'])$(id).onclick=e=>openFilterScreen(e.currentTarget);$('filterScreenClose').onclick=()=>$('filterScreen').close();$('filterScreen').addEventListener('close',finishFilterScreen);function resetCatalog(returnFocus=true){const search=$('search'),hadQuery=!!search.value.trim();search.value='';hideSearchSuggestions();active=pageCategory;audience='all';catalogSort='nameAsc';homeView='mini';clearDisplayQuery();filters();render();if(returnFocus)(hadQuery?search:purposeTrigger()).focus({preventScroll:true})}$('resetCatalog').onclick=()=>resetCatalog();function showSearchHome(){if(pageCategory!=='all'||favoritesOnly){location.assign('/');return}resetCatalog(false);window.scrollTo(0,0)}$('catalogHome').onclick=showSearchHome;$('homeMobile').onclick=showSearchHome;function openProjectAbout(){const d=$('projectAbout');if(!d.open){hideHomeGuide();d.showModal();d.querySelector('.project-about-scroll').scrollTop=0}}
+$('search').oninput=()=>{hideHomeGuide();render();showSearchSuggestions()};$('search').onfocus=showSearchSuggestions;$('search').onkeydown=onCatalogSearchKey;$('search').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('search'))hideSearchSuggestions()},130);for(const id of ['purposeMobile'])$(id).onclick=e=>openFilterScreen(e.currentTarget);$('filterScreenClose').onclick=()=>$('filterScreen').close();$('filterScreen').addEventListener('close',finishFilterScreen);function resetCatalog(returnFocus=true){const search=$('search'),hadQuery=!!search.value.trim();search.value='';hideSearchSuggestions();active=pageCategory;audience='all';catalogSort='nameAsc';homeView='mini';clearDisplayQuery();filters();render();if(returnFocus)(hadQuery?search:purposeTrigger()).focus({preventScroll:true})}$('resetCatalog').onclick=()=>resetCatalog();function showSearchHome(){if(pageCategory!=='all'||favoritesOnly){location.assign('/');return}resetCatalog(false);window.scrollTo(0,0)}$('catalogHome').onclick=showSearchHome;$('homeMobile').onclick=showSearchHome;function openProjectAbout(){const d=$('projectAbout');if(!d.open){hideHomeGuide();d.showModal();d.querySelector('.project-about-scroll').scrollTop=0;$('aboutTitle').focus({preventScroll:true})}}
 function closeProjectAbout(){if($('projectAbout').open)$('projectAbout').close()}
 $('aboutMobile').onclick=openProjectAbout;$('aboutClose').onclick=closeProjectAbout;$('homeGuideClose').onclick=()=>{finishHomeGuide();if(document.activeElement===$('homeGuideClose'))$('homeMobile').focus({preventScroll:true})};
 $('aboutHome').onclick=()=>{closeProjectAbout();if($('detail').open)goHomeFromExpanded();else showSearchHome()};
