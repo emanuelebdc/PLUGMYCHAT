@@ -14,7 +14,15 @@
 
 ## Try a Portable
 
-Open [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/) to test a business idea before you build it. Select **Copy** and paste the workflow into a compatible AI chat, or download the **ZIP** and follow `START.md`.
+Open [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/) to test a business idea before you build it. Select **Copy** and paste the setup text into a compatible AI chat. For the complete package as separate files, download the **ZIP** and start with `START.md`.
+
+<details>
+<summary><strong>Copy vs. ZIP</strong></summary>
+
+- **Copy** is the quick route: one paste with the workflow and all files required by its manifest, embedded as text. On successful startup, the chat is asked to show a one-line credit linking back to Plug My Chat. The AI decides how it displays that line.
+- **ZIP** is the full downloadable package: separate files you can inspect, keep, edit or adapt where the license allows it. Use it for backups or to bring a workflow into file-based projects and agent setups. What you can run depends on the tools available in that environment.
+
+</details>
 
 <details>
 <summary><strong>See the app: mobile and desktop</strong></summary>
