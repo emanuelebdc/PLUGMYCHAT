@@ -15,9 +15,25 @@ function safeURL(value){try{const u=new URL(value,document.baseURI);return ['htt
 function purposeTrigger(){return $('purposeMobile')}
 let filterReturnFocus=null;
 const catalogSortOptions={nameAsc:'Name A–Z',nameDesc:'Name Z–A',newest:'Newest first',category:'Group by category',audience:'Group by audience'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+const sortSequence=['nameAsc','category','audience'],sortKey='plugmychat-catalog-grouping';
+const sortModeNames={nameAsc:'By name',category:'By category',audience:'By audience'};
+const sortGlyph={
+ nameAsc:'<path d="M3 9 6 3l3 6M4 7h4M3 14h6l-6 7h6M16 4v15m-4-4 4 4 4-4"/>',
+ category:'<rect x="3" y="4" width="7" height="6"/><rect x="14" y="4" width="7" height="6"/><rect x="3" y="14" width="7" height="6"/><rect x="14" y="14" width="7" height="6"/>',
+ audience:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m3 9v-2a5 5 0 0 0-3-4.5"/>',
+ filters:'<path d="M3 5h18l-7 8v5l-4 2v-7z"/>'
+};
 let catalogSort=Object.hasOwn(catalogSortOptions,initialOptions.get('order'))?initialOptions.get('order'):'nameAsc';
+if(!initialOptions.has('order'))try{const saved=localStorage.getItem(sortKey);if(sortSequence.includes(saved))catalogSort=saved;}catch{}
+function nextSortMode(){return sortSequence[(sortSequence.indexOf(catalogSort)+1)%sortSequence.length]}
+function saveSort(){try{if(sortSequence.includes(catalogSort))localStorage.setItem(sortKey,catalogSort)}catch{}}
+function cycleCatalogGrouping(){
+ if(!products.length)return;
+ catalogSort=nextSortMode();saveSort();hideSearchSuggestions();filters();render();
+ $('groupingStatus').textContent='Catalog: '+sortModeNames[catalogSort];
+}
 function scopeIsFavorites(){return favoritesOnly}
-function setPurposeExpanded(on){for(const id of ['purposeMobile'])$(id).setAttribute('aria-expanded',String(on))}
+function setPurposeExpanded(on){const b=$('purposeMobile');if(favoritesOnly)b.setAttribute('aria-expanded',String(on));}
 const filterNames={filterCategory:'category',filterAudience:'audience',filterSort:'sort'};
 function renderChoices(id,entries,selected){
  const field=$(id);if(!entries.some(([key])=>key===selected))selected=entries[0]?.[0];
@@ -55,7 +71,7 @@ $('catalogFiltersForm').addEventListener('submit',e=>{
  clearDisplayQuery();
  const previous=$('detail').open?lastFullId:null;
  if(!previous&&!favoritesOnly&&pageCategory==='all')archiveMode=true;
- active=key;audience=nextAudience;catalogSort=nextSort;filters();render();
+ active=key;audience=nextAudience;catalogSort=nextSort;saveSort();filters();render();
  $('filterScreen').close();
  if(previous)refreshExpanded(previous);else window.scrollTo(0,0);
 });
@@ -67,8 +83,20 @@ function clearDisplayQuery(){
 function finishFilterScreen(){setPurposeExpanded(false);const previous=filterReturnFocus;filterReturnFocus=null;if(previous?.isConnected&&previous.getClientRects().length)previous.focus({preventScroll:true});else purposeTrigger().focus({preventScroll:true})}
 function filters(){
  const available=new Set(products.map(p=>purposeOf(p)));if(active!=='all'&&!available.has(active))active=pageCategory;
- const changed=active!==pageCategory||audience!=='all'||!favoritesOnly&&catalogSort!=='nameAsc'||homeView!=='mini';
- for(const id of ['purposeMobile']){const b=$(id);b.disabled=!products.length;b.dataset.active=String(changed);b.setAttribute('aria-label',changed?'Filters, options active':'Filters');}
+ const b=$('purposeMobile'),changed=active!==pageCategory||audience!=='all';
+ b.disabled=!products.length;
+ b.querySelector('svg').innerHTML=sortGlyph[favoritesOnly?'filters':catalogSort]||sortGlyph.nameAsc;
+ if(favoritesOnly){
+  b.dataset.active=String(changed);
+  b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','filterScreen');
+  b.setAttribute('aria-expanded',String($('filterScreen').open));
+  b.title=changed?'Filter favorites, options active':'Filter favorites';
+ }else{
+  b.dataset.active=String(catalogSort!=='nameAsc');
+  for(const name of ['aria-haspopup','aria-controls','aria-expanded'])b.removeAttribute(name);
+  b.title=(sortModeNames[catalogSort]||catalogSortOptions[catalogSort])+'. Next: '+sortModeNames[nextSortMode()];
+ }
+ b.setAttribute('aria-label',b.title);
 }
 let favorites=new Set(),favoritesOnly=false;try{const saved=JSON.parse(localStorage.getItem('plugmychat-favorites')||'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(x=>typeof x==='string'))}catch{}
 function toggleFavorite(p,button){const on=!favorites.has(p.id);if(on)favorites.add(p.id);else favorites.delete(p.id);try{localStorage.setItem('plugmychat-favorites',JSON.stringify([...favorites]))}catch{notify('Favorites could not be saved on this device')}const buttons=new Set([button]);for(const article of $('homeSystemTiles').querySelectorAll('[data-favorite-product]'))if(article.dataset.favoriteProduct===p.id){const mirror=article.querySelector('.mirrored-favorite-action');if(mirror)buttons.add(mirror)}
@@ -288,7 +316,7 @@ function renderHomeSystems(home){
  section.hidden=!home||!filtered.length;
  if(section.hidden)return;
  const audienceGrouped=catalogSort==='audience'&&audience==='all';
- const grouped=audienceGrouped||pageCategory==='all'&&catalogSort==='category'&&isSearchHome($('search').value.trim());
+ const grouped=audienceGrouped||pageCategory==='all'&&catalogSort==='category';
  items.classList.toggle('is-grouped',grouped);
  items.classList.toggle('is-detailed',!grouped&&homeView==='expanded');
  if(!grouped){items.replaceChildren(...filtered.map(makeHomeEntry));return;}
@@ -425,7 +453,7 @@ function render(){if(favoritesOnly&&active!=='all'&&!products.some(p=>favorites.
  // Permanent catalog numbers are allocated in publication order, not edit order.
  if(catalogSort==='newest'){filtered=[...filtered].sort((a,b)=>(b.catalogNumber??0)-(a.catalogNumber??0)||catalogNameCollator.compare(catalogProductName(a),catalogProductName(b)));}
  else if(catalogSort==='nameAsc'||catalogSort==='nameDesc'){const dir=catalogSort==='nameAsc'?1:-1;filtered=[...filtered].sort((a,b)=>dir*catalogNameCollator.compare(catalogProductName(a),catalogProductName(b)));}
- else if(catalogSort==='category'&&isSearchHome(q))filtered=homePurposeOrder(filtered);
+ else if(catalogSort==='category'&&pageCategory==='all')filtered=homePurposeOrder(filtered);
  }showCatalogResults(q);const grid=$('grid');if(filtered.length){grid.replaceChildren();return}const empty=scopeIsFavorites()&&!products.some(p=>favorites.has(p.id))?'No favorites yet. Tap the star on a product to save it.':q?'No systems match. Try a shorter search or reset your filters.':active!=='all'?'No results in this category. Try resetting the filters.':audience!=='all'?'No results for this audience. Try resetting the filters.':'No systems are available.';grid.replaceChildren(make('p','empty-search-state',empty))}
 function fillList(id,arr){$(id).replaceChildren(...arr.map(x=>make('li','',x)))}
 let toastTimer;function notify(msg){const toast=$('detail').open?$('productToast'):$('catalogQuick').open?$('quickToast'):null;if(toast){const t=toast;clearTimeout(toastTimer);t.textContent=msg;t.hidden=false;toastTimer=setTimeout(()=>t.hidden=true,3000);return}const e=make('div','swiss-toast',msg);$('toast').replaceChildren(e);setTimeout(()=>e.remove(),3000)}
@@ -536,7 +564,7 @@ function goHomeFromExpanded(){if(fullBrowse&&!favoritesOnly&&pageCategory==='all
 $('homeExpanded').onclick=goHomeFromExpanded;$('favoritesExpanded').onclick=openSavedList;
 $('favoritesMobile').onclick=openSavedList;
 for(const id of ['viewMobile','viewExpanded','viewAbout'])$(id).onclick=e=>cycleView(e.currentTarget);
-$('search').oninput=()=>{hideHomeGuide();render();showSearchSuggestions()};$('search').onfocus=showSearchSuggestions;$('search').onkeydown=onCatalogSearchKey;$('search').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('search'))hideSearchSuggestions()},130);for(const id of ['purposeMobile'])$(id).onclick=e=>openFilterScreen(e.currentTarget);$('filterScreenClose').onclick=()=>$('filterScreen').close();$('filterScreen').addEventListener('close',finishFilterScreen);function resetCatalog(returnFocus=true){const search=$('search'),hadQuery=!!search.value.trim();search.value='';hideSearchSuggestions();active=pageCategory;audience='all';catalogSort='nameAsc';clearDisplayQuery();filters();render();if(returnFocus)(hadQuery?search:purposeTrigger()).focus({preventScroll:true})}$('resetCatalog').onclick=()=>resetCatalog();function showSearchHome(){if(pageCategory!=='all'||favoritesOnly){location.assign('/');return}resetCatalog(false);window.scrollTo(0,0)}$('homeMobile').onclick=showSearchHome;function openProjectAbout(){const d=$('projectAbout');if(!d.open){hideHomeGuide();d.showModal();d.querySelector('.project-about-scroll').scrollTop=0;$('aboutTitle').focus({preventScroll:true})}}
+$('search').oninput=()=>{hideHomeGuide();render();showSearchSuggestions()};$('search').onfocus=showSearchSuggestions;$('search').onkeydown=onCatalogSearchKey;$('search').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('search'))hideSearchSuggestions()},130);$('purposeMobile').onclick=e=>favoritesOnly?openFilterScreen(e.currentTarget):cycleCatalogGrouping();$('filterScreenClose').onclick=()=>$('filterScreen').close();$('filterScreen').addEventListener('close',finishFilterScreen);function resetCatalog(returnFocus=true){const search=$('search'),hadQuery=!!search.value.trim();search.value='';hideSearchSuggestions();active=pageCategory;audience='all';catalogSort='nameAsc';saveSort();clearDisplayQuery();filters();render();if(returnFocus)(hadQuery?search:purposeTrigger()).focus({preventScroll:true})}$('resetCatalog').onclick=()=>resetCatalog();function showSearchHome(){if(pageCategory!=='all'||favoritesOnly){location.assign('/');return}hideSearchSuggestions();window.scrollTo(0,0)}$('homeMobile').onclick=showSearchHome;function openProjectAbout(){const d=$('projectAbout');if(!d.open){hideHomeGuide();d.showModal();d.querySelector('.project-about-scroll').scrollTop=0;$('aboutTitle').focus({preventScroll:true})}}
 function closeProjectAbout(){if($('projectAbout').open)$('projectAbout').close()}
 $('aboutMobile').onclick=openProjectAbout;$('aboutClose').onclick=closeProjectAbout;$('homeGuideClose').onclick=()=>{finishHomeGuide();if(document.activeElement===$('homeGuideClose'))$('homeMobile').focus({preventScroll:true})};
 $('aboutHome').onclick=()=>{closeProjectAbout();if($('detail').open)goHomeFromExpanded();else showSearchHome()};

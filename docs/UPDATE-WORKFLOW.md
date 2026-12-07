@@ -102,3 +102,5 @@ Full Sheet uses each Portable’s canonical page when online. Swiping preserves 
 Mini quick view and Expanded share the icon row: Copy, ZIP, Favorite, Share and the page-shaped Full Sheet affordance. A complete page retains the same actions except opening itself.
 
 The branded masthead belongs to the catalog landing. Complete product pages retain only the compact back/previous/next strip, with a large portrait illustration and no cropping.
+
+The catalog utility icon cycles Name → Category → Audience → Name, including when searching. The browser remembers the catalog grouping. Favorites retains its own filter panel.
