@@ -353,7 +353,7 @@ function showCatalogResults(q){
  if(!favoritesOnly&&pageCategory==='all')nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
  document.body.classList.toggle('favorites-active',favoritesOnly);
  $('savedHeading').hidden=!favoritesOnly;
- $('archiveHeading').hidden=!(archiveMode&&pageCategory==='all'&&!favoritesOnly);
+ $('catalogFooter').hidden=!(archiveMode&&pageCategory==='all'&&!favoritesOnly);
  const published=products.filter(p=>p.status==='Released').length,badge=$('archiveCount');badge.textContent=published+(published===1?' Portable':' Portables');badge.hidden=false;
  search.placeholder=favoritesOnly?'Search favorites':pageCategory!=='all'?'Search this category':'Find a workflow for your AI';
  search.setAttribute('aria-label',favoritesOnly?'Search favorites':pageCategory!=='all'?'Search '+purposeLabels[pageCategory]:'Search AI systems');

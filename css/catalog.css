@@ -842,3 +842,13 @@ body.favorites-active .home-header .header-container{padding-top:9px}
 /* Match the grouping icon to the active catalog arrangement. */
 .catalog-utility #purposeMobile[data-active=true]{border-color:#111;background:#eee;box-shadow:inset 0 0 0 1px #111}
 .catalog-utility #purposeMobile .ui-icon{stroke-width:1.55}
+
+/* Search-first layout, with the brand as the catalog's closing signature. */
+.home-header .header-container,body.favorites-active .home-header .header-container{padding-top:10px;padding-bottom:12px}
+.catalog-footer{border-top:1px solid #ddd;padding:0 16px calc(66px + env(safe-area-inset-bottom))}
+.catalog-footer[hidden]{display:none}
+.catalog-footer .footer-container{max-width:860px;padding:14px 0 0}
+.catalog-footer .catalog-heading{margin:0}
+.catalog-footer #archiveTitle{font-size:clamp(20px,5.75vw,28px);line-height:1.04;font-weight:800;letter-spacing:-.05em}
+.catalog-footer .catalog-meta{margin-top:5px}
+.catalog-footer .catalog-total{font-size:.77rem}

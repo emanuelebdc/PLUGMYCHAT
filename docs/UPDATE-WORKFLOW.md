@@ -13,7 +13,7 @@ Use this runbook to resume work from GitHub without relying on a previous conver
 
 | Scope | Source files | What to preserve |
 | --- | --- | --- |
-| App design, navigation and actions | `index.html`, `css/`, `js/app.js`, `icons/` | Home is the complete Catalog at `/`, with the Plug My Chat title, claim, live total and search above one flat grid of all mini cards. Category grouping remains optional through Filters. Keep the dock to Catalog, Favorites and the view control in the catalog, About and product sheets; Favorites at `/?view=favorites` shows saved items only, uses the same mini tiles and bottom quick sheet, copies on tap when the browser permits, and keeps the existing browser storage key. Preserve mini cards, quick actions, deep links, downloads and activation. |
+| App design, navigation and actions | `index.html`, `css/`, `js/app.js`, `icons/` | Home is the complete Catalog at `/`, with search above one flat grid of all mini cards and the Plug My Chat title, claim and live total in the catalog footer. Category grouping remains optional through Filters. Keep the dock to Catalog, Favorites and the view control in the catalog, About and product sheets; Favorites at `/?view=favorites` shows saved items only, uses the same mini tiles and bottom quick sheet, copies on tap when the browser permits, and keeps the existing browser storage key. Preserve mini cards, quick actions, deep links, downloads and activation. |
 | PWA or caching | `manifest.webmanifest`, `sw.js` | Installability and existing offline behavior; verify both a clean load and an update from the previous service worker. |
 | Product addition or revision | `products/<slug>/product.json`, `README.md`, `cover.webp`, and the approved download | Unique slug, English listing and package, accurate inventory and license, and public access only for approved release assets. |
 | Cover only | `products/<slug>/cover.webp` | Keep the stable path. Do not alter the ZIP, version, runtime, license, or download permissions. |
@@ -101,6 +101,6 @@ Full Sheet uses each Portable’s canonical page when online. Swiping preserves 
 
 Mini quick view and Expanded share the icon row: Copy, ZIP, Favorite, Share and the page-shaped Full Sheet affordance. A complete page retains the same actions except opening itself.
 
-The branded masthead belongs to the catalog landing. Complete product pages retain only the compact back/previous/next strip, with a large portrait illustration and no cropping.
+The branded signature belongs to the catalog footer. Complete product pages retain only the compact back/previous/next strip, with a large portrait illustration and no cropping.
 
 The catalog utility icon cycles Name → Category → Audience → Name, including when searching. The browser remembers the catalog grouping. Favorites retains its own filter panel.
