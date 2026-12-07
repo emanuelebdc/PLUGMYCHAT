@@ -13,7 +13,7 @@ Use this runbook to resume work from GitHub without relying on a previous conver
 
 | Scope | Source files | What to preserve |
 | --- | --- | --- |
-| App design, navigation and actions | `index.html`, `css/`, `js/app.js`, `icons/` | Home is the complete Catalog at `/`, with search above one flat grid of all mini cards and the Plug My Chat title, claim and live total in the catalog footer. Category grouping remains optional through Filters. Keep the dock to Catalog, Favorites and the view control in the catalog, About and product sheets; Favorites at `/?view=favorites` shows saved items only, uses the same mini tiles and bottom quick sheet, copies on tap when the browser permits, and keeps the existing browser storage key. Preserve mini cards, quick actions, deep links, downloads and activation. |
+| App design, navigation and actions | `index.html`, `css/`, `js/app.js`, `icons/` | Home is the complete Catalog at `/`, with search above one flat grid of all mini cards and the Plug My Chat title, claim and live total in the catalog footer. Category grouping remains optional through Filters. Keep the dock to Catalog, Favorites and About in the catalog, About and product sheets; Favorites at `/?view=favorites` shows saved items only, uses the same mini tiles and bottom quick sheet, copies on tap when the browser permits, and keeps the existing browser storage key. Preserve mini cards, quick actions, deep links, downloads and activation. |
 | PWA or caching | `manifest.webmanifest`, `sw.js` | Installability and existing offline behavior; verify both a clean load and an update from the previous service worker. |
 | Product addition or revision | `products/<slug>/product.json`, `README.md`, `cover.webp`, and the approved download | Unique slug, English listing and package, accurate inventory and license, and public access only for approved release assets. |
 | Cover only | `products/<slug>/cover.webp` | Keep the stable path. Do not alter the ZIP, version, runtime, license, or download permissions. |
@@ -91,11 +91,11 @@ The Filters dialog uses native radio groups for category, audience and order. Th
 
 Catalog tiles, autocomplete results and saved tiles all open the quick sheet and copy on a deliberate tap when browser permissions allow. Swipe and arrow navigation never write to the clipboard. About shares the Filters panel header styles.
 
-The bottom view control cycles Mini → Expanded → Full Sheet → Mini. Both listing modes share the preference across Catalog and Favorites; Full Sheet opens a swipeable view of the current list. Expanded keeps actions inline and never opens a quick sheet on card activation.
+The view control beside search cycles Mini → Expanded → Full Sheet → Mini. Both listing modes share the preference across Catalog and Favorites; Full Sheet opens a swipeable view of the current list. Expanded keeps actions inline and never opens a quick sheet on card activation.
 
 Portable action rows use icons with accessible names and titles. Expanded cards omit type and category badges.
 
-The bottom dock is icon-only. Each icon has an accessible name; the view control swaps its icon and describes its current and next views.
+The bottom dock is icon-only, with accessible names. The header view control swaps its icon and describes its current and next views.
 
 Full Sheet uses each Portable’s canonical page when online. Swiping preserves the current browse order and the close button can restore the catalog filters and search. The embedded sheet is the offline fallback. Catalog and standalone pages share the dock styling.
 

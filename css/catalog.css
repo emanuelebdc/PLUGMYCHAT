@@ -859,3 +859,8 @@ body.favorites-active .home-header .header-container{padding-top:9px}
 
 #projectAbout .catalog-heading{margin-bottom:10px}
 #projectAbout .catalog-heading h3{margin:0;font-size:clamp(23px,6vw,32px);line-height:1.04}
+
+/* View switch sits beside grouping; About stays in the three-item dock. */
+.catalog-utility .catalog-view-button>span,#detail .product-top .catalog-view-button>span{display:none}
+.catalog-utility .catalog-view-button .ui-icon,#detail .product-top .catalog-view-button .ui-icon{width:22px;height:22px}
+#detail .product-top .catalog-view-button{width:44px;min-width:44px;min-height:44px;display:grid;place-items:center}
