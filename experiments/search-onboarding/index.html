@@ -38,6 +38,20 @@ form{position:relative;margin:0;text-align:left}.search{display:flex;align-items
 
 @media(prefers-reduced-motion:no-preference){.slide-bars span{transition:width 220ms ease,opacity 220ms ease}.slide-bars span.on{width:24px}}
 #introSlides #slideTitle,#introSlides #slideKicker,#introSlides #slideText{transform-origin:20% 65%}
+
+/* Reusable editorial slide: stable frame, headline, single functional diagram. */
+#introSlides{--slide-ink:#f7f5ef;--slide-accent:#ff7075;--slide-rule:#ffffff64;--art-bg:#242424;color:var(--slide-ink)}
+#introSlides[data-slide="1"]{--slide-ink:#161616;--slide-accent:#ad2028;--slide-rule:#14141452;--art-bg:#e9e7e1;color:var(--slide-ink)}
+#introSlides[data-slide="2"]{--slide-ink:#fff8f8;--slide-accent:#fff8f8;--slide-rule:#ffffff8c;--art-bg:#8b1921;color:var(--slide-ink)}
+.slide-top{border-bottom:1px solid var(--slide-rule);padding:0 0 10px}.slide-nav{border-top:1px solid var(--slide-rule);padding:10px 0 0}
+.slide-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,5vw,62px);align-items:center;padding:clamp(16px,5vh,48px) 0;overflow:clip}
+.slide-copy{min-width:0}.slide-kicker{display:flex;align-items:center;gap:8px}.slide-kicker::before{content:"";width:20px;height:2px;background:var(--slide-accent)}
+#slideTitle{font-size:clamp(2.6rem,7.8vw,7.75rem);letter-spacing:-.07em;line-height:.96;overflow-wrap:normal;max-width:10ch}
+#slideText{max-width:33ch;font-weight:450}
+.slide-visual{margin:0;width:100%;aspect-ratio:4/3;min-width:0;border:1px solid var(--slide-rule);border-radius:8px;display:grid;place-items:center;background:var(--art-bg)}
+.slide-visual svg{display:block;width:85%;max-height:85%;overflow:visible}.slide-visual .accent{stroke:var(--slide-accent)}
+@media(max-width:680px){.slide-body{grid-template-columns:minmax(0,1fr);gap:14px;align-content:center}.slide-visual{aspect-ratio:2/1;max-height:154px}.slide-visual svg{height:100%;width:min(90%,320px);max-height:90%}#slideTitle{font-size:clamp(2.45rem,10vw,4.7rem);max-width:13ch}#slideText{font-size:1.04rem}}
+@media(max-height:500px){.slide-body{padding:10px 0}.slide-visual{max-height:105px}#slideTitle{font-size:clamp(2rem,7vw,3rem)}}
 </style></head>
 <body><main><header id="hero" class="hero"><h1>Plug My Chat<span>.</span></h1>
 <form id="searchForm" role="search"><label class="sr" for="query">Find a Portable</label><div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="query" placeholder="What do you want to do?" type="text" role="combobox" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list" autocomplete="off" enterkeyhint="search"><button id="clear" type="button" aria-label="Clear search" hidden>×</button><button type="submit" aria-label="Search">↵</button></div><ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul></form>
@@ -49,6 +63,10 @@ form{position:relative;margin:0;text-align:left}.search{display:flex;align-items
 <section class="quest" id="quest" hidden aria-labelledby="questTitle"><div class="quest-top"><div><span class="mission-eyebrow">Mission 01 · Business</span><h2 id="questTitle">Kill a Bad Idea</h2></div><button type="button" class="reset" id="closeQuest">Close</button></div><p>Pressure-test one business idea before you build it.</p><p id="progress" role="status"></p><div id="missionMeter" class="mission-meter" aria-hidden="true"><span></span><span></span><span></span></div><ol id="steps"></ol><div class="verdict" id="verdict" hidden><strong>Make the call</strong><p>What will you do with this idea?</p><div class="decisions" role="group" aria-label="Next move"><button type="button" data-choice="test" aria-pressed="false">Run a test</button><button type="button" data-choice="revise" aria-pressed="false">Revise it</button><button type="button" data-choice="drop" aria-pressed="false">Drop it</button></div><p class="decision-result" id="decisionResult" role="status" hidden></p></div></section>
 <dialog id="introSlides" aria-labelledby="slideTitle" aria-describedby="slideText" data-slide="0">
 <div class="slide-top"><span class="slide-count" id="slideCount" role="status"></span><button type="button" id="slideClose">Close <span aria-hidden="true">×</span></button></div>
-<div class="slide-body"><span class="slide-kicker" id="slideKicker"></span><h2 id="slideTitle" tabindex="-1"></h2><p id="slideText"></p></div>
+<div class="slide-body"><div class="slide-copy"><span class="slide-kicker" id="slideKicker"></span><h2 id="slideTitle" tabindex="-1"></h2><p id="slideText"></p></div><figure class="slide-visual" aria-hidden="true">
+<svg data-art="0" viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="36" width="252" height="46" rx="23"/><circle class="accent" cx="59" cy="58" r="8"/><path class="accent" d="m65 64 6 6"/><path d="M92 59h134"/><rect x="49" y="102" width="222" height="28" rx="5"/><path d="M67 116h119m33 0h29"/><rect x="49" y="143" width="222" height="28" rx="5"/><path d="M67 157h95m57 0h29"/></svg>
+<svg data-art="1" viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M57 33h112l32 32v110H57z"/><path d="M169 33v32h32M75 91h93M75 113h73M75 135h58"/><rect x="203" y="103" width="61" height="65" rx="9" fill="var(--art-bg)"/><path class="accent" d="M233 115v34m-12-11 12 12 12-12M217 158h32"/></svg>
+<svg data-art="2" viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M56 154h70v-51h67V54h69"/><circle cx="56" cy="154" r="16" fill="var(--art-bg)"/><circle cx="126" cy="103" r="16" fill="var(--art-bg)"/><circle cx="193" cy="54" r="16" fill="var(--art-bg)"/><path class="accent" d="M50 154l4 4 7-8m59-47 4 4 7-8m56-45 4 4 7-8"/><path d="M230 54v-32h33l-7 11 7 11h-33"/></svg>
+</figure></div>
 <div class="slide-nav"><button type="button" id="slidePrev">Back</button><div class="slide-bars" id="slideBars" aria-hidden="true"><span></span><span></span><span></span></div><button type="button" id="slideNext">Next</button></div>
 </dialog></main><script src="./app.js"></script></body></html>

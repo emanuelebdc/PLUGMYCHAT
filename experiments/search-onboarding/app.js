@@ -225,6 +225,7 @@ function showSlide(n, initial=false){
  slide=Math.min(slides.length-1,Math.max(0,n));
  const [kicker,title,description]=slides[slide];
  intro.dataset.slide=String(slide);
+ for(const art of intro.querySelectorAll('[data-art]'))art.toggleAttribute('hidden',Number(art.dataset.art)!==slide);
  by('slideCount').textContent='Plug My Chat · '+(slide+1)+' / '+slides.length;
  by('slideKicker').textContent=kicker;by('slideTitle').textContent=title;
  by('slideText').textContent=description;by('slidePrev').disabled=slide===0;

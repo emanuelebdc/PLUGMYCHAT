@@ -22,3 +22,5 @@ A Chromium simulation at 320 px exercised first launch, skip, Back, personalized
 The optional introduction was tested in Chromium at 320 px for opening, arrow navigation, simulated swipe and focus on return.
 
 Slide motion is user-triggered, directional and interrupted cleanly on rapid navigation. The reduced-motion setting disables entrance motion; changing it also cancels an active transition. Verified in Chromium with the preference simulated.
+
+The intro uses a shared editorial slide template: fixed header and navigation, one bold headline and one vector diagram. Tested at 320 × 600 for visual selection, horizontal fit and focus return.
