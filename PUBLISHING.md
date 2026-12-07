@@ -101,3 +101,7 @@ Launch ChatGPT opens the GitHub activation command with a clipboard fallback. On
 
 ## Marketplace V7.7 — synchronized activation fallback
 GitHub remains the primary source. The build validates required resources and hashes where supplied, verifies ACTIVATE.md matches the source files, and publishes that exact file as a public Cloudflare asset for each approved released portable. Launch ChatGPT tries GitHub first, then the synchronized Cloudflare file, then manual ZIP upload. Never claim activation on incomplete retrieval. Preview restrictions and concise startup remain unchanged.
+
+## Permanent internal IDs
+
+`product.json` uses a stable slug (`id`) and a permanent progressive number (`catalogNumber`). The number is not shown on product cards or in the README catalog. For a new release, allocate `max(config/catalog-identities.json.issued values) + 1` and add `slug → number` to the registry in the same commit. Preserve both fields on updates. If a Portable is removed, retain its registry entry; never renumber or reuse it. Build validation rejects a missing, duplicate or mismatched assignment.

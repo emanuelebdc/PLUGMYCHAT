@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "issued": {
+    "ai-app-finder": 1,
+    "evidence-based-reasoning": 2,
+    "source-fidelity": 3,
+    "anti-fuffa": 4,
+    "bdc-tender-hunters": 5,
+    "idea-mixer": 6,
+    "bdc-ai-team-builder": 7,
+    "custom-gpt-blueprint": 8,
+    "dangerous-prompt-chain-guide": 9,
+    "prompt-optimizer-pro": 10,
+    "file-glance": 11,
+    "god-mode": 12,
+    "protocol-router": 13,
+    "quality-gate": 14,
+    "quiz-factory": 15,
+    "seo-empathizer": 16,
+    "repair-regression": 17,
+    "memory-continuity": 18,
+    "skill-to-web-app": 19,
+    "visual-asset-factory": 20,
+    "deep-dialogue": 21,
+    "infographic-studio": 22,
+    "bundle-architect": 23,
+    "business-deepscan": 24,
+    "workshop-lab": 25,
+    "zero-friction": 26
+  }
+}

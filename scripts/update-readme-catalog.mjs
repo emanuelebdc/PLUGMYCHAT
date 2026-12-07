@@ -21,10 +21,10 @@ function renderPortableTable(products, origin = base) {
     const title = cell(p.webPage?.displayName || p.displayName || p.name);
     const summary = cell(p.summary || p.claim);
     const detail = link(p.webPage ? '/portable/'+p.id+'/' : '/#'+p.id, origin);
-    return '| ['+title+'](<'+detail+'>) | '+summary+' | [ZIP](<'+link(zip, origin)+'>) |';
+    return '| **['+title+'](<'+detail+'>)**'+(summary?'<br>'+summary:'')+' | [ZIP](<'+link(zip, origin)+'>) |';
   });
   return [start, '', '**'+records.length+' published Portables** · [Browse in the app]('+origin+'/)', '',
-    '| Portable | What it does | Download |', '| --- | --- | --- |', ...lines, '', end].join('\n');
+    '| Portable | Download |', '| --- | --- |', ...lines, '', end].join('\n');
 }
 
 const productsDir = new URL('../products/', import.meta.url);

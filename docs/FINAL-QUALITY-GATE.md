@@ -11,7 +11,7 @@
 
 ## Analytics recommendation
 
-No analytics added. [Workers Metrics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/) provides request-level operational metrics. Use [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) with the site-specific beacon for page views, visits and browser performance if approved. If later measuring Copy or ZIP separately, use explicitly instrumented aggregate events, for example [Workers Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/get-started/), with event type and Portable ID only. Do not collect copied text or searches.
+No analytics was enabled during this QA pass; for current status see the [README](../README.md). [Workers Metrics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/) provides request-level operational metrics. Use [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) with the site-specific beacon for page views, visits and browser performance if approved. If later measuring Copy or ZIP separately, use explicitly instrumented aggregate events, for example [Workers Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/get-started/), with event type and Portable ID only. Do not collect copied text or searches.
 
 ## Screens captured before the final polish
 

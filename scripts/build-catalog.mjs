@@ -11,6 +11,13 @@ const purposes=new Set(["research","writing","learning","business","design","wor
 const statuses=new Set(['Preview only','Released']);
 const products=[], assets=new Set(), catalogNumbers=new Set();
 const assert=(ok,message)=>{if(!ok)throw new Error(message)};
+const identities=JSON.parse(await readFile('config/catalog-identities.json','utf8'));
+assert(identities.version===1&&identities.issued&&typeof identities.issued==='object'&&!Array.isArray(identities.issued),'Invalid catalog identity registry');
+const issuedNumbers=new Set();
+for(const [id,n] of Object.entries(identities.issued)){
+ assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)&&Number.isInteger(n)&&n>0&&n<=99999&&!issuedNumbers.has(n),'Invalid or duplicate registered catalog identity: '+id);
+ issuedNumbers.add(n);
+}
 const isText=v=>typeof v==='string'&&v.trim().length>0;
 async function asset(path,slug,extensions){
  assert(typeof path==='string'&&path.startsWith('products/'+slug+'/')&&/^[a-zA-Z0-9._/-]+$/.test(path)&&!path.split('/').some(s=>s==='..'||s==='.'||s===''),slug+': invalid local asset path');
@@ -43,6 +50,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  if(p.status==='Released'||catalogNumber!==null){
   assert(Number.isInteger(catalogNumber)&&catalogNumber>0&&catalogNumber<=99999,slug+': invalid or missing permanent catalog number');
   assert(!catalogNumbers.has(catalogNumber),slug+': duplicate permanent catalog number');catalogNumbers.add(catalogNumber);
+  assert(Object.hasOwn(identities.issued,slug)&&identities.issued[slug]===catalogNumber,slug+': catalogNumber must match its permanent registered identity');
  }
  for(const k of ['name','version','claim','description','rights','format','language'])assert(isText(p[k]),slug+': missing '+k);
  assert(p.description.trim().split(/\s+/).length<=70,slug+': description exceeds 70 words');
