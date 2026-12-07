@@ -251,7 +251,21 @@ function renderSavedSystems(visible,q=''){
  browse.hidden=Boolean(count);
  browse.onclick=()=>location.assign('/');
  const list=$('savedRows');list.hidden=none;
- list.replaceChildren(...filtered.map(makeHomeTile));
+ list.replaceChildren(...filtered.map(p=>{
+  const tile=makeHomeTile(p);
+  tile.setAttribute('aria-description',p.prompt?'Copies the Portable and opens its quick sheet.':'Opens the quick sheet.');
+  tile.onclick=()=>{
+   const index=filtered.findIndex(x=>x.id===p.id);if(index<0)return;
+   tile.focus({preventScroll:true});showQuickAt(index);
+   if(p.status!=='Released'||!p.prompt)return;
+   const report=msg=>{if($('catalogQuick').open&&filtered[quickSelected]?.id===p.id)notify(msg);};
+   try{
+    if(!navigator.clipboard?.writeText){report('Automatic copy unavailable. Tap Copy.');return;}
+    navigator.clipboard.writeText(p.prompt).then(()=>report('Copied to clipboard'),()=>report('Automatic copy unavailable. Tap Copy.'));
+   }catch{report('Automatic copy unavailable. Tap Copy.');}
+  };
+  return tile;
+ }));
 }
 function showCatalogResults(q){
  const listing=!favoritesOnly,has=filtered.length>0,nav=$('homeMobile'),search=$('search');
