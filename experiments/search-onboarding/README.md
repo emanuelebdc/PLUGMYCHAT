@@ -30,4 +30,4 @@ Home shows search with autocomplete and browser-local Favorites; Catalog shows e
 
 Fixed navigation: Home, Favorites (scrolls to the Home section), Filters (opens the Catalog controls), and About (compact modal with the project repository link). Catalog remains reachable independently from Home.
 
-Chromium (320 px, fixture catalog): verified Home, Italian autocomplete, favorite save/remove, grouped Catalog, Filters and focus return from About.
+Visual skin: adapted from the production Helvetica/Swiss typography, white, black and red palette, compact thumbnail cards, square search and the original bottom bar. The preview keeps the separate Home/Catalog experience and existing interactions.

@@ -85,9 +85,49 @@ main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #aboutDialog p{margin:0 0 18px;font-size:1.05rem}
 #aboutDialog a{display:inline-flex;align-items:center;min-height:44px;color:#141414;font-weight:680}
 .about-top{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+
+/* Preview skin adapted from production css/style.css and css/catalog.css. */
+:root{--font-swiss:'Helvetica Neue',Helvetica,-apple-system,BlinkMacSystemFont,Arial,'Plus Jakarta Sans',sans-serif;--bg-pure:#fff;--text-primary:#000;--text-secondary:#666;--line:#d5d5d5;--accent:#b70808;font:16px/1.4 var(--font-swiss);color:var(--text-primary);background:var(--bg-pure)}
+button, input, select,.page-dock button{font-family:inherit}
+main{width:min(900px,100%);padding:20px 20px calc(83px + env(safe-area-inset-bottom))}
+#hero,#hero.active{padding:0 0 16px;margin:0 0 20px;border-bottom:1px solid #ddd;text-align:left}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+#hero h1,#hero.active h1{margin:0;color:#111;font-size:clamp(23px,5vw,36px);line-height:1;letter-spacing:-.045em;font-weight:800}
+.brand-credit{font-size:.875rem;line-height:1.3;margin:4px 0 0;color:#333}
+.brand-credit strong{color:#111;font-weight:750}
+.catalog-entry{margin:0}.catalog-entry a{padding:0 9px;border:1px solid #111;border-radius:0;font-size:.875rem;font-weight:700;gap:6px}
+.catalog-entry a:hover{background:#eee}
+.search{border:1px solid #aaa;border-radius:0;box-shadow:none;padding:0 4px 0 14px;min-height:54px;gap:8px}
+.search input{font-size:clamp(16px,4vw,18px);font-weight:500;line-height:1.4;color:#111}
+.search input::placeholder{color:#555}.search svg{width:22px;height:22px;flex:none}
+.search button,.suggestions,.suggestions li,.catalog-tools select,.facets button,.facet-panel,.facet-panel .option,.reset{border-radius:0}
+.search button[type="submit"]{border-left:1px solid #ddd}
+.suggestions{border-color:#aaa}
+#catalogTitle{color:#111;font-weight:800;letter-spacing:-.045em}
+.result-head h2,.catalog-group h3{font-weight:800;color:#111;letter-spacing:-.022em}
+.mini-wrap{border:1px solid #bbb;border-radius:6px;background:#fff;color:#111}
+.mini-wrap:hover{background:#eee}
+.mini-wrap .mini{min-height:52px;padding:5px 7px;gap:7px;border-radius:6px}
+.mini-img{width:34px;height:34px;border-radius:4px}
+.mini strong{font-size:1rem;font-weight:750;line-height:1.2}
+.mini small{font-size:.8125rem;line-height:1.25;color:#454545;margin-top:3px}
+.star{border-radius:6px;color:#444}
+.star[aria-pressed=true]{color:var(--accent)}
+.page-dock{width:min(100%,920px);margin-inline:auto;border-top:1px solid #d5d5d5;padding-block:3px calc(3px + env(safe-area-inset-bottom))}
+.dock-inner{max-width:none;gap:4px}.page-dock button{min-height:50px;gap:3px;border-radius:6px;font-size:.75rem;font-weight:700;line-height:1.12;color:#111;background:#fff}
+.page-dock button svg{width:21px;height:21px}.page-dock button[aria-current]{background:#eee;color:#111}
+.page-dock #dockFavorites[aria-current] svg{fill:currentColor}
+.page-dock button:focus-visible,.catalog-entry a:focus-visible,.star:focus-visible{outline:2px solid #111;outline-offset:-2px}
+body:has(dialog[open]) .page-dock{visibility:hidden}
+#aboutDialog{border:1px solid #111;border-radius:0}
+#aboutDialog h2{color:#111;letter-spacing:-.045em}
+#aboutDialog a{padding:0 10px;border:1px solid #111;text-decoration:none}
+#aboutDialog a:hover{background:#eee}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){main{padding-inline:14px}}
 </style></head>
-<body><main><div class="catalog-entry"><a href="#catalog" id="navCatalog">Browse catalog <span aria-hidden="true">→</span></a></div><header id="hero" class="hero"><h1 id="homeTitle" tabindex="-1">Plug My Chat<span>.</span></h1>
-<form id="searchForm" role="search"><label class="sr" for="query">Find a Portable</label><div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="query" placeholder="What do you want to do?" type="text" role="combobox" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list" autocomplete="off" enterkeyhint="search"><button id="clear" type="button" aria-label="Clear search" hidden>×</button><button type="submit" aria-label="Search">↵</button></div><ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul></form>
+<body><main><header id="hero" class="hero"><div class="brand-row"><div><h1 id="homeTitle" tabindex="-1">Plug My Chat</h1><p class="brand-credit">Powered by <strong>Emanuele BDC</strong></p></div><div class="catalog-entry"><a href="#catalog" id="navCatalog">Catalog <span aria-hidden="true">→</span></a></div></div>
+<form id="searchForm" role="search"><label class="sr" for="query">Find a Portable</label><div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="query" placeholder="Find a workflow for your AI" type="text" role="combobox" aria-controls="suggestions" aria-expanded="false" aria-autocomplete="list" autocomplete="off" enterkeyhint="search"><button id="clear" type="button" aria-label="Clear search" hidden>×</button><button type="submit" aria-label="Search">↵</button></div><ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></ul></form>
 </header>
 <section id="catalogControls" hidden aria-labelledby="catalogTitle"><h1 id="catalogTitle" tabindex="-1">Catalog</h1><div class="catalog-tools"><label for="catalogOrder" class="sr">Arrange catalog</label><select id="catalogOrder"><option value="az">Name A–Z</option><option value="new">Newest first</option><option value="group">Group by category</option></select><div class="facets" aria-label="Browse"><button type="button" data-menu="audiences" aria-expanded="false" aria-controls="panel">By Audience</button><button type="button" data-menu="categories" aria-expanded="false" aria-controls="panel">By Category</button></div><div class="facet-panel" id="panel" hidden></div></div></section><p id="message" role="status" hidden></p>
 <section id="onboardResult" hidden aria-labelledby="picksTitle"><div class="result-head"><h2 id="picksTitle" tabindex="-1">Your starting point</h2><button class="reset" type="button" id="closePicks">Close</button></div><p id="pickContext"></p><div class="grid" id="picks"></div><button id="pickMission" type="button" hidden>Start Kill a Bad Idea</button></section>
@@ -102,4 +142,4 @@ main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <svg data-art="2" viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M56 154h70v-51h67V54h69"/><circle cx="56" cy="154" r="16" fill="var(--art-bg)"/><circle cx="126" cy="103" r="16" fill="var(--art-bg)"/><circle cx="193" cy="54" r="16" fill="var(--art-bg)"/><path class="accent" d="M50 154l4 4 7-8m59-47 4 4 7-8m56-45 4 4 7-8"/><path d="M230 54v-32h33l-7 11 7 11h-33"/></svg>
 </figure></div>
 <div class="slide-nav"><button type="button" id="slidePrev">Back</button><div class="slide-bars" id="slideBars" aria-hidden="true"><span></span><span></span><span></span></div><button type="button" id="slideNext">Next</button></div>
-</dialog></main><nav class="page-dock" aria-label="Quick navigation"><div class="dock-inner"><button id="dockHome" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Home</span></button><button id="dockFavorites" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.43 1.08 6.26L12 17.34l-5.63 2.96 1.08-6.26L2.9 9.6l6.3-.9z"/></svg><span>Favorites</span></button><button id="dockFilters" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12m-9 6h6"/></svg><span>Filters</span></button><button id="dockAbout" type="button" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v6m0-10h.01"/><circle cx="12" cy="12" r="9"/></svg><span>About</span></button></div></nav><dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="about-top"><strong>About</strong><button type="button" class="reset" id="closeAbout">Close</button></div><h2 id="aboutTitle" tabindex="-1">Plug My Chat</h2><p>Ready-to-run AI workflows you can keep. Find one for your task, copy it into your AI chat or keep the ZIP.</p><p>By <strong>Emanuele BDC</strong>.</p><a href="https://github.com/emanuelebdc/PLUGMYCHAT">View on GitHub ↗</a></dialog><script src="./app.js"></script></body></html>
+</dialog></main><nav class="page-dock" aria-label="Quick navigation"><div class="dock-inner"><button id="dockHome" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Home</span></button><button id="dockFavorites" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.43 1.08 6.26L12 17.34l-5.63 2.96 1.08-6.26L2.9 9.6l6.3-.9z"/></svg><span>Favorites</span></button><button id="dockFilters" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg><span>Filters</span></button><button id="dockAbout" type="button" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v6m0-10h.01"/><circle cx="12" cy="12" r="9"/></svg><span>About</span></button></div></nav><dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="about-top"><strong>About</strong><button type="button" class="reset" id="closeAbout">Close</button></div><h2 id="aboutTitle" tabindex="-1">Plug My Chat</h2><p>Ready-to-run AI workflows you can keep. Find one for your task, copy it into your AI chat or keep the ZIP.</p><p>By <strong>Emanuele BDC</strong>.</p><a href="https://github.com/emanuelebdc/PLUGMYCHAT">View on GitHub ↗</a></dialog><script src="./app.js"></script></body></html>
