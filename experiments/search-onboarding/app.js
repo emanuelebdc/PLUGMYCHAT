@@ -1,0 +1,198 @@
+(()=>{
+'use strict';
+const by=id=>document.getElementById(id);
+const query=by('query'), form=by('searchForm'), suggestions=by('suggestions'), menu=by('panel'), hero=by('hero');
+const selectors=[...document.querySelectorAll('[data-menu]')];
+const live='https://plugmychat.emagumroad.workers.dev/';
+const mission=[
+  ['anti-fuffa','Challenge the assumptions behind your idea.'],
+  ['source-fidelity','Check which claims the sources actually support.'],
+  ['quality-gate','Review blockers and decide whether to test, revise or stop.']
+];
+const aliases={
+  'source-fidelity':'controllare le fonti controlla fonti verificare le fonti verifica citazioni fact check source validation',
+  'quality-gate':'controllo qualita prima di pubblicare consegna quality review',
+  'anti-fuffa':'validare un idea mercato testare idee prima di costruire',
+  'quiz-factory':'quiz lezione docenti insegnanti esercizi'
+};
+const stop=new Set(['a','the','for','to','my','il','lo','la','le','gli','un','una','di','come','per','and','e']);
+function norm(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+const esc=s=>String(s??'');
+const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const state={items:[],groups:{},menu:'',facet:{},mode:'idle',active:-1,shown:[],ready:false};
+let doneSet=new Set(), decision='';
+const decisionKey='pmc-preview-mission-kill-bad-idea-verdict-v1';
+try{decision=localStorage.getItem(decisionKey)||'';}catch{}
+try{const saved=JSON.parse(localStorage.getItem('pmc-preview-mission-kill-bad-idea-v1')||'[]');if(Array.isArray(saved))doneSet=new Set(saved.filter(id=>mission.some(x=>x[0]===id)));}catch{}
+function detail(p){return new URL('portable/'+p.id+'/',live).href;}
+function base(){
+  return state.items.filter(p=>(!state.facet.audiences||p.audiences.includes(state.facet.audiences))&&(!state.facet.categories||p.purpose===state.facet.categories));
+}
+function score(p,raw){
+  const words=raw.split(' ').filter(x=>!stop.has(x));if(!words.length)return 0;
+  let points=0, matched=0;
+  const name=norm(p.name), extra=norm([p.claim,p.summary,...p.keywords,aliases[p.id]].join(' '));
+  for(const word of words){
+    if(name.split(' ').some(x=>x.startsWith(word))){points+=7;matched++;}
+    else if(extra.split(' ').some(x=>x.startsWith(word))){points+=3;matched++;}
+  }
+  if(matched!==words.length)return 0;
+  return points+(name.includes(raw)?20:0)+(norm(aliases[p.id]).includes(raw)?12:0);
+}
+function matched(){const raw=norm(query.value);if(!raw)return base();return base().map(p=>[p,score(p,raw)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[0].name.localeCompare(b[0].name)).map(x=>x[0]);}
+function status(s){by('message').textContent=s;by('message').hidden=!s;}
+function hideSuggestions(){suggestions.hidden=true;query.setAttribute('aria-expanded','false');query.removeAttribute('aria-activedescendant');state.active=-1;}
+function active(n){
+  if(!state.shown.length)return;
+  state.active=(n+state.shown.length)%state.shown.length;
+  [...suggestions.children].forEach((el,i)=>el.setAttribute('aria-selected',String(i===state.active)));
+  query.setAttribute('aria-activedescendant','suggestion-'+state.active);
+}
+function resultCard(p){
+  const link=make('a',null,'mini');link.href=detail(p);const image=make('img',null,'mini-img');image.alt='';image.loading='lazy';
+  if(/^products\/[a-z0-9-]+\/[a-z0-9._-]+$/i.test(p.cover))image.src=new URL(p.cover,live).href;
+  const box=make('div');box.append(make('strong',p.name.split(' · ')[0]),make('small',p.claim||p.summary));
+  link.append(image,box);return link;
+}
+function results(){
+  hideSuggestions();by('quest').hidden=true;
+  const list=matched();by('results').hidden=false;by('grid').replaceChildren(...list.map(resultCard));
+  const labels=[state.groups.audiences?.[state.facet.audiences]?.label,state.groups.categories?.[state.facet.categories]?.label].filter(Boolean);
+  by('resultsTitle').textContent=labels.length?labels.join(' · ')+' ('+list.length+')':list.length+(list.length===1?' result':' results');
+  status(list.length?'':'No match. Try a different phrase or reset the filters.');
+}
+function updateButtons(){
+ for(const button of selectors){const k=button.dataset.menu;const label={audiences:'By Audience',categories:'By Category',collections:'Collections'}[k];
+  button.textContent=state.facet[k]?state.groups[k]?.[state.facet[k]]?.label||label:label;button.setAttribute('aria-expanded',String(state.menu===k));
+ }
+}
+function toggleMenu(name){
+  state.menu=state.menu===name?'':name;
+  hideSuggestions();menu.replaceChildren();menu.hidden=!state.menu;updateButtons();
+  if(!state.menu)return;
+  const heading=make('h2',name==='audiences'?'Choose an audience':name==='categories'?'Choose a category':'Missions');menu.append(heading);
+  const add=(title,desc,run)=>{const b=make('button',title,'option');b.type='button';if(desc)b.append(make('span',desc));b.addEventListener('click',run);menu.append(b);};
+  if(name==='collections'){
+    add('Kill a Bad Idea','Three Portables, one decision.',()=>{toggleMenu(name);showMission();});return;
+  }
+  for(const [id,g] of Object.entries(state.groups[name]||{})){
+    const count=state.items.filter(p=>name==='audiences'?p.audiences.includes(id):p.purpose===id).length;
+    if(count)add(g.label+' ('+count+')',g.description||'',()=>{state.facet[name]=id;state.mode='results';toggleMenu(name);render();});
+  }
+  if(state.facet[name])add('Clear this filter','',()=>{delete state.facet[name];state.mode=query.value.trim()||Object.keys(state.facet).length?'results':'idle';toggleMenu(name);render();});
+}
+function showMission(){
+  state.mode='quest';hideSuggestions();by('results').hidden=true;by('quest').hidden=false;hero.classList.add('active');status('');
+  const list=by('steps');list.replaceChildren();
+  for(const [index,[id,summary]] of mission.entries()){
+    const p=state.items.find(i=>i.id===id);if(!p)continue;
+    const li=make('li');li.dataset.step=id;
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=doneSet.has(id);cb.setAttribute('aria-label','Mark '+p.name.split(' · ')[0]+' complete');
+    cb.addEventListener('change',()=>{if(cb.checked)doneSet.add(id);else doneSet.delete(id);try{localStorage.setItem('pmc-preview-mission-kill-bad-idea-v1',JSON.stringify([...doneSet]));}catch{}renderProgress();});
+    const text=make('div'), anchor=make('a',(index+1)+'. '+p.name.split(' · ')[0]);anchor.href=detail(p);text.append(anchor,make('small',summary));
+    const label=make('label',null,'check-step');label.append(cb,make('span','Done'));li.append(text,label);list.append(li);
+  }
+  renderProgress();
+}
+function renderProgress(){
+ const all=doneSet.size===mission.length;
+ by('progress').textContent=doneSet.size+' of 3 steps complete';
+ [...by('missionMeter').children].forEach((el,i)=>el.classList.toggle('on',i<doneSet.size));
+ for(const li of by('steps').children)li.classList.toggle('done',doneSet.has(li.dataset.step));
+ by('verdict').hidden=!all;
+ const result=by('decisionResult');
+ const label={test:'Run one small test before building.',revise:'Revise the weak assumption, then retest.',drop:'Park the idea and keep what you learned.'}[decision];
+ result.hidden=!all||!label;
+ result.textContent=label?'Mission complete. Next move: '+label:'';
+ for(const btn of by('verdict').querySelectorAll('[data-choice]'))btn.setAttribute('aria-pressed',String(btn.dataset.choice===decision));
+}
+for(const btn of by('verdict').querySelectorAll('[data-choice]'))btn.addEventListener('click',()=>{
+ if(doneSet.size!==mission.length)return;
+ decision=btn.dataset.choice;
+ try{localStorage.setItem(decisionKey,decision);}catch{}
+ renderProgress();
+});
+function render(){
+  const q=query.value.trim();by('clear').hidden=!q;
+  hero.classList.toggle('active',!!q||state.mode!=='idle'||!!state.menu);
+  by('quest').hidden=state.mode!=='quest';by('results').hidden=state.mode!=='results';hideSuggestions();
+  if(!state.ready){if(q)status('Loading catalog…');return;}
+  if(state.mode==='results'){results();return;}
+  if(state.mode==='quest')return;
+  status('');
+  if(!q||norm(q).length<2||state.menu)return;
+  state.shown=matched().slice(0,5);
+  suggestions.replaceChildren();
+  if(!state.shown.length){status('No suggestion yet. Try a different phrase.');return;}
+  for(const [index,p] of state.shown.entries()){
+    const item=make('li');item.id='suggestion-'+index;item.setAttribute('role','option');item.setAttribute('aria-selected','false');
+    item.append(make('strong',p.name.split(' · ')[0]),make('small',p.claim||p.summary));
+    item.addEventListener('mousedown',e=>e.preventDefault());item.addEventListener('click',()=>location.assign(detail(p)));suggestions.append(item);
+  }
+  suggestions.hidden=false;query.setAttribute('aria-expanded','true');
+}
+function reset(){query.value='';state.facet={};state.mode='idle';if(state.menu)toggleMenu(state.menu);updateButtons();render();query.focus();}
+const onboardingKey='pmc-search-onboarding-v1';
+const ob=by('onboard');
+let answers={}, step=0;
+const goals={research:'Check sources or compare evidence',business:'Test an idea or make a decision',design:'Write prompts or build an assistant',workflow:'Improve a workflow or check quality',learning:'Create content or teach something'};
+function questions(){
+ return [
+  ['Who are you using AI as?','Pick the closest fit. You can change this anytime.',[...Object.entries(state.groups.audiences).map(([v,o])=>[v,o.label]),['any','Just exploring']]],
+  ['What do you want to get done?','Choose the job you want to start with.',Object.entries(goals)],
+  ['How do you want to start?','You can come back to the full catalog anytime.',[['tool','Give me one tool'],['path','Show me a short path']]]
+ ];
+}
+function config(){
+ try {const value=JSON.parse(localStorage.getItem(onboardingKey)||'null');return value&&typeof value==='object'?value:null;}catch{return null;}
+}
+function saveOnboard(value){try{localStorage.setItem(onboardingKey,JSON.stringify(value));}catch{}}
+function drawQuestion(){
+ const [question,description,opts]=questions()[step];
+ by('obStep').textContent='Get started · '+(step+1)+' / 3';
+ by('obQuestion').textContent=question;by('obDesc').textContent=description;by('obBack').hidden=!step;
+ by('obOptions').replaceChildren(...opts.map(([key,label])=>{
+   const b=make('button',label);b.type='button';b.dataset.answer=key;b.setAttribute('aria-pressed',String(answers[step]===key));
+   b.addEventListener('click',()=>{answers[step]=key;if(step<2){step++;drawQuestion();return;}saveOnboard({answers});ob.close();showPicks(answers);});return b;
+ }));
+ by('obQuestion').focus();
+}
+function launchOnboarding(){
+ if(!state.ready||ob.open)return;
+ answers={...(config()?.answers||{})};step=0;ob.showModal();drawQuestion();
+}
+function skipOnboarding(){
+ if(!config()?.answers)saveOnboard({skipped:true});ob.close();by('startGuide').focus({preventScroll:true});
+}
+function hidePicks(){by('onboardResult').hidden=true;}
+function showPicks(values){
+ const audience=values[0],goal=values[1],path=values[2]==='path';
+ const pool=state.items.filter(p=>p.purpose===goal);
+ const ranked=(pool.length?pool:state.items).slice().sort((a,b)=>Number(b.audiences.includes(audience))-Number(a.audiences.includes(audience)));
+ const visible=ranked.slice(0,path?3:1);
+ if(!visible.length){status('No recommendation available. Try searching the catalog.');return;}
+ if(state.menu)toggleMenu(state.menu);state.mode='idle';query.value='';state.facet={};updateButtons();render();
+ by('picksTitle').textContent=path?'Your starting path':'Your first Portable';
+ by('pickContext').textContent=goals[goal]||'A starting point to explore the catalog.';
+ by('picks').replaceChildren(...visible.map(resultCard));
+ by('pickMission').hidden=!(path&&goal==='business'&&mission.every(([id])=>state.items.some(p=>p.id===id)));
+ by('onboardResult').hidden=false;hero.classList.add('active');by('picksTitle').focus({preventScroll:true});
+}
+by('startGuide').addEventListener('click',launchOnboarding);
+by('obSkip').addEventListener('click',skipOnboarding);
+ob.addEventListener('cancel',e=>{e.preventDefault();skipOnboarding();});
+by('obBack').addEventListener('click',()=>{step--;drawQuestion();});
+by('closePicks').addEventListener('click',()=>{hidePicks();render();by('startGuide').focus({preventScroll:true});});
+by('pickMission').addEventListener('click',()=>{hidePicks();showMission();by('closeQuest').focus();});
+
+query.addEventListener('input',()=>{hidePicks();if(state.menu)toggleMenu(state.menu);state.mode=query.value.trim()?'suggest':(Object.keys(state.facet).length?'results':'idle');render();});
+query.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!suggestions.hidden){e.preventDefault();hideSuggestions();}return;}
+ if(!suggestions.hidden && (e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();active(state.active<0?(e.key==='ArrowDown'?0:state.shown.length-1):state.active+(e.key==='ArrowDown'?1:-1));}
+});
+form.addEventListener('submit',e=>{e.preventDefault();if(!state.ready||!query.value.trim())return;if(state.active>=0&&!suggestions.hidden){location.assign(detail(state.shown[state.active]));return;}if(state.menu)toggleMenu(state.menu);state.mode='results';render();});
+selectors.forEach(btn=>btn.addEventListener('click',()=>{hidePicks();if(state.ready)toggleMenu(btn.dataset.menu);}));
+by('reset').addEventListener('click',reset);by('clear').addEventListener('click',reset);
+by('closeQuest').addEventListener('click',()=>{state.mode=query.value.trim()||Object.keys(state.facet).length?'results':'idle';render();});
+fetch('./catalog').then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(data=>{state.items=data.items;state.groups=data.groups;state.ready=true;by('startGuide').hidden=false;render();if(!config())launchOnboarding();}).catch(()=>status('The catalog is unavailable. Try reloading this preview.'));
+})();
