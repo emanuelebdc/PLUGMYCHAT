@@ -201,7 +201,27 @@ const slides=[
  ['Explore','Take a challenge.','Follow a short mission in Collections. Try the steps and decide what to do next.']
 ];
 let slide=0,startSwipe=null;
-function showSlide(n){
+const reduceSlideMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let slideAnimations=[];
+function cancelSlideMotion(){for(const animation of slideAnimations)animation.cancel();slideAnimations=[];}
+function animateSlide(direction){
+ cancelSlideMotion();
+ if(reduceSlideMotion.matches || typeof by('slideTitle').animate!=='function')return;
+ const initial=direction===0;
+ const sign=direction<0?-1:1;
+ const glitchFree=[['slideKicker',180,0,9,.68],['slideTitle',400,26,38,.22],['slideText',330,98,22,.48]];
+ for(const [id,duration,delay,shift,opacity] of glitchFree){
+   const el=by(id);
+   const from=initial?'translate3d(0,'+shift+'px,0)':'translate3d('+(shift*sign)+'px,0,0)';
+   slideAnimations.push(el.animate([{opacity,transform:from},{opacity:1,transform:'translate3d(0,0,0)'}],{
+     duration,delay,easing:'cubic-bezier(.18,.75,.22,1)',fill:'backwards'
+   }));
+ }
+}
+reduceSlideMotion.addEventListener?.('change',()=>{if(reduceSlideMotion.matches)cancelSlideMotion();});
+
+function showSlide(n, initial=false){
+ const previous=slide;
  slide=Math.min(slides.length-1,Math.max(0,n));
  const [kicker,title,description]=slides[slide];
  intro.dataset.slide=String(slide);
@@ -211,13 +231,14 @@ function showSlide(n){
  by('slideNext').textContent=slide===slides.length-1?'Start exploring':'Next';
  [...by('slideBars').children].forEach((el,i)=>el.classList.toggle('on',i===slide));
  by('slideTitle').focus({preventScroll:true});
+ if(initial||slide!==previous)animateSlide(initial?0:slide-previous);
 }
 function finishSlides(){intro.close('explore');}
-by('openSlides').addEventListener('click',()=>{intro.returnValue='';intro.showModal();showSlide(0);});
+by('openSlides').addEventListener('click',()=>{intro.returnValue='';intro.showModal();showSlide(0,true);});
 by('slideClose').addEventListener('click',()=>intro.close());
 by('slidePrev').addEventListener('click',()=>showSlide(slide-1));
 by('slideNext').addEventListener('click',()=>slide===slides.length-1?finishSlides():showSlide(slide+1));
-intro.addEventListener('close',()=>{(intro.returnValue==='explore'?query:by('openSlides')).focus({preventScroll:true});});
+intro.addEventListener('close',()=>{cancelSlideMotion();(intro.returnValue==='explore'?query:by('openSlides')).focus({preventScroll:true});});
 intro.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&slide<slides.length-1){e.preventDefault();showSlide(slide+1);}else if(e.key==='ArrowLeft'&&slide>0){e.preventDefault();showSlide(slide-1);}});
 intro.addEventListener('touchstart',e=>{const t=e.touches[0];startSwipe=e.touches.length===1&&t?[t.clientX,t.clientY]:null;},{passive:true});
 intro.addEventListener('touchcancel',()=>{startSwipe=null;},{passive:true});

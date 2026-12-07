@@ -20,3 +20,5 @@ Deploy `dist/worker.mjs` as the entry point of a separate Workers preview, along
 A Chromium simulation at 320 px exercised first launch, skip, Back, personalized recommendations, mission completion, local decision storage and Italian search regression. The catalog data for these interaction checks used public representative product metadata. The preview uses the live released catalog at runtime.
 
 The optional introduction was tested in Chromium at 320 px for opening, arrow navigation, simulated swipe and focus on return.
+
+Slide motion is user-triggered, directional and interrupted cleanly on rapid navigation. The reduced-motion setting disables entrance motion; changing it also cancels an active transition. Verified in Chromium with the preference simulated.
