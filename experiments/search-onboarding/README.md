@@ -24,3 +24,10 @@ The optional introduction was tested in Chromium at 320 px for opening, arrow na
 Slide motion is user-triggered, directional and interrupted cleanly on rapid navigation. The reduced-motion setting disables entrance motion; changing it also cancels an active transition. Verified in Chromium with the preference simulated.
 
 The intro uses a shared editorial slide template: fixed header and navigation, one bold headline and one vector diagram. Tested at 320 × 600 for visual selection, horizontal fit and focus return.
+
+## Two-section preview
+Home shows search with autocomplete and browser-local Favorites; Catalog shows every released Portable in mini cards, with category/audience filters and A–Z, newest or grouped ordering. Guidance moved into a collapsed Catalog panel and never opens automatically. Favorites are local to the preview origin and do not read production storage.
+
+Fixed navigation: Home, Favorites (scrolls to the Home section), Filters (opens the Catalog controls), and About (compact modal with the project repository link). Catalog remains reachable independently from Home.
+
+Chromium (320 px, fixture catalog): verified Home, Italian autocomplete, favorite save/remove, grouped Catalog, Filters and focus return from About.

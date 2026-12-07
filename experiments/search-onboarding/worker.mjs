@@ -15,7 +15,7 @@ export default {async fetch(request,env){
    if(!r.ok)throw Error('catalog');
    const data=await r.json();
    if(!Array.isArray(data))throw Error('format');
-   const items=data.filter(p=>p.status==='Released'&&/^[a-z0-9-]+$/.test(p.id)).map(p=>({id:p.id,name:p.name,claim:p.claim,summary:p.summary,cover:p.cover,purpose:p.purpose,audiences:Array.isArray(p.audiences)?p.audiences:[],keywords:[...(Array.isArray(p.searchKeywords)?p.searchKeywords:[]),...(Array.isArray(p.topics)?p.topics:[])]}));
+   const items=data.filter(p=>p.status==='Released'&&/^[a-z0-9-]+$/.test(p.id)).map(p=>({id:p.id,name:p.name,claim:p.claim,summary:p.summary,cover:p.cover,purpose:p.purpose,published:p.publishedAt||p.releaseDate||'',number:Number(p.catalogNumber)||0,audiences:Array.isArray(p.audiences)?p.audiences:[],keywords:[...(Array.isArray(p.searchKeywords)?p.searchKeywords:[]),...(Array.isArray(p.topics)?p.topics:[])]}));
    return res(JSON.stringify({items,groups}),200,'application/json; charset=utf-8');
   }catch{return res('Catalog unavailable',502,'text/plain');}
  }
