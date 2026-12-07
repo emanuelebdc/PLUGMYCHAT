@@ -1,97 +1,59 @@
-# PLUGMYCHAT
+# Plug My Chat
 
-**Plug in. Power up.**
+**Ready-to-run AI workflows you can keep.**
 
-Independent AI product library by EmaF205.
+[Open Plug My Chat](https://plugmychat.emagumroad.workers.dev/) · [How releases work](docs/UPDATE-WORKFLOW.md) · [Final quality gate](docs/FINAL-QUALITY-GATE.md)
 
-## Publish from ChatGPT
+## Why I built it
 
-Attach an original product file (ZIP, PDF, prompt, skill or other supported package) and ask: "Publish this on PLUGMYCHAT." The publisher must inspect the file, check redistribution rights, create an English listing and a cover, verify the downloadable file, and commit all public resources together. Do not publish private files or unapproved assets to this public repository. Use a user-approved preview when rights or content are uncertain.
+I’m **Emanuele BDC**. Over time, I built hundreds of workflows, skills and prompt systems. I’d work out how to do a job well, use the method for a while, and then lose track of it in an old chat, a folder or a platform-specific tool I no longer opened. I spent hundreds of hours trying to build internal search tools and organize the archive. I didn’t need another place to make prompts. I needed a way to find the work I’d already done.
 
-### One folder per product
+That led to a different question: **does every workflow have to become a plugin or a skill for one particular AI?** That can make sense when you need a platform’s native features. But the method itself is worth keeping separately. The sequence, the judgment calls, the examples and the checks are the work. They’re the product of human ingenuity, even when an AI helps carry them out.
 
-```
-products/my-product/
-  product.json
-  cover.webp
-  my-product.zip
-  README.md
-```
+Plug My Chat is **my personal backup, shared with the world**. I wanted to take something I’d worked hard to figure out and save it in a form I could search, download and use again. The repository started on **4 December 2026**. The hundreds of hours came before it, in the workflows I built and the attempts to make them findable. I don’t have a separate time log for building the website.
 
-The folder is the source of truth; the build scans all product.json files and generates the website catalog. See [PUBLISHING.md](PUBLISHING.md) for the schema. Public download links appear only when approved and available. External download links must be verified before publication.
+Ten years from now, I’d like to find the workflow that turned a raw transcript into an article with a very particular journalistic angle. Not just find a chat where it worked once, but recover the actual method and try it with whatever AI I’m using then. I can’t promise today’s tools will run unchanged. I can keep the instructions, examples and decisions in files I can still read, adapt or pass on.
 
-## Maintain the app
+## What a Portable is
 
-[App update and release workflow](docs/UPDATE-WORKFLOW.md) covers app changes, portable releases, cover art, private backups, QA and deployment verification.
+A **Portable** is a reusable AI workflow packaged as files you can keep. It can start life as a prompt, a skill, a plugin or a process I use in my own work. The portable version separates the parts that make the method work from the interface where I first used it.
 
-## Run locally
+- **The workflow:** what the AI should do, in what order, and what a good result looks like.
+- **The start instructions:** what to paste or attach, what input to supply, and how to get a first result.
+- **The supporting material:** templates, examples or checks when the workflow needs them. Each product page lists what its ZIP contains.
 
-Requires Node.js 18+ to generate the site. Run `node scripts/build-catalog.mjs`, then `python3 -m http.server 8000 --directory dist`. Open http://localhost:8000.
+It’s **not** a native plugin installer and it doesn’t claim universal compatibility. Some workflows need browsing, file access or another capability; others work with pasted text alone. A Portable can be used in a compatible AI chat or adapted into a project, skill, plugin or agent. The value is not a promise that every platform behaves the same. It’s having the method in a form you can take with you.
 
-## Deploy
+## Use the archive
 
-Cloudflare Workers Builds: build command `node scripts/build-catalog.mjs`; deployment command `npx wrangler deploy`. The output is `dist/`. The GitHub main branch triggers deployments. No runtime database or API key is required. Book Creator Pro remains a preview, with no package available.
+1. **Find a workflow.** Search by what you want to get done, or browse by name, category or audience.
+2. **Try it in a compatible AI chat.** Open a Portable, choose **Copy**, paste the workflow into a new chat, then tell the AI what you want to do. Check the product page for requirements before using a workflow that needs tools.
+3. **Keep a copy.** Download the ZIP and open its starting instructions (typically `START.md`). Once you have the files, you don’t need this website to read them. Running the workflow may still require an AI and whatever capabilities the package lists. The star saves a shortcut in this browser; it’s not a backup.
 
-## Provenance
+The catalog has three views. **Mini** is for scanning and quick actions. **Expanded** shows one Portable per row with its actions already there. **Full Sheet** gives each Portable a linkable page and lets you swipe through the current list. For an example, try [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/).
 
-Visual CSS reused from FIXYOUREYES at 6879f5ac30218b394ce97d5503dc8e0e2abeecb3, MIT license. Catalog behavior is newly implemented. License applies to app code only, not listed products.
+## Screenshots
 
-## Marketplace V4
-List-first catalog with optional cover-card grid and persistent view preference. Responsive product layout: cover, natural-case title, claim, one description (70 words maximum), price/status and specifications. Persistent Download, Copy & Run, GitHub and Share actions. Copy & Run is generated only for a released product with an activation root. See [publishing contract](PUBLISHING.md).
+Real mobile screenshots from the public site, showing the Catalog, Expanded view, a Full Sheet and About.
 
-All product covers are static WebP, exactly 1200 × 1800 px (portrait 2:3), text-free and approved. The catalog build rejects nonconforming cover files. List view remains the default; grid and product pages preserve the full artwork.
+<p><img src="docs/screenshots/catalog.jpg" alt="Catalog with search and compact cover cards" width="240"> <img src="docs/screenshots/expanded.jpg" alt="Expanded catalog with one workflow and its actions per row" width="240"></p>
+<p><img src="docs/screenshots/full-sheet.jpg" alt="AntiFuffa full sheet with its illustrated cover and download actions" width="240"> <img src="docs/screenshots/about.jpg" alt="About Plug My Chat with project information, app installation and FAQs" width="240"></p>
 
-## Marketplace V5
-Optional `contents` in product.json provides a compact What’s inside table below the description, with component and function columns. Existing products without an inventory remain unchanged.
+## How it grows
 
-Copy & Run opens ChatGPT with the activation command where supported; a copy-only fallback remains available. Native iOS/Android handoff depends on the device and app.
+I use **ChatGPT** to help turn source material I’m allowed to share into reusable packages and maintain the catalog. A daily workflow looks for new releases. I’d rather ship fewer useful Portables than publish duplicates or fill a quota.
 
-## Marketplace V5.3
-What's inside is always expandable and closed by default when opening or navigating to any product. This applies to every current and future listing with inventory data.
+Each release needs a clear purpose, a checked package, an honest compatibility note and a cover. Only approved materials go in the public archive. GitHub keeps the source and release history; Cloudflare builds and serves the catalog from it. The daily publishing process is described in the [release workflow](docs/UPDATE-WORKFLOW.md).
 
-## Marketplace V6
-Every product has a complete visible description and exactly three closed-by-default expandable sections: What it is, What's inside, FAQ. Contents are verified inventory rows with local monochrome SVG icons; overview and FAQ use concise lists. The build validates all three fields for every current and future product. Preview limitations remain explicit. The four fixed actions are unchanged.
+## Site statistics
 
-## Marketplace V6.1
-New original products default to free personal, non-commercial use with original attribution retained. Commercial use or redistribution requires permission unless otherwise licensed. Each product page displays Emanuele BDC / EmaF205 credits. Existing MIT grants and other applicable license terms remain in effect; the site's MIT code license is unchanged.
+The public site uses [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) for page views, visits and browser performance. The app does not send search text, saved items or copied workflow contents to Analytics, and it does not track Copy or ZIP clicks as events.
 
-## Marketplace V6.2
-What it is contains one short definition and up to three concrete function bullets. Preview functions are explicitly marked as planned. All three disclosures remain closed by default.
+## For maintainers
 
-## Marketplace V6.3
-Price, specifications, license and creator credit appear before the visible description (70 words maximum). Immediately below it are the three initially closed boxes. The fixed action bar remains unchanged.
+- Each release lives in `products/<slug>/` with its metadata, cover and approved downloads. See [PUBLISHING.md](PUBLISHING.md) for the contract.
+- To build locally: run `node scripts/build-catalog.mjs`, then `python3 -m http.server 8000 --directory dist` and open `http://localhost:8000`.
+- Cloudflare Workers Builds runs `node scripts/build-catalog.mjs` and deploys `dist/` with `npx wrangler deploy`. Commits to `main` trigger deployment.
+- The app code is [MIT-licensed](LICENSE); that does not make every Portable open source or give permission to use a package commercially. Check each release’s license. This interface draws on the MIT-licensed FIXYOUREYES design system.
 
-## Marketplace V6.4
-On touch devices, swipe left or right within a product sheet to open the next or previous product in the active filtered list. Vertical scrolling, pinch zoom, links, expandable boxes, fixed actions and existing navigation controls remain available. No wrapping at the ends.
-
-## Marketplace V6.5
-The visible product page no longer displays small-print specifications or license paragraphs. These remain accessible inside FAQ. Price and creator attribution remain above the description, followed immediately by the three closed boxes.
-
-## Marketplace V6.6
-The product facts row shows price/status and an SVG icon with the product type. The repeated creator-credit line is removed from product sheets; site-footer attribution and package notices remain intact.
-
-## Marketplace V6.7
-Unified local monochrome SVG icons for product types, catalog list/grid, navigation, expandable boxes, fixed actions and menu. Readable labels and accessible navigation names are preserved.
-
-## Marketplace V6.8
-The three product disclosures are Overview, What's inside and FAQ, initially closed. Overview retains the concise definition and function bullets.
-
-## V6.9
-Minimal homepage: wordmark, search, list/grid toggle, menu, icon-led product rows. Filters are in the menu. Overview now adds up to three practical use cases, including advertising where relevant and permitted. Preview limitations remain explicit.
-
-## Marketplace V7
-Two closed-by-default disclosures: Overview and What's inside. Overview includes definition, functions, use cases, usage instructions, compatibility, license, product details and publisher credits. No separate FAQ. Existing release restrictions remain unchanged.
-
-## Marketplace V7.1
-Overview now uses a short introductory definition and four icon-led groups: Functions, Use cases, How to use, License & credits. Product metadata is compact and labeled. Both disclosures remain initially closed.
-
-## Marketplace V7.2
-Full-screen cover viewer, reduced-motion-aware product transitions, compact homepage rows, concise Overview and clipboard feedback for Copy & Run. Existing license and release restrictions are unchanged.
-
-
-## Marketplace V7.6 — concise conversational activation
-Launch ChatGPT opens the GitHub activation command with a clipboard fallback. On successful retrieval and required checks, the AI confirms activation briefly and immediately begins the supplied task, or asks only the necessary opening question. Routine technical logs are omitted; material limitations and failures remain explicit. GitHub remains the source of truth. Native installation and automatic prompt submission are not guaranteed.
-
-
-## Marketplace V7.7 — synchronized activation fallback
-GitHub remains the primary source. The build validates required resources and hashes where supplied, verifies ACTIVATE.md matches the source files, and publishes that exact file as a public Cloudflare asset for each approved released portable. Launch ChatGPT tries GitHub first, then the synchronized Cloudflare file, then manual ZIP upload. Never claim activation on incomplete retrieval. Preview restrictions and concise startup remain unchanged.
+**Emanuele BDC**

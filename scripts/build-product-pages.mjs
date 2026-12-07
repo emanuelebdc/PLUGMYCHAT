@@ -178,7 +178,7 @@ ${catalogOverview?compactOverview+disclosure('What’s Inside the ZIP','package'
 </article></main>${bottomNav}
 <p id="page-status" role="status" hidden></p>
 <dialog id="manual-copy" aria-label="Copy manually"><label for="manual-text">Select and copy the text</label><textarea id="manual-text" readonly rows="8"></textarea><form method="dialog"><button>Close</button></form></dialog>
-</body></html>`;
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6834169f1c644019b7c37dadb8ce40b6","spa":false}'></script></body></html>`;
   const dir='dist'+pathFor(p);await mkdir(dir,{recursive:true});await writeFile(dir+'index.html',html);
  }
  const home=await readFile('dist/index.html','utf8');
