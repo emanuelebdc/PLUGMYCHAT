@@ -185,3 +185,10 @@ body[data-portable] .actions>*{min-height:44px}
 
 .standalone-bottom-nav a>span{display:none}
 .standalone-bottom-nav .page-icon{width:24px;height:24px}
+
+/* Match the inline Expanded card before the full document sections. */
+body[data-portable] .masthead{grid-template-columns:52px minmax(0,1fr);align-items:start;gap:10px}
+body[data-portable] .masthead>img{width:52px;height:52px;border-radius:4px;object-fit:cover}
+body[data-portable] .masthead h1{font-size:clamp(1.25rem,5vw,1.8rem);line-height:1.12;letter-spacing:-.03em}
+body[data-portable] .masthead-claim{margin-top:4px;font-size:.95rem;line-height:1.25}
+body[data-portable] main article>.actions{position:static;inset:auto;margin:12px 0;padding:7px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;grid-template-columns:repeat(4,minmax(0,1fr))}

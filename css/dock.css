@@ -1,0 +1,6 @@
+/* Match the dock across catalog, dialogs and complete product pages. */
+.pm-dock{width:min(100%,920px);box-sizing:border-box;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-inline:auto;border-top:1px solid #d5d5d5;background:#fff;padding:3px max(7px,env(safe-area-inset-right)) calc(3px + env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left))}
+.pm-dock.standalone-bottom-nav{position:fixed;inset:auto 0 0;z-index:12;display:grid}
+.pm-dock>button,.pm-dock>a{box-sizing:border-box;min-width:0;min-height:50px;display:grid;place-items:center;padding:3px 2px}
+.pm-dock :is(.ui-icon,.page-icon){width:24px;height:24px;flex:none}
+.pm-dock>button>span,.pm-dock>a>span{display:none}

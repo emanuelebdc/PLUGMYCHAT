@@ -96,3 +96,5 @@ The bottom view control cycles Mini → Expanded → Full Sheet → Mini. Both l
 Portable action rows use icons with accessible names and titles. Expanded cards omit type and category badges.
 
 The bottom dock is icon-only. Each icon has an accessible name; the view control swaps its icon and describes its current and next views.
+
+Full Sheet uses each Portable’s canonical page when online. Swiping preserves the current browse order and the close button can restore the catalog filters and search. The embedded sheet is the offline fallback. Catalog and standalone pages share the dock styling.
