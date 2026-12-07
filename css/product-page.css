@@ -205,3 +205,8 @@ body[data-portable] .masthead>div{min-width:0}
 .catalog-head .sheet-view-control>span{display:none}
 .catalog-head .sheet-view-control>.page-icon{width:22px;height:22px}
 .catalog-head .sheet-view-control:hover{background:#eee}
+
+/* Visible only when focused; keeps keyboard navigation out of repetitive controls. */
+.skip-main{position:fixed;inset:8px auto auto 8px;z-index:20000;padding:10px 12px;color:#fff;background:#111;border:2px solid #fff;outline:2px solid #111;text-decoration:none;font-weight:750;transform:translateY(calc(-100% - 14px))}
+.skip-main:focus{transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

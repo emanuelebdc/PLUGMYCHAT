@@ -864,3 +864,8 @@ body.favorites-active .home-header .header-container{padding-top:9px}
 .catalog-utility .catalog-view-button>span,#detail .product-top .catalog-view-button>span{display:none}
 .catalog-utility .catalog-view-button .ui-icon,#detail .product-top .catalog-view-button .ui-icon{width:22px;height:22px}
 #detail .product-top .catalog-view-button{width:44px;min-width:44px;min-height:44px;display:grid;place-items:center}
+
+/* Visible only when focused; keeps keyboard navigation out of repetitive controls. */
+.skip-main{position:fixed;inset:8px auto auto 8px;z-index:20000;padding:10px 12px;color:#fff;background:#111;border:2px solid #fff;outline:2px solid #111;text-decoration:none;font-weight:750;transform:translateY(calc(-100% - 14px))}
+.skip-main:focus{transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

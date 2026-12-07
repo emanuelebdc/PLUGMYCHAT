@@ -354,7 +354,7 @@ function showCatalogResults(q){
  document.body.classList.toggle('favorites-active',favoritesOnly);
  $('savedHeading').hidden=!favoritesOnly;
  const published=products.filter(p=>p.status==='Released').length,badge=$('archiveCount');badge.textContent=published+(published===1?' Portable':' Portables');badge.hidden=false;
- search.placeholder=favoritesOnly?'Search favorites':pageCategory!=='all'?'Search this category':'Find a workflow for your AI';
+ search.placeholder=favoritesOnly?'Search favorites':pageCategory!=='all'?'Search this category':'Search Portables';
  search.setAttribute('aria-label',favoritesOnly?'Search favorites':pageCategory!=='all'?'Search '+purposeLabels[pageCategory]:'Search AI systems');
  $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':'All systems';
  renderHomeSystems(has&&listing);renderSavedSystems(favoritesOnly,q);
@@ -568,6 +568,7 @@ function returnToMini(){
 function goHomeFromExpanded(){if(fullBrowse&&!favoritesOnly&&pageCategory==='all'){returnToMini();return}location.assign('/')}
 $('homeExpanded').onclick=goHomeFromExpanded;$('favoritesExpanded').onclick=openSavedList;
 $('favoritesMobile').onclick=openSavedList;
+$('skip-catalog').onclick=e=>{e.preventDefault();const main=$('catalog-main');main.focus({preventScroll:true});main.scrollIntoView({block:'start'});};
 for(const id of ['viewMobile','viewExpanded'])$(id).onclick=e=>cycleView(e.currentTarget);
 $('search').oninput=()=>{hideHomeGuide();render();showSearchSuggestions()};$('search').onfocus=showSearchSuggestions;$('search').onkeydown=onCatalogSearchKey;$('search').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('search'))hideSearchSuggestions()},130);$('purposeMobile').onclick=e=>favoritesOnly?openFilterScreen(e.currentTarget):cycleCatalogGrouping();$('filterScreenClose').onclick=()=>$('filterScreen').close();$('filterScreen').addEventListener('close',finishFilterScreen);function resetCatalog(returnFocus=true){const search=$('search'),hadQuery=!!search.value.trim();search.value='';hideSearchSuggestions();active=pageCategory;audience='all';catalogSort='nameAsc';saveSort();clearDisplayQuery();filters();render();if(returnFocus)(hadQuery?search:purposeTrigger()).focus({preventScroll:true})}$('resetCatalog').onclick=()=>resetCatalog();function showSearchHome(){if(pageCategory!=='all'||favoritesOnly){location.assign('/');return}hideSearchSuggestions();window.scrollTo(0,0)}$('homeMobile').onclick=showSearchHome;function openProjectAbout(){const d=$('projectAbout');if(!d.open){hideHomeGuide();d.showModal();d.querySelector('.project-about-scroll').scrollTop=0;$('aboutTitle').focus({preventScroll:true})}}
 function closeProjectAbout(){if($('projectAbout').open)$('projectAbout').close()}

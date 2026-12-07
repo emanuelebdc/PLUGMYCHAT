@@ -108,3 +108,5 @@ The catalog utility icon cycles Name → Category → Audience → Name, includi
 In Mini quick view, a committed swipe or next/previous control copies the neighboring Portable; an incomplete swipe and a boundary tap do not. Clipboard feedback is centered, and About contains Emanuele BDC’s first-person project introduction, the original project and usage FAQs, GitHub and installation.
 
 The install manifest includes standard 192/512 PNGs, a dedicated maskable 512 PNG and a 180px Apple touch icon. The service worker precaches the catalog and both shared layouts.
+
+See [Final Quality Gate](FINAL-QUALITY-GATE.md) for the release checks and remaining physical-device verification.
