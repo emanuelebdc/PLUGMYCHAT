@@ -732,16 +732,20 @@ a.favorite-shelf-item{text-decoration:none;box-sizing:border-box}
 
 .catalog-claim{margin:.22rem 0 0;color:#222;font-size:.95rem;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
 
-/* Search Home, complete Catalog, and browser-local Favorites. */
-.home-header .header-main-row>.archive-link{margin-inline-start:auto;white-space:nowrap;flex:none}
-.home-header .archive-link{border-radius:0;text-decoration:none}
-.home-saved-shelf{margin-top:0}
-.home-saved-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.home-saved-heading h2{color:#111;font-size:1.15rem;letter-spacing:-.02em}
-.home-saved-heading .browse-all{border:0;text-decoration:underline;text-underline-offset:.18em}
-.home-saved-shelf #homeSavedEmpty{color:#555;font-size:.94rem}
-.home-saved-shelf .home-system-tiles{margin-top:8px}
+
+/* Flat catalog landing. Secondary tools stay beside search, not in the dock. */
+.home-header .header-container{padding-block:12px}
+.catalog-search-group .catalog-search-row{display:flex;align-items:center;gap:6px;min-width:0}
+.catalog-search-row .search-field-wrapper{flex:1;min-width:0}
+.catalog-utility{display:flex;gap:4px;flex:none}
+.catalog-utility button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid #d5d5d5;background:#fff;color:#111}
+.catalog-utility button:hover,.catalog-utility button[data-active=true]{background:#eee}
+.catalog-utility button:disabled{opacity:.45}
+.catalog-utility .ui-icon{width:20px;height:20px}
+.catalog-mobile-nav.catalog-two-tab{grid-template-columns:repeat(2,minmax(0,1fr))}
 .project-about-copy>.about-byline{margin-bottom:14px}
 .project-about-copy>.about-byline .about-portrait{width:64px;height:64px}
 .project-about-copy .about-app-section{margin-top:18px}
-@media(max-width:375px){.home-header .header-main-row{flex-wrap:wrap}.home-header .header-main-row>.archive-link{min-height:44px;padding-inline:8px}}
+
+/* Use the exact catalog tile and grid in Favorites. */
+#savedRows.home-system-tiles{margin:0}
