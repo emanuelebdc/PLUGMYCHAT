@@ -170,7 +170,7 @@ export async function writeCollectionPages(products){
  no(catalog.split(token).length===2&&catalog.includes('<!--CATEGORY_HEADING-->'),'catalog shell anchors missing');
  for(const {c,ids,path} of specs){
   if(c.standard){published.push(...await writeBDCCollection(c,ids.map(id=>byId.get(id))));
-   if(c.slug==='for-writers'){const worksheet=await readFile('assets/collections/for-writers-revision-card.md','utf8');await mkdir('dist/downloads',{recursive:true});await writeFile('dist/downloads/for-writers-revision-card.md',worksheet);published.push(...await publishWriterResources(c));redirects.push(path+'free-bundle/ '+path+'toolkit/ 301',path+'resources/ '+path+'#collection-toolkit 301');}
+   if(c.slug==='for-writers'){const worksheet=await readFile('assets/collections/for-writers-revision-card.md','utf8');await mkdir('dist/downloads',{recursive:true});await writeFile('dist/downloads/for-writers-revision-card.md',worksheet);published.push(...await publishWriterResources(c));redirects.push(path+'free-bundle/ '+path+'toolkit/ 301',path+'resources/ '+path+'guides/ 301');}
    if(c.legacyPath)redirects.push(c.legacyPath+' '+path+' 301',c.legacyPath.slice(0,-1)+' '+path+' 301');continue; }
   const example='<aside class="collection-example" aria-label="Example"><strong>Example</strong><p>'+esc(c.example)+'</p></aside>';
   const writers=c.slug==='for-writers';
