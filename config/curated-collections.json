@@ -31,7 +31,8 @@
           "Keep a story’s facts and characters consistent across chapters.",
           "Get evidence-based feedback and decide which revision comes first.",
           "Turn a finished manuscript into a reader-facing synopsis, bio or listing."
-        ]
+        ],
+        "limit": "It doesn’t write or publish a book for you. You choose the voice, approve changes, and verify any facts and rights."
       }
     },
     {
@@ -62,7 +63,8 @@
           "Turn a topic into a lesson with an exercise and observable outcome.",
           "Make a visual from the same material rather than starting over.",
           "Build a quiz that checks the learning objective, with answers and explanations."
-        ]
+        ],
+        "limit": "It doesn’t run a class, grade real learners, or verify your sources for you. Review all materials before sharing them."
       }
     },
     {
@@ -98,7 +100,8 @@
           "Audit a live flow, prototype or storyboard and record the evidence.",
           "Remove unnecessary steps without hiding consent or required decisions.",
           "Turn findings into interface rules and a checklist for retesting."
-        ]
+        ],
+        "limit": "It doesn’t replace user research or certify accessibility. It flags what still needs to be tested."
       }
     },
     {
@@ -134,7 +137,8 @@
           "Turn a brief or workflow into a realistic build plan.",
           "Use references to define interface and asset rules without copying their content.",
           "Verify key journeys, mobile and keyboard access before announcing the release."
-        ]
+        ],
+        "limit": "It doesn’t host or deploy a site for you, and a checklist isn’t proof that a live release works."
       }
     }
   ]

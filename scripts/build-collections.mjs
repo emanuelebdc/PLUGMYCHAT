@@ -23,12 +23,11 @@ function no(condition,message){if(!condition)throw Error('Collections: '+message
 function scaffold({title,description,path,body}){
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="description" content="'+esc(description)+'"><title>'+esc(title)+' | Plug My Chat</title><link rel="canonical" href="'+origin+path+'"><link rel="icon" href="/icons/plug.svg"><link rel="stylesheet" href="/css/collections.css"><link rel="manifest" href="/manifest.webmanifest"></head><body class="collection-page"><a class="collection-skip" href="#collection-main">Skip to content</a><header class="collection-top"><a href="/" class="collection-brand" aria-label="Plug My Chat catalog"><img src="/icons/plug.svg" width="24" height="24" alt="">Plug My Chat</a>'+activeCollectionsNav+'</header><main id="collection-main" class="collection-main">'+body+'</main></body></html>\n';
 }
+function collectionDescription(c){return '<div class="collection-description"><p><strong>What it does</strong><span>'+esc(c.about.intro)+'</span></p><p><strong>What it doesn’t do</strong><span>'+esc(c.about.limit)+'</span></p></div>';}
 function aboutPanel(c,byId,example){
  const icon=(path)=>'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+path+'"/></svg>';
- const info=icon('M12 11v6m0-10h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z');
  const pathIcon=icon('M4 5h16M4 12h16M4 19h16M4 5v14');
- const uses=c.about.uses.map(line=>'<li>'+esc(line)+'</li>').join('');
- return '<section class="collection-bridge collection-catalog-path collection-about" aria-label="About this collection"><details><summary>'+info+'<strong>What you can do</strong></summary><div class="collection-about-body"><ul>'+uses+'</ul></div></details><details><summary>'+pathIcon+'<strong>Suggested path</strong><span>· '+c.steps.length+' steps</span></summary><div class="collection-about-body">'+stepsHtml(c,byId)+example+'</div></details></section>';
+ return '<section class="collection-bridge collection-catalog-path collection-about" aria-label="About this collection"><details><summary>'+pathIcon+'<strong>Suggested path</strong><span>· '+c.steps.length+' steps</span></summary><div class="collection-about-body">'+stepsHtml(c,byId)+example+'</div></details></section>';
 }
 function stepsHtml(c,byId){
  return '<ol class="collection-steps">'+c.steps.map(s=>{
@@ -44,7 +43,7 @@ export async function writeCollectionPages(products,taxonomy){
  for(const c of config.collections){
   no(c&&slugOk(c.slug)&&!used.has(c.slug),'invalid or duplicated collection slug');used.add(c.slug);
   no(valid(c.title,64)&&valid(c.promise,175)&&valid(c.example,370),'incomplete copy for '+c.slug);
-  no(c.about&&valid(c.about.intro,245)&&Array.isArray(c.about.uses)&&c.about.uses.length===3&&c.about.uses.every(x=>valid(x,145)),'incomplete collection explanation '+c.slug);
+  no(c.about&&valid(c.about.intro,245)&&valid(c.about.limit,210)&&Array.isArray(c.about.uses)&&c.about.uses.length===3&&c.about.uses.every(x=>valid(x,145)),'incomplete collection explanation '+c.slug);
   no(Array.isArray(c.steps)&&c.steps.length>=2&&c.steps.length<=6,'expected two to six steps in '+c.slug);
   const local=new Set();
   for(const s of c.steps){no(s&&slugOk(s.id)&&byId.has(s.id)&&!local.has(s.id),'unreleased, invalid or duplicated Portable '+s?.id+' in '+c.slug);local.add(s.id);no(valid(s.task,70)&&valid(s.handoff,235),'invalid step for '+s.id);}
@@ -68,10 +67,10 @@ export async function writeCollectionPages(products,taxonomy){
    const block=aboutPanel(c,byId,example);
    const desc='<p>'+esc(taxonomy.categories[c.category].description)+'</p>';
    no(s.includes(desc),'missing writer introduction anchor');
-   await writeFile(f,markCollection(appendPath(s.replace(desc,()=>'<p>'+esc(c.about.intro)+'</p>'),block),path));
+   await writeFile(f,markCollection(appendPath(s.replace(desc,()=>collectionDescription(c)),block),path));
    continue; // This canonical category URL is already in the sitemap.
   }
-  const hero='<section class="category-page-heading collection-catalog-heading" aria-labelledby="collectionTitle"><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+c.steps.length+' Portables">'+c.steps.length+'</span></div><p>'+esc(c.about.intro)+'</p></section>';
+  const hero='<section class="category-page-heading collection-catalog-heading" aria-labelledby="collectionTitle"><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+c.steps.length+' Portables">'+c.steps.length+'</span></div>'+collectionDescription(c)+'</section>';
   const bridge=aboutPanel(c,byId,example);
   const data=JSON.stringify({title:c.title,ids:c.steps.map(s=>s.id)}).replace(/</g,'\\u003c');
   const links=c.steps.map(s=>'<li><a href="'+productPath(byId.get(s.id))+'">'+esc(pname(byId.get(s.id)))+'</a></li>').join('');
