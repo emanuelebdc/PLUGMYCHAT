@@ -15,15 +15,29 @@
   <a href="https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip">Make a Portable (ZIP)</a> · <a href="https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md">Quick start</a> · <a href="#release-log">Release log</a>
 </p>
 
-Plug My Chat is my public archive of reusable AI workflows. I share them because I want good methods to travel, not stay locked inside the platform where they were built. Each Portable comes in readable files: try it in a compatible AI chat, download the ZIP, or adapt it to the way you work. **You shouldn’t have to rebuild a workflow just because you switch AI.** Keep the files. Take the method with you.
+**Plug My Chat is my public archive of reusable AI workflows.**
+
+I share them because I want good methods to travel, not stay locked inside the platform where they were built.
+
+Each **Portable** comes in readable files: try it in a compatible AI chat, download the ZIP, or adapt it to the way you work.
+
+> **You shouldn’t have to rebuild a workflow just because you switch AI.**
+
+Keep the files. Take the method with you.
 
 ## Why I built Plug My Chat
 
-I’m **Emanuele BDC**. I’ve spent hundreds of hours building and testing AI workflows, skills, plugins and assistants. When I wanted to reuse a method, it was often sitting in an old chat or tied to a feature I couldn’t take with me.
+I’m **Emanuele BDC**. I’ve spent hundreds of hours building and testing AI workflows, skills, plugins and assistants.
 
-That’s the lock-in I’m pushing back against. I’m happy to use a platform’s native tools. I’m not happy to rebuild my work from scratch every time I move to another one.
+When I wanted to reuse a method, it was often sitting in an old chat or tied to a feature I couldn’t take with me.
 
-**Plug My Chat is my personal backup, shared with the world.** I keep the workflow in files I can read, download and adapt, not just in the app where it first worked. Ten years from now, I’d like to recover the exact method I used to turn a raw transcript into an article with a particular journalistic angle, even if the AI I used back then is gone.
+**That’s the lock-in I’m pushing back against.** I’m happy to use a platform’s native tools. I’m not happy to rebuild my work from scratch every time I move to another one.
+
+**Plug My Chat is my personal backup, shared with the world.**
+
+I keep the workflow in files I can read, download and adapt, not just in the app where it first worked.
+
+Ten years from now, I’d like to recover the exact method I used to turn a raw transcript into an article with a particular journalistic angle, even if the AI I used back then is gone.
 
 ## FAQ
 
