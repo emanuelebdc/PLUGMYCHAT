@@ -17,31 +17,19 @@
 
 **Plug My Chat is an invitation to challenge AI platform lock-in.**
 
-If you’ve spent hours building a prompt, refining a skill or getting a workflow right, don’t leave the only copy inside one tool. Make it portable: keep the method in files you can read, back up and adapt. **You don’t have to publish anything to take part.**
+If you’ve spent hours getting a prompt, skill, plugin or workflow right, don’t leave the only copy inside one tool. **Make it Portable** helps you save the reusable parts in readable files, so you can keep a backup and adapt the method later. You don’t have to publish anything.
 
-My public archive came out of that idea. The app is where I share my own Portables so you can try them.
+The web app is my public archive. It’s where I share my own Portables so you can try them.
 
 > **Switching AI shouldn’t mean leaving your work behind.**
 
 ## Why I built Plug My Chat
 
-I’m **Emanuele BDC**. I’ve spent hundreds of hours building and testing AI workflows, skills, plugins and assistants.
+I’m **Emanuele BDC**. I’ve spent hundreds of hours building and testing AI workflows. When I needed one again, it was often buried in an old chat or tied to a feature I couldn’t take with me.
 
-When I wanted to reuse a method, it was often sitting in an old chat or tied to a feature I couldn’t take with me.
+**What if your AI subscription tripled in price tomorrow?** If the only copy lives in that account, leaving can mean starting over. Back it up while you still have access. Take the workflow and the files you’re allowed to keep; accounts and platform-specific tools don’t come with them.
 
-**That’s the lock-in I’m pushing back against.** I’m happy to use a platform’s native tools. I’m not happy to rebuild my work from scratch every time I move to another one.
-
-**What if your AI subscription tripled in price tomorrow?**
-
-If your best work lives only inside that account, switching tools can mean losing the method or rebuilding it from scratch. **Back it up while you still have access.**
-
-With **Make it Portable**, you can package the reusable parts of your prompts, skills, plugins and workflows, including any files you’re allowed to keep. Save that package as a backup, restore it in a new chat, or adapt it to another AI. The files travel with you; accounts, connectors and platform-specific tools don’t.
-
-**Plug My Chat is my personal backup, shared with the world.**
-
-I keep the workflow in files I can read, download and adapt, not just in the app where it first worked.
-
-Ten years from now, I’d like to recover the exact method I used to turn a raw transcript into an article with a particular journalistic angle, even if the AI I used back then is gone.
+That’s why I made my own backup and shared it. Ten years from now, I’d like to recover the method I used to turn a raw transcript into an article with a particular journalistic angle, even if the AI I used back then is gone.
 
 ## FAQ
 
@@ -52,14 +40,14 @@ Ten years from now, I’d like to recover the exact method I used to turn a raw 
 <details>
 <summary><strong>What is Plug My Chat?</strong></summary>
 
-An invitation by Emanuele BDC to keep your AI workflows independent of any one platform. **Make it Portable** helps you back up and adapt your work. The web app is his public archive of Portables you can try.
+**Make it Portable** is the tool for backing up your own workflows. **Explore my Portables** opens Emanuele BDC’s public archive of ready-to-try examples.
 
 </details>
 
 <details>
 <summary><strong>What is a Portable?</strong></summary>
 
-A workflow with a clear job, inputs, steps and expected result, saved as readable files. It’s more than a one-off prompt, and it isn’t a native plugin.
+A reusable method saved as files: what the AI should do, what it needs and what it should return. A Portable isn’t a native plugin.
 
 </details>
 
@@ -115,21 +103,21 @@ Open a Portable, select **Copy**, paste the complete text into a new AI chat, an
 <details>
 <summary><strong>What’s the difference between Copy and ZIP?</strong></summary>
 
-**Copy** puts the workflow and required text files in one paste-ready block. **ZIP** gives you the complete package as separate files, useful for backups, inspection and projects that work with files.
+**Copy** gives you one paste-ready block with the workflow and its required text files. **ZIP** gives you the complete package as separate files, ready to inspect, back up or adapt.
 
 </details>
 
 <details>
 <summary><strong>What’s inside the ZIP?</strong></summary>
 
-Typically startup instructions in `START.md`, the workflow in `MASTER.md`, and a manifest of required files. Other contents vary: check **What’s Inside the ZIP** on the product page for examples, templates, tests or guides.
+Usually `START.md`, `MASTER.md` and a manifest of required files. See **What’s Inside the ZIP** on each product page for its examples, templates, tests and other resources.
 
 </details>
 
 <details>
 <summary><strong>Can I use a Portable with ChatGPT, Claude or Gemini?</strong></summary>
 
-Yes, if your chat can handle what the Portable requires. A text workflow has fewer dependencies than one that needs browsing, file uploads or an external tool. Check **Technical Specifications** on the product page.
+Yes, if your chat supports the required features, such as browsing or file uploads. Check **Technical Specifications** on the product page.
 
 </details>
 
@@ -143,14 +131,14 @@ Not necessarily. The instructions can move; the model, tools and context limits 
 <details>
 <summary><strong>What if my chat can’t open the ZIP?</strong></summary>
 
-Extract it on your device and attach the files listed in `START.md` or the manifest. For a quick trial, use **Copy** if the chat can accept the full text.
+Extract it and attach the required files listed in `START.md` or the manifest. Or use **Copy** if your chat accepts the full text.
 
 </details>
 
 <details>
 <summary><strong>What if the Portable doesn’t start?</strong></summary>
 
-Check that the paste or upload is complete, then try in a new chat. If a necessary file or tool is missing, provide it or use the package’s documented fallback. Don’t assume a plausible answer means the whole workflow ran.
+Check the paste or upload, then try in a new chat. If a required file or tool is missing, use the documented fallback. An answer by itself doesn’t prove the whole workflow ran.
 
 </details>
 
@@ -166,7 +154,7 @@ Yes. [Download Make a Portable (ZIP)](https://raw.githubusercontent.com/emanuele
 <details>
 <summary><strong>Will the converter publish anything?</strong></summary>
 
-No. It proposes a conversion and, with your approval, returns the files or a ZIP if your chat supports creating one. Nothing gets uploaded to GitHub or added to the catalog automatically.
+No. Once you approve the plan, it returns the files or a ZIP if supported. Nothing is published automatically.
 
 </details>
 
@@ -187,7 +175,7 @@ Load only the converted files in a fresh chat. Try one known input, then try wit
 <details>
 <summary><strong>What if Plug My Chat or my AI platform changes?</strong></summary>
 
-Keep the ZIP and original source somewhere you control. The files don’t depend on this site to stay readable. You can adapt them to a new platform, though any external tool they relied on may still need replacing.
+Keep the ZIP and original source somewhere you control. You can read the files without this site. To run the workflow elsewhere, replace any external tools it still needs.
 
 </details>
 
@@ -196,7 +184,7 @@ Keep the ZIP and original source somewhere you control. The files don’t depend
 <details>
 <summary><strong>Are Favorites synced across devices?</strong></summary>
 
-No. Favorites stay in the browser you save them in. A different device, browser profile or cleared site storage won’t have the same list.
+No. Favorites are saved in that browser only. Clearing its site data removes them.
 
 </details>
 
@@ -239,7 +227,7 @@ Open the [Media Kit](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/social-
 
 ## Release log
 
-First public releases on GitHub, newest first. Dates use Europe/Rome. Edits to existing products don’t count as new releases.
+First GitHub releases, newest first (Europe/Rome). Edits don’t reset the release date.
 
 <!-- RELEASES:START -->
 
@@ -332,6 +320,8 @@ First public releases on GitHub, newest first. Dates use Europe/Rome. Edits to e
 
 ## Experimental project
 
-Plug My Chat and Make it Portable are shared **as is**, without guarantees of accuracy, compatibility or continued availability. Check outputs yourself before relying on them, and keep a backup of anything important. To the extent permitted by applicable law, I do not take responsibility for decisions made in reliance on AI-generated outputs. This does not limit rights or liability that cannot lawfully be limited or change any existing license terms.
+Plug My Chat and Make it Portable are shared **as is**, without guarantees of accuracy, compatibility or continued availability. Check outputs yourself before relying on them, and keep a backup of anything important.
+
+To the extent permitted by applicable law, I do not take responsibility for decisions made in reliance on AI-generated outputs. This does not limit rights or liability that cannot lawfully be limited or change any existing license terms.
 
 [Media Kit: covers, social images and captions](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/social-kit/README.md)
