@@ -38,8 +38,8 @@ function verify(a,entries){
  }
  if(offset!==end)throw Error('Writers bundle unexpected directory length');
 }
-export async function writeWritersBundle(products,category){
- const candidates=products.filter(p=>p.status==='Released'&&p.purpose===category);
+export async function writeCollectionBundle(candidates,{route:outputRoute=route,title='Dangerous AI — Free Bundle'}={}){
+ candidates=candidates.filter(p=>p.status==='Released');
  const picked=[];
  for(const p of candidates){
   if(p.distributionApproved!==true||!p.activationRoot||!/^Copyright \d{4} Emanuele BDC \/ EmaF205\. All rights reserved\. Free for personal, non-commercial use\./.test(p.rights))continue;
@@ -48,26 +48,29 @@ export async function writeWritersBundle(products,category){
   picked.push(p);
  }
  if(!picked.length||picked.length>100)throw Error('Writers bundle requires between 1 and 100 released products');
- picked.sort((a,b)=>order.indexOf(a.writingStage)-order.indexOf(b.writingStage)||(a.webPage?.displayName||a.name).localeCompare(b.webPage?.displayName||b.name,'en'));
- const seen=new Set(),entries=[],checks=[],lines=['# Dangerous AI — Free Bundle','','Choose one workflow first. This outer ZIP is an archive, not an installer. Unpack it, then use an individual Portable ZIP in a compatible AI chat or follow the included START.md after extracting it. Each Portable retains its own terms; see its license before reuse. This bundle grants no additional distribution rights.',''];
+ picked.sort((a,b)=>(order.indexOf(a.writingStage)-order.indexOf(b.writingStage))||(a.webPage?.displayName||a.name).localeCompare(b.webPage?.displayName||b.name,'en'));
+ const seen=new Set(),entries=[],checks=[],lines=['# '+title,'','Choose one workflow first. This outer ZIP is an archive, not an installer. Unpack it, then use an individual Portable ZIP in a compatible AI chat or follow the included START.md after extracting it. Each Portable retains its own terms; see its license before reuse. This bundle grants no additional distribution rights.',''];
  let stage=null;
  for(const p of picked){
-  if(!safe.test(p.id)||seen.has(p.id)||!order.includes(p.writingStage))throw Error('Writers bundle invalid product '+p.id);
+  if(!safe.test(p.id)||seen.has(p.id))throw Error('Writers bundle invalid product '+p.id);
   seen.add(p.id);
   const local='products/'+p.id+'/'+p.id+'.zip';
   if(p.links?.download!==local)throw Error('Writers bundle requires canonical local ZIP for '+p.id);
   const bytes=await readFile('dist/'+local);
   if(bytes.length<22||bytes[0]!==80||bytes[1]!==75||bytes[2]!==3||bytes[3]!==4)throw Error('Writers bundle source is not a ZIP: '+p.id);
-  const path=p.writingStage+'/'+p.id+'.zip';
+  const stageKey=order.includes(p.writingStage)?p.writingStage:'tools';
+  const path=stageKey+'/'+p.id+'.zip';
   entries.push([path,bytes]);checks.push(hash(bytes)+'  '+path);
-  if(stage!==p.writingStage){if(stage!==null)lines.push('');stage=p.writingStage;lines.push('## '+labels[stage],'');}
+  if(stage!==stageKey){if(stage!==null)lines.push('');stage=stageKey;lines.push('## '+(labels[stage]||'Tools'),'');}
   const name=String(p.webPage?.displayName||p.name).replace(/[\r\n\[\]]+/g,' ');
   lines.push('- ['+name+']('+productRoot+p.id+'/) · `'+path+'`');
  }
  const all=[['README.md',encoder.encode(lines.join('\n')+'\n')],['SHA256SUMS.txt',encoder.encode(checks.join('\n')+'\n')],...entries];
  const bytes=archive(all);if(bytes.length>25*1024*1024)throw Error('Writers bundle exceeds the hosting asset limit');
- verify(bytes,all);await mkdir('dist/downloads',{recursive:true});await writeFile('dist'+route,bytes);
+ verify(bytes,all);await mkdir('dist/downloads',{recursive:true});await writeFile('dist'+outputRoute,bytes);
  console.log('PLUGMYCHAT: verified Writers bundle with '+picked.length+' individual ZIPs.');
  const version=hash(bytes).slice(0,12);
- return {path:route,count:picked.length,ids:picked.map(p=>p.id),version,bytes:bytes.length,sha256:hash(bytes)};
+ return {path:outputRoute,count:picked.length,ids:picked.map(p=>p.id),version,bytes:bytes.length,sha256:hash(bytes)};
 }
+
+export async function writeWritersBundle(products,category){return writeCollectionBundle(products.filter(p=>p.purpose===category));}

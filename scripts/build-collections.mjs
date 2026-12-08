@@ -1,5 +1,6 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {writeWritersBundle} from './build-writers-bundle.mjs';
+import {writeBDCCollection} from './build-bdc-collection.mjs';
 
 const origin='https://plugmychat.emagumroad.workers.dev';
 const hub='/collections/';
@@ -38,10 +39,10 @@ const writerGuide=writersRoot+'guide/';
 const writerFaq=writersRoot+'faq/';
 const writerCSS='/css/writers-editorial.css?v=7';
 const writerToolkit=writersRoot+'toolkit/',writerResources=writersRoot+'resources/',writerBundle=writersRoot+'free-bundle/';
-function writerLinks(current){return [[writersRoot,'Home'],[writerToolkit,'Toolkit'],[writerResources,'Resources'],[writerBundle,'Free Bundle']].map(([href,label])=>'<a href="'+href+'"'+(href===current?' aria-current="page"':'')+'>'+label+'</a>').join('');}
+function writerLinks(current){return [[writersRoot,'Home'],[writerToolkit,'Writers Toolkit'],[writerFaq,'FAQ'],[writersRoot+'about/','About']].map(([href,label])=>'<a href="'+href+'"'+(href===current?' aria-current="page"':'')+'>'+label+'</a>').join('');}
 function writerHeader(current='',home=false,name='For Writers'){
  const links=writerLinks(current,home);
- return '<div class="writer-mast"><a href="'+writersRoot+'" class="writer-wordmark">'+esc('Dangerous AI')+'</a><nav class="writer-nav-wide" aria-label="Writing toolkit">'+links+'</nav><details class="writer-nav-menu"><summary><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Menu</summary><nav aria-label="For Writers">'+links+'</nav></details></div>';
+ return '<div class="writer-mast"><a href="'+writersRoot+'" class="writer-wordmark">'+esc('Dangerous Writers')+'</a><nav class="writer-nav-wide" aria-label="Writing toolkit">'+links+'</nav><details class="writer-nav-menu"><summary><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Menu</summary><nav aria-label="For Writers">'+links+'</nav></details></div>';
 }
 function writerFooter(){return '<footer class="writer-signature"><p>Free. Independent. Always evolving. · By Emanuele BDC.</p><a href="/">Part of Plug My Chat</a></footer>';}
 function writerSocial(c,title,description,path){
@@ -53,8 +54,8 @@ function writerDocument(c,{path,title,heading,description,body}){
 async function publishWriterResources(c){
  const guide=writerDocument(c,{path:writerGuide,title:'How to Use AI for Writing: A Practical Guide | Dangerous AI',heading:'How to use AI for writing',description:'Use AI to plan, revise and prepare a manuscript while keeping editorial control. Start with one task, one excerpt and a result you can check.',body:`<section class="writer-editorial-section" aria-labelledby="writer-guide-start"><h2 id="writer-guide-start">Start with one writing task</h2><ol class="writer-instructions"><li><strong>Pick the result you need.</strong> For a novel, that might be a continuity note for one scene. For nonfiction, it might be an outline based on an interview.</li><li><strong>Open the relevant Portable.</strong> Use Copy and paste the workflow into a compatible AI chat. For a file-based copy, download the individual ZIP, unzip it and read <code>START.md</code>.</li><li><strong>Give the AI a brief and just enough text.</strong> Say who the reader is, what the passage needs to do, and what should stay unchanged.</li><li><strong>Decide what to keep.</strong> Ask for references to specific lines. Verify factual claims and check any rewrite against your own draft.</li></ol></section><section class="writer-editorial-section" aria-labelledby="writer-guide-example"><h2 id="writer-guide-example">Example: revise a mystery opening</h2><p>In <a href="/portable/knife-edge-critique/">Knife-Edge Critique</a>, paste a short scene and ask:</p><blockquote class="writer-example">The reader should suspect someone is lying without knowing who. Point to one line that gives the clue away, explain why, and suggest one change. Don’t rewrite the rest.</blockquote><p>After editing, use <a href="/portable/publish-ready-check/">Publish-Ready Check</a> to review the revision. For continuity across chapters, keep a separate record with <a href="/portable/story-bible/">Story Bible</a>.</p><a class="writer-resource" href="/downloads/for-writers-revision-card.md" download>Download the one-scene worksheet (.md)</a></section><p><a class="writers-cta writers-cta-primary" href="${writerToolkit}">Explore the toolkit</a></p>`});
  const faq=writerDocument(c,{path:writerFaq,title:'AI Writing Toolkit FAQ: Compatibility, Privacy & Downloads | Dangerous AI',heading:'Dangerous AI FAQ',description:'Answers about AI compatibility, unpublished manuscripts, the Copy button, individual ZIP downloads and what the toolkit license allows.',body:toolkitFaq(c,'writer-faq')+'<p><a class="writers-cta writers-cta-primary" href="'+writerToolkit+'">Explore the toolkit</a></p>'});
- for(const [path,page] of [[writerGuide,guide],[writerFaq,faq]]){await mkdir('dist'+path,{recursive:true});await writeFile('dist'+path+'index.html',page);}
- return [writerGuide,writerFaq];
+ for(const [path,page] of (c.standard?[[writerGuide,guide]]:[[writerGuide,guide],[writerFaq,faq]])){await mkdir('dist'+path,{recursive:true});await writeFile('dist'+path+'index.html',page);}
+ return c.standard?[writerGuide]:[writerGuide,writerFaq];
 }
 function writerOutcome(p){return p.overview?.find(row=>row.title==='What it does')?.items?.[0]||'';}
 function writerProducts(c,ids,byId){
@@ -153,9 +154,11 @@ export async function writeCollectionPages(products){
   no(Array.isArray(c.steps)&&c.steps.length>=2&&c.steps.length<=6,'expected two to six starter steps '+c.slug);
   const local=new Set();
   for(const s of c.steps){no(s&&slugOk(s.id)&&byId.has(s.id)&&!local.has(s.id),'unreleased, invalid or duplicated Portable '+s?.id+' in '+c.slug);local.add(s.id);no(valid(s.task,70)&&valid(s.handoff,235),'invalid step for '+s.id);}
-  no(!c.sourcePurpose||c.slug==='for-writers'&&c.sourcePurpose==='writing','unexpected computed selection '+c.slug);
+  no(!c.sourcePurpose||c.standard||c.slug==='for-writers'&&c.sourcePurpose==='writing','unexpected computed selection '+c.slug);
   no(!c.legacyPath||c.slug==='for-writers'&&c.legacyPath==='/category/for-writers/','unexpected redirect '+c.slug);
-  const ids=c.sourcePurpose?[...byId.values()].filter(p=>p.purpose===c.sourcePurpose).map(p=>p.id):c.steps.map(s=>s.id);
+  const criteria=c.standard?.selection;
+  if(criteria)no(typeof criteria.purpose==='string'&&criteria.purpose.length>0&&(!criteria.audience||typeof criteria.audience==='string'),'invalid standard selection');
+  const ids=criteria?[...byId.values()].filter(p=>p.purpose===criteria.purpose&&(!criteria.audience||p.audiences.includes(criteria.audience))).map(p=>p.id):c.sourcePurpose?[...byId.values()].filter(p=>p.purpose===c.sourcePurpose).map(p=>p.id):c.steps.map(s=>s.id);
   no(ids.length&&c.steps.every(s=>ids.includes(s.id)),'starter outside the collection '+c.slug);
   await publishCover(c);
   specs.push({c,ids,path:hub+c.slug+'/'});
@@ -166,6 +169,9 @@ export async function writeCollectionPages(products){
  const published=[hub],catalog=await readFile('dist/index.html','utf8'),redirects=[];
  no(catalog.split(token).length===2&&catalog.includes('<!--CATEGORY_HEADING-->'),'catalog shell anchors missing');
  for(const {c,ids,path} of specs){
+  if(c.standard){published.push(...await writeBDCCollection(c,ids.map(id=>byId.get(id))));
+   if(c.slug==='for-writers'){const worksheet=await readFile('assets/collections/for-writers-revision-card.md','utf8');await mkdir('dist/downloads',{recursive:true});await writeFile('dist/downloads/for-writers-revision-card.md',worksheet);published.push(...await publishWriterResources(c));redirects.push(path+'free-bundle/ '+path+'toolkit/ 301',path+'resources/ '+path+'#collection-toolkit 301');}
+   if(c.legacyPath)redirects.push(c.legacyPath+' '+path+' 301',c.legacyPath.slice(0,-1)+' '+path+' 301');continue; }
   const example='<aside class="collection-example" aria-label="Example"><strong>Example</strong><p>'+esc(c.example)+'</p></aside>';
   const writers=c.slug==='for-writers';
   const bridge=writers?writerFooter():aboutPanel(c,byId,example)+toolkitFaq(c);

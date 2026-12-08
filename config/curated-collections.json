@@ -3,8 +3,8 @@
   "collections": [
     {
       "slug": "for-writers",
-      "title": "Dangerous AI — The Independent AI Hub for Writers",
-      "promise": "Plan, write, edit, publish and promote your work with free AI writing workflows.",
+      "title": "Dangerous Writers",
+      "promise": "Free, curated AI workflows for writing, editing and publishing.",
       "example": "An author planning a coastal mystery tracks an unresolved detail in the story bible, tests whether the opening earns reader trust, and writes a spoiler-free blurb from the revised outline.",
       "steps": [
         {
@@ -24,7 +24,7 @@
         }
       ],
       "about": {
-        "intro": "Free AI writing workflows and editorial resources for fiction and nonfiction, from planning to presenting your next book.",
+        "intro": "A curated collection of free AI workflows for writers, authors and publishing professionals. Plan stories, improve drafts, and prepare your work for readers without giving up your voice.",
         "uses": [
           "Keep a story’s facts and characters consistent across chapters.",
           "Get evidence-based feedback and decide which revision comes first.",
@@ -65,7 +65,7 @@
           ],
           [
             "What are the terms of use?",
-            "The For Writers Portables are free for personal, non-commercial use. Each ZIP includes its license. Downloading the toolkit does not grant extra rights to redistribute or sell its contents."
+            "The Portables are free for personal, non-commercial use. Each ZIP includes its license. Downloading the toolkit does not grant extra rights to redistribute or sell its contents."
           ]
         ]
       },
@@ -74,7 +74,21 @@
       "legacyPath": "/category/for-writers/",
       "editorial": {
         "headline": "Write better. Stay dangerous.",
-        "intro": "A free, independent home for writers who want to work with AI without surrendering their voice. Find the right workflow, get unstuck, and keep your work yours."
+        "intro": "A curated collection of free AI workflows for writers, authors and publishing professionals. Plan stories, improve drafts, and prepare your work for readers without giving up your voice."
+      },
+      "standard": {
+        "version": 1,
+        "claim": "Write better. Stay dangerous.",
+        "author": "Emanuele BDC",
+        "audience": "Writers, authors and publishing professionals",
+        "selection": {
+          "purpose": "writing"
+        },
+        "toolkitName": "Writers Toolkit",
+        "toolkitCover": "assets/collections/for-writers.webp",
+        "download": "/downloads/for-writers-toolkit.zip",
+        "about": "I’m Emanuele BDC, an AI educator and consultant based in Milan. I created Dangerous Writers to share practical editorial workflows that help writers keep control of their words. The tools belong to the Plug My Chat project: preserve your methods, reuse them across compatible AI platforms, and decide what goes into your work.",
+        "manifesto": "Your voice. Your work. Your choice of AI."
       }
     },
     {

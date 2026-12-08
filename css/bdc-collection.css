@@ -1,0 +1,29 @@
+/* BDC Collection Standard v1: reuse the existing editorial palette and typography. */
+.bdc-collection{font-family:Helvetica,Arial,sans-serif;color:#161616;background:#fff}
+.bdc-collection>header,.bdc-collection>main{max-width:70rem}
+.bdc-collection .writer-mast{gap:1rem}
+.bdc-hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,5vw,4rem);padding:1rem 0 1.8rem;border-bottom:1px solid #bbb}
+.bdc-hero h1{font-size:clamp(2.5rem,6.8vw,5.25rem);max-width:15ch}
+.bdc-hero img{width:min(100%,16rem);height:auto;justify-self:center}
+.bdc-byline{font-size:.98rem;font-weight:700;color:#444}
+.bdc-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:.85rem}
+.bdc-actions button{font:inherit;font-weight:700;cursor:pointer}
+.bdc-product{display:grid;grid-template-columns:clamp(90px,18vw,180px) minmax(0,1fr);align-items:start;gap:clamp(.8rem,3vw,2rem);padding:1.3rem 0;border-bottom:1px solid #bdbdbd}
+.bdc-cover-link img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain}
+.bdc-product h3{margin:0 0 .25rem;font-size:clamp(1.25rem,3vw,1.75rem);line-height:1.1}
+.bdc-product h3 a{color:inherit;text-decoration:none}
+.bdc-product h3 a:hover{text-decoration:underline}
+.bdc-product-copy{min-width:0}
+.bdc-product p{margin:.45rem 0;max-width:68ch;font-size:1rem;line-height:1.5}
+.bdc-product .bdc-claim{font-weight:750;color:#8e1c21}
+.bdc-use-cases{padding-left:1.2rem;margin:.5rem 0;line-height:1.45}
+.bdc-details{color:#161616;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.bdc-toast{position:fixed;inset:auto 1rem 1rem;z-index:20;margin:auto;max-width:28rem;background:#151515;color:#fff;padding:.8rem 1rem;font-weight:700}
+.bdc-toast:empty{display:none}
+#bdc-sheet{position:fixed;margin:0 0 0 auto;inset:0;width:min(760px,100%);height:100%;max-height:100%;max-width:100%;padding:0;border:0;background:#fff}
+#bdc-sheet::backdrop{background:#0008}
+.bdc-dialog-head{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;border-bottom:1px solid #bbb}
+.bdc-dialog-head a,.bdc-dialog-head button{min-height:44px;display:inline-flex;align-items:center;color:#161616;font-size:1rem}
+.bdc-dialog-head button{background:#fff;border:1px solid #777;padding:.5rem;cursor:pointer}
+#bdc-frame{width:100%;height:calc(100% - 61px);border:0}
+@media(max-width:620px){.bdc-hero{grid-template-columns:minmax(0,1fr) clamp(75px,26vw,120px);align-items:start;gap:.65rem}.bdc-hero h1{font-size:clamp(2rem,8vw,3rem)}.bdc-hero .bdc-actions{display:grid}.bdc-product{grid-template-columns:clamp(80px,26vw,110px) minmax(0,1fr);gap:.8rem}.bdc-product .bdc-actions{gap:.4rem}.bdc-product .writers-cta{padding:.5rem .65rem}.bdc-product p,.bdc-use-cases{font-size:.95rem}}

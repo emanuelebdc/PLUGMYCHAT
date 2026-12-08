@@ -35,7 +35,7 @@ The Catalog is the complete, searchable product archive. Curated toolkits have i
 
 - Edit `config/curated-collections.json` for the promise, scope, limitations, ordered steps, example and FAQ. Provide a distinct illustrated 1200×1800 WebP; the build validates artwork and references, generates directory and landing pages, and updates the sitemap.
 - Landings open with the selection, not catalog search or sort controls. Bands use the product introduction, and Copy and ZIP work independently. Clicking a band opens the canonical complete sheet inside the collection, with navigation in the visible order. For Writers uses a right-side drawer; other collections use centered overlays.
-- Dangerous AI has its own editorial navigation (Home, Toolkit, Resources, Free Bundle), no app dock, and a distinct introduction and worksheet. Its footer links back to Plug My Chat. Its drawer keeps product details visible if the original embedded sheet cannot load and offers a direct link to that product. For Writers includes all released Writing products, grouped by stage, shown in a cover gallery. The free bundle is rebuilt from released writing products with approved distribution and matching personal/non-commercial license. Set writingPath on product metadata to plan, write, edit, publish or promote; default derives from writingStage. Set publishedOn on each newly published product. Bundle version is a fingerprint of verified archive bytes. No storefront or paid edition. The old category URL redirects to `/collections/for-writers/`. Writing stays in the internal product schema and displays under Content & Learning in the main catalog.
+- Dangerous Writers uses the opt-in BDC Collection Standard: Home, Writers Toolkit, FAQ, About. See the standard below. Existing catalog products and canonical ZIPs are the source.
 - Check keyboard focus and return, mobile layout, live artworks, direct canonical routes, and shared Portable links after publication.
 
 ## Quality gate and deployment
@@ -47,3 +47,7 @@ The Catalog is the complete, searchable product archive. Curated toolkits have i
 [Earlier app decisions in Git history](https://github.com/emanuelebdc/PLUGMYCHAT/blob/5d0668c1adb00a62d4cad746cc7dd374084f9f52/docs/UPDATE-WORKFLOW.md).
 
 The standalone writers site also publishes a practical guide and complete FAQ at `/collections/for-writers/guide/` and `/collections/for-writers/faq/`. Writer product links render in the landing HTML before JavaScript, and each public page has its own canonical URL, title and description. Keep the routes stable if the brand name changes.
+
+## BDC Collection Standard v1
+
+Dangerous Writers is the first opt-in implementation. See [standard and creation instructions](BDC-COLLECTION-STANDARD.md). The new four-page navigation is Home, Writers Toolkit, FAQ and About. The existing guide remains accessible; previous bundle URL redirects to the toolkit page.
