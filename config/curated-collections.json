@@ -24,7 +24,7 @@
         }
       ],
       "about": {
-        "intro": "Twelve reusable AI workflows for organizing story ideas, improving a draft without losing your voice, and preparing a synopsis or book listing.",
+        "intro": "A toolkit of 12 Portable AI workflows for writers: turn notes into a chapter plan, get specific feedback on drafts, and prepare a synopsis, author bio or book listing.",
         "uses": [
           "Keep a story’s facts and characters consistent across chapters.",
           "Get evidence-based feedback and decide which revision comes first.",
@@ -73,8 +73,8 @@
       "sourcePurpose": "writing",
       "legacyPath": "/category/for-writers/",
       "editorial": {
-        "headline": "From first draft to publication, without losing your voice.",
-        "intro": "A curated toolkit for novelists and nonfiction writers. Plan your next chapter, find what needs a rewrite, or turn a finished manuscript into a synopsis readers can understand."
+        "headline": "Make the next draft better. Keep it yours.",
+        "intro": "Twelve Portable AI workflows for writers. Turn rough notes into a chapter plan, find the scene that needs a rewrite, and prepare a synopsis that makes readers want to open the book."
       }
     },
     {
