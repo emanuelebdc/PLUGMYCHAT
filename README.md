@@ -1,10 +1,19 @@
 # Plug My Chat
 
-A public archive of platform-agnostic AI workflows. **Run one in chat. Keep the files. Switch AI without starting over.**
+I’m Emanuele BDC. Plug My Chat is my personal archive of reusable AI workflows, shared with anyone who wants to try them. I built it to push back against platform lock-in: **the work you put into a method shouldn’t be trapped in the AI where you made it.**
 
 - [Open the app and browse all Portables](https://plugmychat.emagumroad.workers.dev/)
 - [Download Make a Portable (ZIP)](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip) · [Quick start](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md)
 - [Release log](#release-log) · [Portable catalog and ZIPs](#the-portable-catalog)
+
+## The idea
+
+- **Start with a method.** Each Portable tells the AI what to do, what it needs and what a useful result looks like.
+- **Try it in a chat.** Copy the workflow into a compatible AI instead of setting everything up from scratch.
+- **Keep a copy you control.** The ZIP gives you readable files you can back up and revisit, even if a platform changes.
+- **Move or adapt it.** Take the same method to another AI, or adapt it for a project, skill or agent. Check what tools the new setup supports.
+- **Share what works.** Send someone the product page, or share the files when the Portable’s license allows it.
+- **Bring your own.** Use Make a Portable to convert a prompt, skill or plugin into a workflow you can carry forward.
 
 <p align="center">
   <img src="covers/03-change-ai.webp" width="216" alt="Change AI. Keep your work. A red unplugged cable leads to an open door.">
