@@ -173,3 +173,15 @@ body[data-collection-layout="expanded"] .section-switch a{min-width:0;max-width:
  .toolkit-hero .writers-sales-promise{grid-column:2;grid-row:2;margin:0;align-self:start}
  .toolkit-hero .collection-description,.toolkit-hero .writers-sales-actions{grid-column:1/-1}
 }
+
+.toolkit-credit{display:inline-flex;align-items:center;gap:.32rem;color:#414141;font-size:.81rem;font-weight:700;line-height:1.28;text-underline-offset:.2em;min-height:32px;margin:0 0 .22rem}
+.toolkit-credit img{display:block;width:17px;height:17px;flex:none}
+.toolkit-credit:focus-visible{outline:2px solid #111;outline-offset:3px}
+.toolkit-instructions{margin:.22rem 0;padding-left:1.38rem;line-height:1.5}
+.toolkit-instructions li+li{margin-top:.34rem}
+@media(max-width:500px){
+ .toolkit-hero .toolkit-cover{grid-row:1/4}
+ .toolkit-hero .toolkit-credit{grid-column:2;grid-row:1;align-self:start;margin:0}
+ .toolkit-hero .category-title-row{grid-row:2}
+ .toolkit-hero .writers-sales-promise{grid-row:3}
+}

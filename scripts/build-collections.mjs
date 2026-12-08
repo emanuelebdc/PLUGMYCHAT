@@ -27,7 +27,7 @@ function scaffold({title,description,path,body}){
 }
 function toolkitHero(c,count,bundle){
  const download=bundle?'<a class="writers-cta" href="'+bundle.path+'" download>Download the bundle <span aria-hidden="true">·</span> ZIP</a>':'';
- return '<section class="category-page-heading collection-catalog-heading toolkit-hero" aria-labelledby="collectionTitle"><img class="toolkit-cover" src="'+coverURL(c)+'" alt="" width="1200" height="1800" fetchpriority="high"><div class="toolkit-hero-copy"><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+count+' Portables">'+count+'</span></div><p class="writers-sales-promise">'+esc(c.sales.promise)+'</p>'+collectionDescription(c)+'<div class="writers-sales-actions"><a class="writers-cta writers-cta-primary" href="#collection-toolkit">Explore the '+count+' Portables <span aria-hidden="true">↓</span></a>'+download+'</div></div></section>';
+ return '<section class="category-page-heading collection-catalog-heading toolkit-hero" aria-labelledby="collectionTitle"><img class="toolkit-cover" src="'+coverURL(c)+'" alt="" width="1200" height="1800" fetchpriority="high"><div class="toolkit-hero-copy"><a class="toolkit-credit" href="/" aria-label="A Plug My Chat collection, open the catalog"><img src="/icons/plug.svg" width="17" height="17" alt="">A Plug My Chat collection</a><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+count+' Portables">'+count+'</span></div><p class="writers-sales-promise">'+esc(c.sales.promise)+'</p>'+collectionDescription(c)+'<div class="writers-sales-actions"><a class="writers-cta writers-cta-primary" href="#collection-toolkit">Explore the '+count+' Portables <span aria-hidden="true">↓</span></a>'+download+'</div></div></section>';
 }
 function toolkitFaq(c){
  return '<section class="writers-faq collection-about" aria-labelledby="toolkit-faq-title"><h2 id="toolkit-faq-title">FAQ</h2>'+c.sales.faqs.map(([q,a])=>'<details><summary><strong>'+esc(q)+'</strong></summary><div class="collection-about-body"><p>'+esc(a)+'</p></div></details>').join('')+'</section>';
@@ -36,7 +36,9 @@ function collectionDescription(c){return '<div class="collection-description"><p
 function aboutPanel(c,byId,example){
  const icon=(path)=>'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+path+'"/></svg>';
  const pathIcon=icon('M4 5h16M4 12h16M4 19h16M4 5v14');
- return '<section class="collection-bridge collection-catalog-path collection-about" aria-label="About this collection"><details><summary>'+pathIcon+'<strong>Suggested path</strong><span>· '+c.steps.length+' steps</span></summary><div class="collection-about-body">'+stepsHtml(c,byId)+example+'</div></details></section>';
+ const startIcon=icon('m8 5 11 7-11 7z');
+ const use='<details><summary>'+startIcon+'<strong>How to use the toolkit</strong></summary><div class="collection-about-body"><ol class="toolkit-instructions"><li>Pick one Portable for the task you want to do.</li><li>Press Copy and paste the instructions into a compatible AI chat, or use that Portable’s ZIP. If your chat can’t open archives, extract the package and read START.md.</li><li>Provide the material it asks for, then review the result before you use it.</li></ol></div></details>';
+ return '<section class="collection-bridge collection-catalog-path collection-about" aria-label="About this collection">'+use+'<details><summary>'+pathIcon+'<strong>Suggested path</strong><span>· '+c.steps.length+' steps</span></summary><div class="collection-about-body">'+stepsHtml(c,byId)+example+'</div></details></section>';
 }
 function stepsHtml(c,byId){
  return '<ol class="collection-steps">'+c.steps.map(s=>{
