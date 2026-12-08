@@ -1,5 +1,4 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
-import {writeWritersBundle} from './build-writers-bundle.mjs';
 
 const origin='https://plugmychat.emagumroad.workers.dev';
 const hub='/collections/';
@@ -25,9 +24,8 @@ function no(condition,message){if(!condition)throw Error('Collections: '+message
 function scaffold({title,description,path,body}){
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="description" content="'+esc(description)+'"><title>'+esc(title)+' | Plug My Chat</title><link rel="canonical" href="'+origin+path+'"><link rel="icon" href="/icons/plug.svg"><link rel="stylesheet" href="/css/collections.css"><link rel="manifest" href="/manifest.webmanifest"></head><body class="collection-page"><a class="collection-skip" href="#collection-main">Skip to content</a><header class="collection-top"><a href="/" class="collection-brand" aria-label="Plug My Chat catalog"><img src="/icons/plug.svg" width="24" height="24" alt="">Plug My Chat</a>'+activeCollectionsNav+'</header><main id="collection-main" class="collection-main">'+body+'</main></body></html>\n';
 }
-function toolkitHero(c,count,bundle){
- const download=bundle?'<a class="writers-cta" href="'+bundle.path+'" download>Download the bundle <span aria-hidden="true">·</span> ZIP</a>':'';
- return '<section class="category-page-heading collection-catalog-heading toolkit-hero" aria-labelledby="collectionTitle"><img class="toolkit-cover" src="'+coverURL(c)+'" alt="" width="1200" height="1800" fetchpriority="high"><div class="toolkit-hero-copy"><a class="toolkit-credit" href="/" aria-label="A Plug My Chat collection, open the catalog"><img src="/icons/plug.svg" width="17" height="17" alt="">A Plug My Chat collection</a><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+count+' Portables">'+count+'</span></div><p class="writers-sales-promise">'+esc(c.sales.promise)+'</p>'+collectionDescription(c)+'<div class="writers-sales-actions"><a class="writers-cta writers-cta-primary" href="#collection-toolkit">Explore the '+count+' Portables <span aria-hidden="true">↓</span></a>'+download+'</div></div></section>';
+function toolkitHero(c,count){
+ return '<section class="category-page-heading collection-catalog-heading toolkit-hero" aria-labelledby="collectionTitle"><img class="toolkit-cover" src="'+coverURL(c)+'" alt="" width="1200" height="1800" fetchpriority="high"><div class="toolkit-hero-copy"><a class="toolkit-credit" href="/" aria-label="A Plug My Chat collection, open the catalog"><img src="/icons/plug.svg" width="17" height="17" alt="">A Plug My Chat collection</a><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+count+' Portables">'+count+'</span></div><p class="writers-sales-promise">'+esc(c.sales.promise)+'</p>'+collectionDescription(c)+'<div class="writers-sales-actions"><a class="writers-cta writers-cta-primary" href="#collection-toolkit">Explore the '+count+' Portables <span aria-hidden="true">↓</span></a></div></div></section>';
 }
 function toolkitFaq(c,id='') {
  return '<section '+(id?'id="'+id+'" tabindex="-1" ':'')+'class="writers-faq collection-about" aria-labelledby="toolkit-faq-title"><h2 id="toolkit-faq-title">FAQ</h2>'+c.sales.faqs.map(([q,a])=>'<details><summary><strong>'+esc(q)+'</strong></summary><div class="collection-about-body"><p>'+esc(a)+'</p></div></details>').join('')+'</section>';
@@ -37,12 +35,15 @@ function writerLinks(){return '<a href="#collection-toolkit">Toolkit</a><a href=
 function writerHeader(){
  return '<div class="writer-mast"><span class="writer-wordmark">For Writers</span><nav class="writer-nav-wide" aria-label="For Writers">'+writerLinks()+'</nav><details class="writer-nav-menu"><summary><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Menu</summary><nav aria-label="For Writers">'+writerLinks()+'</nav></details></div>';
 }
-function writerHero(c,count,bundle){
- return '<section class="writer-editorial-hero" aria-labelledby="collectionTitle"><div class="writer-hero-text"><p class="writer-kicker">The writing toolkit <span aria-hidden="true">/</span> '+count+' Portables</p><h1 id="collectionTitle">'+esc(c.title)+'</h1><p class="writer-promise">'+esc(c.editorial.headline)+'</p><p class="writer-standfirst">'+esc(c.editorial.intro)+'</p><div class="writers-sales-actions"><a class="writers-cta writers-cta-primary" href="#collection-toolkit">Explore the toolkit</a><a class="writers-cta" href="'+bundle.path+'" download>Download all '+count+' tools (ZIP)</a></div></div><img class="toolkit-cover writer-editorial-cover" src="'+coverURL(c)+'" alt="" width="1200" height="1800" fetchpriority="high"></section>';
+function writerHero(c,count){
+ return '<section class="writer-editorial-hero" aria-labelledby="collectionTitle"><div class="writer-hero-text"><p class="writer-kicker">The writing toolkit <span aria-hidden="true">/</span> '+count+' Portables</p><h1 id="collectionTitle">'+esc(c.title)+'</h1><p class="writer-promise">'+esc(c.editorial.headline)+'</p><p class="writer-standfirst">'+esc(c.editorial.intro)+'</p><div class="writers-sales-actions"><a class="writers-cta writers-cta-primary" href="#collection-toolkit">Explore the toolkit</a><a class="writers-cta" href="#writer-how-to">See how it works</a></div></div><img class="toolkit-cover writer-editorial-cover" src="'+coverURL(c)+'" alt="" width="1200" height="1800" fetchpriority="high"></section>';
+}
+function writerScope(){
+ return '<section class="writer-scope" aria-labelledby="writer-scope-title"><h2 id="writer-scope-title">AI for the work behind the writing</h2><p>Emanuele BDC brings together reusable AI workflows for the jobs that come up between a blank page and a finished work. Try any tool here: open its full sheet, copy the instructions into your AI chat, or keep its individual ZIP.</p><ul><li><strong>Drafting</strong><span>Develop scenes and keep a long project consistent.</span></li><li><strong>Revision</strong><span>Spot weak passages and decide what to rewrite.</span></li><li><strong>Publishing</strong><span>Prepare the synopsis, author bio and book page.</span></li></ul></section>';
 }
 function writerArticle(c,byId){
  const link=id=>'<a href="'+productPath(byId.get(id))+'">'+esc(pname(byId.get(id)))+'</a>';
- return '<section id="writer-how-to" tabindex="-1" class="writer-editorial-section" aria-labelledby="writer-how-to-title"><h2 id="writer-how-to-title">How to use the toolkit</h2><ol class="writer-instructions"><li><strong>Choose one job.</strong> Pick a tool for the stage you’re working on. A scene or outline is usually enough to start.</li><li><strong>Start in your AI chat.</strong> Use <b>Copy</b> for paste-ready instructions. Or download the tool’s <b>ZIP</b>, extract it and start with <code>START.md</code>. The collection download contains all the individual ZIPs.</li><li><strong>Give it your material.</strong> Follow the tool’s first question, then review the result against your draft before deciding what to keep.</li></ol><aside class="writer-example" aria-labelledby="writer-example-title"><h3 id="writer-example-title">Try it: revise the opening of a mystery</h3><p>Paste a short scene into '+link('knife-edge-critique')+' and ask it to flag where a clue gives too much away. It should point to a passage and suggest what to revise first. Make the edit yourself, then run '+link('publish-ready-check')+' to check what still needs attention before sharing the draft.</p></aside><a class="writer-resource" href="/downloads/for-writers-revision-card.md" download>Download the revision worksheet (.md)</a></section>'+toolkitFaq(c,'writer-faq')+'<footer class="writer-signature"><p>A collection by Emanuele BDC.</p><a href="/">Part of Plug My Chat</a></footer>';
+ return '<section id="writer-how-to" tabindex="-1" class="writer-editorial-section" aria-labelledby="writer-how-to-title"><h2 id="writer-how-to-title">How to use the toolkit</h2><ol class="writer-instructions"><li><strong>Choose one job.</strong> Pick a tool for the stage you’re working on. A scene or outline is usually enough to start.</li><li><strong>Start in your AI chat.</strong> Use <b>Copy</b> for paste-ready instructions. Or download the tool’s <b>ZIP</b>, extract it and start with <code>START.md</code>. Each download is for one tool.</li><li><strong>Give it your material.</strong> Follow the tool’s first question, then review the result against your draft before deciding what to keep.</li></ol><aside class="writer-example" aria-labelledby="writer-example-title"><h3 id="writer-example-title">Try it: revise the opening of a mystery</h3><p>Paste a short scene into '+link('knife-edge-critique')+' and ask it to flag where a clue gives too much away. It should point to a passage and suggest what to revise first. Make the edit yourself, then run '+link('publish-ready-check')+' to check what still needs attention before sharing the draft.</p></aside><a class="writer-resource" href="/downloads/for-writers-revision-card.md" download>Download the revision worksheet (.md)</a></section>'+toolkitFaq(c,'writer-faq')+'<footer class="writer-signature"><p>A collection by Emanuele BDC.</p><a href="/">Part of Plug My Chat</a></footer>';
 }
 function collectionDescription(c){return '<div class="collection-description"><p><strong>What it does</strong><span>'+esc(c.about.intro)+'</span></p><p><strong>What it doesn’t do</strong><span>'+esc(c.about.limit)+'</span></p></div>';}
 function aboutPanel(c,byId,example){
@@ -100,8 +101,6 @@ export async function writeCollectionPages(products){
  no(catalog.split(token).length===2&&catalog.includes('<!--CATEGORY_HEADING-->'),'catalog shell anchors missing');
  for(const {c,ids,path} of specs){
   const example='<aside class="collection-example" aria-label="Example"><strong>Example</strong><p>'+esc(c.example)+'</p></aside>';
-  const bundle=c.sourcePurpose?await writeWritersBundle(products,c.sourcePurpose):null;
-  no(!bundle||bundle.count===ids.length,'bundle and selection disagree');
   const writers=c.slug==='for-writers';
   const bridge=writers?writerArticle(c,byId):aboutPanel(c,byId,example)+toolkitFaq(c);
   const data=JSON.stringify({slug:c.slug,title:c.title,ids}).replace(/</g,'\\u003c');
@@ -111,7 +110,7 @@ export async function writeCollectionPages(products){
    .replace(/<title>[^<]*<\/title>/,'<title>'+esc(c.title)+' | Plug My Chat</title>')
    .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(c.about.intro)+'">')
    .replace('<body data-collection-layout="expanded">','<body data-collection-layout="expanded" data-collection="'+esc(c.slug)+'"'+mode+'>')
-   .replace('<!--CATEGORY_HEADING-->',()=>writers?writerHero(c,ids.length,bundle):toolkitHero(c,ids.length,bundle))
+   .replace('<!--CATEGORY_HEADING-->',()=>writers?writerHero(c,ids.length)+writerScope():toolkitHero(c,ids.length))
    .replace('<section id="homeSystems"', '<div id="collection-toolkit" class="writer-toolkit-anchor" tabindex="-1"></div><section id="homeSystems"')
    .replace('id="homeSystemsTitle" class="home-sr-only"','id="homeSystemsTitle" class="collection-results-heading"')
    .replace(/<noscript><nav aria-label="Portable product pages">.*?<\/nav><\/noscript>/s,()=>'<noscript><nav aria-label="Selected Portables"><ul>'+links+'</ul></nav></noscript>')
@@ -129,7 +128,7 @@ export async function writeCollectionPages(products){
     .replace('</head>','<link rel="stylesheet" href="/css/writers-editorial.css"></head>')
     .replace('Skip to catalog','Skip to toolkit').replace('>Catalog results</span>','>For Writers toolkit</span>')
     .replace('<h1 id="savedTitle">Favorites</h1>','<h2 id="savedTitle">Favorites</h2>')
-    .replace('src="/js/app.js" defer','src="/js/app.js?v=writers-editorial-1" defer')
+    .replace('src="/js/app.js" defer','src="/js/app.js?v=writers-editorial-2" defer')
     .replace('</body>','<script src="/js/writers-editorial.js" defer></script></body>');
   }
   await mkdir('dist'+path,{recursive:true});await writeFile('dist'+path+'index.html',page);published.push(path);

@@ -297,19 +297,20 @@ function makeExpandedTile(p){
   headline.onclick=()=>copyFromTap(p);
  }
  const cover=typeof p.cover==='string'?safeURL(p.cover):null;
- if(cover){const im=make('img','expanded-cover');im.alt='';im.width=56;im.height=84;im.loading='lazy';im.decoding='async';im.addEventListener('error',()=>im.replaceWith(inventoryIcon('package')),{once:true});im.src=cover;headline.append(im);}
+ if(cover){const im=make('img','expanded-cover');im.alt='';im.width=writerLanding?120:56;im.height=writerLanding?180:84;im.loading='lazy';im.decoding='async';im.addEventListener('error',()=>im.replaceWith(inventoryIcon('package')),{once:true});im.src=cover;headline.append(im);}
  else headline.append(inventoryIcon('package'));
  const name=make('span','expanded-name',catalogProductName(p)),caption=p.webPage?.claimLine||p.claim;
  const summary=collectionLanding&&p.webPage?.intro?p.webPage.intro:(typeof p.summary==='string'&&p.summary.trim()?p.summary.trim():String(p.webPage?.intro||p.description||'').split(/\r?\n/)[0].trim());
  if(collectionLanding){
   const intro=String(p.webPage?.intro||p.summary||caption||summary).trim();
-  if(intro)name.append(make('span','expanded-summary writer-card-intro',intro));
+  if(writerLanding&&p.summary)name.append(make('span','expanded-summary writer-card-intro',p.summary));
+  else if(intro)name.append(make('span','expanded-summary writer-card-intro',intro));
  }else{
   if(caption)name.append(make('span','expanded-claim',caption));
   if(summary&&summary!==caption)name.append(make('span','expanded-summary',summary));
   }
  headline.setAttribute('aria-label',(collectionLanding?'Open full sheet for ':'Copy ')+catalogProductName(p));
- headline.append(name);title.append(headline);article.append(title);
+ headline.append(name);if(writerLanding)headline.append(make('span','writer-view-details','View details'));title.append(headline);article.append(title);
  const actions=make('div','catalog-quick-actions expanded-actions'),tools=makeCatalogActions(p,!collectionLanding);
  if(collectionLanding){
   const take=[...tools.children].slice(0,2);
