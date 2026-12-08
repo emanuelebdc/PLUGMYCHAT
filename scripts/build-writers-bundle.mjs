@@ -39,10 +39,17 @@ function verify(a,entries){
  if(offset!==end)throw Error('Writers bundle unexpected directory length');
 }
 export async function writeWritersBundle(products,category){
- const picked=products.filter(p=>p.status==='Released'&&p.purpose===category);
+ const candidates=products.filter(p=>p.status==='Released'&&p.purpose===category);
+ const picked=[];
+ for(const p of candidates){
+  if(p.distributionApproved!==true||!p.activationRoot||!/^Copyright \d{4} Emanuele BDC \/ EmaF205\. All rights reserved\. Free for personal, non-commercial use\./.test(p.rights))continue;
+  const license=await readFile(p.activationRoot+'/LICENSE.md','utf8');
+  if(!license.includes(p.rights))throw Error('Writers bundle license mismatch '+p.id);
+  picked.push(p);
+ }
  if(!picked.length||picked.length>100)throw Error('Writers bundle requires between 1 and 100 released products');
  picked.sort((a,b)=>order.indexOf(a.writingStage)-order.indexOf(b.writingStage)||(a.webPage?.displayName||a.name).localeCompare(b.webPage?.displayName||b.name,'en'));
- const seen=new Set(),entries=[],checks=[],lines=['# For Writers: Plug My Chat toolkit','','Choose one workflow first. This outer ZIP is an archive, not an installer. Unpack it, then use an individual Portable ZIP in a compatible AI chat or follow the included START.md after extracting it. Each Portable retains its own terms; see its license before reuse. This bundle grants no additional distribution rights.',''];
+ const seen=new Set(),entries=[],checks=[],lines=['# Dangerous AI — Free Bundle','','Choose one workflow first. This outer ZIP is an archive, not an installer. Unpack it, then use an individual Portable ZIP in a compatible AI chat or follow the included START.md after extracting it. Each Portable retains its own terms; see its license before reuse. This bundle grants no additional distribution rights.',''];
  let stage=null;
  for(const p of picked){
   if(!safe.test(p.id)||seen.has(p.id)||!order.includes(p.writingStage))throw Error('Writers bundle invalid product '+p.id);
@@ -61,5 +68,6 @@ export async function writeWritersBundle(products,category){
  const bytes=archive(all);if(bytes.length>25*1024*1024)throw Error('Writers bundle exceeds the hosting asset limit');
  verify(bytes,all);await mkdir('dist/downloads',{recursive:true});await writeFile('dist'+route,bytes);
  console.log('PLUGMYCHAT: verified Writers bundle with '+picked.length+' individual ZIPs.');
- return {path:route,count:picked.length};
+ const version=hash(bytes).slice(0,12);
+ return {path:route,count:picked.length,ids:picked.map(p=>p.id),version,bytes:bytes.length,sha256:hash(bytes)};
 }

@@ -3,8 +3,8 @@
   "collections": [
     {
       "slug": "for-writers",
-      "title": "Dangerous AI — The Author’s Toolkit",
-      "promise": "Plan a story, pressure-test the draft, and show readers why it matters.",
+      "title": "Dangerous AI — The Independent AI Hub for Writers",
+      "promise": "Plan, write, edit, publish and promote your work with free AI writing workflows.",
       "example": "An author planning a coastal mystery tracks an unresolved detail in the story bible, tests whether the opening earns reader trust, and writes a spoiler-free blurb from the revised outline.",
       "steps": [
         {
@@ -24,7 +24,7 @@
         }
       ],
       "about": {
-        "intro": "Write better with 12 Portable AI workflows for fiction and nonfiction. Plan a chapter, revise with evidence, and prepare a synopsis, author bio or book listing.",
+        "intro": "Free AI writing workflows and editorial resources for fiction and nonfiction, from planning to presenting your next book.",
         "uses": [
           "Keep a story’s facts and characters consistent across chapters.",
           "Get evidence-based feedback and decide which revision comes first.",
@@ -74,7 +74,7 @@
       "legacyPath": "/category/for-writers/",
       "editorial": {
         "headline": "Write better. Stay dangerous.",
-        "intro": "Twelve Portable AI workflows for fiction and nonfiction. Turn scattered notes into a chapter plan, get a critique grounded in your own lines, and write a synopsis without giving the book away."
+        "intro": "A free, independent home for writers who want to work with AI without surrendering their voice. Find the right workflow, get unstuck, and keep your work yours."
       }
     },
     {
