@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "slug": "for-writers",
+      "title": "For Writers",
+      "promise": "Plan a story, pressure-test the draft, and show readers why it matters.",
+      "category": "writing",
+      "path": "/category/for-writers/",
+      "example": "An author planning a coastal mystery tracks an unresolved detail in the story bible, tests whether the opening earns reader trust, and writes a spoiler-free blurb from the revised outline.",
+      "steps": [
+        {
+          "id": "story-bible",
+          "task": "Plan the story",
+          "handoff": "Keep a short record of the characters, rules and open questions."
+        },
+        {
+          "id": "knife-edge-critique",
+          "task": "Pressure-test the draft",
+          "handoff": "Use a draft excerpt and the story bible to identify your highest-impact revision."
+        },
+        {
+          "id": "book-synopsis",
+          "task": "Present the finished book",
+          "handoff": "Use the revised outline to produce a reader-facing, spoiler-free description."
+        }
+      ]
+    },
+    {
+      "slug": "for-teachers",
+      "title": "For Teachers",
+      "promise": "Plan an activity, make one visual aid, and check what students understood.",
+      "example": "For a 45-minute lesson on evaluating online sources, design a small-group comparison, create a one-page source checklist, then use a five-question exit quiz with an answer key.",
+      "steps": [
+        {
+          "id": "workshop-lab",
+          "task": "Plan the activity",
+          "handoff": "Leave with a lesson objective, a practical exercise and observable success criteria."
+        },
+        {
+          "id": "infographic-studio",
+          "task": "Make one useful visual",
+          "handoff": "Use the objective and verified source notes to create a visual brief or illustration, depending on the host."
+        },
+        {
+          "id": "quiz-factory",
+          "task": "Check understanding",
+          "handoff": "Turn the lesson material into questions that test the objective rather than recall alone."
+        }
+      ]
+    },
+    {
+      "slug": "for-ux-designers",
+      "title": "For UX Designers",
+      "promise": "Find what blocks users, simplify the flow, and check the revised experience.",
+      "example": "Review a signup flow that asks for an email twice. Record the evidence, remove the duplicate question without hiding consent, and verify that the first useful screen is reachable.",
+      "steps": [
+        {
+          "id": "ux-audit",
+          "task": "Diagnose the current flow",
+          "handoff": "Record observed issues, impact and what still needs testing."
+        },
+        {
+          "id": "zero-friction",
+          "task": "Remove unnecessary steps",
+          "handoff": "Use the findings to propose a shorter flow that keeps consent and required decisions visible."
+        },
+        {
+          "id": "visual-asset-factory",
+          "task": "Clarify the interface",
+          "handoff": "Turn the agreed direction into a usable set of interface and asset rules."
+        },
+        {
+          "id": "quality-gate",
+          "task": "Check what blocks delivery",
+          "handoff": "Confirm the new flow against its requirements and separate evidence from open checks."
+        }
+      ]
+    },
+    {
+      "slug": "for-web-designers",
+      "title": "For Web Designers",
+      "promise": "Turn a brief into a web app plan and check the site before it goes live.",
+      "example": "Plan a browser-only tool with one input and one useful output. Define accessible states and visuals, retest a broken export, and check the release on mobile and with a keyboard.",
+      "steps": [
+        {
+          "id": "skill-to-web-app",
+          "task": "Scope the app",
+          "handoff": "Translate the workflow into screens, interactions, and practical acceptance criteria."
+        },
+        {
+          "id": "visual-asset-factory",
+          "task": "Specify the visuals",
+          "handoff": "Turn references into design rules and an asset list without cloning their content."
+        },
+        {
+          "id": "repair-regression",
+          "task": "Fix and retest",
+          "handoff": "Verify the defect and check the neighboring paths after the fix."
+        },
+        {
+          "id": "web-launch-check",
+          "task": "Run the release check",
+          "handoff": "Decide what can ship based on observed journeys, mobile and keyboard checks, and the live deployment."
+        }
+      ]
+    }
+  ]
+}

@@ -29,6 +29,10 @@ node scripts/update-readme-catalog.mjs
 python3 -m http.server 8000 --directory dist
 ```
 
+## Curated Collections
+
+`config/curated-collections.json` holds ordered steps, examples and the canonical route for each collection. Add or reorder released Portable IDs, not copied cards or downloads. The normal catalog build validates every reference, rejects duplicates within a collection, and regenerates the directory, collection pages, and sitemap. A Portable may appear in multiple collections without changing its catalog category. For Writers reuses its existing category URL and gets an optional starter path. When adding a collection, open it from the catalog, test its ordered links and confirm the filters and bottom dock are unchanged.
+
 ## Quality gate and deployment
 
 1. Check build output, release approval, cover dimensions and actual ZIP contents. Test Copy, share links and the affected UX on both narrow mobile and desktop. Test clean-chat activation if available; otherwise mark it **not run**. See [final QA](FINAL-QUALITY-GATE.md).

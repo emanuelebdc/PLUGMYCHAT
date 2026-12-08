@@ -231,7 +231,7 @@ First GitHub releases, newest first (Europe/Rome). Edits don’t reset the relea
 
 <!-- RELEASES:START -->
 
-**8 December 2026** · 12 new Portables
+**8 December 2026** · 14 new Portables
 
 - [Author Bio Architect](<https://plugmychat.emagumroad.workers.dev/portable/author-bio-architect/>)
 - [Book Sales Page](<https://plugmychat.emagumroad.workers.dev/portable/book-sales-page/>)
@@ -245,6 +245,8 @@ First GitHub releases, newest first (Europe/Rome). Edits don’t reset the relea
 - [Story Bible](<https://plugmychat.emagumroad.workers.dev/portable/story-bible/>)
 - [Tone Assassin](<https://plugmychat.emagumroad.workers.dev/portable/tone-assassin/>)
 - [Transcript-to-Chapter](<https://plugmychat.emagumroad.workers.dev/portable/transcript-to-chapter/>)
+- [UX Audit](<https://plugmychat.emagumroad.workers.dev/portable/ux-audit/>)
+- [Web Launch Check](<https://plugmychat.emagumroad.workers.dev/portable/web-launch-check/>)
 
 <details>
 <summary><strong>Earlier releases</strong></summary>
@@ -298,7 +300,7 @@ First GitHub releases, newest first (Europe/Rome). Edits don’t reset the relea
 
 <!-- PORTABLES:START -->
 
-**38 published Portables** · [Browse in the app](https://plugmychat.emagumroad.workers.dev/)
+**40 published Portables** · [Browse in the app](https://plugmychat.emagumroad.workers.dev/)
 
 | Portable | Download |
 | --- | --- |
@@ -337,7 +339,9 @@ First GitHub releases, newest first (Europe/Rome). Edits don’t reset the relea
 | **[Story Bible](<https://plugmychat.emagumroad.workers.dev/portable/story-bible/>)**<br>Keep your story world consistent without freezing it. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/story-bible/story-bible.zip>) |
 | **[Tone Assassin](<https://plugmychat.emagumroad.workers.dev/portable/tone-assassin/>)**<br>Find shifts in tone and fix them without flattening your voice. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/tone-assassin/tone-assassin.zip>) |
 | **[Transcript-to-Chapter](<https://plugmychat.emagumroad.workers.dev/portable/transcript-to-chapter/>)**<br>Turn spoken ideas into a chapter that still sounds like you. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/transcript-to-chapter/transcript-to-chapter.zip>) |
+| **[UX Audit](<https://plugmychat.emagumroad.workers.dev/portable/ux-audit/>)**<br>Find where an existing flow breaks, and show the evidence. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/ux-audit/ux-audit.zip>) |
 | **[Visual Asset Factory](<https://plugmychat.emagumroad.workers.dev/portable/visual-asset-factory/>)**<br>Turn visual references into UI tokens, asset plans and implementation rules. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/visual-asset-factory/visual-asset-factory.zip>) |
+| **[Web Launch Check](<https://plugmychat.emagumroad.workers.dev/portable/web-launch-check/>)**<br>Find what breaks before visitors do. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/web-launch-check/web-launch-check.zip>) |
 | **[Workshop Lab](<https://plugmychat.emagumroad.workers.dev/portable/workshop-lab/>)**<br>Lead a hands-on AI workshop from one brief. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/workshop-lab/workshop-lab.zip>) |
 | **[Zero Friction](<https://plugmychat.emagumroad.workers.dev/portable/zero-friction/>)**<br>Simplify onboarding and forms without skipping consent or critical checks. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/zero-friction/zero-friction.zip>) |
 

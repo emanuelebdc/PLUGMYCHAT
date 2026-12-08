@@ -3,6 +3,7 @@ import { readdir, readFile, writeFile, mkdir, cp, rm, stat } from 'node:fs/promi
 import { join, dirname } from 'node:path';
 import { writeProductPages } from './build-product-pages.mjs';
 import { writeCategoryPages } from './build-category-pages.mjs';
+import { writeCollectionPages } from './build-collections.mjs';
 const config=JSON.parse(await readFile('config/catalog-taxonomy.json','utf8'));
 const audienceKeys=Object.keys(config.audiences);
 const taxonomy={categories:config.categories,audiences:Object.fromEntries(audienceKeys.map(key=>[key,config.audiences[key].label]))};
@@ -129,4 +130,5 @@ for(const f of assets){const out=join('dist',f);await mkdir(dirname(out),{recurs
 await writeFile('dist/catalog.json',JSON.stringify(products,null,2)+'\n');
 await writeProductPages(products);
 await writeCategoryPages(products,taxonomy);
+await writeCollectionPages(products,taxonomy);
 console.log('PLUGMYCHAT: validated and built '+products.length+' product(s).');
