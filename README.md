@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/open-app.svg" alt="Open Plug My Chat" width="204"></a>
 </p>
-<p align="center"><a href="#the-portable-catalog">Catalog &amp; downloads</a> · <a href="social-kit/">Media Kit</a></p>
+<p align="center"><a href="#the-portable-catalog">Catalog &amp; downloads</a> · <a href="tools/make-a-portable/">Create your own Portable</a> · <a href="social-kit/">Media Kit</a></p>
 
 ## FAQ
 
@@ -41,6 +41,13 @@ Start with [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-f
 <summary><strong>Which AI can I use?</strong></summary>
 
 Portables are platform-agnostic: the workflow isn’t tied to one provider. Try ChatGPT, Claude, Gemini or another compatible chat. You can also adapt a Portable to a project, skill, agent or plugin. Check each product page for the tools it needs; the ZIP isn’t a native installer.
+
+</details>
+
+<details>
+<summary><strong>Can I turn my own prompt, skill or plugin into a Portable?</strong></summary>
+
+Yes. Download [Make a Portable](tools/make-a-portable/make-a-portable.zip?raw=1), attach it to a compatible chat and ask it to follow `START.md`. It maps what carries over, flags platform-specific dependencies and packages the workflow after you approve the plan. [See the quick start](tools/make-a-portable/). Nothing is published automatically.
 
 </details>
 

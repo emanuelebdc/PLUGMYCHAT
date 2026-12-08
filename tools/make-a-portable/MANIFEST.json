@@ -1,0 +1,20 @@
+{
+  "id": "make-a-portable",
+  "name": "Make a Portable",
+  "version": "1.0.0",
+  "default_language": "en",
+  "required_files": [
+    "README.md",
+    "START.md",
+    "MASTER.md"
+  ],
+  "examples": [
+    "examples/lesson-brief.md"
+  ],
+  "sha256": {
+    "README.md": "1da7edd03c0462809effea0d77eb697c7319debc08403b2d615b965a9c4658d9",
+    "START.md": "f647c10e4e55caabd92cd389af2bc910ba9f7449672458f62a9edd5c8cb5b40a",
+    "MASTER.md": "2cb58a982019ec170144ccccee62bacb8519a9b0b70b49dddf7808cf29a1a256",
+    "examples/lesson-brief.md": "95f7167ee123809717ebb9b43752aab7ac74188a3eae879e56d949cbc2bf4b2d"
+  }
+}
