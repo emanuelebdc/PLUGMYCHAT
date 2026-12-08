@@ -1,0 +1,23 @@
+{
+  "id": "book-synopsis",
+  "name": "Book Synopsis",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "af28226a758d014685c1e67554bcab29811ae713210bba3faa4a5f7e2854d407",
+    "LICENSE.md": "f4e900716b64b3753f79259de8c6448d165b13661724dd2b229f1589042c2cc6",
+    "MASTER.md": "dbd2b160f1731958d62d1113ce69a213749d7a370576b7c959865bfe12e9bc0e",
+    "README.md": "fc67874f40a49e68a69770c3049995356d233274d2708fa51162683a7d555f74",
+    "START.md": "c74306ddf5e3b58b03eda01015f2379bbaf0622c078dbc0926ceec4499cedd06",
+    "TEMPLATE.md": "fa8d21879a01bfb1d71264d73553447cd2b8d27aa0ec4156279032f106451609"
+  }
+}

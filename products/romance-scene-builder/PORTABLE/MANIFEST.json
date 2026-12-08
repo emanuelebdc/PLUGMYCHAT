@@ -1,0 +1,23 @@
+{
+  "id": "romance-scene-builder",
+  "name": "Romance Scene Builder",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "f624ae062acdf12f74e8e179c0be8b1ab42539fcfc5d6ea5e2ed3851e8281c57",
+    "LICENSE.md": "f4e900716b64b3753f79259de8c6448d165b13661724dd2b229f1589042c2cc6",
+    "MASTER.md": "7ef0d5ba28590e95070b707060afbd3fda1b38c3ff4bbc591d708a524086a380",
+    "README.md": "4703e112814f86ef869d2680be5e4dd918c68c344bec315db56f0f72163b56ec",
+    "START.md": "bfca21d73f0090920d5bed01c4192bed35d94f96d68c03e5a8be656290ef70ca",
+    "TEMPLATE.md": "e11174069e87e86e105c4bf1138e0cd4e1677ee2d71bbe055fe8d8dacee73798"
+  }
+}

@@ -29,6 +29,15 @@
     "zero-friction": 26,
     "knife-edge-critique": 27,
     "tone-assassin": 28,
-    "publish-ready-check": 29
+    "publish-ready-check": 29,
+    "story-bible": 30,
+    "transcript-to-chapter": 31,
+    "book-synopsis": 32,
+    "romance-scene-builder": 33,
+    "punk-chapter-studio": 34,
+    "human-editorial-filter": 35,
+    "author-bio-architect": 36,
+    "book-sales-page": 37,
+    "kdp-book-optimizer": 38
   }
 }

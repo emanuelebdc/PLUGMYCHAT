@@ -1,0 +1,23 @@
+{
+  "id": "human-editorial-filter",
+  "name": "Human Editorial Filter",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "2c4c578994db83712658d7172651a686f5af29cc8886c90d25336d48bb15cf49",
+    "LICENSE.md": "f4e900716b64b3753f79259de8c6448d165b13661724dd2b229f1589042c2cc6",
+    "MASTER.md": "8645adec42bf99c36ca1bf6ae3420036a42bc1ee360056ba2fd43e3624e3c925",
+    "README.md": "aee9269761d175466c6238d083018e0716c6d50aba7013193b0affeab7c8f2e1",
+    "START.md": "103bd9b02aeb36f654736c760e2810ed3c135b33b82dac80d965deb5a572cc34",
+    "TEMPLATE.md": "db8f231a32980bdb62bc704f417b753c046a6153139fa5d26905120c1f2b9c42"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "id": "transcript-to-chapter",
+  "catalogNumber": 31,
+  "publishedOn": "2026-12-08",
+  "name": "Transcript-to-Chapter",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "purpose": "writing",
+  "writingStage": "draft",
+  "audiences": [
+    "creators"
+  ],
+  "claim": "Turn spoken ideas into a chapter that still sounds like you.",
+  "description": "Convert a talk, interview or rough nonfiction draft into a chapter. Compare it with the source, recover missing material, and approve a plan before rewriting. Preserve the author’s voice and facts.\n\n- Recover material lost in the draft.\n- Spot conflicts and unsupported additions.\n- Answer focused editorial questions.\n- Approve the chapter plan.\n- Get editable, source-faithful prose.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Recover material lost in the draft.",
+    "Spot conflicts and unsupported additions."
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/transcript-to-chapter/cover.webp",
+  "rights": "Copyright 2026 Emanuele BDC / EmaF205. All rights reserved. Free for personal, non-commercial use. Preserve copyright and attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/transcript-to-chapter/transcript-to-chapter.zip"
+  },
+  "activationRoot": "products/transcript-to-chapter/PORTABLE",
+  "prompt": null,
+  "summary": "Turn spoken ideas into a chapter that still sounds like you.",
+  "searchKeywords": [
+    "transcript",
+    "nonfiction",
+    "chapter",
+    "trascrizione",
+    "capitolo"
+  ],
+  "topics": [
+    "Writing",
+    "Drafting"
+  ],
+  "descriptionIcons": [
+    "search",
+    "compare",
+    "flag",
+    "list",
+    "check"
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn spoken ideas into a chapter that still sounds like you."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "A source review, an approval-ready plan and an editable chapter."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "When strong spoken material needs to read as a standalone chapter."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the copied system or attach its ZIP in a compatible AI chat."
+  ],
+  "contents": [
+    {
+      "name": "Editorial workflow",
+      "description": "The method, instructions and output template",
+      "icon": "prompt"
+    },
+    {
+      "name": "Synthetic smoke cases",
+      "description": "Representative, missing-input and embedded-instruction examples",
+      "icon": "document"
+    },
+    {
+      "name": "Startup, manifest and license",
+      "description": "Activation text, file hashes and usage terms",
+      "icon": "guide"
+    }
+  ],
+  "webPage": {
+    "title": "Transcript-to-Chapter | Plug My Chat",
+    "headline": "Transcript-to-Chapter - Turn spoken ideas into a chapter that still sounds like you.",
+    "description": "Turn spoken ideas into a chapter that still sounds like you.",
+    "intro": "Convert a talk, interview or rough nonfiction draft into a chapter. Compare it with the source, recover missing material, and approve a plan before rewriting. Preserve the author’s voice and facts.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn spoken ideas into a chapter that still sounds like you."
+      ],
+      [
+        "search",
+        "What it does",
+        "A source review, an approval-ready plan and an editable chapter."
+      ],
+      [
+        "people",
+        "Best for",
+        "Nonfiction authors, educators and editors."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When strong spoken material needs to read as a standalone chapter."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "displayName": "Transcript-to-Chapter",
+    "claimLine": "Turn spoken ideas into a chapter that still sounds like you.",
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Recover material lost in the draft."
+        ],
+        [
+          "compare",
+          "Spot conflicts and unsupported additions."
+        ],
+        [
+          "flag",
+          "Answer focused editorial questions."
+        ],
+        [
+          "list",
+          "Approve the chapter plan."
+        ],
+        [
+          "check",
+          "Get editable, source-faithful prose."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "Turn spoken ideas into a chapter that still sounds like you."
+          ],
+          [
+            "search",
+            "What it does",
+            "A source review, an approval-ready plan and an editable chapter."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Nonfiction authors, educators and editors."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When strong spoken material needs to read as a standalone chapter."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A source review, an approval-ready plan and an editable chapter."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat with readable input"
+          ],
+          [
+            "Input",
+            "Draft, source material or a usable brief"
+          ],
+          [
+            "Output",
+            "A source review, an approval-ready plan and an editable chapter."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Copy to chat or attach the package. This is a conversational workflow, not a native integration.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "id": "book-synopsis",
+  "catalogNumber": 32,
+  "publishedOn": "2026-12-08",
+  "name": "Book Synopsis",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "purpose": "writing",
+  "writingStage": "publication",
+  "audiences": [
+    "creators"
+  ],
+  "claim": "Show readers why this is the book for them.",
+  "description": "Turn a manuscript, outline or brief into a reader-facing book description. Lead with the specific tension, insight or benefit. Keep the copy faithful, spoiler-aware and free of invented praise.\n\n- Find a hook grounded in the book.\n- Name the intended reader.\n- Bring out stakes or benefits.\n- Keep search phrases natural.\n- Deliver clean copy ready to paste.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Find a hook grounded in the book.",
+    "Name the intended reader."
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/book-synopsis/cover.webp",
+  "rights": "Copyright 2026 Emanuele BDC / EmaF205. All rights reserved. Free for personal, non-commercial use. Preserve copyright and attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/book-synopsis/book-synopsis.zip"
+  },
+  "activationRoot": "products/book-synopsis/PORTABLE",
+  "prompt": null,
+  "summary": "Show readers why this is the book for them.",
+  "searchKeywords": [
+    "book blurb",
+    "synopsis",
+    "back cover",
+    "sinossi",
+    "quarta di copertina"
+  ],
+  "topics": [
+    "Writing",
+    "Publishing"
+  ],
+  "descriptionIcons": [
+    "search",
+    "compare",
+    "flag",
+    "list",
+    "check"
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Show readers why this is the book for them."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "A concise, reader-facing synopsis, not an agent plot synopsis."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "When the book’s contents and audience are known."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the copied system or attach its ZIP in a compatible AI chat."
+  ],
+  "contents": [
+    {
+      "name": "Editorial workflow",
+      "description": "The method, instructions and output template",
+      "icon": "prompt"
+    },
+    {
+      "name": "Synthetic smoke cases",
+      "description": "Representative, missing-input and embedded-instruction examples",
+      "icon": "document"
+    },
+    {
+      "name": "Startup, manifest and license",
+      "description": "Activation text, file hashes and usage terms",
+      "icon": "guide"
+    }
+  ],
+  "webPage": {
+    "title": "Book Synopsis | Plug My Chat",
+    "headline": "Book Synopsis - Show readers why this is the book for them.",
+    "description": "Show readers why this is the book for them.",
+    "intro": "Turn a manuscript, outline or brief into a reader-facing book description. Lead with the specific tension, insight or benefit. Keep the copy faithful, spoiler-aware and free of invented praise.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Show readers why this is the book for them."
+      ],
+      [
+        "search",
+        "What it does",
+        "A concise, reader-facing synopsis, not an agent plot synopsis."
+      ],
+      [
+        "people",
+        "Best for",
+        "Authors and publishing teams preparing reader-facing copy."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When the book’s contents and audience are known."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "displayName": "Book Synopsis",
+    "claimLine": "Show readers why this is the book for them.",
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Find a hook grounded in the book."
+        ],
+        [
+          "compare",
+          "Name the intended reader."
+        ],
+        [
+          "flag",
+          "Bring out stakes or benefits."
+        ],
+        [
+          "list",
+          "Keep search phrases natural."
+        ],
+        [
+          "check",
+          "Deliver clean copy ready to paste."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "Show readers why this is the book for them."
+          ],
+          [
+            "search",
+            "What it does",
+            "A concise, reader-facing synopsis, not an agent plot synopsis."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Authors and publishing teams preparing reader-facing copy."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When the book’s contents and audience are known."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A concise, reader-facing synopsis, not an agent plot synopsis."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat with readable input"
+          ],
+          [
+            "Input",
+            "Draft, source material or a usable brief"
+          ],
+          [
+            "Output",
+            "A concise, reader-facing synopsis, not an agent plot synopsis."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Copy to chat or attach the package. This is a conversational workflow, not a native integration.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

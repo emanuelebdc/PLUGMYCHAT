@@ -1,0 +1,23 @@
+{
+  "id": "punk-chapter-studio",
+  "name": "Punk Chapter Studio",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "2c0115252b6c24f14164716b236d052379d65f5a57fbe1bb5715b019921ac875",
+    "LICENSE.md": "f4e900716b64b3753f79259de8c6448d165b13661724dd2b229f1589042c2cc6",
+    "MASTER.md": "b1706b5b63e7da8efd9ee045a7fcbe62f52c8a686ce3036cc9778e04d15071b3",
+    "README.md": "cfdbe08c62bc83a3c6b19999207f7e924c3b571556a66150c3aad329d802305f",
+    "START.md": "26d04a4699055df5012cb945a7fbe673dac3df2b309151a6ae49fb34b945083b",
+    "TEMPLATE.md": "4e500c97f728568b81261c0d0047bbc8475be21dc8a3ad2aae2a4750dc80f7e7"
+  }
+}

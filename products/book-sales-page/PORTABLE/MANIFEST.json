@@ -1,0 +1,23 @@
+{
+  "id": "book-sales-page",
+  "name": "Book Sales Page",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "5f13e38b22ee5229bf2d3f40c73805ca087c435f3d472f1e866c837d6681d6dc",
+    "LICENSE.md": "f4e900716b64b3753f79259de8c6448d165b13661724dd2b229f1589042c2cc6",
+    "MASTER.md": "a1bf477bc8d94422a91cd08833ad23e09e9d974350b5a9077e0c2040bb7e3265",
+    "README.md": "6284542756e37bef50f1791250031129c0c49793482c47591f401ffa0c87f91c",
+    "START.md": "f469de2a92a167286409f7ddac8d5c197e38ef0a9b5c203051908a1ebc63651a",
+    "TEMPLATE.md": "cda47db20eb6273b1e3037bcb87208828f082fe7328deb0e05081e5956d7374f"
+  }
+}

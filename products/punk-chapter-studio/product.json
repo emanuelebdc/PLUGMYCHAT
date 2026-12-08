@@ -1,0 +1,209 @@
+{
+  "id": "punk-chapter-studio",
+  "catalogNumber": 34,
+  "publishedOn": "2026-12-08",
+  "name": "Punk Chapter Studio",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "purpose": "writing",
+  "writingStage": "draft",
+  "audiences": [
+    "creators"
+  ],
+  "claim": "Turn a lesson into a chapter with a point of view.",
+  "description": "Make a lesson or flat draft read as sharp narrative nonfiction. Choose a direct essay, staged dialogue or practical field guide. Keep the argument; lose the lecture voice.\n\n- Protect the original thesis.\n- Choose a format that fits.\n- Open on a concrete problem.\n- Give the objection real weight.\n- End with an exercise worth doing.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Protect the original thesis.",
+    "Choose a format that fits."
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/punk-chapter-studio/cover.webp",
+  "rights": "Copyright 2026 Emanuele BDC / EmaF205. All rights reserved. Free for personal, non-commercial use. Preserve copyright and attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/punk-chapter-studio/punk-chapter-studio.zip"
+  },
+  "activationRoot": "products/punk-chapter-studio/PORTABLE",
+  "prompt": null,
+  "summary": "Turn a lesson into a chapter with a point of view.",
+  "searchKeywords": [
+    "punk nonfiction",
+    "argument",
+    "essay",
+    "saggistica",
+    "scrittura punk"
+  ],
+  "topics": [
+    "Writing",
+    "Drafting"
+  ],
+  "descriptionIcons": [
+    "search",
+    "compare",
+    "flag",
+    "list",
+    "check"
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn a lesson into a chapter with a point of view."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "A titled chapter, practical exercise and source flags."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "When good material reads like a generic lesson or a rant."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the copied system or attach its ZIP in a compatible AI chat."
+  ],
+  "contents": [
+    {
+      "name": "Editorial workflow",
+      "description": "The method, instructions and output template",
+      "icon": "prompt"
+    },
+    {
+      "name": "Synthetic smoke cases",
+      "description": "Representative, missing-input and embedded-instruction examples",
+      "icon": "document"
+    },
+    {
+      "name": "Startup, manifest and license",
+      "description": "Activation text, file hashes and usage terms",
+      "icon": "guide"
+    }
+  ],
+  "webPage": {
+    "title": "Punk Chapter Studio | Plug My Chat",
+    "headline": "Punk Chapter Studio - Turn a lesson into a chapter with a point of view.",
+    "description": "Turn a lesson into a chapter with a point of view.",
+    "intro": "Make a lesson or flat draft read as sharp narrative nonfiction. Choose a direct essay, staged dialogue or practical field guide. Keep the argument; lose the lecture voice.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn a lesson into a chapter with a point of view."
+      ],
+      [
+        "search",
+        "What it does",
+        "A titled chapter, practical exercise and source flags."
+      ],
+      [
+        "people",
+        "Best for",
+        "Nonfiction authors, educators and essayists."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When good material reads like a generic lesson or a rant."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "displayName": "Punk Chapter Studio",
+    "claimLine": "Turn a lesson into a chapter with a point of view.",
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Protect the original thesis."
+        ],
+        [
+          "compare",
+          "Choose a format that fits."
+        ],
+        [
+          "flag",
+          "Open on a concrete problem."
+        ],
+        [
+          "list",
+          "Give the objection real weight."
+        ],
+        [
+          "check",
+          "End with an exercise worth doing."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "Turn a lesson into a chapter with a point of view."
+          ],
+          [
+            "search",
+            "What it does",
+            "A titled chapter, practical exercise and source flags."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Nonfiction authors, educators and essayists."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When good material reads like a generic lesson or a rant."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A titled chapter, practical exercise and source flags."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat with readable input"
+          ],
+          [
+            "Input",
+            "Draft, source material or a usable brief"
+          ],
+          [
+            "Output",
+            "A titled chapter, practical exercise and source flags."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Copy to chat or attach the package. This is a conversational workflow, not a native integration.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

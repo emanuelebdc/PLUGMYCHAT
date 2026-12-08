@@ -1,0 +1,208 @@
+{
+  "id": "author-bio-architect",
+  "catalogNumber": 36,
+  "publishedOn": "2026-12-08",
+  "name": "Author Bio Architect",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "purpose": "writing",
+  "writingStage": "publication",
+  "audiences": [
+    "creators"
+  ],
+  "claim": "Turn a short interview into an author bio worth remembering.",
+  "description": "Interview the author about the book, relevant experience and its origin. Turn verified facts into bios for a back cover, website or press kit without inventing credentials or exposing private details.\n\n- Ask questions that reveal specifics.\n- Connect author and book.\n- Draft several lengths.\n- Match tone to the channel.\n- Keep uncertain or private facts out.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Ask questions that reveal specifics.",
+    "Connect author and book."
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/author-bio-architect/cover.webp",
+  "rights": "Copyright 2026 Emanuele BDC / EmaF205. All rights reserved. Free for personal, non-commercial use. Preserve copyright and attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/author-bio-architect/author-bio-architect.zip"
+  },
+  "activationRoot": "products/author-bio-architect/PORTABLE",
+  "prompt": null,
+  "summary": "Turn a short interview into an author bio worth remembering.",
+  "searchKeywords": [
+    "author bio",
+    "back cover",
+    "press kit",
+    "biografia autore"
+  ],
+  "topics": [
+    "Writing",
+    "Publishing"
+  ],
+  "descriptionIcons": [
+    "search",
+    "compare",
+    "flag",
+    "list",
+    "check"
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn a short interview into an author bio worth remembering."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Three lengths, a back-cover variant, tagline and verification notes."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "When you need a bio for one or more channels."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the copied system or attach its ZIP in a compatible AI chat."
+  ],
+  "contents": [
+    {
+      "name": "Editorial workflow",
+      "description": "The method, instructions and output template",
+      "icon": "prompt"
+    },
+    {
+      "name": "Synthetic smoke cases",
+      "description": "Representative, missing-input and embedded-instruction examples",
+      "icon": "document"
+    },
+    {
+      "name": "Startup, manifest and license",
+      "description": "Activation text, file hashes and usage terms",
+      "icon": "guide"
+    }
+  ],
+  "webPage": {
+    "title": "Author Bio Architect | Plug My Chat",
+    "headline": "Author Bio Architect - Turn a short interview into an author bio worth remembering.",
+    "description": "Turn a short interview into an author bio worth remembering.",
+    "intro": "Interview the author about the book, relevant experience and its origin. Turn verified facts into bios for a back cover, website or press kit without inventing credentials or exposing private details.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn a short interview into an author bio worth remembering."
+      ],
+      [
+        "search",
+        "What it does",
+        "Three lengths, a back-cover variant, tagline and verification notes."
+      ],
+      [
+        "people",
+        "Best for",
+        "Authors, publicists and independent publishers."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "When you need a bio for one or more channels."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "displayName": "Author Bio Architect",
+    "claimLine": "Turn a short interview into an author bio worth remembering.",
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Ask questions that reveal specifics."
+        ],
+        [
+          "compare",
+          "Connect author and book."
+        ],
+        [
+          "flag",
+          "Draft several lengths."
+        ],
+        [
+          "list",
+          "Match tone to the channel."
+        ],
+        [
+          "check",
+          "Keep uncertain or private facts out."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "Turn a short interview into an author bio worth remembering."
+          ],
+          [
+            "search",
+            "What it does",
+            "Three lengths, a back-cover variant, tagline and verification notes."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Authors, publicists and independent publishers."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "When you need a bio for one or more channels."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "Three lengths, a back-cover variant, tagline and verification notes."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat with readable input"
+          ],
+          [
+            "Input",
+            "Draft, source material or a usable brief"
+          ],
+          [
+            "Output",
+            "Three lengths, a back-cover variant, tagline and verification notes."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Copy to chat or attach the package. This is a conversational workflow, not a native integration.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

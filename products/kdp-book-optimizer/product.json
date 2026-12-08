@@ -1,0 +1,209 @@
+{
+  "id": "kdp-book-optimizer",
+  "catalogNumber": 38,
+  "publishedOn": "2026-12-08",
+  "name": "KDP Book Optimizer",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "purpose": "writing",
+  "writingStage": "publication",
+  "audiences": [
+    "creators"
+  ],
+  "claim": "Know what to fix before you update your Amazon listing.",
+  "description": "Audit a book’s positioning, metadata or cover for Kindle Direct Publishing. Identify practical improvements and separate them from platform rules, missing facts and account-only checks.\n\n- Choose a focused audit.\n- Separate observations from hypotheses.\n- Prepare keyword and category candidates.\n- Flag edition and cover conflicts.\n- Get a prioritized KDP preflight.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Choose a focused audit.",
+    "Separate observations from hypotheses."
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/kdp-book-optimizer/cover.webp",
+  "rights": "Copyright 2026 Emanuele BDC / EmaF205. All rights reserved. Free for personal, non-commercial use. Preserve copyright and attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/kdp-book-optimizer/kdp-book-optimizer.zip"
+  },
+  "activationRoot": "products/kdp-book-optimizer/PORTABLE",
+  "prompt": null,
+  "summary": "Know what to fix before you update your Amazon listing.",
+  "searchKeywords": [
+    "Amazon KDP",
+    "metadata",
+    "book cover",
+    "parole chiave",
+    "autopubblicazione"
+  ],
+  "topics": [
+    "Writing",
+    "Publishing"
+  ],
+  "descriptionIcons": [
+    "search",
+    "compare",
+    "flag",
+    "list",
+    "check"
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Know what to fix before you update your Amazon listing."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "A prioritized audit with rule links, unverified items and manual checks."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Before launching or updating an Amazon KDP book."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the copied system or attach its ZIP in a compatible AI chat."
+  ],
+  "contents": [
+    {
+      "name": "Editorial workflow",
+      "description": "The method, instructions and output template",
+      "icon": "prompt"
+    },
+    {
+      "name": "Synthetic smoke cases",
+      "description": "Representative, missing-input and embedded-instruction examples",
+      "icon": "document"
+    },
+    {
+      "name": "Startup, manifest and license",
+      "description": "Activation text, file hashes and usage terms",
+      "icon": "guide"
+    }
+  ],
+  "webPage": {
+    "title": "KDP Book Optimizer | Plug My Chat",
+    "headline": "KDP Book Optimizer - Know what to fix before you update your Amazon listing.",
+    "description": "Know what to fix before you update your Amazon listing.",
+    "intro": "Audit a book’s positioning, metadata or cover for Kindle Direct Publishing. Identify practical improvements and separate them from platform rules, missing facts and account-only checks.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Know what to fix before you update your Amazon listing."
+      ],
+      [
+        "search",
+        "What it does",
+        "A prioritized audit with rule links, unverified items and manual checks."
+      ],
+      [
+        "people",
+        "Best for",
+        "Self-publishing authors and small publishers."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Before launching or updating an Amazon KDP book."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "displayName": "KDP Book Optimizer",
+    "claimLine": "Know what to fix before you update your Amazon listing.",
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Choose a focused audit."
+        ],
+        [
+          "compare",
+          "Separate observations from hypotheses."
+        ],
+        [
+          "flag",
+          "Prepare keyword and category candidates."
+        ],
+        [
+          "list",
+          "Flag edition and cover conflicts."
+        ],
+        [
+          "check",
+          "Get a prioritized KDP preflight."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "Know what to fix before you update your Amazon listing."
+          ],
+          [
+            "search",
+            "What it does",
+            "A prioritized audit with rule links, unverified items and manual checks."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Self-publishing authors and small publishers."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "Before launching or updating an Amazon KDP book."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "A prioritized audit with rule links, unverified items and manual checks."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat with readable input"
+          ],
+          [
+            "Input",
+            "Draft, source material or a usable brief"
+          ],
+          [
+            "Output",
+            "A prioritized audit with rule links, unverified items and manual checks."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Copy to chat or attach the package. This is a conversational workflow, not a native integration.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

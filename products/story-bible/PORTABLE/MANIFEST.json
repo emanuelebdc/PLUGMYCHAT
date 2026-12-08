@@ -1,0 +1,23 @@
+{
+  "id": "story-bible",
+  "name": "Story Bible",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "efdeff4397ee71044c4d9606d5f34ed14cdcb274e9d29df4ecc6c496e395c055",
+    "LICENSE.md": "f4e900716b64b3753f79259de8c6448d165b13661724dd2b229f1589042c2cc6",
+    "MASTER.md": "baed8b6f32bb575cd04dcfb6432948e1d11692c087184704c31f50b3197f8439",
+    "README.md": "bb6d05069820587d4f50c924669c4e4dfa067fd3702f003035b1e7fabab01696",
+    "START.md": "5e1e4cfe05662ce7359169d017dd8a1d7bd80ecbde61a142bb99237e20fead62",
+    "TEMPLATE.md": "871632f81497643c63c4320659bcd8c8d1130fd3262e4b93ac12d525677fbc22"
+  }
+}

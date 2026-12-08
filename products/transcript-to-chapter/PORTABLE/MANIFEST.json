@@ -1,0 +1,23 @@
+{
+  "id": "transcript-to-chapter",
+  "name": "Transcript-to-Chapter",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "e70d1dba1b1546de41a9a48b9913c71904f26eb2cc83107a16cad8e2625b58e2",
+    "LICENSE.md": "f4e900716b64b3753f79259de8c6448d165b13661724dd2b229f1589042c2cc6",
+    "MASTER.md": "87588caa476eb92b26a848aba4f5275bf9c13cd51aeeab44dec9ca7c664281c3",
+    "README.md": "a444492cf849877388914e3629c61df3a916416f42bdefd0a511bdb8c4727050",
+    "START.md": "3cedf4896f914a0115b1189eefae61bd6ca4f9dd12fa262f363760dc3b2a3a3e",
+    "TEMPLATE.md": "cce7ced9885fc76acede1fde5511c187624bbbd2c421ce2553245f6511f1a9ab"
+  }
+}
