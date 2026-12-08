@@ -1,4 +1,5 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {writeWritersBundle} from './build-writers-bundle.mjs';
 
 const origin='https://plugmychat.emagumroad.workers.dev';
 const hub='/collections/';
@@ -22,6 +23,12 @@ const productPath=p=>'/portable/'+p.id+'/';
 function no(condition,message){if(!condition)throw Error('Collections: '+message);}
 function scaffold({title,description,path,body}){
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="description" content="'+esc(description)+'"><title>'+esc(title)+' | Plug My Chat</title><link rel="canonical" href="'+origin+path+'"><link rel="icon" href="/icons/plug.svg"><link rel="stylesheet" href="/css/collections.css"><link rel="manifest" href="/manifest.webmanifest"></head><body class="collection-page"><a class="collection-skip" href="#collection-main">Skip to content</a><header class="collection-top"><a href="/" class="collection-brand" aria-label="Plug My Chat catalog"><img src="/icons/plug.svg" width="24" height="24" alt="">Plug My Chat</a>'+activeCollectionsNav+'</header><main id="collection-main" class="collection-main">'+body+'</main></body></html>\n';
+}
+function writerSales(c,bundle){
+ return '<div class="writers-sales-hero"><p class="writers-sales-promise">'+esc(c.sales.promise)+'</p>'+collectionDescription(c)+'<div class="writers-sales-actions"><a class="writers-cta writers-cta-primary" href="#writers-toolkit">Explore the '+bundle.count+' Portables <span aria-hidden="true">↓</span></a><a class="writers-cta" href="'+bundle.path+'" download>Download the bundle <span aria-hidden="true">·</span> ZIP</a></div></div>';
+}
+function writerFaq(c){
+ return '<section class="writers-faq collection-about" aria-labelledby="writers-faq-title"><h2 id="writers-faq-title">FAQ</h2>'+c.sales.faqs.map(([q,a])=>'<details><summary><strong>'+esc(q)+'</strong></summary><div class="collection-about-body"><p>'+esc(a)+'</p></div></details>').join('')+'</section>';
 }
 function collectionDescription(c){return '<div class="collection-description"><p><strong>What it does</strong><span>'+esc(c.about.intro)+'</span></p><p><strong>What it doesn’t do</strong><span>'+esc(c.about.limit)+'</span></p></div>';}
 function aboutPanel(c,byId,example){
@@ -63,12 +70,19 @@ export async function writeCollectionPages(products,taxonomy){
   const example='<aside class="collection-example" aria-label="Example"><strong>Example</strong><p>'+esc(c.example)+'</p></aside>';
   if(c.category){
    const f='dist'+path+'index.html',s=await readFile(f,'utf8');
-   no(s.split(token).length===2,'missing writer path insertion point');
+   no(s.split(token).length===2,'missing category path insertion point');
    const block=aboutPanel(c,byId,example);
    const desc='<p>'+esc(taxonomy.categories[c.category].description)+'</p>';
-   no(s.includes(desc),'missing writer introduction anchor');
-   const page=markCollection(appendPath(s.replace(desc,()=>collectionDescription(c)),block),path);
-   await writeFile(f,c.slug==='for-writers'?page.replace('<body data-collection-layout="expanded"','<body data-collection-layout="expanded" data-collection-pilot="writers"'):page);
+   no(s.includes(desc),'missing category introduction anchor');
+   if(c.slug==='for-writers'){
+    no(c.sales&&valid(c.sales.promise,95)&&Array.isArray(c.sales.faqs)&&c.sales.faqs.length===5&&c.sales.faqs.every(r=>Array.isArray(r)&&r.length===2&&valid(r[0],95)&&valid(r[1],440)),'incomplete Writers sales page');
+    const bundle=await writeWritersBundle(products,c.category);
+    let next=markCollection(appendPath(s.replace(desc,()=>writerSales(c,bundle)),block+writerFaq(c)),path);
+    next=next.replace('<body data-collection-layout="expanded"','<body data-collection-layout="expanded" data-collection-pilot="writers"')
+     .replace('<section id="homeSystems"', '<div id="writers-toolkit" class="writer-toolkit-anchor" tabindex="-1"></div><section id="homeSystems"')
+     .replace('id="homeSystemsTitle" class="home-sr-only"','id="homeSystemsTitle" class="collection-results-heading"');
+    await writeFile(f,next);
+   }else await writeFile(f,markCollection(appendPath(s.replace(desc,()=>collectionDescription(c)),block),path));
    continue; // This canonical category URL is already in the sitemap.
   }
   const hero='<section class="category-page-heading collection-catalog-heading" aria-labelledby="collectionTitle"><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+c.steps.length+' Portables">'+c.steps.length+'</span></div>'+collectionDescription(c)+'</section>';

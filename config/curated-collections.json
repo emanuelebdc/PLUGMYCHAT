@@ -33,6 +33,31 @@
           "Turn a finished manuscript into a reader-facing synopsis, bio or listing."
         ],
         "limit": "It doesn’t replace your editorial judgment or publish for you."
+      },
+      "sales": {
+        "promise": "From first draft to reader-ready copy.",
+        "faqs": [
+          [
+            "How do I start?",
+            "Choose one Portable for the job in front of you. Open its sheet, press Copy, then paste the instructions into a compatible AI chat and supply the material it asks for."
+          ],
+          [
+            "Which AI can I use?",
+            "Use a chat that can accept pasted instructions. To upload a package instead, check whether your chat can read ZIP files; if it can’t, unpack the ZIP and use the included text files. Behavior can vary by platform."
+          ],
+          [
+            "What is the difference between Copy and ZIP?",
+            "Copy gives you the instructions to paste into a chat. An individual ZIP keeps the same workflow in separate files. The toolkit ZIP groups all of the individual ZIPs and an index."
+          ],
+          [
+            "Do I have to use all the tools?",
+            "No. Use only what you need. Start with Story Bible for planning, Knife-Edge Critique for a draft review, or Book Synopsis for reader-facing copy."
+          ],
+          [
+            "What are the terms of use?",
+            "The For Writers Portables are free for personal, non-commercial use. Each ZIP includes its license. Downloading the toolkit does not grant extra rights to redistribute or sell its contents."
+          ]
+        ]
       }
     },
     {

@@ -126,3 +126,20 @@ body[data-collection-pilot="writers"] #detail.writer-sheet-loaded .product-top{b
 /* Allow the section links to reflow at high text zoom without horizontal scrolling. */
 body[data-collection-pilot="writers"] .section-switch{flex-wrap:wrap}
 body[data-collection-pilot="writers"] .section-switch a{min-width:0;max-width:100%;padding-inline:clamp(10px,2.6vw,16px);white-space:normal;overflow-wrap:anywhere}
+
+/* The Writers landing is an editorial product page, not another catalog filter surface. */
+body[data-collection-pilot="writers"] .catalog-search-group,
+body[data-collection-pilot="writers"] #catalogResults{display:none!important}
+body[data-collection-pilot="writers"] .category-page-heading{padding-bottom:.55rem}
+.writers-sales-hero{max-width:62rem}
+.writers-sales-promise{margin:.5rem 0 .4rem;color:#111;font-size:clamp(1.05rem,3vw,1.35rem);font-weight:750;line-height:1.28}
+.writers-sales-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0 .4rem}
+.writers-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:.3rem;max-width:100%;padding:.46rem .72rem;border:1px solid #222;border-radius:4px;background:#fff;color:#161616;font-size:.95rem;font-weight:750;line-height:1.25;text-decoration:none;overflow-wrap:anywhere}
+.writers-cta:hover{text-decoration:underline;text-underline-offset:.2em}
+.writers-cta:focus-visible{outline:2px solid #111;outline-offset:3px}
+.writers-cta-primary{background:#a31e23;border-color:#a31e23;color:#fff}
+.writer-toolkit-anchor{scroll-margin-top:1rem}
+body[data-collection-pilot="writers"] #homeSystemsTitle{font-size:1.19rem;margin:.58rem 0 .65rem}
+.writers-faq{margin:1.35rem 0 .8rem}
+.writers-faq h2{margin:0 0 .18rem;font-size:1.16rem}
+.writers-faq .collection-about-body p{margin:0;line-height:1.48}
