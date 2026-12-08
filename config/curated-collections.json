@@ -45,11 +45,23 @@
           ],
           [
             "What is the difference between Copy and ZIP?",
-            "Copy gives you the instructions to paste into a chat. An individual ZIP keeps the same workflow in separate files. The toolkit ZIP groups all of the individual ZIPs and an index."
+            "Copy gives you one paste-ready block. An individual ZIP keeps the full package as separate files, including its startup instructions and license. The toolkit ZIP groups all individual ZIPs and an index."
           ],
           [
             "Do I have to use all the tools?",
             "No. Use only what you need. Start with Story Bible for planning, Knife-Edge Critique for a draft review, or Book Synopsis for reader-facing copy."
+          ],
+          [
+            "Do I need to upload my whole manuscript?",
+            "No. Start with one scene, a short outline, or a few pages. Add only the context needed for that task. Before uploading unpublished or confidential work, check how your AI provider handles it and remove details you don’t want to share."
+          ],
+          [
+            "Can I use the toolkit for nonfiction?",
+            "Yes. Start with Transcript-to-Chapter for interview material, Tone Assassin for a voice pass, or Publish-Ready Check before sharing. Pick the tool by the task, not by genre."
+          ],
+          [
+            "Do I need to install an app or plugin?",
+            "No. Paste a Portable into a compatible AI chat or start from its extracted ZIP files. The collection is usable from this page in your browser."
           ],
           [
             "What are the terms of use?",
@@ -59,7 +71,11 @@
       },
       "cover": "assets/collections/for-writers.webp",
       "sourcePurpose": "writing",
-      "legacyPath": "/category/for-writers/"
+      "legacyPath": "/category/for-writers/",
+      "editorial": {
+        "headline": "From first draft to publication, without losing your voice.",
+        "intro": "A curated toolkit for novelists and nonfiction writers. Plan your next chapter, find what needs a rewrite, or turn a finished manuscript into a synopsis readers can understand."
+      }
     },
     {
       "slug": "for-teachers",
