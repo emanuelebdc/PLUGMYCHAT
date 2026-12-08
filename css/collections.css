@@ -114,3 +114,11 @@ body[data-collection-pilot="writers"] #detail.product-dialog{inset:0 0 0 auto;ma
  body[data-collection-pilot="writers"] #detail.product-dialog[open]{animation:writer-sheet-in .28s cubic-bezier(.16,.76,.28,1) both}
 }
 @keyframes writer-sheet-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+
+body[data-collection-pilot="writers"] .writer-card-intro{display:block;max-width:65ch;color:#292929;line-height:1.43}
+body[data-collection-pilot="writers"] .writer-product-frame{display:block;flex:1;min-height:0;width:100%;border:0;background:#fff}
+body[data-collection-pilot="writers"] .writer-product-frame[hidden]{display:none}
+body[data-collection-pilot="writers"] #detail.writer-sheet-loaded .product-scroll,
+body[data-collection-pilot="writers"] #detail.writer-sheet-loaded .product-toolbar-top,
+body[data-collection-pilot="writers"] #detail.writer-sheet-loaded .product-guide{display:none}
+body[data-collection-pilot="writers"] #detail.writer-sheet-loaded .product-top{border-bottom:1px solid #d5d5d5}
