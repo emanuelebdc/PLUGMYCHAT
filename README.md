@@ -2,65 +2,48 @@
   <a href="https://plugmychat.emagumroad.workers.dev/"><img src="covers/03-change-ai.webp" width="360" alt="Plug My Chat. Change AI. Keep your work. A red unplugged cable leads to an open door. By Emanuele BDC."></a>
 </p>
 
-<h1 align="center">PLUG MY CHAT</h1>
-<p align="center"><strong>Ready-to-run AI workflows you can keep.</strong></p>
-<p align="center">A public archive of platform-agnostic AI workflows. Run them in a compatible chat, adapt them to another tool, or keep the files for later.</p>
+<h1 align="center">Plug My Chat</h1>
+<p align="center">A public archive of reusable AI workflows. Try one in a compatible chat, or keep the files and take your work with you.</p>
+<p align="center"><a href="https://plugmychat.emagumroad.workers.dev/"><strong>Open the app</strong></a> · <a href="social-kit/">Media Kit</a></p>
 
-<p align="center">
-  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/open-app.svg" alt="Open the web app" width="204"></a>
-</p>
-
-<p align="center"><a href="#the-portable-catalog">Catalog</a> · <a href="https://plugmychat.emagumroad.workers.dev/#about">Install app</a> · <a href="https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip">App source ZIP</a> · <a href="social-kit/">Media Kit</a></p>
-
-## Try a Portable
-
-Open [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/) to test a business idea before you build it. Select **Copy** and paste the setup text into a compatible AI chat. For the complete package as separate files, download the **ZIP** and start with `START.md`.
+## FAQ
 
 <details>
-<summary><strong>Copy vs. ZIP</strong></summary>
+<summary><strong>Why did I build Plug My Chat?</strong></summary>
 
-- **Copy** is the quick route: one paste with the workflow and all files required by its manifest, embedded as text. On successful startup, the chat is asked to show a one-line credit linking back to Plug My Chat. The AI decides how it displays that line.
-- **ZIP** is the full downloadable package: separate files you can inspect, keep, edit or adapt where the license allows it. Use it for backups or to bring a workflow into file-based projects and agent setups. What you can run depends on the tools available in that environment.
+I’m **Emanuele BDC**. I’ve spent hundreds of hours building and testing AI workflows, skills, plugins and assistants. When I wanted to reuse a method, it was often sitting in an old chat or tied to a feature I couldn’t take with me.
+
+That’s the lock-in I’m pushing back against. I’m happy to use a platform’s native tools. I’m not happy to rebuild my work from scratch every time I move to another one.
+
+**Plug My Chat is my personal backup, shared with the world.** I keep the workflow in files I can read, download and adapt, not just in the app where it first worked. Ten years from now, I’d like to recover the exact method I used to turn a raw transcript into an article with a particular journalistic angle, even if the AI I used back then is gone.
 
 </details>
 
 <details>
-<summary><strong>See the app: mobile and desktop</strong></summary>
+<summary><strong>What’s a Portable?</strong></summary>
 
-**Mobile catalog**
-
-<img src="docs/screenshots/catalog.jpg" width="290" alt="Mobile catalog with search and compact Portable cards">
-
-**AntiFuffa product page**
-
-<img src="docs/screenshots/full-sheet.jpg" width="290" alt="AntiFuffa product page with its cover and quick actions">
-
-**Desktop catalog**
-
-<img src="docs/screenshots/desktop.jpg" width="860" alt="Desktop catalog with a five-column grid">
+An AI workflow you can keep as readable files: what to give the AI, what steps it should follow and what it should return. Some packages also include templates, examples and tests.
 
 </details>
 
 <details>
-<summary><strong>What’s a Portable, and where can I use it?</strong></summary>
+<summary><strong>How do I try one?</strong></summary>
 
-A Portable is a reusable AI workflow kept in readable files. It defines what the AI should do, what you give it, the steps it follows, and what it should return. The ZIP includes startup instructions and the workflow itself; depending on the package, it may also include templates, examples, tests, and recovery notes.
-
-Platform-agnostic means the workflow is independent of the platform, not that every feature runs everywhere. Use it in compatible chats such as ChatGPT, Claude or Gemini. Check the product page for requirements like browsing, file uploads, tools or enough context to load the workflow. Results can differ across models.
-
-- **Chat or project:** Paste the instructions for a one-off job, or add them to a project alongside its reference files.
-- **Skill:** Use the workflow as a repeatable routine with defined inputs, steps and outputs.
-- **Agent or agentic workflow:** Make it the instructions for one stage, then set the tools, permissions and handoffs on the platform you use.
-- **Plugin:** Use the same workflow as the source for a native plugin. The ZIP itself doesn’t install one.
-
-Keep the Portable as your source. Build a platform-specific version only when you need its native tools.
+Start with [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/) to test a business idea. Use **Copy** to paste the workflow and its required text files into a new chat. Use **ZIP** for the full package as separate files, then open `START.md`. After a successful start, Copy asks the AI to show a one-line Plug My Chat credit.
 
 </details>
 
-## The Portable catalog
+<details>
+<summary><strong>Which AI can I use?</strong></summary>
+
+Portables are platform-agnostic: the workflow isn’t tied to one provider. Try ChatGPT, Claude, Gemini or another compatible chat. You can also adapt a Portable to a project, skill, agent or plugin. Check each product page for the tools it needs; the ZIP isn’t a native installer.
+
+</details>
+
+<a name="the-portable-catalog"></a>
 
 <details>
-<summary><strong>View all Portables and ZIP downloads</strong></summary>
+<summary><strong>Where are all the Portables and ZIPs?</strong></summary>
 
 <!-- PORTABLES:START -->
 
@@ -99,41 +82,43 @@ Keep the Portable as your source. Build a platform-specific version only when yo
 
 </details>
 
-## Why I built it
-
-I’m **Emanuele BDC**. I’ve spent hundreds of hours building and testing AI workflows, skills, plugins and assistants. When I wanted to reuse a method, it was often sitting in an old chat or tied to a feature I couldn’t take with me.
-
-That’s the lock-in I’m pushing back against. I’m happy to use a platform’s native tools. I’m not happy to rebuild my work from scratch every time I move to another one.
-
-**Plug My Chat is my personal backup, shared with the world.** I keep the workflow in files I can read, download and adapt, not just in the app where it first worked. Ten years from now, I’d like to recover the exact method I used to turn a raw transcript into an article with a particular journalistic angle, even if the AI I used back then is gone.
-
 <details>
-<summary><strong>How the archive grows</strong></summary>
+<summary><strong>What does the app look like?</strong></summary>
 
-I use ChatGPT to help turn material I’m allowed to share into reusable packages. A daily workflow looks for new releases. I’d rather ship fewer useful Portables than publish duplicates or fill a quota. Before a system goes public, it needs a clear purpose, a checked package, an honest compatibility note and its own cover.
+**Mobile catalog**
 
-- [Publishing contract](PUBLISHING.md)
-- [Release workflow and quality checks](docs/UPDATE-WORKFLOW.md)
-- [Final usability and accessibility checks](docs/FINAL-QUALITY-GATE.md)
+<img src="docs/screenshots/catalog.jpg" width="290" alt="Mobile catalog with search and compact Portable cards">
+
+**AntiFuffa product page**
+
+<img src="docs/screenshots/full-sheet.jpg" width="290" alt="AntiFuffa product page with its cover and quick actions">
+
+**Desktop catalog**
+
+<img src="docs/screenshots/desktop.jpg" width="860" alt="Desktop catalog with a five-column grid">
 
 </details>
 
 <details>
-<summary><strong>Compatibility, licenses and privacy</strong></summary>
+<summary><strong>Can I install the app or download its source?</strong></summary>
 
-- A Portable is a workflow, not a native installer. Check its product page for chat, browsing and file requirements before using it.
-- The app code is [MIT-licensed](LICENSE). Each Portable has its own terms; downloading it does not grant commercial or redistribution rights.
-- Favorites stay in your browser. [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) measures site traffic and performance; the app does not send searches, saved items or copied workflow contents to Analytics.
+Yes. Open [About](https://plugmychat.emagumroad.workers.dev/#about) and choose **Install app** on a supported browser. The [app source ZIP](https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip) is separate from the individual Portable ZIPs.
 
 </details>
-
-## For maintainers
 
 <details>
-<summary><strong>Build, publish and update the catalog</strong></summary>
+<summary><strong>How do licenses and privacy work?</strong></summary>
 
-- Build: `node scripts/build-catalog.mjs`. Preview: `python3 -m http.server 8000 --directory dist`.
-- Regenerate this index: `node scripts/update-readme-catalog.mjs`. The GitHub workflow keeps it in sync.
-- See [PUBLISHING.md](PUBLISHING.md) and the [release workflow](docs/UPDATE-WORKFLOW.md). Cloudflare deploys from `main`.
+The app code is [MIT-licensed](LICENSE); each Portable has its own terms. Favorites stay in your browser. [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) tracks site traffic and performance; the app does not send search text, saved items or copied workflows to Analytics.
 
 </details>
+
+<details>
+<summary><strong>How is the archive maintained?</strong></summary>
+
+I use ChatGPT to help package material I’m allowed to share. A daily workflow looks for new releases. I’d rather ship fewer useful Portables than publish duplicates or fill a quota.
+
+[Publishing guide](PUBLISHING.md) · [Build and release workflow](docs/UPDATE-WORKFLOW.md) · [Quality and accessibility checks](docs/FINAL-QUALITY-GATE.md)
+
+</details>
+
