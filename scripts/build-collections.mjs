@@ -3,6 +3,11 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const origin='https://plugmychat.emagumroad.workers.dev';
 const hub='/collections/';
 const token='<!--CURATED_COLLECTION-->';
+const afterSelection='</div></section><section id="savedSystems"';
+function appendPath(html,block){
+ no(html.split(token).length===2&&html.split(afterSelection).length===2,'catalog selection anchors missing');
+ return html.replace(token,'').replace(afterSelection,()=>'</div></section>'+block+'<section id="savedSystems"');
+}
 const slugOk=s=>typeof s==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
 const valid=(s,max)=>typeof s==='string'&&s.trim().length>0&&s.length<=max;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -47,19 +52,18 @@ export async function writeCollectionPages(products,taxonomy){
    const f='dist'+path+'index.html',s=await readFile(f,'utf8');
    no(s.split(token).length===2,'missing writer path insertion point');
    const block='<div class="collection-bridge"><details><summary>Start here: '+c.steps.length+' steps for writers</summary><p>'+esc(c.promise)+'</p>'+stepsHtml(c,byId)+example+'</details></div>';
-   await writeFile(f,s.replace(token,()=>block));
+   await writeFile(f,appendPath(s,block));
    continue; // This canonical category URL is already in the sitemap.
   }
   const hero='<section class="category-page-heading collection-catalog-heading" aria-labelledby="collectionTitle"><a class="category-back" href="'+hub+'">← All collections</a><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+c.steps.length+' Portables">'+c.steps.length+'</span></div><p>'+esc(c.promise)+'</p></section>';
   const bridge='<div class="collection-bridge collection-catalog-path"><details><summary>Suggested path <span>· '+c.steps.length+' steps</span></summary>'+stepsHtml(c,byId)+example+'</details></div>';
   const data=JSON.stringify({title:c.title,ids:c.steps.map(s=>s.id)}).replace(/</g,'\\u003c');
   const links=c.steps.map(s=>'<li><a href="'+productPath(byId.get(s.id))+'">'+esc(pname(byId.get(s.id)))+'</a></li>').join('');
-  const page=catalog.replace('<head>','<head><base href="/"><link rel="canonical" href="'+origin+path+'">')
+  const page=appendPath(catalog,bridge).replace('<head>','<head><base href="/"><link rel="canonical" href="'+origin+path+'">')
    .replace(/<title>[^<]*<\/title>/,'<title>'+esc(c.title)+' | Plug My Chat</title>')
    .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(c.promise)+'">')
    .replace('<body>','<body data-collection="'+esc(c.slug)+'">')
    .replace('<!--CATEGORY_HEADING-->',()=>hero)
-   .replace(token,()=>bridge)
    .replace('id="catalogCollections" class=','id="catalogCollections" hidden class=')
    .replace('id="homeSystemsTitle" class="home-sr-only"','id="homeSystemsTitle" class="collection-results-heading"')
    .replace(/<noscript><nav aria-label="Portable product pages">.*?<\/nav><\/noscript>/s,()=>'<noscript><nav aria-label="Selected Portables"><ul>'+links+'</ul></nav></noscript>')
