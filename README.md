@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/screenshots/plug-my-chat-cover.webp" width="1000" alt="An illustrated archive drawer. One red workflow card is pulled forward and connected by a single cable."></a>
+  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="covers/03-change-ai.webp" width="360" alt="Plug My Chat. Change AI. Keep your work. A red unplugged cable leads to an open door. By Emanuele BDC."></a>
 </p>
 
 <h1 align="center">PLUG MY CHAT</h1>
@@ -10,7 +10,7 @@
   <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/open-app.svg" alt="Open the web app" width="204"></a>
 </p>
 
-<p align="center"><a href="#the-portable-catalog">Catalog</a> · <a href="https://plugmychat.emagumroad.workers.dev/#about">Install app</a> · <a href="https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip">App source ZIP</a></p>
+<p align="center"><a href="#the-portable-catalog">Catalog</a> · <a href="https://plugmychat.emagumroad.workers.dev/#about">Install app</a> · <a href="https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip">App source ZIP</a> · <a href="social-kit/">Media Kit</a></p>
 
 ## Try a Portable
 
