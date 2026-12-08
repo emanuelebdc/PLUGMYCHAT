@@ -6,10 +6,10 @@
 <p align="center"><strong>AI workflows should belong to the people who make them.</strong></p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip"><img src="docs/readme/make-it-portable.svg" alt="Make it Portable: download the converter ZIP" width="196" height="46"></a>
+  <a href="https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip"><img src="docs/readme/make-it-portable.svg" alt="Make it Portable: download the converter ZIP" width="228" height="46"></a>
 </p>
 <p align="center">
-  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/explore-my-portables.svg" alt="Explore Emanuele’s Portables in the web app" width="196" height="46"></a>
+  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/explore-my-portables.svg" alt="Explore Emanuele’s Portables in the web app" width="228" height="46"></a>
 </p>
 <p align="center"><a href="https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md">Quick start</a> · <a href="#release-log">Release log</a> · <a href="#the-portable-catalog">Catalog &amp; downloads</a></p>
 
