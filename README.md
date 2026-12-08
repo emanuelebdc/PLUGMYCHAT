@@ -1,31 +1,27 @@
 <p align="center">
-  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="covers/03-change-ai.webp" width="270" alt="Plug My Chat: Change AI. Keep your work. An unplugged red cable leads to an open door."></a>
+  <img src="covers/03-change-ai.webp" width="270" alt="Plug My Chat: Change AI. Keep your work. An unplugged red cable leads to an open door.">
 </p>
 
 <h1 align="center">Plug My Chat</h1>
+<p align="center"><strong>AI workflows should belong to the people who make them.</strong></p>
 
 <p align="center">
-  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/open-app.svg" alt="Open Plug My Chat" width="196" height="46"></a>
+  <a href="https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip"><img src="docs/readme/make-it-portable.svg" alt="Make it Portable: download the converter ZIP" width="196" height="46"></a>
 </p>
 <p align="center">
-  <a href="#the-portable-catalog"><img src="docs/readme/browse-portables.svg" alt="Browse the Portable catalog and ZIPs" width="158" height="44"></a>
-  <a href="https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip"><img src="docs/readme/download-source.svg" alt="Download the app source ZIP" width="158" height="44"></a>
+  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/explore-my-portables.svg" alt="Explore Emanuele’s Portables in the web app" width="196" height="46"></a>
 </p>
-<p align="center">
-  <a href="https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip">Make a Portable (ZIP)</a> · <a href="https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md">Quick start</a> · <a href="#release-log">Release log</a>
-</p>
+<p align="center"><a href="https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md">Quick start</a> · <a href="#release-log">Release log</a> · <a href="#the-portable-catalog">Catalog &amp; downloads</a></p>
 
 ---
 
-**Plug My Chat is my public archive of reusable AI workflows.**
+**Plug My Chat is an invitation to challenge AI platform lock-in.**
 
-I share them because I want good methods to travel, not stay locked inside the platform where they were built.
+If you’ve spent hours building a prompt, refining a skill or getting a workflow right, don’t leave the only copy inside one tool. Make it portable: keep the method in files you can read, back up and adapt. **You don’t have to publish anything to take part.**
 
-Each **Portable** comes in readable files: try it in a compatible AI chat, download the ZIP, or adapt it to the way you work.
+My public archive came out of that idea. The app is where I share my own Portables so you can try them.
 
-> **You shouldn’t have to rebuild a workflow just because you switch AI.**
-
-*Keep the files. Take the method with you.*
+> **Switching AI shouldn’t mean leaving your work behind.**
 
 ## Why I built Plug My Chat
 
@@ -50,7 +46,7 @@ Ten years from now, I’d like to recover the exact method I used to turn a raw 
 <details>
 <summary><strong>What is Plug My Chat?</strong></summary>
 
-A public archive by Emanuele BDC. It collects reusable AI workflows you can try in chat, download and keep.
+An invitation by Emanuele BDC to keep your AI workflows independent of any one platform. **Make it Portable** helps you back up and adapt your work. The web app is his public archive of Portables you can try.
 
 </details>
 
@@ -327,5 +323,9 @@ First public releases on GitHub, newest first. Dates use Europe/Rome. Edits to e
 <!-- PORTABLES:END -->
 
 </details>
+
+## Experimental project
+
+Plug My Chat and Make it Portable are shared **as is**, without guarantees of accuracy, compatibility or continued availability. Check outputs yourself before relying on them, and keep a backup of anything important. To the extent permitted by applicable law, I do not take responsibility for decisions made in reliance on AI-generated outputs. This does not limit rights or liability that cannot lawfully be limited or change any existing license terms.
 
 [Media Kit: covers, social images and captions](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/social-kit/README.md)
