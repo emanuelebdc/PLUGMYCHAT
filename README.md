@@ -1,19 +1,10 @@
 # Plug My Chat
 
-I’m Emanuele BDC. Plug My Chat is my personal archive of reusable AI workflows, shared with anyone who wants to try them. I built it to push back against platform lock-in: **the work you put into a method shouldn’t be trapped in the AI where you made it.**
+Plug My Chat is my public archive of reusable AI workflows. I share them because I want good methods to travel, not stay locked inside the platform where they were built. Each Portable comes in readable files: try it in a compatible AI chat, download the ZIP, or adapt it to the way you work. **You shouldn’t have to rebuild a workflow just because you switch AI.** Keep the files. Take the method with you.
 
 - [Open the app and browse all Portables](https://plugmychat.emagumroad.workers.dev/)
 - [Download Make a Portable (ZIP)](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip) · [Quick start](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md)
 - [Release log](#release-log) · [Portable catalog and ZIPs](#the-portable-catalog)
-
-## The idea
-
-- **Start with a method.** Each Portable tells the AI what to do, what it needs and what a useful result looks like.
-- **Try it in a chat.** Copy the workflow into a compatible AI instead of setting everything up from scratch.
-- **Keep a copy you control.** The ZIP gives you readable files you can back up and revisit, even if a platform changes.
-- **Move or adapt it.** Take the same method to another AI, or adapt it for a project, skill or agent. Check what tools the new setup supports.
-- **Share what works.** Send someone the product page, or share the files when the Portable’s license allows it.
-- **Bring your own.** Use Make a Portable to convert a prompt, skill or plugin into a workflow you can carry forward.
 
 <p align="center">
   <img src="covers/03-change-ai.webp" width="216" alt="Change AI. Keep your work. A red unplugged cable leads to an open door.">
@@ -26,99 +17,6 @@ I’m **Emanuele BDC**. I’ve spent hundreds of hours building and testing AI w
 That’s the lock-in I’m pushing back against. I’m happy to use a platform’s native tools. I’m not happy to rebuild my work from scratch every time I move to another one.
 
 **Plug My Chat is my personal backup, shared with the world.** I keep the workflow in files I can read, download and adapt, not just in the app where it first worked. Ten years from now, I’d like to recover the exact method I used to turn a raw transcript into an article with a particular journalistic angle, even if the AI I used back then is gone.
-
-## Release log
-
-First public releases on GitHub, newest first. Dates use Europe/Rome. Edits to existing products don’t count as new releases.
-
-<!-- RELEASES:START -->
-
-**7 December 2026** · 1 new Portable
-
-- [Zero Friction](<https://plugmychat.emagumroad.workers.dev/portable/zero-friction/>)
-
-<details>
-<summary><strong>Earlier releases</strong></summary>
-
-**6 December 2026** · 9 new Portables
-
-- [Bundle Architect](<https://plugmychat.emagumroad.workers.dev/portable/bundle-architect/>)
-- [Business DeepScan](<https://plugmychat.emagumroad.workers.dev/portable/business-deepscan/>)
-- [Deep Dialogue](<https://plugmychat.emagumroad.workers.dev/portable/deep-dialogue/>)
-- [Infographic Studio](<https://plugmychat.emagumroad.workers.dev/portable/infographic-studio/>)
-- [Memory Continuity](<https://plugmychat.emagumroad.workers.dev/portable/memory-continuity/>)
-- [Repair &amp; Regression](<https://plugmychat.emagumroad.workers.dev/portable/repair-regression/>)
-- [Skill to Web App](<https://plugmychat.emagumroad.workers.dev/portable/skill-to-web-app/>)
-- [Visual Asset Factory](<https://plugmychat.emagumroad.workers.dev/portable/visual-asset-factory/>)
-- [Workshop Lab](<https://plugmychat.emagumroad.workers.dev/portable/workshop-lab/>)
-
-**5 December 2026** · 14 new Portables
-
-- [AI App Finder](<https://plugmychat.emagumroad.workers.dev/portable/ai-app-finder/>)
-- [AntiFuffa](<https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/>)
-- [Custom GPT Blueprint](<https://plugmychat.emagumroad.workers.dev/portable/custom-gpt-blueprint/>)
-- [Dangerous Prompt Chain Guide](<https://plugmychat.emagumroad.workers.dev/portable/dangerous-prompt-chain-guide/>)
-- [Evidence-Based Reasoning](<https://plugmychat.emagumroad.workers.dev/portable/evidence-based-reasoning/>)
-- [File Glance](<https://plugmychat.emagumroad.workers.dev/portable/file-glance/>)
-- [God Mode](<https://plugmychat.emagumroad.workers.dev/portable/god-mode/>)
-- [Idea Mixer](<https://plugmychat.emagumroad.workers.dev/portable/idea-mixer/>)
-- [Prompt Optimizer Pro](<https://plugmychat.emagumroad.workers.dev/portable/prompt-optimizer-pro/>)
-- [Protocol Router](<https://plugmychat.emagumroad.workers.dev/portable/protocol-router/>)
-- [Quality Gate](<https://plugmychat.emagumroad.workers.dev/portable/quality-gate/>)
-- [Quiz Factory](<https://plugmychat.emagumroad.workers.dev/portable/quiz-factory/>)
-- [SEO Empathizer](<https://plugmychat.emagumroad.workers.dev/portable/seo-empathizer/>)
-- [Source Fidelity](<https://plugmychat.emagumroad.workers.dev/portable/source-fidelity/>)
-
-**4 December 2026** · 2 new Portables
-
-- [BDC AI Team Builder](<https://plugmychat.emagumroad.workers.dev/portable/bdc-ai-team-builder/>)
-- [BDC Tender Hunters](<https://plugmychat.emagumroad.workers.dev/portable/bdc-tender-hunters/>)
-
-</details>
-
-<!-- RELEASES:END -->
-
-## The Portable catalog
-
-<details>
-<summary><strong>Browse all Portable pages and ZIPs</strong></summary>
-
-<!-- PORTABLES:START -->
-
-**26 published Portables** · [Browse in the app](https://plugmychat.emagumroad.workers.dev/)
-
-| Portable | Download |
-| --- | --- |
-| **[AI App Finder](<https://plugmychat.emagumroad.workers.dev/portable/ai-app-finder/>)**<br>Find free AI apps for a task and see what each plan actually includes. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/ai-app-finder/ai-app-finder.zip>) |
-| **[AntiFuffa](<https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/>)**<br>Pressure-test a business idea and identify the cheapest useful experiment. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/anti-fuffa/anti-fuffa.zip>) |
-| **[BDC AI Team Builder](<https://plugmychat.emagumroad.workers.dev/portable/bdc-ai-team-builder/>)**<br>Create an AI specialist team with defined roles and a shared workflow. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/bdc-ai-team-builder/bdc-ai-team-builder.zip>) |
-| **[BDC Tender Hunters](<https://plugmychat.emagumroad.workers.dev/portable/bdc-tender-hunters/>)**<br>Find tender opportunities, check eligibility and organize deadlines. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/bdc-tender-hunters/bdc-tender-hunters.zip>) |
-| **[Bundle Architect](<https://plugmychat.emagumroad.workers.dev/portable/bundle-architect/>)**<br>Test demand before building a digital toolkit. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/bundle-architect/bundle-architect.zip>) |
-| **[Business DeepScan](<https://plugmychat.emagumroad.workers.dev/portable/business-deepscan/>)**<br>Know which company facts you can actually verify. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/business-deepscan/business-deepscan.zip>) |
-| **[Custom GPT Blueprint](<https://plugmychat.emagumroad.workers.dev/portable/custom-gpt-blueprint/>)**<br>Draft a Custom GPT configuration with instructions, examples and tests. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/custom-gpt-blueprint/custom-gpt-blueprint.zip>) |
-| **[Dangerous Prompt Chain Guide](<https://plugmychat.emagumroad.workers.dev/portable/dangerous-prompt-chain-guide/>)**<br>Turn a sequence of questions into a reusable guide and activation prompt. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/dangerous-prompt-chain-guide/dangerous-prompt-chain-guide.zip>) |
-| **[Deep Dialogue](<https://plugmychat.emagumroad.workers.dev/portable/deep-dialogue/>)**<br>Create copy-ready philosophical questions to ask an AI. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/deep-dialogue/deep-dialogue.zip>) |
-| **[Evidence-Based Reasoning](<https://plugmychat.emagumroad.workers.dev/portable/evidence-based-reasoning/>)**<br>Separate facts, assumptions and estimates in a decision brief. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/evidence-based-reasoning/evidence-based-reasoning.zip>) |
-| **[File Glance](<https://plugmychat.emagumroad.workers.dev/portable/file-glance/>)**<br>Describe each readable file in one sentence of no more than 20 words. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/file-glance/file-glance.zip>) |
-| **[God Mode](<https://plugmychat.emagumroad.workers.dev/portable/god-mode/>)**<br>Choose how to research, build and review a task before handing it over. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/god-mode/god-mode.zip>) |
-| **[Idea Mixer](<https://plugmychat.emagumroad.workers.dev/portable/idea-mixer/>)**<br>Combine materials you already own into product ideas you can test. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/idea-mixer/idea-mixer.zip>) |
-| **[Infographic Studio](<https://plugmychat.emagumroad.workers.dev/portable/infographic-studio/>)**<br>Turn verified facts into a clear infographic. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/infographic-studio/infographic-studio.zip>) |
-| **[Memory Continuity](<https://plugmychat.emagumroad.workers.dev/portable/memory-continuity/>)**<br>Preserve decisions and resume work with a handoff document you control. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/memory-continuity/memory-continuity.zip>) |
-| **[Prompt Optimizer Pro](<https://plugmychat.emagumroad.workers.dev/portable/prompt-optimizer-pro/>)**<br>Rewrite an existing prompt and show what improved without changing its goal. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/prompt-optimizer-pro/prompt-optimizer-pro.zip>) |
-| **[Protocol Router](<https://plugmychat.emagumroad.workers.dev/portable/protocol-router/>)**<br>Pick the few methods and checks a request actually needs. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/protocol-router/protocol-router.zip>) |
-| **[Quality Gate](<https://plugmychat.emagumroad.workers.dev/portable/quality-gate/>)**<br>Review a deliverable against its brief and find what blocks release. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/quality-gate/quality-gate.zip>) |
-| **[Quiz Factory](<https://plugmychat.emagumroad.workers.dev/portable/quiz-factory/>)**<br>Turn a lesson into a practice quiz with answers and explanations. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/quiz-factory/quiz-factory.zip>) |
-| **[Repair &amp; Regression](<https://plugmychat.emagumroad.workers.dev/portable/repair-regression/>)**<br>Fix a functional defect with a before-and-after check and a targeted regression pass. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/repair-regression/repair-regression.zip>) |
-| **[SEO Empathizer](<https://plugmychat.emagumroad.workers.dev/portable/seo-empathizer/>)**<br>Map what an audience asks and use it to plan useful search content. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/seo-empathizer/seo-empathizer.zip>) |
-| **[Skill to Web App](<https://plugmychat.emagumroad.workers.dev/portable/skill-to-web-app/>)**<br>Turn a prompt or skill into a schema-backed web app brief and developer handoff. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/skill-to-web-app/skill-to-web-app.zip>) |
-| **[Source Fidelity](<https://plugmychat.emagumroad.workers.dev/portable/source-fidelity/>)**<br>Check whether the sources really support the claims in a draft. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/source-fidelity/source-fidelity.zip>) |
-| **[Visual Asset Factory](<https://plugmychat.emagumroad.workers.dev/portable/visual-asset-factory/>)**<br>Turn visual references into UI tokens, asset plans and implementation rules. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/visual-asset-factory/visual-asset-factory.zip>) |
-| **[Workshop Lab](<https://plugmychat.emagumroad.workers.dev/portable/workshop-lab/>)**<br>Lead a hands-on AI workshop from one brief. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/workshop-lab/workshop-lab.zip>) |
-| **[Zero Friction](<https://plugmychat.emagumroad.workers.dev/portable/zero-friction/>)**<br>Simplify onboarding and forms without skipping consent or critical checks. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/zero-friction/zero-friction.zip>) |
-
-<!-- PORTABLES:END -->
-
-</details>
 
 ## FAQ
 
@@ -299,6 +197,99 @@ The [app source ZIP](https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/head
 <summary><strong>Where can I get the covers and social images?</strong></summary>
 
 Open the [Media Kit](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/social-kit/README.md) or [download the full ZIP](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/social-kit/plug-my-chat-media-kit.zip). It has all three project covers, three illustrations without text, and separate English and Italian captions.
+
+</details>
+
+## Release log
+
+First public releases on GitHub, newest first. Dates use Europe/Rome. Edits to existing products don’t count as new releases.
+
+<!-- RELEASES:START -->
+
+**7 December 2026** · 1 new Portable
+
+- [Zero Friction](<https://plugmychat.emagumroad.workers.dev/portable/zero-friction/>)
+
+<details>
+<summary><strong>Earlier releases</strong></summary>
+
+**6 December 2026** · 9 new Portables
+
+- [Bundle Architect](<https://plugmychat.emagumroad.workers.dev/portable/bundle-architect/>)
+- [Business DeepScan](<https://plugmychat.emagumroad.workers.dev/portable/business-deepscan/>)
+- [Deep Dialogue](<https://plugmychat.emagumroad.workers.dev/portable/deep-dialogue/>)
+- [Infographic Studio](<https://plugmychat.emagumroad.workers.dev/portable/infographic-studio/>)
+- [Memory Continuity](<https://plugmychat.emagumroad.workers.dev/portable/memory-continuity/>)
+- [Repair &amp; Regression](<https://plugmychat.emagumroad.workers.dev/portable/repair-regression/>)
+- [Skill to Web App](<https://plugmychat.emagumroad.workers.dev/portable/skill-to-web-app/>)
+- [Visual Asset Factory](<https://plugmychat.emagumroad.workers.dev/portable/visual-asset-factory/>)
+- [Workshop Lab](<https://plugmychat.emagumroad.workers.dev/portable/workshop-lab/>)
+
+**5 December 2026** · 14 new Portables
+
+- [AI App Finder](<https://plugmychat.emagumroad.workers.dev/portable/ai-app-finder/>)
+- [AntiFuffa](<https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/>)
+- [Custom GPT Blueprint](<https://plugmychat.emagumroad.workers.dev/portable/custom-gpt-blueprint/>)
+- [Dangerous Prompt Chain Guide](<https://plugmychat.emagumroad.workers.dev/portable/dangerous-prompt-chain-guide/>)
+- [Evidence-Based Reasoning](<https://plugmychat.emagumroad.workers.dev/portable/evidence-based-reasoning/>)
+- [File Glance](<https://plugmychat.emagumroad.workers.dev/portable/file-glance/>)
+- [God Mode](<https://plugmychat.emagumroad.workers.dev/portable/god-mode/>)
+- [Idea Mixer](<https://plugmychat.emagumroad.workers.dev/portable/idea-mixer/>)
+- [Prompt Optimizer Pro](<https://plugmychat.emagumroad.workers.dev/portable/prompt-optimizer-pro/>)
+- [Protocol Router](<https://plugmychat.emagumroad.workers.dev/portable/protocol-router/>)
+- [Quality Gate](<https://plugmychat.emagumroad.workers.dev/portable/quality-gate/>)
+- [Quiz Factory](<https://plugmychat.emagumroad.workers.dev/portable/quiz-factory/>)
+- [SEO Empathizer](<https://plugmychat.emagumroad.workers.dev/portable/seo-empathizer/>)
+- [Source Fidelity](<https://plugmychat.emagumroad.workers.dev/portable/source-fidelity/>)
+
+**4 December 2026** · 2 new Portables
+
+- [BDC AI Team Builder](<https://plugmychat.emagumroad.workers.dev/portable/bdc-ai-team-builder/>)
+- [BDC Tender Hunters](<https://plugmychat.emagumroad.workers.dev/portable/bdc-tender-hunters/>)
+
+</details>
+
+<!-- RELEASES:END -->
+
+## The Portable catalog
+
+<details>
+<summary><strong>Browse all Portable pages and ZIPs</strong></summary>
+
+<!-- PORTABLES:START -->
+
+**26 published Portables** · [Browse in the app](https://plugmychat.emagumroad.workers.dev/)
+
+| Portable | Download |
+| --- | --- |
+| **[AI App Finder](<https://plugmychat.emagumroad.workers.dev/portable/ai-app-finder/>)**<br>Find free AI apps for a task and see what each plan actually includes. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/ai-app-finder/ai-app-finder.zip>) |
+| **[AntiFuffa](<https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/>)**<br>Pressure-test a business idea and identify the cheapest useful experiment. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/anti-fuffa/anti-fuffa.zip>) |
+| **[BDC AI Team Builder](<https://plugmychat.emagumroad.workers.dev/portable/bdc-ai-team-builder/>)**<br>Create an AI specialist team with defined roles and a shared workflow. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/bdc-ai-team-builder/bdc-ai-team-builder.zip>) |
+| **[BDC Tender Hunters](<https://plugmychat.emagumroad.workers.dev/portable/bdc-tender-hunters/>)**<br>Find tender opportunities, check eligibility and organize deadlines. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/bdc-tender-hunters/bdc-tender-hunters.zip>) |
+| **[Bundle Architect](<https://plugmychat.emagumroad.workers.dev/portable/bundle-architect/>)**<br>Test demand before building a digital toolkit. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/bundle-architect/bundle-architect.zip>) |
+| **[Business DeepScan](<https://plugmychat.emagumroad.workers.dev/portable/business-deepscan/>)**<br>Know which company facts you can actually verify. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/business-deepscan/business-deepscan.zip>) |
+| **[Custom GPT Blueprint](<https://plugmychat.emagumroad.workers.dev/portable/custom-gpt-blueprint/>)**<br>Draft a Custom GPT configuration with instructions, examples and tests. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/custom-gpt-blueprint/custom-gpt-blueprint.zip>) |
+| **[Dangerous Prompt Chain Guide](<https://plugmychat.emagumroad.workers.dev/portable/dangerous-prompt-chain-guide/>)**<br>Turn a sequence of questions into a reusable guide and activation prompt. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/dangerous-prompt-chain-guide/dangerous-prompt-chain-guide.zip>) |
+| **[Deep Dialogue](<https://plugmychat.emagumroad.workers.dev/portable/deep-dialogue/>)**<br>Create copy-ready philosophical questions to ask an AI. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/deep-dialogue/deep-dialogue.zip>) |
+| **[Evidence-Based Reasoning](<https://plugmychat.emagumroad.workers.dev/portable/evidence-based-reasoning/>)**<br>Separate facts, assumptions and estimates in a decision brief. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/evidence-based-reasoning/evidence-based-reasoning.zip>) |
+| **[File Glance](<https://plugmychat.emagumroad.workers.dev/portable/file-glance/>)**<br>Describe each readable file in one sentence of no more than 20 words. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/file-glance/file-glance.zip>) |
+| **[God Mode](<https://plugmychat.emagumroad.workers.dev/portable/god-mode/>)**<br>Choose how to research, build and review a task before handing it over. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/god-mode/god-mode.zip>) |
+| **[Idea Mixer](<https://plugmychat.emagumroad.workers.dev/portable/idea-mixer/>)**<br>Combine materials you already own into product ideas you can test. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/idea-mixer/idea-mixer.zip>) |
+| **[Infographic Studio](<https://plugmychat.emagumroad.workers.dev/portable/infographic-studio/>)**<br>Turn verified facts into a clear infographic. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/infographic-studio/infographic-studio.zip>) |
+| **[Memory Continuity](<https://plugmychat.emagumroad.workers.dev/portable/memory-continuity/>)**<br>Preserve decisions and resume work with a handoff document you control. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/memory-continuity/memory-continuity.zip>) |
+| **[Prompt Optimizer Pro](<https://plugmychat.emagumroad.workers.dev/portable/prompt-optimizer-pro/>)**<br>Rewrite an existing prompt and show what improved without changing its goal. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/prompt-optimizer-pro/prompt-optimizer-pro.zip>) |
+| **[Protocol Router](<https://plugmychat.emagumroad.workers.dev/portable/protocol-router/>)**<br>Pick the few methods and checks a request actually needs. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/protocol-router/protocol-router.zip>) |
+| **[Quality Gate](<https://plugmychat.emagumroad.workers.dev/portable/quality-gate/>)**<br>Review a deliverable against its brief and find what blocks release. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/quality-gate/quality-gate.zip>) |
+| **[Quiz Factory](<https://plugmychat.emagumroad.workers.dev/portable/quiz-factory/>)**<br>Turn a lesson into a practice quiz with answers and explanations. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/quiz-factory/quiz-factory.zip>) |
+| **[Repair &amp; Regression](<https://plugmychat.emagumroad.workers.dev/portable/repair-regression/>)**<br>Fix a functional defect with a before-and-after check and a targeted regression pass. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/repair-regression/repair-regression.zip>) |
+| **[SEO Empathizer](<https://plugmychat.emagumroad.workers.dev/portable/seo-empathizer/>)**<br>Map what an audience asks and use it to plan useful search content. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/seo-empathizer/seo-empathizer.zip>) |
+| **[Skill to Web App](<https://plugmychat.emagumroad.workers.dev/portable/skill-to-web-app/>)**<br>Turn a prompt or skill into a schema-backed web app brief and developer handoff. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/skill-to-web-app/skill-to-web-app.zip>) |
+| **[Source Fidelity](<https://plugmychat.emagumroad.workers.dev/portable/source-fidelity/>)**<br>Check whether the sources really support the claims in a draft. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/source-fidelity/source-fidelity.zip>) |
+| **[Visual Asset Factory](<https://plugmychat.emagumroad.workers.dev/portable/visual-asset-factory/>)**<br>Turn visual references into UI tokens, asset plans and implementation rules. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/visual-asset-factory/visual-asset-factory.zip>) |
+| **[Workshop Lab](<https://plugmychat.emagumroad.workers.dev/portable/workshop-lab/>)**<br>Lead a hands-on AI workshop from one brief. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/workshop-lab/workshop-lab.zip>) |
+| **[Zero Friction](<https://plugmychat.emagumroad.workers.dev/portable/zero-friction/>)**<br>Simplify onboarding and forms without skipping consent or critical checks. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/zero-friction/zero-friction.zip>) |
+
+<!-- PORTABLES:END -->
 
 </details>
 
