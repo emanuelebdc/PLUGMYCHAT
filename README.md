@@ -31,6 +31,12 @@ When I wanted to reuse a method, it was often sitting in an old chat or tied to 
 
 **That’s the lock-in I’m pushing back against.** I’m happy to use a platform’s native tools. I’m not happy to rebuild my work from scratch every time I move to another one.
 
+**What if your AI subscription tripled in price tomorrow?**
+
+If your best work lives only inside that account, switching tools can mean losing the method or rebuilding it from scratch. **Back it up while you still have access.**
+
+With **Make it Portable**, you can package the reusable parts of your prompts, skills, plugins and workflows, including any files you’re allowed to keep. Save that package as a backup, restore it in a new chat, or adapt it to another AI. The files travel with you; accounts, connectors and platform-specific tools don’t.
+
 **Plug My Chat is my personal backup, shared with the world.**
 
 I keep the workflow in files I can read, download and adapt, not just in the app where it first worked.
