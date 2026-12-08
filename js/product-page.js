@@ -15,14 +15,14 @@ favorite.addEventListener('click',()=>{try{const set=new Set(saved());if(set.has
 window.addEventListener('storage',e=>{if(e.key==='plugmychat-favorites')sync()});
 const catalogBack=q('catalog-back');
 const referrer=(()=>{try{const url=new URL(document.referrer);return url.origin===location.origin?url:null}catch{return null}})();
-const isCategoryPath=p=>/^\/category\/[a-z-]+\/$/.test(p);
+const isCatalogSubsetPath=p=>/^\/(?:category|collections)\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(p);
 function readBrowseContext(){
  if(!referrer)return null;
  try{
   const context=JSON.parse(sessionStorage.getItem('plugmychat-browse-return')||'null');
   const ids=JSON.parse(sessionStorage.getItem('plugmychat-browse-order')||'[]');
-  if(!context||!(context.path==='/'||isCategoryPath(context.path))||!Array.isArray(ids)||!ids.includes(id)||!(Date.now()-context.at<=86400000))return null;
-  if(referrer.pathname!=='/'&&!isCategoryPath(referrer.pathname)&&!referrer.pathname.startsWith('/portable/'))return null;
+  if(!context||!(context.path==='/'||isCatalogSubsetPath(context.path))||!Array.isArray(ids)||!ids.includes(id)||!(Date.now()-context.at<=86400000))return null;
+  if(referrer.pathname!=='/'&&!isCatalogSubsetPath(referrer.pathname)&&!referrer.pathname.startsWith('/portable/'))return null;
   return {context,ids};
  }catch{return null;}
 }
@@ -32,7 +32,7 @@ if(browseContext){
  if(browseContext.context.favorites)path.searchParams.set('view','favorites');
  path.searchParams.set('resume','1');catalogBack.href=path.pathname+path.search;
  path.searchParams.set('display','mini');q('sheet-view-mini').href=path.pathname+path.search;
-}else if(referrer&&isCategoryPath(referrer.pathname))catalogBack.href=referrer.pathname;
+}else if(referrer&&isCatalogSubsetPath(referrer.pathname))catalogBack.href=referrer.pathname;
 share.addEventListener('click',async()=>{const url=document.querySelector('link[rel="canonical"]').href;if(navigator.share){try{await navigator.share({title:document.querySelector('h1').textContent,url});return}catch(e){if(e.name==='AbortError')return}}await copy(url)});
 let catalogPromise;
 function loadCatalog(){

@@ -39,6 +39,8 @@ export async function writeCollectionPages(products,taxonomy){
  const index=scaffold({title:'Curated Collections',description:'Practical paths through the Plug My Chat catalog. Choose a goal and follow a short sequence of Portable AI workflows.',path:hub,body:'<h1>Curated Collections</h1><p class="collection-lead">Pick a result, then follow a short path through the catalog. Each step opens the original Portable.</p><ul class="collection-index">'+cards+'</ul>'});
  await mkdir('dist'+hub,{recursive:true});await writeFile('dist'+hub+'index.html',index);
  const published=[hub];
+ const catalog=await readFile('dist/index.html','utf8');
+ no(catalog.split(token).length===2&&catalog.includes('<!--CATEGORY_HEADING-->'),'catalog shell anchors missing');
  for(const {c,path} of specs){
   const example='<aside class="collection-example" aria-label="Example"><strong>Example</strong><p>'+esc(c.example)+'</p></aside>';
   if(c.category){
@@ -48,8 +50,22 @@ export async function writeCollectionPages(products,taxonomy){
    await writeFile(f,s.replace(token,()=>block));
    continue; // This canonical category URL is already in the sitemap.
   }
+  const hero='<section class="category-page-heading collection-catalog-heading" aria-labelledby="collectionTitle"><a class="category-back" href="'+hub+'">← All collections</a><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+c.steps.length+' Portables">'+c.steps.length+'</span></div><p>'+esc(c.promise)+'</p></section>';
+  const bridge='<div class="collection-bridge collection-catalog-path"><details><summary>Suggested path <span>· '+c.steps.length+' steps</span></summary>'+stepsHtml(c,byId)+example+'</details></div>';
+  const data=JSON.stringify({title:c.title,ids:c.steps.map(s=>s.id)}).replace(/</g,'\\u003c');
+  const links=c.steps.map(s=>'<li><a href="'+productPath(byId.get(s.id))+'">'+esc(pname(byId.get(s.id)))+'</a></li>').join('');
+  const page=catalog.replace('<head>','<head><base href="/"><link rel="canonical" href="'+origin+path+'">')
+   .replace(/<title>[^<]*<\/title>/,'<title>'+esc(c.title)+' | Plug My Chat</title>')
+   .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(c.promise)+'">')
+   .replace('<body>','<body data-collection="'+esc(c.slug)+'">')
+   .replace('<!--CATEGORY_HEADING-->',()=>hero)
+   .replace(token,()=>bridge)
+   .replace('id="catalogCollections" class=','id="catalogCollections" hidden class=')
+   .replace('id="homeSystemsTitle" class="home-sr-only"','id="homeSystemsTitle" class="collection-results-heading"')
+   .replace(/<noscript><nav aria-label="Portable product pages">.*?<\/nav><\/noscript>/s,()=>'<noscript><nav aria-label="Selected Portables"><ul>'+links+'</ul></nav></noscript>')
+   .replace('<script src="/js/app.js" defer>','<script type="application/json" id="collectionSelection">'+data+'</script><script src="/js/app.js" defer>');
   await mkdir('dist'+path,{recursive:true});
-  await writeFile('dist'+path+'index.html',scaffold({title:c.title,description:c.promise,path,body:'<a class="collection-back" href="'+hub+'">← All collections</a><h1>'+esc(c.title)+'</h1><p class="collection-lead">'+esc(c.promise)+'</p>'+stepsHtml(c,byId)+example}));
+  await writeFile('dist'+path+'index.html',page);
   published.push(path);
  }
  const f='dist/sitemap.xml',s=await readFile(f,'utf8');

@@ -31,7 +31,7 @@ python3 -m http.server 8000 --directory dist
 
 ## Curated Collections
 
-`config/curated-collections.json` holds ordered steps, examples and the canonical route for each collection. Add or reorder released Portable IDs, not copied cards or downloads. The normal catalog build validates every reference, rejects duplicates within a collection, and regenerates the directory, collection pages, and sitemap. A Portable may appear in multiple collections without changing its catalog category. For Writers reuses its existing category URL and gets an optional starter path. When adding a collection, open it from the catalog, test its ordered links and confirm the filters and bottom dock are unchanged.
+`config/curated-collections.json` holds ordered steps, examples and the canonical route for each collection. Add or reorder released Portable IDs, not copied cards or downloads. The normal catalog build validates every reference, rejects duplicates within a collection, and regenerates the directory, collection pages, and sitemap. A Portable may appear in multiple collections without changing its catalog category. For Writers reuses its existing category URL and gets an optional starter path. Other collection pages reuse the catalog shell, with search, views and quick sheets scoped to their released selection and a separate collapsed starter path. Their full product pages return to the collection when opened from its cards. When adding a collection, open it from the catalog, test its ordered links and confirm the filters and bottom dock are unchanged.
 
 ## Quality gate and deployment
 
