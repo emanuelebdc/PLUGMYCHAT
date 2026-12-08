@@ -27,6 +27,44 @@ function renderPortableTable(products, origin = base) {
     '| Portable | Download |', '| --- | --- |', ...lines, '', end].join('\n');
 }
 
+const logStart = '<!-- RELEASES:START -->';
+const logEnd = '<!-- RELEASES:END -->';
+const dateLabel = value => new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
+
+function renderReleaseLog(products, registry, origin = base) {
+  if(registry.schemaVersion !== 1 || registry.timezone !== 'Europe/Rome' || !registry.entries || typeof registry.entries !== 'object') throw new Error('Invalid release history registry.');
+  const groups = new Map();
+  for(const p of products.filter(p => p.status === 'Released')) {
+    const historical = Object.hasOwn(registry.entries,p.id) ? registry.entries[p.id] : null;
+    const date = historical?.publishedOn ?? p.publishedOn;
+    if(historical && p.publishedOn && historical.publishedOn !== p.publishedOn) throw new Error('Cannot override the first release date for '+p.id);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10) !== date) {
+      throw new Error('Missing or invalid first publication date for '+p.id+'; set publishedOn to YYYY-MM-DD.');
+    }
+    const group = groups.get(date) ?? [];
+    group.push(p);
+    groups.set(date,group);
+  }
+  const batches = [...groups].sort(([a],[b]) => b.localeCompare(a));
+  const names = p => String(p.webPage?.displayName || p.displayName || p.name);
+  const items = ps => [...ps].sort((a,b)=>names(a).localeCompare(names(b),'en')).map(p=>'- ['+cell(names(p))+'](<'+link(p.webPage ? '/portable/'+p.id+'/' : '/#'+p.id,origin)+'>)');
+  if(!batches.length) return [logStart,'','No public releases yet.','',logEnd].join('\n');
+  const [[date,latest],...past] = batches;
+  const lines = [logStart,'','**'+dateLabel(date)+'** · '+latest.length+(latest.length===1?' new Portable':' new Portables'),'',...items(latest)];
+  if(past.length) {
+    lines.push('','<details>','<summary><strong>Earlier releases</strong></summary>','');
+    for(const [d,ps] of past) lines.push('**'+dateLabel(d)+'** · '+ps.length+(ps.length===1?' new Portable':' new Portables'),'',...items(ps),'');
+    lines.push('</details>');
+  }
+  return [...lines,'',logEnd].join('\n');
+}
+
+function replaceBlock(text,start,end,block) {
+  const i=text.indexOf(start), j=text.indexOf(end);
+  if(i===-1 || j<i || text.indexOf(start,i+1)!==-1 || text.indexOf(end,j+1)!==-1) throw new Error('Expected exactly one '+start+' block in README.md');
+  return text.slice(0,i) + block + text.slice(j+end.length);
+}
+
 const productsDir = new URL('../products/', import.meta.url);
 const readmePath = new URL('../README.md', import.meta.url);
 const products = [];
@@ -36,8 +74,8 @@ for(const entry of await readdir(productsDir,{withFileTypes:true})) {
   catch(error) {if(error.code!=='ENOENT')throw error;}
 }
 const text = await readFile(readmePath,'utf8');
-const i = text.indexOf(start), j = text.indexOf(end);
-if(i===-1 || j<i || text.indexOf(start,i+1)!==-1 || text.indexOf(end,j+1)!==-1) throw new Error('Expected exactly one catalog table block in README.md');
-const next = text.slice(0,i) + renderPortableTable(products) + text.slice(j+end.length);
-if(process.argv.includes('--check')){if(next!==text)throw new Error('README catalog is out of sync. Run node scripts/update-readme-catalog.mjs.');}
+const registry = JSON.parse(await readFile(new URL('../config/catalog-releases.json',import.meta.url),'utf8'));
+const withCatalog = replaceBlock(text,start,end,renderPortableTable(products));
+const next = replaceBlock(withCatalog,logStart,logEnd,renderReleaseLog(products,registry));
+if(process.argv.includes('--check')){if(next!==text)throw new Error('README catalog or release log is out of sync. Run node scripts/update-readme-catalog.mjs.');}
 else if(next!==text)await writeFile(readmePath,next);

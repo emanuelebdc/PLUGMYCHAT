@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "timezone": "Europe/Rome",
+  "entries": {
+    "ai-app-finder": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "70789b4235818a07dd2596ac5a5c82268cd17ba4"
+    },
+    "anti-fuffa": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "b2318d4d7864dde8f2afc2fc99b88777046dea73"
+    },
+    "bdc-ai-team-builder": {
+      "publishedOn": "2026-12-04",
+      "sourceCommit": "f032b786f24022e97bf11e52a8773d89eafd8738"
+    },
+    "bdc-tender-hunters": {
+      "publishedOn": "2026-12-04",
+      "sourceCommit": "ca9e1da0f91d627ed45ca8b604f53892534ed0f3"
+    },
+    "bundle-architect": {
+      "publishedOn": "2026-12-06",
+      "sourceCommit": "0781356bec0c6fb04090399d7a9b27e124ed6a8a"
+    },
+    "business-deepscan": {
+      "publishedOn": "2026-12-06",
+      "sourceCommit": "0781356bec0c6fb04090399d7a9b27e124ed6a8a"
+    },
+    "custom-gpt-blueprint": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "50eedc5c9b1f81c7c171482af00c7f1ef0d6cd56"
+    },
+    "dangerous-prompt-chain-guide": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "188a8d19e7b9e89ce2bb74a9752a7e60bfd6d1ed"
+    },
+    "deep-dialogue": {
+      "publishedOn": "2026-12-06",
+      "sourceCommit": "3c162be5a467c4d44097da4996d0a712d32b2c12"
+    },
+    "evidence-based-reasoning": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "3d58dabbfbdb88f17c34577adece76b08a22a2f1"
+    },
+    "file-glance": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "72ffe8ea5d3eafe30859f9a96f1d085b00b0fe4c"
+    },
+    "god-mode": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "4b20a95f67406ed44f9b605b3cabfb55798adee8"
+    },
+    "idea-mixer": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "72ffe8ea5d3eafe30859f9a96f1d085b00b0fe4c"
+    },
+    "infographic-studio": {
+      "publishedOn": "2026-12-06",
+      "sourceCommit": "0781356bec0c6fb04090399d7a9b27e124ed6a8a"
+    },
+    "memory-continuity": {
+      "publishedOn": "2026-12-06",
+      "sourceCommit": "8dbc0d2408290ec73679c474da1e2874f9dbbf8b"
+    },
+    "prompt-optimizer-pro": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "3d58dabbfbdb88f17c34577adece76b08a22a2f1"
+    },
+    "protocol-router": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "50eedc5c9b1f81c7c171482af00c7f1ef0d6cd56"
+    },
+    "quality-gate": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "72ffe8ea5d3eafe30859f9a96f1d085b00b0fe4c"
+    },
+    "quiz-factory": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "3d58dabbfbdb88f17c34577adece76b08a22a2f1"
+    },
+    "repair-regression": {
+      "publishedOn": "2026-12-06",
+      "sourceCommit": "8dbc0d2408290ec73679c474da1e2874f9dbbf8b"
+    },
+    "seo-empathizer": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "cb8fe6ead81d54df0ff8e6d2f5a91f660c56825a"
+    },
+    "skill-to-web-app": {
+      "publishedOn": "2026-12-06",
+      "sourceCommit": "8dbc0d2408290ec73679c474da1e2874f9dbbf8b"
+    },
+    "source-fidelity": {
+      "publishedOn": "2026-12-05",
+      "sourceCommit": "50eedc5c9b1f81c7c171482af00c7f1ef0d6cd56"
+    },
+    "visual-asset-factory": {
+      "publishedOn": "2026-12-06",
+      "sourceCommit": "173b7e9ce6095ac5e5542362f34ce98b7d36b672"
+    },
+    "workshop-lab": {
+      "publishedOn": "2026-12-06",
+      "sourceCommit": "0781356bec0c6fb04090399d7a9b27e124ed6a8a"
+    },
+    "zero-friction": {
+      "publishedOn": "2026-12-07",
+      "sourceCommit": "64e30518dca9ee7ce847d2d59d9fef4b3697fbfd"
+    }
+  }
+}
