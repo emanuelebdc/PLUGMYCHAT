@@ -29,6 +29,11 @@
       "label": "Other",
       "slug": "other",
       "description": "Explore Portable AI systems for tasks beyond the main categories."
+    },
+    "writing": {
+      "label": "For Writers",
+      "slug": "for-writers",
+      "description": "Critique your draft, protect your voice, and check it before submission."
     }
   },
   "audiences": {

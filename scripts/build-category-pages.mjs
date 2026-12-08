@@ -10,7 +10,7 @@ export async function writeCategoryPages(products,taxonomy){
  const urls=[];
  for(const [key,c] of Object.entries(taxonomy.categories)){
   if(!/^[a-z-]+$/.test(c.slug)||!c.label||!c.description)throw Error('Invalid category: '+key);
-  const items=products.filter(p=>p.status==='Released'&&(p.purpose==='writing'?'learning':p.purpose)===key);
+  const items=products.filter(p=>p.status==='Released'&&p.purpose===key);
   if(!items.length)continue;
   const path='/category/'+c.slug+'/',url=site+path;
   const list=items.filter(p=>p.webPage).map(p=>'<li><a href="/portable/'+encodeURIComponent(p.id)+'/">'+esc(p.webPage.displayName||p.name)+'</a></li>').join('');

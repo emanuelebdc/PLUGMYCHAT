@@ -231,12 +231,18 @@ First GitHub releases, newest first (Europe/Rome). Edits don’t reset the relea
 
 <!-- RELEASES:START -->
 
-**7 December 2026** · 1 new Portable
+**8 December 2026** · 3 new Portables
 
-- [Zero Friction](<https://plugmychat.emagumroad.workers.dev/portable/zero-friction/>)
+- [Knife-Edge Critique](<https://plugmychat.emagumroad.workers.dev/portable/knife-edge-critique/>)
+- [Publish-Ready Check](<https://plugmychat.emagumroad.workers.dev/portable/publish-ready-check/>)
+- [Tone Assassin](<https://plugmychat.emagumroad.workers.dev/portable/tone-assassin/>)
 
 <details>
 <summary><strong>Earlier releases</strong></summary>
+
+**7 December 2026** · 1 new Portable
+
+- [Zero Friction](<https://plugmychat.emagumroad.workers.dev/portable/zero-friction/>)
 
 **6 December 2026** · 9 new Portables
 
@@ -283,7 +289,7 @@ First GitHub releases, newest first (Europe/Rome). Edits don’t reset the relea
 
 <!-- PORTABLES:START -->
 
-**26 published Portables** · [Browse in the app](https://plugmychat.emagumroad.workers.dev/)
+**29 published Portables** · [Browse in the app](https://plugmychat.emagumroad.workers.dev/)
 
 | Portable | Download |
 | --- | --- |
@@ -301,15 +307,18 @@ First GitHub releases, newest first (Europe/Rome). Edits don’t reset the relea
 | **[God Mode](<https://plugmychat.emagumroad.workers.dev/portable/god-mode/>)**<br>Choose how to research, build and review a task before handing it over. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/god-mode/god-mode.zip>) |
 | **[Idea Mixer](<https://plugmychat.emagumroad.workers.dev/portable/idea-mixer/>)**<br>Combine materials you already own into product ideas you can test. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/idea-mixer/idea-mixer.zip>) |
 | **[Infographic Studio](<https://plugmychat.emagumroad.workers.dev/portable/infographic-studio/>)**<br>Turn verified facts into a clear infographic. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/infographic-studio/infographic-studio.zip>) |
+| **[Knife-Edge Critique](<https://plugmychat.emagumroad.workers.dev/portable/knife-edge-critique/>)**<br>Get a candid manuscript critique backed by quotations from your own draft. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/knife-edge-critique/knife-edge-critique.zip>) |
 | **[Memory Continuity](<https://plugmychat.emagumroad.workers.dev/portable/memory-continuity/>)**<br>Preserve decisions and resume work with a handoff document you control. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/memory-continuity/memory-continuity.zip>) |
 | **[Prompt Optimizer Pro](<https://plugmychat.emagumroad.workers.dev/portable/prompt-optimizer-pro/>)**<br>Rewrite an existing prompt and show what improved without changing its goal. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/prompt-optimizer-pro/prompt-optimizer-pro.zip>) |
 | **[Protocol Router](<https://plugmychat.emagumroad.workers.dev/portable/protocol-router/>)**<br>Pick the few methods and checks a request actually needs. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/protocol-router/protocol-router.zip>) |
+| **[Publish-Ready Check](<https://plugmychat.emagumroad.workers.dev/portable/publish-ready-check/>)**<br>Run an evidence-based final editorial review before sending a manuscript. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/publish-ready-check/publish-ready-check.zip>) |
 | **[Quality Gate](<https://plugmychat.emagumroad.workers.dev/portable/quality-gate/>)**<br>Review a deliverable against its brief and find what blocks release. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/quality-gate/quality-gate.zip>) |
 | **[Quiz Factory](<https://plugmychat.emagumroad.workers.dev/portable/quiz-factory/>)**<br>Turn a lesson into a practice quiz with answers and explanations. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/quiz-factory/quiz-factory.zip>) |
 | **[Repair &amp; Regression](<https://plugmychat.emagumroad.workers.dev/portable/repair-regression/>)**<br>Fix a functional defect with a before-and-after check and a targeted regression pass. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/repair-regression/repair-regression.zip>) |
 | **[SEO Empathizer](<https://plugmychat.emagumroad.workers.dev/portable/seo-empathizer/>)**<br>Map what an audience asks and use it to plan useful search content. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/seo-empathizer/seo-empathizer.zip>) |
 | **[Skill to Web App](<https://plugmychat.emagumroad.workers.dev/portable/skill-to-web-app/>)**<br>Turn a prompt or skill into a schema-backed web app brief and developer handoff. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/skill-to-web-app/skill-to-web-app.zip>) |
 | **[Source Fidelity](<https://plugmychat.emagumroad.workers.dev/portable/source-fidelity/>)**<br>Check whether the sources really support the claims in a draft. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/source-fidelity/source-fidelity.zip>) |
+| **[Tone Assassin](<https://plugmychat.emagumroad.workers.dev/portable/tone-assassin/>)**<br>Find shifts in tone and fix them without flattening your voice. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/tone-assassin/tone-assassin.zip>) |
 | **[Visual Asset Factory](<https://plugmychat.emagumroad.workers.dev/portable/visual-asset-factory/>)**<br>Turn visual references into UI tokens, asset plans and implementation rules. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/visual-asset-factory/visual-asset-factory.zip>) |
 | **[Workshop Lab](<https://plugmychat.emagumroad.workers.dev/portable/workshop-lab/>)**<br>Lead a hands-on AI workshop from one brief. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/workshop-lab/workshop-lab.zip>) |
 | **[Zero Friction](<https://plugmychat.emagumroad.workers.dev/portable/zero-friction/>)**<br>Simplify onboarding and forms without skipping consent or critical checks. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/zero-friction/zero-friction.zip>) |

@@ -1,0 +1,208 @@
+{
+  "id": "knife-edge-critique",
+  "catalogNumber": 27,
+  "publishedOn": "2026-12-08",
+  "name": "Knife-Edge Critique",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "purpose": "writing",
+  "audiences": [
+    "creators"
+  ],
+  "claim": "Find the flaw your next reader will feel first.",
+  "description": "Give your AI a chapter, story, or essay and get a frank editorial letter backed by quotes from your draft. Find what works, where the reader loses trust, and what to fix first.\n\n- Find where attention drops.\n- Test stakes or argument.\n- Protect what already works.\n- Compare small before-and-after edits.\n- Prioritize the next revision.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Find where attention drops.",
+    "Test stakes or argument."
+  ],
+  "guide": [
+    "Read START.md before running the workflow."
+  ],
+  "cover": "products/knife-edge-critique/cover.webp",
+  "rights": "Copyright 2026 Emanuele BDC / EmaF205. All rights reserved. Free for personal, non-commercial use. Preserve copyright and attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/knife-edge-critique/knife-edge-critique.zip"
+  },
+  "activationRoot": "products/knife-edge-critique/PORTABLE",
+  "prompt": null,
+  "summary": "Get a candid manuscript critique backed by quotations from your own draft.",
+  "searchKeywords": [
+    "manuscript critique",
+    "fiction feedback",
+    "developmental editing",
+    "critica letteraria",
+    "revisione romanzo"
+  ],
+  "topics": [
+    "Writing",
+    "Editing"
+  ],
+  "descriptionIcons": [
+    "search",
+    "compare",
+    "check",
+    "list",
+    "check"
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Get a candid manuscript critique backed by quotations from your own draft."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "An editorial letter with evidence and a ranked revision plan."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "You have a draft but need an outsider’s read before revising."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the copied system or attach its ZIP in a compatible AI chat."
+  ],
+  "contents": [
+    {
+      "name": "Editorial workflow",
+      "description": "The method, instructions and report template",
+      "icon": "prompt"
+    },
+    {
+      "name": "Synthetic smoke cases",
+      "description": "Three inputs with expected behavior",
+      "icon": "document"
+    },
+    {
+      "name": "Startup, manifest and license",
+      "description": "Activation text, file hashes and usage terms",
+      "icon": "guide"
+    }
+  ],
+  "webPage": {
+    "title": "Knife-Edge Critique | Plug My Chat",
+    "headline": "Knife-Edge Critique - Find the flaw your next reader will feel first.",
+    "description": "Get a candid manuscript critique backed by quotations from your own draft.",
+    "intro": "Give your AI a chapter, story, or essay and get a frank editorial letter backed by quotes from your draft. Find what works, where the reader loses trust, and what to fix first.",
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Get a candid manuscript critique backed by quotations from your own draft."
+      ],
+      [
+        "search",
+        "What it does",
+        "An editorial letter with evidence and a ranked revision plan."
+      ],
+      [
+        "people",
+        "Best for",
+        "Fiction writers, essayists and memoirists."
+      ],
+      [
+        "clock",
+        "Use it when",
+        "You have a draft but need an outsider’s read before revising."
+      ]
+    ],
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "displayName": "Knife-Edge Critique",
+    "claimLine": "Find the flaw your next reader will feel first.",
+    "storeSheet": {
+      "highlights": [
+        [
+          "search",
+          "Find where attention drops."
+        ],
+        [
+          "compare",
+          "Test stakes or argument."
+        ],
+        [
+          "check",
+          "Protect what already works."
+        ],
+        [
+          "list",
+          "Compare small before-and-after edits."
+        ],
+        [
+          "check",
+          "Prioritize the next revision."
+        ]
+      ],
+      "simpleSheet": {
+        "profile": [
+          [
+            "info",
+            "What it is",
+            "Get a candid manuscript critique backed by quotations from your own draft."
+          ],
+          [
+            "search",
+            "What it does",
+            "An editorial letter with evidence and a ranked revision plan."
+          ]
+        ],
+        "rows": [
+          [
+            "people",
+            "Best for",
+            "Fiction writers, essayists and memoirists."
+          ],
+          [
+            "clock",
+            "Use it when",
+            "You have a draft but need an outsider’s read before revising."
+          ],
+          [
+            "arrow",
+            "What you get",
+            "An editorial letter with evidence and a ranked revision plan."
+          ]
+        ],
+        "tech": [
+          [
+            "Package",
+            "Copy-ready instructions or ZIP"
+          ],
+          [
+            "Runs in",
+            "A compatible AI chat with readable text"
+          ],
+          [
+            "Input",
+            "Draft or manuscript, audience and goal"
+          ],
+          [
+            "Output",
+            "An editorial letter with evidence and a ranked revision plan."
+          ],
+          [
+            "Language",
+            "English"
+          ]
+        ],
+        "useNote": "Copy to chat or attach the package. No native installation is required.",
+        "catalogOverview": true,
+        "descriptionChecklist": true,
+        "hideUsage": true,
+        "hideUseCases": true,
+        "legalInDetails": true
+      }
+    }
+  }
+}

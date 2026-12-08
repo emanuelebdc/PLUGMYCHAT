@@ -7,7 +7,7 @@ const pageCategory=document.body.dataset.category||'all',initialOptions=new URLS
 const categoryPath=key=>Object.hasOwn(categoryData,key)?'/category/'+categoryData[key].slug+'/':'/';
 let audience=Object.hasOwn(audienceLabels,initialOptions.get('audience'))?initialOptions.get('audience'):'all';
 const matchesAudience=p=>audience==='all'||p.audiences?.includes(audience);
-function purposeOf(p){const key=p.purpose==='writing'?'learning':p.purpose;return Object.hasOwn(purposeLabels,key)?key:'uncategorized'}
+function purposeOf(p){const key=p.purpose;return Object.hasOwn(purposeLabels,key)?key:'uncategorized'}
 let archiveMode=true;
 let products=[],active=pageCategory,filtered=[],selected=-1,deferredInstall=null,lastFullId=null;
 const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};

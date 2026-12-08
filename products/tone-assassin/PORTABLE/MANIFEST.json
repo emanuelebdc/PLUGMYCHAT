@@ -1,0 +1,23 @@
+{
+  "id": "tone-assassin",
+  "name": "Tone Assassin",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "2ee6997c5ee5103458a1a4aac545f240a41464f5e77f3d6b8f959d57377259ba",
+    "LICENSE.md": "f4e900716b64b3753f79259de8c6448d165b13661724dd2b229f1589042c2cc6",
+    "MASTER.md": "90f7e9040b56ab43b1ebe6c3545d1241f3951b430548478509bf2bf994619ccc",
+    "README.md": "7dd738f9e7e1c01fdcc0164000c9ed4a0abc706f19622e80373cc56066be24a4",
+    "START.md": "59d8a10c9cfa8c55defe150c95837c09d3aeb5fd826f6849ab8e28bc02af43a9",
+    "TEMPLATE.md": "eada7fa3d00c2de474d35e2e05b1e6189520be73f6b6ed14fa264b8191a68745"
+  }
+}

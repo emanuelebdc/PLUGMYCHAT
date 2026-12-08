@@ -1,0 +1,23 @@
+{
+  "id": "publish-ready-check",
+  "name": "Publish-Ready Check",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md",
+    "TEMPLATE.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "f9a217cd0d4e20a8650242bc62d7fbe9d2bd63fbfa046165e07e1b29a00051ae",
+    "LICENSE.md": "f4e900716b64b3753f79259de8c6448d165b13661724dd2b229f1589042c2cc6",
+    "MASTER.md": "33616b1b8e952c6405318c72623b3a7ffaecf3a6f5fec81996346e23f75ebf28",
+    "README.md": "3c75d84942e4c9410b7b421a483d8b957e5720747c8c5d55e57b159425916f30",
+    "START.md": "18bb3253e5b88a741d8493abb432c2acbf126ee324193fa4a5c1421e6095574e",
+    "TEMPLATE.md": "de1975e2d9d0d78c8196ff60da6971be5cf8ece9759111c70f273afb272bc97a"
+  }
+}
