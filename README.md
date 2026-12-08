@@ -1,14 +1,14 @@
-<p align="center">
-  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="covers/03-change-ai.webp" width="300" alt="Plug My Chat: Change AI. Keep your work. A red unplugged cable leads to an open door."></a>
-</p>
+# Plug My Chat
 
-<h1 align="center">Plug My Chat</h1>
-<p align="center"><strong>A public archive of platform-agnostic AI workflows.</strong><br>Run one in chat. Keep the files. Switch AI without starting over.</p>
+A public archive of platform-agnostic AI workflows. **Run one in chat. Keep the files. Switch AI without starting over.**
+
+- [Open the app and browse all Portables](https://plugmychat.emagumroad.workers.dev/)
+- [Download Make a Portable (ZIP)](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip) · [Quick start](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md)
+- [Media Kit: covers and social images](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/social-kit/README.md)
 
 <p align="center">
-  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/open-app.svg" alt="Open Plug My Chat" width="204"></a>
+  <img src="covers/03-change-ai.webp" width="216" alt="Change AI. Keep your work. A red unplugged cable leads to an open door.">
 </p>
-<p align="center"><a href="#the-portable-catalog">Catalog &amp; downloads</a> · <a href="tools/make-a-portable/">Create your own Portable</a> · <a href="social-kit/">Media Kit</a></p>
 
 ## FAQ
 
@@ -47,7 +47,7 @@ Portables are platform-agnostic: the workflow isn’t tied to one provider. Try 
 <details>
 <summary><strong>Can I turn my own prompt, skill or plugin into a Portable?</strong></summary>
 
-Yes. Download [Make a Portable](tools/make-a-portable/make-a-portable.zip?raw=1), attach it to a compatible chat and ask it to follow `START.md`. It maps what carries over, flags platform-specific dependencies and packages the workflow after you approve the plan. [See the quick start](tools/make-a-portable/). Nothing is published automatically.
+Yes. Download [Make a Portable](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip), attach it to a compatible chat and ask it to follow `START.md`. It maps what carries over, flags platform-specific dependencies and packages the workflow after you approve the plan. [See the quick start](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md). Nothing is published automatically.
 
 </details>
 

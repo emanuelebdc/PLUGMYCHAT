@@ -2,7 +2,7 @@
 
 **Turn a prompt, skill or plugin into an AI workflow you can keep.** Built by Emanuele BDC for [Plug My Chat](https://plugmychat.emagumroad.workers.dev/).
 
-[Download Make a Portable (ZIP)](make-a-portable.zip?raw=1)
+[Download Make a Portable (ZIP)](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip)
 
 1. Attach the ZIP to a compatible AI chat and send: **Read START.md in this archive and run Make a Portable.**
 2. Give it a prompt, skill folder, or an authorized plugin export. It separates the workflow you can keep from the parts that need a specific platform, then proposes a conversion.
