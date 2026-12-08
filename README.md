@@ -15,6 +15,8 @@
   <a href="https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip">Make a Portable (ZIP)</a> · <a href="https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md">Quick start</a> · <a href="#release-log">Release log</a>
 </p>
 
+---
+
 **Plug My Chat is my public archive of reusable AI workflows.**
 
 I share them because I want good methods to travel, not stay locked inside the platform where they were built.
@@ -23,7 +25,7 @@ Each **Portable** comes in readable files: try it in a compatible AI chat, downl
 
 > **You shouldn’t have to rebuild a workflow just because you switch AI.**
 
-Keep the files. Take the method with you.
+*Keep the files. Take the method with you.*
 
 ## Why I built Plug My Chat
 
@@ -40,6 +42,8 @@ I keep the workflow in files I can read, download and adapt, not just in the app
 Ten years from now, I’d like to recover the exact method I used to turn a raw transcript into an article with a particular journalistic angle, even if the AI I used back then is gone.
 
 ## FAQ
+
+[Start here](#getting-started) · [Copy &amp; ZIP](#copy-zip-and-ai-compatibility) · [Make a Portable](#making-and-keeping-your-own-portables) · [Privacy &amp; licenses](#privacy-licenses-and-the-project)
 
 ### Getting started
 
@@ -81,11 +85,19 @@ Try [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/) 
 <details>
 <summary><strong>Where are the screenshots?</strong></summary>
 
-Here’s the catalog and a full product sheet on mobile, followed by the desktop catalog.
+Select a screenshot to see it at full size.
 
-<p><img src="docs/screenshots/catalog.jpg" width="220" alt="Mobile catalog with search and compact cards"> <img src="docs/screenshots/full-sheet.jpg" width="220" alt="The AntiFuffa product page on mobile"></p>
+**Mobile catalog**
 
-<img src="docs/screenshots/desktop.jpg" width="760" alt="Desktop catalog with a five-column grid">
+<a href="docs/screenshots/catalog.jpg?raw=1"><img src="docs/screenshots/catalog.jpg" width="260" alt="Mobile catalog with search and compact cards"></a>
+
+**Mobile product page**
+
+<a href="docs/screenshots/full-sheet.jpg?raw=1"><img src="docs/screenshots/full-sheet.jpg" width="260" alt="The AntiFuffa product page on mobile"></a>
+
+**Desktop catalog**
+
+<a href="docs/screenshots/desktop.jpg?raw=1"><img src="docs/screenshots/desktop.jpg" width="760" alt="Desktop catalog with a five-column grid"></a>
 
 </details>
 
@@ -220,6 +232,8 @@ The [app source ZIP](https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/head
 Open the [Media Kit](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/social-kit/README.md) or [download the full ZIP](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/social-kit/plug-my-chat-media-kit.zip). It has all three project covers, three illustrations without text, and separate English and Italian captions.
 
 </details>
+
+---
 
 ## Release log
 
