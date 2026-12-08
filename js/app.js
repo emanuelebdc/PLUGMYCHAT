@@ -277,12 +277,14 @@ function makeExpandedTile(p){
  headline.setAttribute('aria-description','Copies the Portable without opening a panel.');
  headline.onclick=()=>copyFromTap(p);
  const cover=typeof p.cover==='string'?safeURL(p.cover):null;
- if(cover){const im=make('img','expanded-cover');im.alt='';im.width=48;im.height=48;im.loading='lazy';im.decoding='async';im.addEventListener('error',()=>im.replaceWith(inventoryIcon('package')),{once:true});im.src=cover;headline.append(im);}
+ if(cover){const im=make('img','expanded-cover');im.alt='';im.width=56;im.height=84;im.loading='lazy';im.decoding='async';im.addEventListener('error',()=>im.replaceWith(inventoryIcon('package')),{once:true});im.src=cover;headline.append(im);}
  else headline.append(inventoryIcon('package'));
  const name=make('span','expanded-name',catalogProductName(p)),caption=p.webPage?.claimLine||p.claim;
- if(caption)name.append(make('span','expanded-claim',caption));headline.append(name);title.append(headline);article.append(title);
  const summary=typeof p.summary==='string'&&p.summary.trim()?p.summary.trim():String(p.webPage?.intro||p.description||'').split(/\r?\n/)[0].trim();
- if(summary&&summary!==caption)article.append(make('p','expanded-summary',summary));
+ if(caption)name.append(make('span','expanded-claim',caption));
+ if(summary&&summary!==caption)name.append(make('span','expanded-summary',summary));
+ headline.setAttribute('aria-label','Copy '+catalogProductName(p));
+ headline.append(name);title.append(headline);article.append(title);
  const actions=make('div','catalog-quick-actions expanded-actions');actions.append(makeCatalogActions(p,true));article.append(actions);return article;
 }
 function makeHomeEntry(p){return homeView==='expanded'?makeExpandedTile(p):makeHomeTile(p);}
@@ -316,11 +318,23 @@ function renderHomeSystems(home){
  section.hidden=!home||!filtered.length;
  if(section.hidden)return;
  const audienceGrouped=catalogSort==='audience'&&audience==='all';
- const grouped=audienceGrouped||pageCategory==='all'&&catalogSort==='category';
+ const writingGrouped=pageCategory==='writing'&&Boolean(categoryData.writing?.stages)&&!audienceGrouped;
+ const grouped=audienceGrouped||writingGrouped||pageCategory==='all'&&catalogSort==='category';
  items.classList.toggle('is-grouped',grouped);
  items.classList.toggle('is-detailed',!grouped&&homeView==='expanded');
  if(!grouped){items.replaceChildren(...filtered.map(makeHomeEntry));return;}
  if(audienceGrouped){renderAudienceGroups(items);return;}
+ if(writingGrouped){
+  const stages=Object.entries(categoryData.writing.stages);
+  const parts=[...stages.filter(([key])=>filtered.some(p=>p.writingStage===key)),...(filtered.some(p=>!Object.hasOwn(categoryData.writing.stages,p.writingStage))?[['other','Other writing tools']]:[])];
+  items.replaceChildren(...parts.map(([key,label])=>{
+   const section=make('section','home-purpose-section writing-stage'),heading=make('h3','home-purpose-title',label),grid=make('div','home-system-tiles purpose-product-tiles');
+   heading.id='writing-stage-'+key;section.setAttribute('aria-labelledby',heading.id);
+   if(homeView==='expanded')grid.classList.add('is-detailed');
+   grid.replaceChildren(...filtered.filter(p=>key==='other'?!Object.hasOwn(categoryData.writing.stages,p.writingStage):p.writingStage===key).map(makeHomeEntry));
+   section.append(heading,grid);return section;
+  }));return;
+ }
  const groups=new Map();
  for(const p of filtered){const key=purposeOf(p);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);}
  items.replaceChildren(...[...groups].map(([key,records])=>{

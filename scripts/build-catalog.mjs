@@ -117,9 +117,11 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  }
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
  const compatibility=isText(p.compatibility)?p.compatibility.trim():p.activationRoot?'AI chat with text input':'See Overview';
+ const writingStage=p.writingStage;
+ if(purpose==='writing'&&config.categories.writing?.stages)assert(Object.hasOwn(config.categories.writing.stages,writingStage),slug+': invalid or missing writing stage');
  const audiences=p.audiences??audienceKeys.filter(key=>config.audiences[key].products.includes(id));
  assert(Array.isArray(audiences)&&new Set(audiences).size===audiences.length&&audiences.every(key=>audienceKeys.includes(key)),slug+': invalid audience keys');
- products.push({id,name,catalogNumber,type,purpose,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
+ products.push({id,name,catalogNumber,type,purpose,writingStage,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});

@@ -33,7 +33,12 @@
     "writing": {
       "label": "For Writers",
       "slug": "for-writers",
-      "description": "Critique your draft, protect your voice, and check it before submission."
+      "description": "Develop a draft, revise it with evidence, and prepare it for submission.",
+      "stages": {
+        "draft": "Drafting",
+        "revision": "Revision",
+        "publication": "Publishing"
+      }
     }
   },
   "audiences": {

@@ -10,6 +10,10 @@ This is the current release checklist for the public [Plug My Chat catalog](http
 4. Use a static illustrated WebP cover, **1200 × 1800**, without text. Start with [FixYourEyes](https://github.com/emanuelebdc/FIXYOUREYES-YouTube-Thumbnail-Reference-System), vary references, and borrow the visual technique rather than the content. Verify rights, crop and readability.
 5. The product page uses four closed disclosures: **Overview**, **What’s Inside the ZIP**, **Technical Specifications** and **License & Credits**. Use the actual inventory, requirements and original terms. Project FAQs belong in About, not on every product page.
 
+## For Writers
+
+For `purpose: "writing"`, set `writingStage` to `draft`, `revision`, or `publication`. Use a separate, recognizable visual concept for each cover. Before release, record each title’s artwork, Copy/ZIP parity, live routes, and normal and failure-case workflow evidence; keep untested hosts clearly marked.
+
 ## First publication date
 
 For new releases set `publishedOn` in `product.json` to the first public release date (`YYYY-MM-DD`, Europe/Rome). Do not change it for copy edits or version updates. `config/catalog-releases.json` records the backfilled dates and source commits of earlier releases. Run `node scripts/update-readme-catalog.mjs` to refresh both the README release log and the alphabetical catalog, then use `--check` to verify them. Never hand-edit either generated block.
