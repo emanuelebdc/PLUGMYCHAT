@@ -1,22 +1,41 @@
-# Plug My Chat · Social Media Kit
+# Plug My Chat · Media Kit
 
-**Change AI. Keep your work.** A public archive of platform-agnostic AI workflows by **Emanuele BDC**.
+Official covers and **three text-free social illustrations**. By **Emanuele BDC**.
 
-[Open the web app](https://plugmychat.emagumroad.workers.dev/) · [Get all assets and captions (ZIP)](plug-my-chat-media-kit.zip?raw=1) · [Copy-ready captions · EN / IT](captions.md) · [All three project covers](../covers/)
+[Download everything (ZIP)](plug-my-chat-media-kit.zip?raw=1) · [Captions in English and Italian](captions.md) · [Open the app](https://plugmychat.emagumroad.workers.dev/)
 
-<img src="images/plug-my-chat-social-wide-1200x630.jpg" width="760" alt="Plug My Chat. Change AI. Keep your work. A red unplugged cable leads toward an open door.">
+## Project covers
 
-## Pick an image
+Each cover is a **1200 × 1800 WebP**. **03** is the official GitHub cover.
 
-| Format | Good for | Download |
-| --- | --- | --- |
-| Square · 1080 × 1080 | Compact feed post | [JPG](images/plug-my-chat-social-square-1080x1080.jpg?raw=1) |
-| Portrait · 1080 × 1350 | Tall feed post | [JPG](images/plug-my-chat-social-portrait-1080x1350.jpg?raw=1) |
-| Story · 1080 × 1920 | Full-screen stories | [JPG](images/plug-my-chat-social-story-1080x1920.jpg?raw=1) |
-| Landscape · 1200 × 630 | Link cards, press notes and articles | [JPG](images/plug-my-chat-social-wide-1200x630.jpg?raw=1) |
+<p align="center">
+  <a href="../covers/01-archive.webp?raw=1"><img src="../covers/01-archive.webp" width="175" alt="01 · Archive: An archive drawer with a red workflow card"></a>
+  <a href="../covers/02-portable-kit.webp?raw=1"><img src="../covers/02-portable-kit.webp" width="175" alt="02 · Portable Kit: A red notebook on a travel case"></a>
+  <a href="../covers/03-change-ai.webp?raw=1"><img src="../covers/03-change-ai.webp" width="175" alt="03 · Change AI: A red unplugged cable leading to an open door"></a>
+</p>
 
-For a story, add a link sticker to the web app. For a feed post, paste one of the [EN/IT captions](captions.md). Mention chat compatibility if you describe how to run a Portable.
+[01 · Archive](../covers/01-archive.webp?raw=1) · [02 · Portable Kit](../covers/02-portable-kit.webp?raw=1) · [03 · Change AI](../covers/03-change-ai.webp?raw=1)
 
-**Suggested alt text:** “Plug My Chat. A red cable unplugged from a wall socket leads to an open door. The headline reads ‘Change AI. Keep your work.’”
+## Social illustrations
 
-**Credit:** Plug My Chat by Emanuele BDC. Individual Portable packages retain the terms listed on their own pages.
+Three original **1920 × 1080 JPGs**, with no text or logos. Add a caption separately.
+
+### 01 · The archive takes flight
+
+[![A blank red index card flies out of an engraved archive drawer toward a yellow sun.](images/01-the-archive-takes-flight.jpg)](images/01-the-archive-takes-flight.jpg?raw=1)
+
+[Download JPG](images/01-the-archive-takes-flight.jpg?raw=1)
+
+### 02 · Take the method with you
+
+[![A red suitcase opens and colorful paper shapes burst out into branching paths.](images/02-take-the-method-with-you.jpg)](images/02-take-the-method-with-you.jpg?raw=1)
+
+[Download JPG](images/02-take-the-method-with-you.jpg?raw=1)
+
+### 03 · The open door
+
+[![A red cable loops through colorful open doors toward warm sunlight.](images/03-the-open-door.jpg)](images/03-the-open-door.jpg?raw=1)
+
+[Download JPG](images/03-the-open-door.jpg?raw=1)
+
+Artwork credit: **Plug My Chat by Emanuele BDC**.

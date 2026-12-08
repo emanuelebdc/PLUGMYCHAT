@@ -1,10 +1,14 @@
 <p align="center">
-  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="covers/03-change-ai.webp" width="360" alt="Plug My Chat. Change AI. Keep your work. A red unplugged cable leads to an open door. By Emanuele BDC."></a>
+  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="covers/03-change-ai.webp" width="300" alt="Plug My Chat: Change AI. Keep your work. A red unplugged cable leads to an open door."></a>
 </p>
 
 <h1 align="center">Plug My Chat</h1>
-<p align="center">A public archive of reusable AI workflows. Try one in a compatible chat, or keep the files and take your work with you.</p>
-<p align="center"><a href="https://plugmychat.emagumroad.workers.dev/"><strong>Open the app</strong></a> · <a href="social-kit/">Media Kit</a></p>
+<p align="center"><strong>A public archive of platform-agnostic AI workflows.</strong><br>Run one in chat. Keep the files. Switch AI without starting over.</p>
+
+<p align="center">
+  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/open-app.svg" alt="Open Plug My Chat" width="204"></a>
+</p>
+<p align="center"><a href="#the-portable-catalog">Catalog &amp; downloads</a> · <a href="social-kit/">Media Kit</a></p>
 
 ## FAQ
 
