@@ -4,7 +4,6 @@ A public archive of platform-agnostic AI workflows. **Run one in chat. Keep the 
 
 - [Open the app and browse all Portables](https://plugmychat.emagumroad.workers.dev/)
 - [Download Make a Portable (ZIP)](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip) · [Quick start](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md)
-- [Media Kit: covers and social images](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/social-kit/README.md)
 - [Release log](#release-log) · [Portable catalog and ZIPs](#the-portable-catalog)
 
 <p align="center">
@@ -293,3 +292,5 @@ The [app source ZIP](https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/head
 Open the [Media Kit](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/social-kit/README.md) or [download the full ZIP](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/social-kit/plug-my-chat-media-kit.zip). It has all three project covers, three illustrations without text, and separate English and Italian captions.
 
 </details>
+
+[Media Kit: covers, social images and captions](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/social-kit/README.md)
