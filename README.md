@@ -10,10 +10,7 @@ A public archive of platform-agnostic AI workflows. **Run one in chat. Keep the 
   <img src="covers/03-change-ai.webp" width="216" alt="Change AI. Keep your work. A red unplugged cable leads to an open door.">
 </p>
 
-## FAQ
-
-<details>
-<summary><strong>Why did I build Plug My Chat?</strong></summary>
+## Why I built Plug My Chat
 
 I’m **Emanuele BDC**. I’ve spent hundreds of hours building and testing AI workflows, skills, plugins and assistants. When I wanted to reuse a method, it was often sitting in an old chat or tied to a feature I couldn’t take with me.
 
@@ -21,40 +18,77 @@ That’s the lock-in I’m pushing back against. I’m happy to use a platform�
 
 **Plug My Chat is my personal backup, shared with the world.** I keep the workflow in files I can read, download and adapt, not just in the app where it first worked. Ten years from now, I’d like to recover the exact method I used to turn a raw transcript into an article with a particular journalistic angle, even if the AI I used back then is gone.
 
-</details>
+## FAQ
 
 <details>
-<summary><strong>What’s a Portable?</strong></summary>
+<summary><strong>What exactly am I saving when I download a Portable?</strong></summary>
 
-An AI workflow you can keep as readable files: what to give the AI, what steps it should follow and what it should return. Some packages also include templates, examples and tests.
-
-</details>
-
-<details>
-<summary><strong>How do I try one?</strong></summary>
-
-Start with [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/) to test a business idea. Use **Copy** to paste the workflow and its required text files into a new chat. Use **ZIP** for the full package as separate files, then open `START.md`. After a successful start, Copy asks the AI to show a one-line Plug My Chat credit.
+You’re saving the method, not just a prompt that happened to work once. A Portable defines the task, inputs, steps and expected result in readable files. Start with `START.md`; `MASTER.md` holds the workflow, and the manifest lists its required files. Individual packages may also contain examples, templates, tests or recovery notes. Check **What’s Inside the ZIP** on the product page for the exact contents.
 
 </details>
 
 <details>
-<summary><strong>Which AI can I use?</strong></summary>
+<summary><strong>Can I move a workflow from ChatGPT to Claude or Gemini without starting over?</strong></summary>
 
-Portables are platform-agnostic: the workflow isn’t tied to one provider. Try ChatGPT, Claude, Gemini or another compatible chat. You can also adapt a Portable to a project, skill, agent or plugin. Check each product page for the tools it needs; the ZIP isn’t a native installer.
+The method is independent of the platform. You can try it in ChatGPT, Claude, Gemini or another compatible chat that accepts its inputs. What doesn’t move automatically are the original app’s connectors, memory, account access and tools. If a Portable needs browsing, file handling or a particular integration, check **Technical Specifications** first. Run the same small example before trusting the new setup with real work.
 
 </details>
 
 <details>
-<summary><strong>Can I turn my own prompt, skill or plugin into a Portable?</strong></summary>
+<summary><strong>When should I use Copy, and when should I download the ZIP?</strong></summary>
 
-Yes. Download [Make a Portable](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip), attach it to a compatible chat and ask it to follow `START.md`. It maps what carries over, flags platform-specific dependencies and packages the workflow after you approve the plan. [See the quick start](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md). Nothing is published automatically.
+Use **Copy** when you want to try a Portable now. It puts the workflow and all required text files in one paste-ready block. On a successful start, it asks the AI to show a one-line **by Plug My Chat** credit; the AI decides how to render it.
+
+Use **ZIP** when you want the complete package as separate files, want to inspect or back it up, or need a file-based starting point for a project, skill or agent. The ZIP is not a native installer. If your chat cannot read ZIPs, extract it and attach the files listed in the startup instructions.
+
+</details>
+
+<details>
+<summary><strong>What should I see the first time I run one, and what if it doesn’t start?</strong></summary>
+
+Try [AntiFuffa](https://plugmychat.emagumroad.workers.dev/portable/anti-fuffa/) with a small business idea. Use **Copy**, paste the complete text into a new compatible chat, and send it. Or attach the ZIP and ask the chat to read `START.md`. A successful start should make clear what the Portable will do and what input it needs. If the copied text is truncated, use the ZIP instead. If a required tool is missing, don’t treat a plausible-looking answer as proof that the workflow ran.
+
+</details>
+
+<details>
+<summary><strong>Can I convert my own prompt, skill or plugin without publishing it?</strong></summary>
+
+Yes. [Download Make a Portable (ZIP)](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip) and follow its [quick start](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md). It separates instructions and resources you can keep from native capabilities that must be adapted or left out. It shows a plan before converting. If your chat can make files, it can return a ZIP; otherwise it returns the files separately. Nothing is published automatically. Only submit material you have permission to use.
+
+</details>
+
+<details>
+<summary><strong>How do I tell whether a conversion actually works?</strong></summary>
+
+In a fresh chat, load only the converted files. Run one real example you already understand, then leave out a required input or tool on purpose. The first run should produce the expected type of result; the second should explain what’s missing rather than inventing it. Compare against the original workflow and document any lost features. A ZIP that opens and a workflow that behaves correctly are two separate checks.
+
+</details>
+
+<details>
+<summary><strong>How do I recover my work if the site or an AI platform changes?</strong></summary>
+
+Keep the ZIP somewhere you control. The files remain readable without Plug My Chat. You can use them to inspect, adapt or rebuild the method in another compatible environment. Any external service the workflow depends on still has to be replaced or restored. Save the original source separately if the workflow matters to you.
+
+</details>
+
+<details>
+<summary><strong>What’s public, what stays private, and what am I allowed to share?</strong></summary>
+
+The app code is [MIT-licensed](LICENSE); each Portable has its own terms. Check **License &amp; Credits** before using a workflow commercially or redistributing it. Downloading isn’t permission to do either. Favorites stay in your browser. The public site uses [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) for traffic and performance; it does not send searches, saved items or copied workflow contents to Analytics. Anything you paste into an AI chat is handled by that chat’s provider.
+
+</details>
+
+<details>
+<summary><strong>Can someone change the live site just because the GitHub repo is public?</strong></summary>
+
+No. Anyone can read or fork the public repo, and they can propose changes. The automatic Cloudflare production deploy runs from `main` on this repository, which visitors cannot write to without permission. A fork or an unmerged pull request does not change the live site.
 
 </details>
 
 <a name="the-portable-catalog"></a>
 
 <details>
-<summary><strong>Where are all the Portables and ZIPs?</strong></summary>
+<summary><strong>Where are all the product pages and downloads?</strong></summary>
 
 <!-- PORTABLES:START -->
 
@@ -94,42 +128,25 @@ Yes. Download [Make a Portable](https://raw.githubusercontent.com/emanuelebdc/PL
 </details>
 
 <details>
-<summary><strong>What does the app look like?</strong></summary>
+<summary><strong>What does the app look like, and do I need to install it?</strong></summary>
 
-**Mobile catalog**
+Use [Plug My Chat](https://plugmychat.emagumroad.workers.dev/) directly in a browser. **Install app** in [About](https://plugmychat.emagumroad.workers.dev/#about) is optional on supported browsers. The [app source ZIP](https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip) is separate from the individual Portable ZIPs.
 
-<img src="docs/screenshots/catalog.jpg" width="290" alt="Mobile catalog with search and compact Portable cards">
+**Mobile:** catalog and full sheet
 
-**AntiFuffa product page**
+<p><img src="docs/screenshots/catalog.jpg" width="240" alt="Mobile catalog with search and compact Portable cards"> <img src="docs/screenshots/full-sheet.jpg" width="240" alt="AntiFuffa full sheet with its cover and quick actions"></p>
 
-<img src="docs/screenshots/full-sheet.jpg" width="290" alt="AntiFuffa product page with its cover and quick actions">
+**Desktop:** wider catalog
 
-**Desktop catalog**
-
-<img src="docs/screenshots/desktop.jpg" width="860" alt="Desktop catalog with a five-column grid">
+<img src="docs/screenshots/desktop.jpg" width="760" alt="Desktop catalog with a five-column grid">
 
 </details>
 
 <details>
-<summary><strong>Can I install the app or download its source?</strong></summary>
+<summary><strong>How do new Portables get added, and where can I find the project assets?</strong></summary>
 
-Yes. Open [About](https://plugmychat.emagumroad.workers.dev/#about) and choose **Install app** on a supported browser. The [app source ZIP](https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip) is separate from the individual Portable ZIPs.
+I use ChatGPT to help package material I’m allowed to share. A daily workflow looks for new releases. I’d rather ship something useful and checked than fill a quota. For the release process, see the [publishing guide](PUBLISHING.md), [update workflow](docs/UPDATE-WORKFLOW.md) and [quality checks](docs/FINAL-QUALITY-GATE.md).
 
-</details>
-
-<details>
-<summary><strong>How do licenses and privacy work?</strong></summary>
-
-The app code is [MIT-licensed](LICENSE); each Portable has its own terms. Favorites stay in your browser. [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) tracks site traffic and performance; the app does not send search text, saved items or copied workflows to Analytics.
+The [Media Kit](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/social-kit/README.md) contains the three project covers, three social illustrations without text, and separate captions in English and Italian. [Download the complete Media Kit](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/social-kit/plug-my-chat-media-kit.zip).
 
 </details>
-
-<details>
-<summary><strong>How is the archive maintained?</strong></summary>
-
-I use ChatGPT to help package material I’m allowed to share. A daily workflow looks for new releases. I’d rather ship fewer useful Portables than publish duplicates or fill a quota.
-
-[Publishing guide](PUBLISHING.md) · [Build and release workflow](docs/UPDATE-WORKFLOW.md) · [Quality and accessibility checks](docs/FINAL-QUALITY-GATE.md)
-
-</details>
-
