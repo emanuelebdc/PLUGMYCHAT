@@ -85,3 +85,6 @@ body[data-collection-pilot="writers"] .writing-stage .expanded-actions{width:100
 .writer-secondary :is(section,p,li){line-height:1.52}
 .writer-mast [aria-current="page"]{text-decoration:underline;text-underline-offset:.25em}
 .collection-page.writer-secondary .writers-cta-primary{color:#fff}
+
+body[data-collection-pilot="writers"] .writer-editorial-hero h1{font-size:clamp(2rem,5.6vw,4.6rem);line-height:1.04}
+.writer-mast .writer-wordmark{padding-block:.55rem}

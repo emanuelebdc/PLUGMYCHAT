@@ -21,4 +21,4 @@ Fill out one card per scene. You can use it with or without AI.
 
 Optional: use Knife-Edge Critique for a second opinion, then make the edit yourself.
 
-For Writers · Emanuele BDC · https://plugmychat.emagumroad.workers.dev/collections/for-writers/
+Dangerous AI: The Author’s Toolkit · Emanuele BDC · https://plugmychat.emagumroad.workers.dev/collections/for-writers/
