@@ -1,14 +1,21 @@
-# Plug My Chat
+<p align="center">
+  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="covers/03-change-ai.webp" width="270" alt="Plug My Chat: Change AI. Keep your work. An unplugged red cable leads to an open door."></a>
+</p>
 
-Plug My Chat is my public archive of reusable AI workflows. I share them because I want good methods to travel, not stay locked inside the platform where they were built. Each Portable comes in readable files: try it in a compatible AI chat, download the ZIP, or adapt it to the way you work. **You shouldn’t have to rebuild a workflow just because you switch AI.** Keep the files. Take the method with you.
-
-- [Open the app and browse all Portables](https://plugmychat.emagumroad.workers.dev/)
-- [Download Make a Portable (ZIP)](https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip) · [Quick start](https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md)
-- [Release log](#release-log) · [Portable catalog and ZIPs](#the-portable-catalog)
+<h1 align="center">Plug My Chat</h1>
 
 <p align="center">
-  <img src="covers/03-change-ai.webp" width="216" alt="Change AI. Keep your work. A red unplugged cable leads to an open door.">
+  <a href="https://plugmychat.emagumroad.workers.dev/"><img src="docs/readme/open-app.svg" alt="Open Plug My Chat" width="196" height="46"></a>
 </p>
+<p align="center">
+  <a href="#the-portable-catalog"><img src="docs/readme/browse-portables.svg" alt="Browse the Portable catalog and ZIPs" width="158" height="44"></a>
+  <a href="https://github.com/emanuelebdc/PLUGMYCHAT/archive/refs/heads/main.zip"><img src="docs/readme/download-source.svg" alt="Download the app source ZIP" width="158" height="44"></a>
+</p>
+<p align="center">
+  <a href="https://raw.githubusercontent.com/emanuelebdc/PLUGMYCHAT/main/tools/make-a-portable/make-a-portable.zip">Make a Portable (ZIP)</a> · <a href="https://github.com/emanuelebdc/PLUGMYCHAT/blob/main/tools/make-a-portable/README.md">Quick start</a> · <a href="#release-log">Release log</a>
+</p>
+
+Plug My Chat is my public archive of reusable AI workflows. I share them because I want good methods to travel, not stay locked inside the platform where they were built. Each Portable comes in readable files: try it in a compatible AI chat, download the ZIP, or adapt it to the way you work. **You shouldn’t have to rebuild a workflow just because you switch AI.** Keep the files. Take the method with you.
 
 ## Why I built Plug My Chat
 
