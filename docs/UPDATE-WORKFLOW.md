@@ -45,3 +45,5 @@ The Catalog is the complete, searchable product archive. Curated toolkits have i
 3. Match the successful build to the exact commit and verify the live routes and assets touched. For a docs-only change, verify the GitHub pages and downloads. If a rollback is needed, use a targeted revert.
 
 [Earlier app decisions in Git history](https://github.com/emanuelebdc/PLUGMYCHAT/blob/5d0668c1adb00a62d4cad746cc7dd374084f9f52/docs/UPDATE-WORKFLOW.md).
+
+The standalone writers site also publishes a practical guide and complete FAQ at `/collections/for-writers/guide/` and `/collections/for-writers/faq/`. Writer product links render in the landing HTML before JavaScript, and each public page has its own canonical URL, title and description. Keep the routes stable if the brand name changes.
