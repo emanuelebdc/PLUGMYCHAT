@@ -89,3 +89,14 @@ body[data-collection-pilot="writers"] .writing-stage .expanded-actions{width:100
 
 body[data-collection-pilot="writers"] .writer-editorial-hero h1{font-size:clamp(2rem,5.6vw,4.6rem);line-height:1.04}
 .writer-mast .writer-wordmark{padding-block:.55rem}
+
+/* Editorial sections use the existing typography, borders and palette. */
+.writer-readable{max-width:65ch;line-height:1.55}
+.writer-contrast,.writer-editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.15rem;max-width:66ch;margin:.5rem 0 0}
+.writer-contrast dt,.writer-editions dt{font-weight:750;color:#161616}
+.writer-contrast dd,.writer-editions dd{margin:.25rem 0 0;line-height:1.5;color:#292929}
+.writer-editions>div{border-top:2px solid #a31e23;padding:.65rem 0}
+.writer-example+.writer-example{margin-top:.7rem}
+.writer-tool-outcome{display:block;color:#292929;font-size:.93rem;font-weight:400;line-height:1.42;margin-top:.32rem;overflow-wrap:anywhere}
+body[data-collection-pilot="writers"] .expanded-head{grid-template-columns:clamp(64px,9vw,108px) minmax(0,1fr)}
+@media(max-width:620px){.writer-contrast,.writer-editions{grid-template-columns:1fr}}
