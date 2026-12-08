@@ -1,7 +1,7 @@
 'use strict';
 const q=id=>document.getElementById(id);
 const id=document.body.dataset.portable;
-const sheetQuery=new URLSearchParams(location.search),embeddedWriter=window.parent!==window&&sheetQuery.get('embed')==='writers';
+const sheetQuery=new URLSearchParams(location.search),embeddedWriter=window.parent!==window&&sheetQuery.get('embed')==='collection';
 if(embeddedWriter)document.documentElement.dataset.writerSheet='embedded';
 let messageTimer,payload;
 function notify(s){clearTimeout(messageTimer);q('page-status').textContent=s;q('page-status').hidden=false;messageTimer=setTimeout(()=>q('page-status').hidden=true,3000)}

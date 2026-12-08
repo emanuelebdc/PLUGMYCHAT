@@ -6,7 +6,7 @@ import { writeCategoryPages } from './build-category-pages.mjs';
 import { writeCollectionPages } from './build-collections.mjs';
 const config=JSON.parse(await readFile('config/catalog-taxonomy.json','utf8'));
 const audienceKeys=Object.keys(config.audiences);
-const taxonomy={categories:config.categories,audiences:Object.fromEntries(audienceKeys.map(key=>[key,config.audiences[key].label]))};
+const taxonomy={categories:Object.fromEntries(Object.entries(config.categories).filter(([,c])=>!c.hidden)),writingStages:config.categories.writing?.stages||{},audiences:Object.fromEntries(audienceKeys.map(key=>[key,config.audiences[key].label]))};
 const types=new Set(['Plugins','Skills','Prompts','Portable Systems','Agents','Bundles']);
 const purposes=new Set(["research","writing","learning","business","design","workflow","uncategorized"]);
 const statuses=new Set(['Preview only','Released']);

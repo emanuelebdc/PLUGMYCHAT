@@ -3,6 +3,7 @@ import {writeWritersBundle} from './build-writers-bundle.mjs';
 
 const origin='https://plugmychat.emagumroad.workers.dev';
 const hub='/collections/';
+const coverURL=c=>hub+'art/'+c.slug+'.webp';
 const token='<!--CURATED_COLLECTION-->';
 const afterSelection='</div></section><section id="savedSystems"';
 const activeCollectionsNav='<nav class="section-switch" aria-label="Browse Plug My Chat"><a data-browse="catalog" href="/">Catalog</a><a data-browse="collections" href="/collections/" aria-current="page">Collections</a></nav>';
@@ -24,11 +25,12 @@ function no(condition,message){if(!condition)throw Error('Collections: '+message
 function scaffold({title,description,path,body}){
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="description" content="'+esc(description)+'"><title>'+esc(title)+' | Plug My Chat</title><link rel="canonical" href="'+origin+path+'"><link rel="icon" href="/icons/plug.svg"><link rel="stylesheet" href="/css/collections.css"><link rel="manifest" href="/manifest.webmanifest"></head><body class="collection-page"><a class="collection-skip" href="#collection-main">Skip to content</a><header class="collection-top"><a href="/" class="collection-brand" aria-label="Plug My Chat catalog"><img src="/icons/plug.svg" width="24" height="24" alt="">Plug My Chat</a>'+activeCollectionsNav+'</header><main id="collection-main" class="collection-main">'+body+'</main></body></html>\n';
 }
-function writerSales(c,bundle){
- return '<div class="writers-sales-hero"><p class="writers-sales-promise">'+esc(c.sales.promise)+'</p>'+collectionDescription(c)+'<div class="writers-sales-actions"><a class="writers-cta writers-cta-primary" href="#writers-toolkit">Explore the '+bundle.count+' Portables <span aria-hidden="true">↓</span></a><a class="writers-cta" href="'+bundle.path+'" download>Download the bundle <span aria-hidden="true">·</span> ZIP</a></div></div>';
+function toolkitHero(c,count,bundle){
+ const download=bundle?'<a class="writers-cta" href="'+bundle.path+'" download>Download the bundle <span aria-hidden="true">·</span> ZIP</a>':'';
+ return '<section class="category-page-heading collection-catalog-heading toolkit-hero" aria-labelledby="collectionTitle"><img class="toolkit-cover" src="'+coverURL(c)+'" alt="" width="1200" height="1800" fetchpriority="high"><div class="toolkit-hero-copy"><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+count+' Portables">'+count+'</span></div><p class="writers-sales-promise">'+esc(c.sales.promise)+'</p>'+collectionDescription(c)+'<div class="writers-sales-actions"><a class="writers-cta writers-cta-primary" href="#collection-toolkit">Explore the '+count+' Portables <span aria-hidden="true">↓</span></a>'+download+'</div></div></section>';
 }
-function writerFaq(c){
- return '<section class="writers-faq collection-about" aria-labelledby="writers-faq-title"><h2 id="writers-faq-title">FAQ</h2>'+c.sales.faqs.map(([q,a])=>'<details><summary><strong>'+esc(q)+'</strong></summary><div class="collection-about-body"><p>'+esc(a)+'</p></div></details>').join('')+'</section>';
+function toolkitFaq(c){
+ return '<section class="writers-faq collection-about" aria-labelledby="toolkit-faq-title"><h2 id="toolkit-faq-title">FAQ</h2>'+c.sales.faqs.map(([q,a])=>'<details><summary><strong>'+esc(q)+'</strong></summary><div class="collection-about-body"><p>'+esc(a)+'</p></div></details>').join('')+'</section>';
 }
 function collectionDescription(c){return '<div class="collection-description"><p><strong>What it does</strong><span>'+esc(c.about.intro)+'</span></p><p><strong>What it doesn’t do</strong><span>'+esc(c.about.limit)+'</span></p></div>';}
 function aboutPanel(c,byId,example){
@@ -42,67 +44,68 @@ function stepsHtml(c,byId){
    return '<li><div class="collection-step"><img src="/'+esc(p.cover)+'" alt="" width="56" height="84" loading="lazy" decoding="async"><div><h2>'+esc(s.task)+'</h2><p>'+esc(s.handoff)+'</p><a class="collection-link" href="'+productPath(p)+'">'+esc(pname(p))+' <span aria-hidden="true">→</span></a></div></div></li>';
  }).join('')+'</ol>';
 }
-export async function writeCollectionPages(products,taxonomy){
- const config=JSON.parse(await readFile('config/curated-collections.json','utf8'));
- no(config.version===1&&Array.isArray(config.collections)&&config.collections.length>0,'invalid curated collections registry');
+async function publishCover(c){
+ no(c.cover==='assets/collections/'+c.slug+'.webp','invalid artwork path for '+c.slug);
+ const b=await readFile(c.cover),tag=o=>b.toString('ascii',o,o+4);
+ no(b.length>=30&&tag(0)==='RIFF'&&tag(8)==='WEBP','invalid WebP artwork for '+c.slug);
+ let width=0,height=0,animated=false;
+ for(let o=12;o+8<=b.length;){const k=tag(o),n=b.readUInt32LE(o+4),start=o+8;no(start+n<=b.length,'truncated artwork for '+c.slug);
+  if(k==='VP8X'&&n>=10){width=1+b.readUIntLE(start+4,3);height=1+b.readUIntLE(start+7,3);animated=Boolean(b[start]&2);}
+  else if(k==='VP8 '&&n>=10&&b[start+3]===0x9d&&b[start+4]===1&&b[start+5]===0x2a&&!width){width=b.readUInt16LE(start+6)&0x3fff;height=b.readUInt16LE(start+8)&0x3fff;}
+  else if(k==='VP8L'&&n>=5&&b[start]===0x2f&&!width){const bits=b.readUInt32LE(start+1);width=(bits&0x3fff)+1;height=((bits>>>14)&0x3fff)+1;}
+  if(k==='ANIM'||k==='ANMF')animated=true;o=start+n+(n&1);
+ }
+ no(!animated&&width===1200&&height===1800,'cover must be static 1200×1800 WebP for '+c.slug);
+ await mkdir('dist'+hub+'art',{recursive:true});await writeFile('dist'+coverURL(c),b);
+}
+export async function writeCollectionPages(products){
+ const cfg=JSON.parse(await readFile('config/curated-collections.json','utf8'));
+ no(cfg.version===1&&Array.isArray(cfg.collections)&&cfg.collections.length,'invalid curated collections registry');
  const byId=new Map(products.filter(p=>p.status==='Released'&&p.webPage).map(p=>[p.id,p]));
- const used=new Set(),paths=new Set(),specs=[];
- for(const c of config.collections){
-  no(c&&slugOk(c.slug)&&!used.has(c.slug),'invalid or duplicated collection slug');used.add(c.slug);
-  no(valid(c.title,64)&&valid(c.promise,175)&&valid(c.example,370),'incomplete copy for '+c.slug);
-  no(c.about&&valid(c.about.intro,245)&&valid(c.about.limit,210)&&Array.isArray(c.about.uses)&&c.about.uses.length===3&&c.about.uses.every(x=>valid(x,145)),'incomplete collection explanation '+c.slug);
-  no(Array.isArray(c.steps)&&c.steps.length>=2&&c.steps.length<=6,'expected two to six steps in '+c.slug);
+ const used=new Set(),specs=[];
+ for(const c of cfg.collections){
+  no(c&&slugOk(c.slug)&&!used.has(c.slug),'invalid or duplicate collection slug');used.add(c.slug);
+  no(valid(c.title,64)&&valid(c.promise,175)&&valid(c.example,370),'incomplete copy '+c.slug);
+  no(c.about&&valid(c.about.intro,245)&&valid(c.about.limit,210),'incomplete explanation '+c.slug);
+  no(c.sales&&valid(c.sales.promise,110)&&Array.isArray(c.sales.faqs)&&c.sales.faqs.length===5&&c.sales.faqs.every(r=>Array.isArray(r)&&r.length===2&&valid(r[0],95)&&valid(r[1],440)),'incomplete toolkit sales page for '+c.slug);
+  no(Array.isArray(c.steps)&&c.steps.length>=2&&c.steps.length<=6,'expected two to six starter steps '+c.slug);
   const local=new Set();
   for(const s of c.steps){no(s&&slugOk(s.id)&&byId.has(s.id)&&!local.has(s.id),'unreleased, invalid or duplicated Portable '+s?.id+' in '+c.slug);local.add(s.id);no(valid(s.task,70)&&valid(s.handoff,235),'invalid step for '+s.id);}
-  let path=hub+c.slug+'/';
-  if(c.category){const cat=taxonomy.categories[c.category];no(cat&&cat.slug&&c.path==='/category/'+cat.slug+'/','existing category mismatch '+c.slug);no(c.steps.every(s=>byId.get(s.id).purpose===c.category),'category path has a step outside the category '+c.slug);path=c.path;}
-  else no(c.path===undefined,'paths are generated unless using an existing category');
-  no(!paths.has(path),'duplicate public route '+path);paths.add(path);
-  specs.push({c,path});
+  no(!c.sourcePurpose||c.slug==='for-writers'&&c.sourcePurpose==='writing','unexpected computed selection '+c.slug);
+  no(!c.legacyPath||c.slug==='for-writers'&&c.legacyPath==='/category/for-writers/','unexpected redirect '+c.slug);
+  const ids=c.sourcePurpose?[...byId.values()].filter(p=>p.purpose===c.sourcePurpose).map(p=>p.id):c.steps.map(s=>s.id);
+  no(ids.length&&c.steps.every(s=>ids.includes(s.id)),'starter outside the collection '+c.slug);
+  await publishCover(c);
+  specs.push({c,ids,path:hub+c.slug+'/'});
  }
- const cards=specs.map(({c,path})=>'<li class="collection-index-card"><h2><a href="'+path+'">'+esc(c.title)+' <span aria-hidden="true">→</span></a></h2><p>'+esc(c.promise)+'</p><span class="collection-small">'+c.steps.length+'-step starter path</span></li>').join('');
- const index=scaffold({title:'Curated Collections',description:'Practical paths through the Plug My Chat catalog. Choose a goal and follow a short sequence of Portable AI workflows.',path:hub,body:'<h1>Curated Collections</h1><p class="collection-lead">Choose a collection for your work. Each landing page explains what it helps you do and gives you a focused selection of Portables to use right away.</p><ul class="collection-index">'+cards+'</ul>'});
+ const cards=specs.map(({c,path,ids})=>'<li class="collection-index-card toolkit-index-card"><img src="'+coverURL(c)+'" alt="" width="1200" height="1800" loading="lazy"><div><h2><a href="'+path+'">'+esc(c.title)+' <span aria-hidden="true">→</span></a></h2><p>'+esc(c.promise)+'</p><span class="collection-small">'+ids.length+' Portables</span></div></li>').join('');
+ const index=scaffold({title:'Curated Collections',description:'Specialist pages with a curated selection of Portable AI workflows.',path:hub,body:'<h1>Curated Collections</h1><p class="collection-lead">Choose a toolkit for the work you do. Each collection explains what it helps with and offers a focused selection of Portables to use right away.</p><ul class="collection-index">'+cards+'</ul>'});
  await mkdir('dist'+hub,{recursive:true});await writeFile('dist'+hub+'index.html',index);
- const published=[hub];
- const catalog=await readFile('dist/index.html','utf8');
+ const published=[hub],catalog=await readFile('dist/index.html','utf8'),redirects=[];
  no(catalog.split(token).length===2&&catalog.includes('<!--CATEGORY_HEADING-->'),'catalog shell anchors missing');
- for(const {c,path} of specs){
+ for(const {c,ids,path} of specs){
   const example='<aside class="collection-example" aria-label="Example"><strong>Example</strong><p>'+esc(c.example)+'</p></aside>';
-  if(c.category){
-   const f='dist'+path+'index.html',s=await readFile(f,'utf8');
-   no(s.split(token).length===2,'missing category path insertion point');
-   const block=aboutPanel(c,byId,example);
-   const desc='<p>'+esc(taxonomy.categories[c.category].description)+'</p>';
-   no(s.includes(desc),'missing category introduction anchor');
-   if(c.slug==='for-writers'){
-    no(c.sales&&valid(c.sales.promise,95)&&Array.isArray(c.sales.faqs)&&c.sales.faqs.length===5&&c.sales.faqs.every(r=>Array.isArray(r)&&r.length===2&&valid(r[0],95)&&valid(r[1],440)),'incomplete Writers sales page');
-    const bundle=await writeWritersBundle(products,c.category);
-    let next=markCollection(appendPath(s.replace(desc,()=>writerSales(c,bundle)),block+writerFaq(c)),path);
-    next=next.replace('<body data-collection-layout="expanded"','<body data-collection-layout="expanded" data-collection-pilot="writers"')
-     .replace('<section id="homeSystems"', '<div id="writers-toolkit" class="writer-toolkit-anchor" tabindex="-1"></div><section id="homeSystems"')
-     .replace('id="homeSystemsTitle" class="home-sr-only"','id="homeSystemsTitle" class="collection-results-heading"');
-    await writeFile(f,next);
-   }else await writeFile(f,markCollection(appendPath(s.replace(desc,()=>collectionDescription(c)),block),path));
-   continue; // This canonical category URL is already in the sitemap.
-  }
-  const hero='<section class="category-page-heading collection-catalog-heading" aria-labelledby="collectionTitle"><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+c.steps.length+' Portables">'+c.steps.length+'</span></div>'+collectionDescription(c)+'</section>';
-  const bridge=aboutPanel(c,byId,example);
-  const data=JSON.stringify({title:c.title,ids:c.steps.map(s=>s.id)}).replace(/</g,'\\u003c');
-  const links=c.steps.map(s=>'<li><a href="'+productPath(byId.get(s.id))+'">'+esc(pname(byId.get(s.id)))+'</a></li>').join('');
+  const bundle=c.sourcePurpose?await writeWritersBundle(products,c.sourcePurpose):null;
+  no(!bundle||bundle.count===ids.length,'bundle and selection disagree');
+  const bridge=aboutPanel(c,byId,example)+toolkitFaq(c);
+  const data=JSON.stringify({slug:c.slug,title:c.title,ids}).replace(/</g,'\\u003c');
+  const links=ids.map(id=>'<li><a href="'+productPath(byId.get(id))+'">'+esc(pname(byId.get(id)))+'</a></li>').join('');
+  const mode=c.slug==='for-writers'?' data-collection-pilot="writers"':'';
   const page=markCollection(appendPath(catalog,bridge),path).replace('<head>','<head><base href="/"><link rel="canonical" href="'+origin+path+'">')
    .replace(/<title>[^<]*<\/title>/,'<title>'+esc(c.title)+' | Plug My Chat</title>')
-   .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(c.promise)+'">')
-   .replace('<body data-collection-layout="expanded">','<body data-collection-layout="expanded" data-collection="'+esc(c.slug)+'">')
-   .replace('<!--CATEGORY_HEADING-->',()=>hero)
+   .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(c.about.intro)+'">')
+   .replace('<body data-collection-layout="expanded">','<body data-collection-layout="expanded" data-collection="'+esc(c.slug)+'"'+mode+'>')
+   .replace('<!--CATEGORY_HEADING-->',()=>toolkitHero(c,ids.length,bundle))
+   .replace('<section id="homeSystems"', '<div id="collection-toolkit" class="writer-toolkit-anchor" tabindex="-1"></div><section id="homeSystems"')
    .replace('id="homeSystemsTitle" class="home-sr-only"','id="homeSystemsTitle" class="collection-results-heading"')
    .replace(/<noscript><nav aria-label="Portable product pages">.*?<\/nav><\/noscript>/s,()=>'<noscript><nav aria-label="Selected Portables"><ul>'+links+'</ul></nav></noscript>')
    .replace('<script src="/js/app.js" defer>','<script type="application/json" id="collectionSelection">'+data+'</script><script src="/js/app.js" defer>');
-  await mkdir('dist'+path,{recursive:true});
-  await writeFile('dist'+path+'index.html',page);
-  published.push(path);
+  await mkdir('dist'+path,{recursive:true});await writeFile('dist'+path+'index.html',page);published.push(path);
+  if(c.legacyPath)redirects.push(c.legacyPath+' '+path+' 301',c.legacyPath.slice(0,-1)+' '+path+' 301');
  }
+ if(redirects.length)await writeFile('dist/_redirects',redirects.join('\n')+'\n');
  const f='dist/sitemap.xml',s=await readFile(f,'utf8');
  no(s.includes('</urlset>'),'missing sitemap end');
  await writeFile(f,s.replace('</urlset>',published.map(path=>'  <url><loc>'+origin+path+'</loc></url>\n').join('')+'</urlset>'));
- console.log('PLUGMYCHAT: built '+specs.length+' curated collection(s).');
+ console.log('PLUGMYCHAT: built '+specs.length+' independent toolkits.');
 }

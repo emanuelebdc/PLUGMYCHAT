@@ -38,7 +38,8 @@
         "draft": "Drafting",
         "revision": "Revision",
         "publication": "Publishing"
-      }
+      },
+      "hidden": true
     }
   },
   "audiences": {

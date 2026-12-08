@@ -5,8 +5,6 @@
       "slug": "for-writers",
       "title": "For Writers",
       "promise": "Plan a story, pressure-test the draft, and show readers why it matters.",
-      "category": "writing",
-      "path": "/category/for-writers/",
       "example": "An author planning a coastal mystery tracks an unresolved detail in the story bible, tests whether the opening earns reader trust, and writes a spoiler-free blurb from the revised outline.",
       "steps": [
         {
@@ -26,16 +24,16 @@
         }
       ],
       "about": {
-        "intro": "Plan, revise and prepare a manuscript for readers.",
+        "intro": "Twelve reusable AI workflows for organizing story ideas, improving a draft without losing your voice, and preparing a synopsis or book listing.",
         "uses": [
           "Keep a story’s facts and characters consistent across chapters.",
           "Get evidence-based feedback and decide which revision comes first.",
           "Turn a finished manuscript into a reader-facing synopsis, bio or listing."
         ],
-        "limit": "It doesn’t replace your editorial judgment or publish for you."
+        "limit": "It doesn’t replace your editorial judgment or publish for you. You choose the text, approve the changes and verify what goes out."
       },
       "sales": {
-        "promise": "From first draft to reader-ready copy.",
+        "promise": "From a notebook full of ideas to a book you can put in front of readers.",
         "faqs": [
           [
             "How do I start?",
@@ -58,7 +56,10 @@
             "The For Writers Portables are free for personal, non-commercial use. Each ZIP includes its license. Downloading the toolkit does not grant extra rights to redistribute or sell its contents."
           ]
         ]
-      }
+      },
+      "cover": "assets/collections/for-writers.webp",
+      "sourcePurpose": "writing",
+      "legacyPath": "/category/for-writers/"
     },
     {
       "slug": "for-teachers",
@@ -90,6 +91,32 @@
           "Build a quiz that checks the learning objective, with answers and explanations."
         ],
         "limit": "It doesn’t run a class, grade real learners, or verify your sources for you. Review all materials before sharing them."
+      },
+      "cover": "assets/collections/for-teachers.webp",
+      "sales": {
+        "promise": "From learning objective to a lesson you can teach.",
+        "faqs": [
+          [
+            "Where do I start?",
+            "Choose Workshop Lab if you still need an activity. Bring one objective, the time available and what your learners already know."
+          ],
+          [
+            "Can I build just a quiz?",
+            "Yes. Use Quiz Factory with your lesson or learning objectives. Review its answers and explanations before sharing them."
+          ],
+          [
+            "Will I get a finished visual?",
+            "Infographic Studio produces a checked graphic if the AI can render it. Otherwise it returns a specification and source list."
+          ],
+          [
+            "Can I upload real student work?",
+            "Use only material you are allowed to share. Remove names and other identifying details before sending student work to an AI service."
+          ],
+          [
+            "Do I need all three tools?",
+            "No. Each Portable works on its own. Copy its instructions or use its ZIP in a compatible AI chat."
+          ]
+        ]
       }
     },
     {
@@ -127,6 +154,32 @@
           "Turn findings into interface rules and a checklist for retesting."
         ],
         "limit": "It doesn’t replace user research or certify accessibility. It flags what still needs to be tested."
+      },
+      "cover": "assets/collections/for-ux-designers.webp",
+      "sales": {
+        "promise": "Find friction, simplify the flow, and check what improved.",
+        "faqs": [
+          [
+            "Can I start with screenshots?",
+            "Yes. UX Audit can review visible screens or a storyboard. It marks interactions it cannot exercise as untested."
+          ],
+          [
+            "How are UX Audit and Zero Friction different?",
+            "UX Audit identifies and documents problems. Zero Friction proposes a simpler path once you know what people are trying to do."
+          ],
+          [
+            "Does the collection certify accessibility?",
+            "No. It separates checks you ran from checks still needed. Use real keyboard, assistive-technology and user tests where appropriate."
+          ],
+          [
+            "Can I use confidential research notes?",
+            "Only use research you are authorized to share with your AI provider. Remove personal data and confidential client details when possible."
+          ],
+          [
+            "Can I use one Portable on its own?",
+            "Yes. Copy the instructions for the task you need, or download that Portable’s ZIP."
+          ]
+        ]
       }
     },
     {
@@ -164,6 +217,32 @@
           "Verify key journeys, mobile and keyboard access before announcing the release."
         ],
         "limit": "It doesn’t host or deploy a site for you, and a checklist isn’t proof that a live release works."
+      },
+      "cover": "assets/collections/for-web-designers.webp",
+      "sales": {
+        "promise": "From a workable brief to a site ready for release.",
+        "faqs": [
+          [
+            "Can I start from a rough idea?",
+            "Yes. Skill to Web App turns a workflow or brief into a specification with screens, constraints and acceptance checks."
+          ],
+          [
+            "Will these tools build and deploy the site?",
+            "Not on their own. They help you define, design, repair and verify a release. You still need a working build and an authorized hosting setup."
+          ],
+          [
+            "Does it require a PWA?",
+            "No. Web Launch Check verifies installation and offline behavior only when the project promises those features."
+          ],
+          [
+            "Can I use this on an existing site?",
+            "Yes. Start with Repair & Regression for a specific defect, or Web Launch Check when preparing an existing site for release."
+          ],
+          [
+            "What should I put into my AI chat?",
+            "Copy the Portable or use its ZIP alongside the relevant brief, approved assets or test evidence. Keep credentials and private customer data out."
+          ]
+        ]
       }
     }
   ]
