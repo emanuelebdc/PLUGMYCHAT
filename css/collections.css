@@ -122,3 +122,7 @@ body[data-collection-pilot="writers"] #detail.writer-sheet-loaded .product-scrol
 body[data-collection-pilot="writers"] #detail.writer-sheet-loaded .product-toolbar-top,
 body[data-collection-pilot="writers"] #detail.writer-sheet-loaded .product-guide{display:none}
 body[data-collection-pilot="writers"] #detail.writer-sheet-loaded .product-top{border-bottom:1px solid #d5d5d5}
+
+/* Allow the section links to reflow at high text zoom without horizontal scrolling. */
+body[data-collection-pilot="writers"] .section-switch{flex-wrap:wrap}
+body[data-collection-pilot="writers"] .section-switch a{min-width:0;max-width:100%;padding-inline:clamp(10px,2.6vw,16px);white-space:normal;overflow-wrap:anywhere}
