@@ -644,7 +644,8 @@ function openWriterOriginal(p,previous,next){
  const url=new URL(productPagePath(p),location.origin);url.searchParams.set('embed','writers');
  if(previous)url.searchParams.set('previous','1');
  if(next)url.searchParams.set('next','1');
- writerFrame.src=url.href;
+ // Replace the nested history entry so Back still closes the outer drawer.
+ writerFrame.contentWindow.location.replace(url.href);
 }
 window.addEventListener('message',e=>{
  if(!writerLanding||!$('detail').open||e.origin!==location.origin||!writerFrame||e.source!==writerFrame.contentWindow||e.data?.product!==writerFrameId)return;
