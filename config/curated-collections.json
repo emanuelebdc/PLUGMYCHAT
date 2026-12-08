@@ -88,7 +88,14 @@
         "toolkitCover": "assets/collections/for-writers.webp",
         "download": "/downloads/for-writers-toolkit.zip",
         "about": "I’m Emanuele BDC, an AI educator and consultant based in Milan. I created Dangerous Writers to share practical editorial workflows that help writers keep control of their words. The tools belong to the Plug My Chat project: preserve your methods, reuse them across compatible AI platforms, and decide what goes into your work.",
-        "manifesto": "Your voice. Your work. Your choice of AI."
+        "manifesto": "Your voice. Your work. Your choice of AI.",
+        "featured": [
+          "story-bible",
+          "knife-edge-critique",
+          "book-synopsis"
+        ],
+        "heroLine": "My AI Toolkit for Writers.",
+        "heroDescription": "A curated collection of ready-to-use AI workflows for writing, editing and publishing. Created by Emanuele BDC, designed to work across compatible AI platforms."
       }
     },
     {
