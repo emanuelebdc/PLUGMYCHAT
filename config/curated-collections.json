@@ -24,7 +24,15 @@
           "task": "Present the finished book",
           "handoff": "Use the revised outline to produce a reader-facing, spoiler-free description."
         }
-      ]
+      ],
+      "about": {
+        "intro": "A toolkit for authors working on a story, essay or manuscript. Plan the draft, revise it without losing your voice, and write the copy readers see before they open the book.",
+        "uses": [
+          "Keep a story’s facts and characters consistent across chapters.",
+          "Get evidence-based feedback and decide which revision comes first.",
+          "Turn a finished manuscript into a reader-facing synopsis, bio or listing."
+        ]
+      }
     },
     {
       "slug": "for-teachers",
@@ -47,7 +55,15 @@
           "task": "Check understanding",
           "handoff": "Turn the lesson material into questions that test the objective rather than recall alone."
         }
-      ]
+      ],
+      "about": {
+        "intro": "A toolkit for teachers and trainers who want one lesson to hang together. Build an activity around a learning objective, make a visual aid, and find out what learners understood.",
+        "uses": [
+          "Turn a topic into a lesson with an exercise and observable outcome.",
+          "Make a visual from the same material rather than starting over.",
+          "Build a quiz that checks the learning objective, with answers and explanations."
+        ]
+      }
     },
     {
       "slug": "for-ux-designers",
@@ -75,7 +91,15 @@
           "task": "Check what blocks delivery",
           "handoff": "Confirm the new flow against its requirements and separate evidence from open checks."
         }
-      ]
+      ],
+      "about": {
+        "intro": "A toolkit for people improving an interface that already exists. Find where users stall, simplify the path, and verify that the change solves the problem before handoff.",
+        "uses": [
+          "Audit a live flow, prototype or storyboard and record the evidence.",
+          "Remove unnecessary steps without hiding consent or required decisions.",
+          "Turn findings into interface rules and a checklist for retesting."
+        ]
+      }
     },
     {
       "slug": "for-web-designers",
@@ -103,7 +127,15 @@
           "task": "Run the release check",
           "handoff": "Decide what can ship based on observed journeys, mobile and keyboard checks, and the live deployment."
         }
-      ]
+      ],
+      "about": {
+        "intro": "A toolkit for taking a website from brief to launch. Define the screens and assets, fix what breaks, and verify that the right version is ready for visitors.",
+        "uses": [
+          "Turn a brief or workflow into a realistic build plan.",
+          "Use references to define interface and asset rules without copying their content.",
+          "Verify key journeys, mobile and keyboard access before announcing the release."
+        ]
+      }
     }
   ]
 }

@@ -57,3 +57,18 @@ body[data-collection] .home-system-tiles{gap:8px}
 .collection-top .collection-brand{flex:none}
 @media(max-width:420px){.collection-top{flex-wrap:wrap;justify-content:flex-start}.collection-top .section-switch{margin-inline-start:0}}
 @media(min-width:850px){.section-switch{margin-bottom:.82rem}}
+
+/* Editorial explanation uses the same quiet, collapsible treatment as About. */
+.collection-about{display:grid;gap:8px;max-width:none}
+.collection-about details{padding:0;margin:0;border:1px solid #d6d6d6;border-radius:7px;background:#fff}
+.collection-about summary{display:flex;align-items:center;gap:9px;min-height:48px;box-sizing:border-box;padding:.6rem .72rem;list-style:none}
+.collection-about summary::-webkit-details-marker{display:none}
+.collection-about summary::after{content:"+";margin-inline-start:auto;font-size:1.28rem;font-weight:400}
+.collection-about details[open] summary::after{content:"−"}
+.collection-about summary .ui-icon{width:18px;height:18px;flex:none}
+.collection-about-body{border-top:1px solid #dedede;padding:.55rem .75rem .8rem}
+.collection-about-body>ul{margin:.25rem 0;padding-inline-start:1.3rem;line-height:1.5}
+.collection-about-body>ul li+li{margin-top:.34rem}
+body[data-collection-layout="expanded"] .expanded-head{cursor:pointer}
+body[data-collection-layout="expanded"] .expanded-head:hover .expanded-name{text-decoration:underline;text-underline-offset:.2em}
+body[data-collection-layout="expanded"] .category-page-heading>p{max-width:62ch}

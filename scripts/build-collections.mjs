@@ -8,7 +8,7 @@ const activeCollectionsNav='<nav class="section-switch" aria-label="Browse Plug 
 function markCollection(html,path){
  const catalog='<a data-browse="catalog" href="/" aria-current="page">', collections='<a data-browse="collections" href="/collections/">';
  no(html.includes(catalog)&&html.includes(collections),'catalog navigation anchors missing');
- return html.replace(catalog,'<a data-browse="catalog" href="/">').replace(collections,()=>'<a data-browse="collections" href="/collections/"'+(path===hub?' aria-current="page"':' aria-current="location"')+'>');
+ return html.replace(catalog,'<a data-browse="catalog" href="/">').replace(collections,()=>'<a data-browse="collections" href="/collections/"'+(path===hub?' aria-current="page"':' aria-current="location"')+'>').replace(/<body(?=[ >])/,'<body data-collection-layout="expanded"');
 }
 function appendPath(html,block){
  no(html.split(token).length===2&&html.split(afterSelection).length===2,'catalog selection anchors missing');
@@ -22,6 +22,13 @@ const productPath=p=>'/portable/'+p.id+'/';
 function no(condition,message){if(!condition)throw Error('Collections: '+message);}
 function scaffold({title,description,path,body}){
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="description" content="'+esc(description)+'"><title>'+esc(title)+' | Plug My Chat</title><link rel="canonical" href="'+origin+path+'"><link rel="icon" href="/icons/plug.svg"><link rel="stylesheet" href="/css/collections.css"><link rel="manifest" href="/manifest.webmanifest"></head><body class="collection-page"><a class="collection-skip" href="#collection-main">Skip to content</a><header class="collection-top"><a href="/" class="collection-brand" aria-label="Plug My Chat catalog"><img src="/icons/plug.svg" width="24" height="24" alt="">Plug My Chat</a>'+activeCollectionsNav+'</header><main id="collection-main" class="collection-main">'+body+'</main></body></html>\n';
+}
+function aboutPanel(c,byId,example){
+ const icon=(path)=>'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+path+'"/></svg>';
+ const info=icon('M12 11v6m0-10h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z');
+ const pathIcon=icon('M4 5h16M4 12h16M4 19h16M4 5v14');
+ const uses=c.about.uses.map(line=>'<li>'+esc(line)+'</li>').join('');
+ return '<section class="collection-bridge collection-catalog-path collection-about" aria-label="About this collection"><details><summary>'+info+'<strong>What you can do</strong></summary><div class="collection-about-body"><ul>'+uses+'</ul></div></details><details><summary>'+pathIcon+'<strong>Suggested path</strong><span>· '+c.steps.length+' steps</span></summary><div class="collection-about-body">'+stepsHtml(c,byId)+example+'</div></details></section>';
 }
 function stepsHtml(c,byId){
  return '<ol class="collection-steps">'+c.steps.map(s=>{
@@ -37,6 +44,7 @@ export async function writeCollectionPages(products,taxonomy){
  for(const c of config.collections){
   no(c&&slugOk(c.slug)&&!used.has(c.slug),'invalid or duplicated collection slug');used.add(c.slug);
   no(valid(c.title,64)&&valid(c.promise,175)&&valid(c.example,370),'incomplete copy for '+c.slug);
+  no(c.about&&valid(c.about.intro,245)&&Array.isArray(c.about.uses)&&c.about.uses.length===3&&c.about.uses.every(x=>valid(x,145)),'incomplete collection explanation '+c.slug);
   no(Array.isArray(c.steps)&&c.steps.length>=2&&c.steps.length<=6,'expected two to six steps in '+c.slug);
   const local=new Set();
   for(const s of c.steps){no(s&&slugOk(s.id)&&byId.has(s.id)&&!local.has(s.id),'unreleased, invalid or duplicated Portable '+s?.id+' in '+c.slug);local.add(s.id);no(valid(s.task,70)&&valid(s.handoff,235),'invalid step for '+s.id);}
@@ -57,18 +65,20 @@ export async function writeCollectionPages(products,taxonomy){
   if(c.category){
    const f='dist'+path+'index.html',s=await readFile(f,'utf8');
    no(s.split(token).length===2,'missing writer path insertion point');
-   const block='<div class="collection-bridge"><details><summary>Start here: '+c.steps.length+' steps for writers</summary><p>'+esc(c.promise)+'</p>'+stepsHtml(c,byId)+example+'</details></div>';
-   await writeFile(f,markCollection(appendPath(s,block),path));
+   const block=aboutPanel(c,byId,example);
+   const desc='<p>'+esc(taxonomy.categories[c.category].description)+'</p>';
+   no(s.includes(desc),'missing writer introduction anchor');
+   await writeFile(f,markCollection(appendPath(s.replace(desc,()=>'<p>'+esc(c.about.intro)+'</p>'),block),path));
    continue; // This canonical category URL is already in the sitemap.
   }
-  const hero='<section class="category-page-heading collection-catalog-heading" aria-labelledby="collectionTitle"><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+c.steps.length+' Portables">'+c.steps.length+'</span></div><p>'+esc(c.promise)+'</p></section>';
-  const bridge='<div class="collection-bridge collection-catalog-path"><details><summary>Suggested path <span>· '+c.steps.length+' steps</span></summary>'+stepsHtml(c,byId)+example+'</details></div>';
+  const hero='<section class="category-page-heading collection-catalog-heading" aria-labelledby="collectionTitle"><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+c.steps.length+' Portables">'+c.steps.length+'</span></div><p>'+esc(c.about.intro)+'</p></section>';
+  const bridge=aboutPanel(c,byId,example);
   const data=JSON.stringify({title:c.title,ids:c.steps.map(s=>s.id)}).replace(/</g,'\\u003c');
   const links=c.steps.map(s=>'<li><a href="'+productPath(byId.get(s.id))+'">'+esc(pname(byId.get(s.id)))+'</a></li>').join('');
   const page=markCollection(appendPath(catalog,bridge),path).replace('<head>','<head><base href="/"><link rel="canonical" href="'+origin+path+'">')
    .replace(/<title>[^<]*<\/title>/,'<title>'+esc(c.title)+' | Plug My Chat</title>')
    .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(c.promise)+'">')
-   .replace('<body>','<body data-collection="'+esc(c.slug)+'">')
+   .replace('<body data-collection-layout="expanded">','<body data-collection-layout="expanded" data-collection="'+esc(c.slug)+'">')
    .replace('<!--CATEGORY_HEADING-->',()=>hero)
    .replace('id="homeSystemsTitle" class="home-sr-only"','id="homeSystemsTitle" class="collection-results-heading"')
    .replace(/<noscript><nav aria-label="Portable product pages">.*?<\/nav><\/noscript>/s,()=>'<noscript><nav aria-label="Selected Portables"><ul>'+links+'</ul></nav></noscript>')
