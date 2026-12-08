@@ -5,6 +5,7 @@ const collectionNode=$('collectionSelection');
 const collectionScope=collectionNode?JSON.parse(collectionNode.textContent):null;
 const collectionIds=collectionScope?new Set(collectionScope.ids):null;
 const collectionLanding=document.body.dataset.collectionLayout==='expanded';
+const writerLanding=document.body.dataset.collectionPilot==='writers';
 const audienceShort={educators:'For Teachers',creators:'For Creators',business:'For Teams',researchers:'For Researchers',builders:'For Designers'};
 const purposeLabels=Object.fromEntries(Object.entries(categoryData).map(([key,c])=>[key,c.label]));
 const pageCategory=document.body.dataset.category||'all',initialOptions=new URLSearchParams(location.search);
@@ -300,11 +301,16 @@ function makeExpandedTile(p){
  else headline.append(inventoryIcon('package'));
  const name=make('span','expanded-name',catalogProductName(p)),caption=p.webPage?.claimLine||p.claim;
  const summary=collectionLanding&&p.webPage?.intro?p.webPage.intro:(typeof p.summary==='string'&&p.summary.trim()?p.summary.trim():String(p.webPage?.intro||p.description||'').split(/\r?\n/)[0].trim());
- if(caption)name.append(make('span','expanded-claim',caption));
- if(summary&&summary!==caption)name.append(make('span','expanded-summary',summary));
- if(collectionLanding){
-  for(const [label,value] of collectionFacts(p)){
-   const row=make('span','collection-tile-fact');row.append(make('strong','',label+': '),document.createTextNode(value));name.append(row);
+ if(writerLanding){
+  const oneLine=typeof p.summary==='string'&&p.summary.trim()?p.summary.trim():caption||summary;
+  if(oneLine)name.append(make('span','expanded-summary writer-one-line',oneLine));
+ }else{
+  if(caption)name.append(make('span','expanded-claim',caption));
+  if(summary&&summary!==caption)name.append(make('span','expanded-summary',summary));
+  if(collectionLanding){
+   for(const [label,value] of collectionFacts(p)){
+    const row=make('span','collection-tile-fact');row.append(make('strong','',label+': '),document.createTextNode(value));name.append(row);
+   }
   }
  }
  headline.setAttribute('aria-label',(collectionLanding?'Open full sheet for ':'Copy ')+catalogProductName(p));
@@ -542,7 +548,7 @@ function showCopyFallback(p,released){$('copyFallbackSlot').replaceChildren();}
 let productTransition=null,productArtTransition=null;
 function animateProductSwitch(sc,direction,fromSwipe,wasOpen){
  if(productTransition)productTransition.cancel();if(productArtTransition)productArtTransition.cancel();
- if(!allowsMotion()||typeof sc.animate!=='function')return;
+ if(!allowsMotion()||typeof sc.animate!=='function'||writerLanding&&!wasOpen)return;
  if(direction){const shift=direction*(fromSwipe?82:34);
   productTransition=sc.animate([{transform:'translateX('+shift+'px) rotate('+(direction*1.7)+'deg)',opacity:.42},{transform:'translateX('+(-direction*3)+'px)',opacity:1,offset:.81},{transform:'translateX(0)',opacity:1}],{duration:fromSwipe?280:230,easing:'cubic-bezier(.19,.8,.26,1)'});
  }else if(!wasOpen){

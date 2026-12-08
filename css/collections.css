@@ -96,3 +96,21 @@ details[open]>.collection-sheet-summary::after{content:"−"}
 .collection-sheet-legal p{margin:.2rem 0}
 .collection-sheet-canonical{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;text-underline-offset:.2em}
 @media(min-width:850px){.collection-description{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;max-width:65rem}.collection-description strong{display:block;margin:0 0 .14rem}}
+
+/* For Writers is the pilot for quieter bands and the lateral full sheet. */
+body[data-collection-pilot="writers"] .expanded-entry{position:relative}
+body[data-collection-pilot="writers"] .expanded-head::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+body[data-collection-pilot="writers"] .expanded-entry:has(.expanded-head:hover){background:#f7f6f5}
+body[data-collection-pilot="writers"] .expanded-head{background:transparent}
+body[data-collection-pilot="writers"] .expanded-head:hover .expanded-name{text-decoration:none}
+body[data-collection-pilot="writers"] .expanded-head:focus-visible{outline:none}
+body[data-collection-pilot="writers"] .expanded-entry:has(.expanded-head:focus-visible){outline:2px solid #111;outline-offset:3px}
+body[data-collection-pilot="writers"] .expanded-actions{position:relative;z-index:2;pointer-events:none}
+body[data-collection-pilot="writers"] .expanded-actions .tile-quick{pointer-events:auto}
+body[data-collection-pilot="writers"] .writer-one-line{margin-top:.3rem}
+body[data-collection-pilot="writers"] #detail.product-dialog{inset:0 0 0 auto;margin:0;width:min(820px,100%);height:100dvh;max-width:100%;max-height:100dvh;border:0;border-left:1px solid #222;border-radius:12px 0 0 12px;box-shadow:-14px 0 48px #0004}
+@media(max-width:820px){body[data-collection-pilot="writers"] #detail.product-dialog{border-radius:0;border-left:0}}
+@media(prefers-reduced-motion:no-preference){
+ body[data-collection-pilot="writers"] #detail.product-dialog[open]{animation:writer-sheet-in .28s cubic-bezier(.16,.76,.28,1) both}
+}
+@keyframes writer-sheet-in{from{transform:translateX(100%)}to{transform:translateX(0)}}

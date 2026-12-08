@@ -26,13 +26,13 @@
         }
       ],
       "about": {
-        "intro": "A toolkit for authors working on a story, essay or manuscript. Plan the draft, revise it without losing your voice, and write the copy readers see before they open the book.",
+        "intro": "Plan, revise and prepare a manuscript for readers.",
         "uses": [
           "Keep a story’s facts and characters consistent across chapters.",
           "Get evidence-based feedback and decide which revision comes first.",
           "Turn a finished manuscript into a reader-facing synopsis, bio or listing."
         ],
-        "limit": "It doesn’t write or publish a book for you. You choose the voice, approve changes, and verify any facts and rights."
+        "limit": "It doesn’t replace your editorial judgment or publish for you."
       }
     },
     {

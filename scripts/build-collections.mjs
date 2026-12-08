@@ -67,7 +67,8 @@ export async function writeCollectionPages(products,taxonomy){
    const block=aboutPanel(c,byId,example);
    const desc='<p>'+esc(taxonomy.categories[c.category].description)+'</p>';
    no(s.includes(desc),'missing writer introduction anchor');
-   await writeFile(f,markCollection(appendPath(s.replace(desc,()=>collectionDescription(c)),block),path));
+   const page=markCollection(appendPath(s.replace(desc,()=>collectionDescription(c)),block),path);
+   await writeFile(f,c.slug==='for-writers'?page.replace('<body data-collection-layout="expanded"','<body data-collection-layout="expanded" data-collection-pilot="writers"'):page);
    continue; // This canonical category URL is already in the sitemap.
   }
   const hero='<section class="category-page-heading collection-catalog-heading" aria-labelledby="collectionTitle"><div class="category-title-row"><h1 id="collectionTitle">'+esc(c.title)+'</h1><span class="category-count" aria-label="'+c.steps.length+' Portables">'+c.steps.length+'</span></div>'+collectionDescription(c)+'</section>';
