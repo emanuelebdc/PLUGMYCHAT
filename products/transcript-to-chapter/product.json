@@ -205,5 +205,6 @@
         "legalInDetails": true
       }
     }
-  }
+  },
+  "masterPromptPath": "products/transcript-to-chapter/master-prompt.md"
 }

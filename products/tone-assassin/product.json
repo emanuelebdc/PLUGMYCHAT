@@ -205,5 +205,6 @@
       }
     }
   },
-  "writingStage": "revision"
+  "writingStage": "revision",
+  "masterPromptPath": "products/tone-assassin/master-prompt.md"
 }

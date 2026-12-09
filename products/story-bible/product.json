@@ -206,5 +206,6 @@
       }
     }
   },
-  "writingPath": "plan"
+  "writingPath": "plan",
+  "masterPromptPath": "products/story-bible/master-prompt.md"
 }

@@ -205,5 +205,6 @@
       }
     }
   },
-  "writingStage": "publication"
+  "writingStage": "publication",
+  "masterPromptPath": "products/publish-ready-check/master-prompt.md"
 }

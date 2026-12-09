@@ -206,5 +206,6 @@
       }
     }
   },
-  "writingPath": "promote"
+  "writingPath": "promote",
+  "masterPromptPath": "products/book-synopsis/master-prompt.md"
 }

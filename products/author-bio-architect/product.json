@@ -205,5 +205,6 @@
       }
     }
   },
-  "writingPath": "promote"
+  "writingPath": "promote",
+  "masterPromptPath": "products/author-bio-architect/master-prompt.md"
 }

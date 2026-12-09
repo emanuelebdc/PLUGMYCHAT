@@ -206,5 +206,6 @@
       }
     }
   },
-  "writingPath": "publish"
+  "writingPath": "publish",
+  "masterPromptPath": "products/kdp-book-optimizer/master-prompt.md"
 }

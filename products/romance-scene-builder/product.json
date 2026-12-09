@@ -205,5 +205,6 @@
         "legalInDetails": true
       }
     }
-  }
+  },
+  "masterPromptPath": "products/romance-scene-builder/master-prompt.md"
 }

@@ -205,5 +205,6 @@
       }
     }
   },
-  "writingStage": "revision"
+  "writingStage": "revision",
+  "masterPromptPath": "products/knife-edge-critique/master-prompt.md"
 }
