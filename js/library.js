@@ -25,7 +25,7 @@ function render(){
   row.hidden=(favoritesPage&&!on)||!words.every(w=>normalize(row.dataset.search).includes(w));if(!row.hidden)shown++;list.append(row);
  }
  const total=favoritesPage?rows.filter(r=>favorites.has(r.dataset.id)).length:rows.length;
- list.hidden=false;count.textContent=shown+' of '+total+' Portables';empty.hidden=shown!==0;
+ list.hidden=false;count.textContent=shown+' of '+total+(document.body.classList.contains('public-library')?' tools':' Portables');empty.hidden=shown!==0;
  empty.textContent=favoritesPage&&!total?'No saved Portables yet. Tap the star on any product to save it.':'No matching Portables.';
 }
 function loadCatalog(){if(!catalogPromise)catalogPromise=fetch('/catalog.json').then(r=>{if(!r.ok)throw Error('catalog unavailable');return r.json()}).catch(e=>{catalogPromise=null;throw e});return catalogPromise}
