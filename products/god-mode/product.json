@@ -208,5 +208,6 @@
       "name": "Dangerous Prompts",
       "link": "https://linktr.ee/dangerousprompts"
     }
-  }
+  },
+  "masterPromptPath": "products/god-mode/master-prompt.md"
 }
