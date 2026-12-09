@@ -206,6 +206,5 @@
         "legalInDetails": true
       }
     }
-  },
-  "masterPromptPath": "products/memory-continuity/master-prompt.md"
+  }
 }

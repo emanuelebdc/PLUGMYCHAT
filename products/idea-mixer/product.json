@@ -212,6 +212,5 @@
     },
     "displayName": "Idea Mixer",
     "claimLine": "Turn materials you already own into product ideas."
-  },
-  "masterPromptPath": "products/idea-mixer/master-prompt.md"
+  }
 }

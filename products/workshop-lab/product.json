@@ -209,6 +209,5 @@
         "legalInDetails": true
       }
     }
-  },
-  "masterPromptPath": "products/workshop-lab/master-prompt.md"
+  }
 }

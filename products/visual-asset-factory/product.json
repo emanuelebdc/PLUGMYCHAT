@@ -212,6 +212,5 @@
         "legalInDetails": true
       }
     }
-  },
-  "masterPromptPath": "products/visual-asset-factory/master-prompt.md"
+  }
 }

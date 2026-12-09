@@ -206,6 +206,5 @@
         "legalInDetails": true
       }
     }
-  },
-  "masterPromptPath": "products/repair-regression/master-prompt.md"
+  }
 }

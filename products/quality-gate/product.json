@@ -212,6 +212,5 @@
     },
     "displayName": "Quality Gate",
     "claimLine": "Catch what could block delivery before you send."
-  },
-  "masterPromptPath": "products/quality-gate/master-prompt.md"
+  }
 }

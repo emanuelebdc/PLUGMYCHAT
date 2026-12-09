@@ -3,13 +3,9 @@ import { readdir, readFile, writeFile, mkdir, cp, rm, stat } from 'node:fs/promi
 import { join, dirname } from 'node:path';
 import { writeProductPages } from './build-product-pages.mjs';
 import { writeCategoryPages } from './build-category-pages.mjs';
-import { writeCollectionPages } from './build-collections.mjs';
-import {writeWritersSheets} from './build-writers-sheets.mjs';
-import {writePreviewSheet} from './build-preview-sheet.mjs';
-import {writeSimpleHub,collectionSpecs} from './build-simple-hub.mjs';
 const config=JSON.parse(await readFile('config/catalog-taxonomy.json','utf8'));
 const audienceKeys=Object.keys(config.audiences);
-const taxonomy={categories:Object.fromEntries(Object.entries(config.categories).filter(([,c])=>!c.hidden)),writingStages:config.categories.writing?.stages||{},audiences:Object.fromEntries(audienceKeys.map(key=>[key,config.audiences[key].label]))};
+const taxonomy={categories:config.categories,audiences:Object.fromEntries(audienceKeys.map(key=>[key,config.audiences[key].label]))};
 const types=new Set(['Plugins','Skills','Prompts','Portable Systems','Agents','Bundles']);
 const purposes=new Set(["research","writing","learning","business","design","workflow","uncategorized"]);
 const statuses=new Set(['Preview only','Released']);
@@ -111,14 +107,6 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
    p.usage=['Press Copy AI system to copy the complete verified text package.','Open ChatGPT, Claude, Gemini or another compatible AI and paste into a new chat.','No remote retrieval is required for activation; context limits and host capabilities still apply.','If the text is too large or activation fails, download and attach the ZIP or extracted files.'];
 
   }else p.prompt=null;
-  if(p.masterPromptPath){
-   await asset(p.masterPromptPath,slug,/\.md$/i);
-   const master=await readFile(p.masterPromptPath,'utf8');
-   assert(master.trim().length>500&&master.includes('## Now operate'),slug+': invalid standalone master prompt');
-   p.prompt=master;
-   p.links.masterPrompt=p.masterPromptPath;
-   p.usage=['Copy the standalone Master Prompt and paste it into a compatible AI chat.','Download the Markdown file to keep the prompt, or download the complete Portable ZIP for the original resources and files.','Rendering and export depend on the host AI capabilities.'];
-  }
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');
  const editorialSheet=p.editorialSheet;
  if(editorialSheet!==undefined){
@@ -129,13 +117,9 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  }
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
  const compatibility=isText(p.compatibility)?p.compatibility.trim():p.activationRoot?'AI chat with text input':'See Overview';
- const writingStage=p.writingStage;
- const writingPath=p.writingPath??({draft:'write',revision:'edit',publication:'publish'}[writingStage]);
- if(purpose==='writing')assert(['plan','write','edit','publish','promote'].includes(writingPath),slug+': invalid writing path');
- if(purpose==='writing'&&config.categories.writing?.stages)assert(Object.hasOwn(config.categories.writing.stages,writingStage),slug+': invalid or missing writing stage');
  const audiences=p.audiences??audienceKeys.filter(key=>config.audiences[key].products.includes(id));
  assert(Array.isArray(audiences)&&new Set(audiences).size===audiences.length&&audiences.every(key=>audienceKeys.includes(key)),slug+': invalid audience keys');
- products.push({id,name,catalogNumber,type,purpose,writingStage,writingPath,publishedOn:p.publishedOn,distributionApproved:p.distributionApproved,activationRoot:p.activationRoot,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
+ products.push({id,name,catalogNumber,type,purpose,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});
@@ -143,12 +127,4 @@ for(const f of assets){const out=join('dist',f);await mkdir(dirname(out),{recurs
 await writeFile('dist/catalog.json',JSON.stringify(products,null,2)+'\n');
 await writeProductPages(products);
 await writeCategoryPages(products,taxonomy);
-await writeCollectionPages(products,taxonomy);
-await writePreviewSheet(products);
-await writeWritersSheets(products,{validateOnly:true});
-await writeSimpleHub(products);
-for(const c of await collectionSpecs(products)){const html=await readFile(join('dist',c.path,'index.html'),'utf8');assert(html.includes('id="library-search"')&&html.includes('id="library-sort"')&&!html.includes('id="viewMobile"'),c.slug+': invalid simple collection controls');assert((html.match(/class="simple-portable" data-id=/g)||[]).length===c.ids.length,c.slug+': mismatched selection');}
-// Every released Portable must resolve to a standalone canonical page.
-for(const p of products.filter(p=>p.status==='Released')){assert(p.webPage,p.id+': missing public product page');const html=await readFile(join('dist','portable',p.id,'index.html'),'utf8');assert(html.includes('id="catalog-back"')&&html.includes('id="copy-system"'),p.id+': incomplete canonical page');for(const section of ['class="portable-landing"','id="landing-benefits-title"','Overview</span>','What’s Inside the ZIP</span>','Technical Specifications</span>','FAQ &amp; Compatibility</span>','License &amp; Credits</span>','class="landing-footer"','id="landing-start-title"','class="landing-context"','FREE REUSABLE AI WORKFLOW'])assert(html.includes(section),p.id+': missing full landing section '+section);for(const legacy of ['id="previous-product"','id="next-product"','id="product-position"','id="sheet-view-mini"','class="pm-dock standalone-bottom-nav"','id="page-guide"'])assert(!html.includes(legacy),p.id+': unexpected product navigation '+legacy);}
-console.log('PLUGMYCHAT: standalone product page contract passed.');
 console.log('PLUGMYCHAT: validated and built '+products.length+' product(s).');

@@ -223,6 +223,5 @@
     },
     "displayName": "BDC Tender Hunters",
     "claimLine": "Turn a tender notice into a bid/no-bid brief."
-  },
-  "masterPromptPath": "products/bdc-tender-hunters/master-prompt.md"
+  }
 }

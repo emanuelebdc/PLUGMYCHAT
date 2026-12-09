@@ -213,6 +213,5 @@
         "legalInDetails": true
       }
     }
-  },
-  "masterPromptPath": "products/zero-friction/master-prompt.md"
+  }
 }

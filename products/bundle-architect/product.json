@@ -209,6 +209,5 @@
         "legalInDetails": true
       }
     }
-  },
-  "masterPromptPath": "products/bundle-architect/master-prompt.md"
+  }
 }

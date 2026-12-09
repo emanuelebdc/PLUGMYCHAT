@@ -10,11 +10,10 @@ export async function writeCategoryPages(products,taxonomy){
  const urls=[];
  for(const [key,c] of Object.entries(taxonomy.categories)){
   if(!/^[a-z-]+$/.test(c.slug)||!c.label||!c.description)throw Error('Invalid category: '+key);
-  const items=products.filter(p=>p.status==='Released'&&(p.purpose==='writing'&&!taxonomy.categories.writing?'learning':p.purpose)===key);
+  const items=products.filter(p=>p.status==='Released'&&(p.purpose==='writing'?'learning':p.purpose)===key);
   if(!items.length)continue;
   const path='/category/'+c.slug+'/',url=site+path;
-  const listing=ps=>ps.filter(p=>p.webPage).map(p=>'<li><a href="/portable/'+encodeURIComponent(p.id)+'/">'+esc(p.webPage.displayName||p.name)+'</a></li>').join('');
-  const list=c.stages?Object.entries(c.stages).map(([stage,label])=>{const group=listing(items.filter(p=>p.writingStage===stage));return group?'<li><strong>'+esc(label)+'</strong><ul>'+group+'</ul></li>':'';}).join(''):listing(items);
+  const list=items.filter(p=>p.webPage).map(p=>'<li><a href="/portable/'+encodeURIComponent(p.id)+'/">'+esc(p.webPage.displayName||p.name)+'</a></li>').join('');
   const headline='<section class="category-page-heading" aria-labelledby="categoryTitle"><a class="category-back" href="/">← All Portables</a><div class="category-title-row"><h1 id="categoryTitle">'+esc(c.label)+'</h1><span class="category-count" aria-label="'+items.length+' Portables">'+items.length+'</span></div><p>'+esc(c.description)+'</p></section>';
   const page=home.replace('<head>','<head><base href="/"><link rel="canonical" href="'+url+'">')
    .replace(/<title>[^<]*<\/title>/,'<title>'+esc(c.label)+' | Plug My Chat</title>')

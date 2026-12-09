@@ -187,7 +187,7 @@ body[data-portable] .actions>*{min-height:44px}
 .standalone-bottom-nav .page-icon{width:24px;height:24px}
 
 /* Match the inline Expanded card before the full document sections. */
-body[data-portable] .masthead{grid-template-columns:clamp(98px,32vw,160px) minmax(0,1fr);align-items:start;gap:clamp(12px,4vw,25px)}
+body[data-portable] .masthead{grid-template-columns:clamp(98px,32vw,160px) minmax(0,1fr);align-items:center;gap:clamp(12px,4vw,25px)}
 body[data-portable] .masthead>img{display:block;width:100%;height:auto;aspect-ratio:2/3;border-radius:4px;object-fit:contain;background:#f4f4f4}
 body[data-portable] .masthead h1{font-size:clamp(1.3rem,5vw,2.18rem);line-height:1.11;letter-spacing:-.035em;overflow-wrap:anywhere}
 body[data-portable] .masthead-claim{margin-top:4px;font-size:.95rem;line-height:1.25}
@@ -220,47 +220,3 @@ body[data-portable] .masthead>div{min-width:0}
  body[data-portable] .intro,body[data-portable] .product-summary p{max-width:66ch}
  body[data-portable] main article>.actions{width:min(100%,420px);margin:14px 0;justify-content:start}
 }
-
-/* Canonical product content inside a collection drawer: only duplicated navigation is hidden. */
-html[data-writer-sheet="embedded"] .catalog-head,
-html[data-writer-sheet="embedded"] .standalone-bottom-nav,
-html[data-writer-sheet="embedded"] #page-guide{display:none}
-html[data-writer-sheet="embedded"] body[data-portable] main{padding-block-end:1.5rem}
-
-/* A canonical Portable is a normal web document, not a browsing screen. */
-body[data-portable] .catalog-head nav[aria-label="Catalog"]{max-width:930px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-body[data-portable] .catalog-head nav #catalog-back{display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;min-height:44px;width:auto;flex:0 1 auto;padding:0 6px;font-size:1rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;border-radius:0}
-body[data-portable] .standalone-brand{font-size:.875rem;letter-spacing:.07em;font-weight:800;color:#222}
-body[data-portable] main{padding-block-end:32px!important}
-body[data-portable] main,body[data-portable] main article{touch-action:auto;transform:none;opacity:1;animation:none}
-body[data-portable] .store-highlights,body[data-portable] .store-highlights>li,body[data-portable] .store-story-scenarios>li{opacity:1;transform:none;animation:none}
-
-/* Full standalone product landing, responsive and readable. */
-body[data-portable] main#sheet-main{max-width:1180px;width:100%;margin-inline:auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px) 36px!important}
-body[data-portable] .catalog-head nav[aria-label="Catalog"]{max-width:1180px;padding-inline:clamp(16px,4vw,40px)}
-body[data-portable] .portable-landing{max-width:none;width:100%;margin:0;padding:0;border:0;background:#fff;box-shadow:none}
-body[data-portable] .landing-hero{grid-template-columns:clamp(104px,30vw,320px) minmax(0,1fr);align-items:start;gap:clamp(18px,4vw,48px);padding-bottom:clamp(22px,4vw,44px);border-bottom:1px solid #bbb}
-body[data-portable] .landing-hero>img{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;border:0;border-radius:0}
-body[data-portable] .landing-hero-copy{min-width:0;align-self:center}
-body[data-portable] .landing-kicker{font-size:.875rem;letter-spacing:.08em;font-weight:800;margin:0 0 12px;color:#444}
-body[data-portable] .landing-hero h1{font-size:clamp(2rem,4.6vw,4rem);line-height:1.04;letter-spacing:-.045em;max-width:24ch;margin:0;overflow-wrap:anywhere}
-body[data-portable] .landing-hero .masthead-claim{max-width:55ch;font-size:clamp(1.125rem,2.1vw,1.5rem);line-height:1.35;margin:14px 0}
-body[data-portable] .landing-description{font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.55;max-width:64ch;margin:0 0 18px;font-weight:400}
-body[data-portable] .landing-hero .product-badges{margin:0 0 18px}
-body[data-portable] .landing-hero .actions{position:static;inset:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:620px;width:100%;margin:16px 0 0;padding:0;border:0}
-body[data-portable] .landing-hero .actions>*{min-height:64px;border:1px solid #222;border-radius:0;padding:10px 6px;font-size:.875rem;line-height:1.2;color:#111;background:#fff;gap:6px;overflow-wrap:anywhere}
-body[data-portable] .landing-hero .actions #copy-system{background:#161616;color:#fff}
-body[data-portable] .landing-hero .actions .zip{background:#fff;color:#111}
-body[data-portable] .landing-hero .actions button[aria-pressed=true]{background:#161616;color:#fff}
-body[data-portable] .landing-benefits{margin:clamp(24px,4vw,44px) 0;padding:0;border:0;background:#fff}
-body[data-portable] .landing-benefits h2{font-size:clamp(1.5rem,2.7vw,2.1rem);letter-spacing:-.03em;margin:0 0 14px}
-body[data-portable] .landing-benefit-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
-body[data-portable] .landing-benefit-list li{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid #ccc;font-size:1.0625rem;line-height:1.5}
-body[data-portable] .landing-benefit-list .page-icon{width:24px;height:24px;margin-top:1px}
-body[data-portable] .portable-landing>details{margin:12px 0;border-radius:0;border:1px solid #bbb;background:#fff;max-width:none}
-body[data-portable] .portable-landing>details>summary{min-height:62px;padding:16px 20px;font-size:1.125rem;line-height:1.35}
-body[data-portable] .portable-landing>details>.detail-body{padding:clamp(16px,3vw,30px);font-size:1.0625rem;line-height:1.55}
-body[data-portable] .landing-footer{margin:36px 0 0;padding:20px 0;border-top:1px solid #bbb;line-height:1.5;font-size:1rem}
-body[data-portable] .landing-footer p{margin:0 0 8px}
-body[data-portable] .landing-back{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:670px){body[data-portable] .landing-hero{grid-template-columns:1fr;gap:22px}body[data-portable] .landing-hero>img{width:min(58vw,230px);margin-inline:auto}body[data-portable] .landing-hero h1{font-size:clamp(2rem,8vw,3rem)}body[data-portable] .landing-hero .actions{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-portable] .landing-benefit-list{grid-template-columns:1fr;gap:0}body[data-portable] .portable-landing>details>summary{padding:13px 12px}}

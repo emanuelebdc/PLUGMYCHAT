@@ -206,6 +206,5 @@
     },
     "displayName": "Dangerous Prompt Chain Guide",
     "claimLine": "Build an AI assistant one decision at a time."
-  },
-  "masterPromptPath": "products/dangerous-prompt-chain-guide/master-prompt.md"
+  }
 }

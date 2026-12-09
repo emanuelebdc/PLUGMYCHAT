@@ -29,17 +29,6 @@
       "label": "Other",
       "slug": "other",
       "description": "Explore Portable AI systems for tasks beyond the main categories."
-    },
-    "writing": {
-      "label": "For Writers",
-      "slug": "for-writers",
-      "description": "Develop a draft, revise it with evidence, and prepare it for submission.",
-      "stages": {
-        "draft": "Drafting",
-        "revision": "Revision",
-        "publication": "Publishing"
-      },
-      "hidden": true
     }
   },
   "audiences": {

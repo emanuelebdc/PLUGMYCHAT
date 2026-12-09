@@ -211,6 +211,5 @@
     },
     "displayName": "Custom GPT Blueprint",
     "claimLine": "Draft a build-ready Custom GPT specification."
-  },
-  "masterPromptPath": "products/custom-gpt-blueprint/master-prompt.md"
+  }
 }
