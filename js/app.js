@@ -206,12 +206,12 @@ function resumeCatalog(){
 }
 function resumeBrowseOrder(slug){try{const ids=JSON.parse(sessionStorage.getItem('plugmychat-browse-order')||'[]');if(!Array.isArray(ids)||!ids.includes(slug))return;const byId=new Map(products.map(p=>[p.id,p]));const order=[...new Set(ids)].map(id=>byId.get(id)).filter(Boolean);if(order.length)filtered=order}catch{}}
 const homeViewLabels={mini:'Card',expanded:'List',compact:'Mini',full:'Full Sheet'},viewKey='plugmychat-list-view-v2',generalViewKey='plugmychat-general-view-v3';
-const viewModes=collectionScope?['expanded','mini']:['expanded','mini','compact'];
+const viewModes=['expanded','mini','compact'];
 let homeView='expanded',fullBrowse=false;
-try{const saved=localStorage.getItem(collectionScope?viewKey:generalViewKey)||localStorage.getItem(viewKey);if(viewModes.includes(saved))homeView=saved}catch{}
-function setHomeView(value){homeView=viewModes.includes(value)?value:'expanded';try{localStorage.setItem(collectionScope?viewKey:generalViewKey,homeView)}catch{}}
+try{const saved=localStorage.getItem(generalViewKey)||localStorage.getItem(viewKey);if(viewModes.includes(saved))homeView=saved}catch{}
+function setHomeView(value){homeView=viewModes.includes(value)?value:'expanded';try{localStorage.setItem(generalViewKey,homeView)}catch{}}
 if(initialOptions.get('display')==='card')setHomeView('mini');
-if(initialOptions.get('display')==='mini')setHomeView(collectionScope?'mini':'compact');
+if(initialOptions.get('display')==='mini')setHomeView('compact');
 if(['expanded','list'].includes(initialOptions.get('display')))setHomeView('expanded');
 const viewGlyph={mini:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',expanded:'<path d="M4 5h16M4 12h16M4 19h16"/>',compact:'<rect x="3" y="3" width="5" height="5"/><rect x="10" y="3" width="5" height="5"/><rect x="17" y="3" width="4" height="5"/><rect x="3" y="10" width="5" height="5"/><rect x="10" y="10" width="5" height="5"/><rect x="17" y="10" width="4" height="5"/><rect x="3" y="17" width="5" height="4"/><rect x="10" y="17" width="5" height="4"/><rect x="17" y="17" width="4" height="4"/>',full:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>'};
 function nextHomeView(){return viewModes[(viewModes.indexOf(homeView)+1)%viewModes.length]}
@@ -269,7 +269,7 @@ function makeExpandedTile(p){
  info.append(make('h3','pm-entry-title',catalogProductName(p)));if(claim)info.append(make('p','pm-entry-claim',claim));if(summary)info.append(make('p','pm-entry-summary',summary));link.append(info);
  const actions=make('div','pm-entry-actions');actions.append(makeCatalogActions(p,true));article.append(link,actions);return article;
 }
-function makeHomeEntry(p){return homeView==='compact'&&!collectionScope?makeHomeTile(p):makeExpandedTile(p);}
+function makeHomeEntry(p){return homeView==='compact'?makeHomeTile(p):makeExpandedTile(p);}
 function renderAudienceGroups(container){
  const groups=new Map(Object.keys(audienceLabels).map(key=>[key,[]]));groups.set('other',[]);
  for(const p of filtered){
