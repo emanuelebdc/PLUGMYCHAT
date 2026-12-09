@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "Emanuele BDC",
+  "authorUrl": "https://emanuelebdc.com/",
+  "sites": [
+    {
+      "slug": "for-writers",
+      "worker": "dangerous-writers",
+      "origin": "https://dangerous-writers.emagumroad.workers.dev",
+      "brand": "Dangerous Writers",
+      "tagline": "Free AI Tools for Writers",
+      "enabled": true
+    },
+    {
+      "slug": "for-teachers",
+      "worker": "free-ai-for-teachers",
+      "origin": "https://free-ai-for-teachers.emagumroad.workers.dev",
+      "brand": "For Teachers",
+      "tagline": "Free AI Tools for Teachers",
+      "enabled": false
+    },
+    {
+      "slug": "for-ux-designers",
+      "worker": "free-ai-for-ux-designers",
+      "origin": "https://free-ai-for-ux-designers.emagumroad.workers.dev",
+      "brand": "For UX Designers",
+      "tagline": "Free AI Tools for UX Designers",
+      "enabled": false
+    },
+    {
+      "slug": "for-web-designers",
+      "worker": "free-ai-for-web-designers",
+      "origin": "https://free-ai-for-web-designers.emagumroad.workers.dev",
+      "brand": "For Web Designers",
+      "tagline": "Free AI Tools for Web Designers",
+      "enabled": false
+    }
+  ]
+}
