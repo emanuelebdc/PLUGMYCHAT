@@ -417,13 +417,13 @@ function showCatalogResults(q){
  const published=products.filter(p=>p.status==='Released').length,badge=$('archiveCount');badge.textContent=published+(published===1?' Portable':' Portables');badge.hidden=false;
  search.placeholder=favoritesOnly?'Search favorites':collectionScope?'Search this collection':pageCategory!=='all'?'Search this category':'Search Portables';
  search.setAttribute('aria-label',favoritesOnly?'Search favorites':collectionScope?'Search '+collectionScope.title:pageCategory!=='all'?'Search '+purposeLabels[pageCategory]:'Search AI systems');
- $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':collectionLanding?'The toolkit':'All systems';
+ $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':dangerousWriters?'Library':collectionLanding?'The toolkit':'All systems';
  renderHomeSystems(has&&listing);renderSavedSystems(favoritesOnly,q);
  $('grid').hidden=has||favoritesOnly;$('pages').hidden=true;
  const context=[
   active!==pageCategory?purposeLabels[active]:null,audience!=='all'?(audienceShort[audience]||audienceLabels[audience]):null,
   !favoritesOnly&&catalogSort!=='nameAsc'?catalogSortOptions[catalogSort]:null,
-  homeView!=='mini'?homeViewLabels[homeView]:null
+  dangerousWriters||homeView!=='mini'?homeViewLabels[homeView]:null
  ].filter(Boolean).join(' · ');
  $('catalogResults').hidden=!q&&!context;
  const total=products.filter(p=>(p.status==='Released'&&(pageCategory==='all'||purposeOf(p)===pageCategory))&&(!scopeIsFavorites()||favorites.has(p.id))).length;
@@ -659,7 +659,11 @@ function openWriterOriginal(p,previous,next){
   if(!writerLanding)scroll.after(frame);
   frame.addEventListener('load',()=>{
    try{const content=frame.contentDocument;
-    if(frame!==writerFrame||!dialog.open||!writerFrameId||content?.body?.dataset.portable!==writerFrameId||!content.querySelector('#sheet-main .masthead'))return;
+    if(frame!==writerFrame||!dialog.open||!writerFrameId||!content)return;
+    const canonical=content.body?.dataset.portable===writerFrameId&&content.querySelector('#sheet-main .masthead');
+    const writing=dangerousWriters&&content.body?.dataset.id===writerFrameId&&content.querySelector('#bps-payload');
+    if(!canonical&&!writing)return;
+    if(writing){content.documentElement.dataset.dwEmbedded='true';const css=content.createElement('style');css.textContent='.bps-mast,.bps-breadcrumb,.bps-nav,.writer-signature,.bps-related,.collection-skip{display:none!important}';content.head.append(css);for(const a of content.querySelectorAll('a[href^="/portable/"]')){a.target='_blank';a.rel='noopener';}}
     frame.hidden=false;dialog.classList.add('writer-sheet-loaded');
    }catch{}
   });
@@ -703,12 +707,12 @@ function returnToMini(){
  const state=history.state;if(state?.pmLayer==='detail'&&state.pmFrom==='quick'){if(!routePending){routePending=true;history.go(-2)}return}
  closeCatalogLayer('detail')
 }
-function goHomeFromExpanded(){if(fullBrowse&&!favoritesOnly&&pageCategory==='all'){returnToMini();return}location.assign('/')}
+function goHomeFromExpanded(){if(dangerousWriters){location.assign(dwRoot);return;}if(fullBrowse&&!favoritesOnly&&pageCategory==='all'){returnToMini();return}location.assign('/')}
 $('homeExpanded').onclick=goHomeFromExpanded;$('favoritesExpanded').onclick=openSavedList;
 $('favoritesMobile').onclick=openSavedList;
 $('skip-catalog').onclick=e=>{e.preventDefault();const main=$('catalog-main');main.focus({preventScroll:true});main.scrollIntoView({block:'start'});};
 for(const id of ['viewMobile','viewExpanded'])$(id).onclick=e=>cycleView(e.currentTarget);
-$('search').oninput=()=>{hideHomeGuide();render();showSearchSuggestions()};$('search').onfocus=showSearchSuggestions;$('search').onkeydown=onCatalogSearchKey;$('search').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('search'))hideSearchSuggestions()},130);$('purposeMobile').onclick=e=>favoritesOnly?openFilterScreen(e.currentTarget):cycleCatalogGrouping();$('filterScreenClose').onclick=()=>$('filterScreen').close();$('filterScreen').addEventListener('close',finishFilterScreen);function resetCatalog(returnFocus=true){const search=$('search'),hadQuery=!!search.value.trim();search.value='';hideSearchSuggestions();active=pageCategory;audience='all';catalogSort='nameAsc';saveSort();clearDisplayQuery();filters();render();if(returnFocus)(hadQuery?search:purposeTrigger()).focus({preventScroll:true})}$('resetCatalog').onclick=()=>resetCatalog();function showSearchHome(){if(dangerousWriters){location.assign(dwRoot);return;}if(collectionScope||pageCategory!=='all'||favoritesOnly){location.assign('/');return}hideSearchSuggestions();window.scrollTo(0,0)}$('homeMobile').onclick=showSearchHome;function openProjectAbout(){const d=$('projectAbout');if(!d.open){hideHomeGuide();d.showModal();d.querySelector('.project-about-scroll').scrollTop=0;$('aboutTitle').focus({preventScroll:true})}}
+$('search').oninput=()=>{hideHomeGuide();render();showSearchSuggestions()};$('search').onfocus=showSearchSuggestions;$('search').onkeydown=onCatalogSearchKey;$('search').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('search'))hideSearchSuggestions()},130);$('purposeMobile').onclick=e=>favoritesOnly?openFilterScreen(e.currentTarget):cycleCatalogGrouping();$('filterScreenClose').onclick=()=>$('filterScreen').close();$('filterScreen').addEventListener('close',finishFilterScreen);function resetCatalog(returnFocus=true){const search=$('search'),hadQuery=!!search.value.trim();search.value='';hideSearchSuggestions();active=pageCategory;audience='all';catalogSort='nameAsc';saveSort();clearDisplayQuery();filters();render();if(returnFocus)(hadQuery?search:purposeTrigger()).focus({preventScroll:true})}$('resetCatalog').onclick=()=>resetCatalog();function showSearchHome(){if(dangerousWriters){location.assign(dwRoot);return;}if(collectionScope||pageCategory!=='all'||favoritesOnly){location.assign('/');return}hideSearchSuggestions();window.scrollTo(0,0)}$('homeMobile').onclick=showSearchHome;function openProjectAbout(){if(dangerousWriters){location.assign(dwRoot+'about/');return;}const d=$('projectAbout');if(!d.open){hideHomeGuide();d.showModal();d.querySelector('.project-about-scroll').scrollTop=0;$('aboutTitle').focus({preventScroll:true})}}
 function closeProjectAbout(){if($('projectAbout').open)$('projectAbout').close()}
 $('aboutMobile').onclick=openProjectAbout;$('aboutExpanded').onclick=openProjectAbout;$('aboutCurrent').onclick=()=>$('projectAbout').querySelector('.project-about-scroll').scrollTo({top:0});$('aboutClose').onclick=closeProjectAbout;$('homeGuideClose').onclick=()=>{finishHomeGuide();if(document.activeElement===$('homeGuideClose'))$('homeMobile').focus({preventScroll:true})};
 $('aboutHome').onclick=()=>{closeProjectAbout();if($('detail').open)goHomeFromExpanded();else showSearchHome()};
@@ -735,7 +739,7 @@ installButton.onclick=async()=>{
  catch{showInstallHelp();}
 };
 syncInstall();
-if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('PWA registration failed',e));
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register(dangerousWriters?dwRoot+'sw.js':'/sw.js').catch(e=>console.warn('PWA registration failed',e));
 
 // Touch navigation: drag horizontally, commit to the adjacent product, no wrapping.
 function swipeDirection(dx,dy,elapsed){
