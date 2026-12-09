@@ -111,6 +111,14 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
    p.usage=['Press Copy AI system to copy the complete verified text package.','Open ChatGPT, Claude, Gemini or another compatible AI and paste into a new chat.','No remote retrieval is required for activation; context limits and host capabilities still apply.','If the text is too large or activation fails, download and attach the ZIP or extracted files.'];
 
   }else p.prompt=null;
+  if(p.masterPromptPath){
+   await asset(p.masterPromptPath,slug,/\.md$/i);
+   const master=await readFile(p.masterPromptPath,'utf8');
+   assert(master.trim().length>500&&master.includes('## Now operate'),slug+': invalid standalone master prompt');
+   p.prompt=master;
+   p.links.masterPrompt=p.masterPromptPath;
+   p.usage=['Copy the standalone Master Prompt and paste it into a compatible AI chat.','Download the Markdown file to keep the prompt, or download the complete Portable ZIP for the original resources and files.','Rendering and export depend on the host AI capabilities.'];
+  }
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');
  const editorialSheet=p.editorialSheet;
  if(editorialSheet!==undefined){
