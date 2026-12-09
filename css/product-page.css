@@ -226,3 +226,11 @@ html[data-writer-sheet="embedded"] .catalog-head,
 html[data-writer-sheet="embedded"] .standalone-bottom-nav,
 html[data-writer-sheet="embedded"] #page-guide{display:none}
 html[data-writer-sheet="embedded"] body[data-portable] main{padding-block-end:1.5rem}
+
+/* A canonical Portable is a normal web document, not a browsing screen. */
+body[data-portable] .catalog-head nav[aria-label="Catalog"]{max-width:930px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+body[data-portable] .catalog-head nav #catalog-back{display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;min-height:44px;width:auto;flex:0 1 auto;padding:0 6px;font-size:1rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;border-radius:0}
+body[data-portable] .standalone-brand{font-size:.875rem;letter-spacing:.07em;font-weight:800;color:#222}
+body[data-portable] main{padding-block-end:32px!important}
+body[data-portable] main,body[data-portable] main article{touch-action:auto;transform:none;opacity:1;animation:none}
+body[data-portable] .store-highlights,body[data-portable] .store-highlights>li,body[data-portable] .store-story-scenarios>li{opacity:1;transform:none;animation:none}
