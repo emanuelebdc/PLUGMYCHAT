@@ -211,5 +211,6 @@
     },
     "displayName": "Protocol Router",
     "claimLine": "Choose the smallest set of checks for the task."
-  }
+  },
+  "masterPromptPath": "products/protocol-router/master-prompt.md"
 }

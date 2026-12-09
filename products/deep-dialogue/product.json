@@ -211,5 +211,6 @@
         "legalInDetails": true
       }
     }
-  }
+  },
+  "masterPromptPath": "products/deep-dialogue/master-prompt.md"
 }

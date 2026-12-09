@@ -233,5 +233,6 @@
     },
     "displayName": "AntiFuffa",
     "claimLine": "Test demand before you build."
-  }
+  },
+  "masterPromptPath": "products/anti-fuffa/master-prompt.md"
 }

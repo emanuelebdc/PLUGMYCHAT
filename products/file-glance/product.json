@@ -242,5 +242,6 @@
     },
     "displayName": "File Glance",
     "claimLine": "Know what’s in each file in 20 words or fewer."
-  }
+  },
+  "masterPromptPath": "products/file-glance/master-prompt.md"
 }

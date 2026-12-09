@@ -212,5 +212,6 @@
     },
     "displayName": "Quiz Factory",
     "claimLine": "Turn lesson notes into practice with feedback."
-  }
+  },
+  "masterPromptPath": "products/quiz-factory/master-prompt.md"
 }

@@ -211,5 +211,6 @@
         "legalInDetails": true
       }
     }
-  }
+  },
+  "masterPromptPath": "products/skill-to-web-app/master-prompt.md"
 }

@@ -207,5 +207,6 @@
     },
     "displayName": "SEO Empathizer",
     "claimLine": "Turn audience questions into a useful content plan."
-  }
+  },
+  "masterPromptPath": "products/seo-empathizer/master-prompt.md"
 }
