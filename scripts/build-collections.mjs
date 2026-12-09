@@ -140,6 +140,35 @@ async function publishCover(c){
  no(!animated&&width===1200&&height===1800,'cover must be static 1200×1800 WebP for '+c.slug);
  await mkdir('dist'+hub+'art',{recursive:true});await writeFile('dist'+coverURL(c),b);
 }
+
+/* Dangerous Writers uses the shared collection catalog and canonical product sheets. */
+function dwMenu(root){return '<div class="dw-masthead"><a class="dw-brand" href="'+root+'">DANGEROUS <span>WRITERS.</span></a><details class="dw-menu"><summary aria-label="Open navigation"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><nav aria-label="Dangerous Writers"><a href="'+root+'">Library</a><a href="'+root+'?view=favorites">Favorites</a><a href="'+root+'about/">About</a></nav></details></div>';}
+const dwCSS='<link rel="stylesheet" href="/css/dangerous-writers.css?v=1">';
+async function writeSharedWriters(c,ids,byId,catalog,path){
+ const data=JSON.stringify({slug:c.slug,title:c.title,ids}).replace(/</g,'\\u003c');
+ const links=ids.map(id=>'<li><a href="'+productPath(byId.get(id))+'">'+esc(pname(byId.get(id)))+'</a></li>').join('');
+ const hero='<section class="dw-collection-hero" aria-labelledby="collectionTitle"><img src="'+coverURL(c)+'" alt="" width="1200" height="1800" fetchpriority="high"><div><p class="dw-kicker">FREE AI HUB FOR WRITERS</p><h1 id="collectionTitle">Write better.<br>Stay dangerous.</h1><p class="dw-lead">Free AI workflows for writing, editing and publishing. Pick a tool, copy it into your AI chat, or keep the complete ZIP.</p><p class="dw-count">'+ids.length+' resources · No registration</p></div></section>';
+ let page=markCollection(appendPath(catalog,''),path)
+ .replace('<head>','<head><base href="/"><link rel="canonical" href="'+origin+path+'">')
+ .replace(/<title>[^<]*<\/title>/,'<title>Dangerous Writers — Free AI Hub for Writers</title>')
+ .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(c.about.intro)+'">')
+ .replace('<body data-collection-layout="expanded">','<body data-collection-layout="expanded" data-dw-hub="true">')
+ .replace(/<nav id="catalogSectionSwitch"[^>]*>.*?<\/nav>/s,()=>dwMenu(path))
+ .replace('<!--CATEGORY_HEADING-->',()=>hero)
+ .replace('<link rel="manifest" href="/manifest.webmanifest">','<link rel="manifest" href="'+path+'manifest.webmanifest">')
+ .replace('</head>',dwCSS+writerSocial(c,'Dangerous Writers — Free AI Hub for Writers',c.about.intro,path)+'</head>')
+ .replace(/<noscript><nav aria-label="Portable product pages">.*?<\/nav><\/noscript>/s,()=>'<noscript><nav aria-label="Writing tools"><ul>'+links+'</ul></nav></noscript>')
+ .replace('<script src="/js/app.js" defer>','<script type="application/json" id="collectionSelection">'+data+'</script><script src="/js/app.js" defer>');
+ no(page.includes('data-dw-hub="true"')&&page.includes('id="collectionSelection"')&&page.includes('class="dw-masthead"'),'missing Dangerous Writers shell anchors');
+ await writeFile('dist'+path+'index.html',page);
+ const sw=`const CACHE='dangerous-writers-v5';const ROOT='${path}';const SHELL=[ROOT,ROOT+'about/','/catalog.json','/js/app.js','/css/dangerous-writers.css?v=1','/css/style.css','/css/catalog.css','/css/dock.css','/css/overview-boxes.css','/css/collections.css'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('dangerous-writers-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;const net=fetch(e.request);e.waitUntil(net.then(r=>r.ok?caches.open(CACHE).then(c=>c.put(e.request,r.clone())):undefined).catch(()=>{}));e.respondWith(net.catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||(e.request.mode==='navigate'?await c.match(ROOT)||Response.error():Response.error())}))});`;
+ await writeFile('dist'+path+'sw.js',sw);
+ const aboutPath=path+'about/';
+ const about='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="'+esc(c.about.intro)+'"><title>About — Dangerous Writers</title><link rel="canonical" href="'+origin+aboutPath+'"><link rel="icon" href="/icons/plug.svg"><link rel="stylesheet" href="/css/collections.css">'+dwCSS+'</head><body data-dw-hub="true" class="dw-about">'+dwMenu(path)+'<main><h1>About Dangerous Writers</h1><p class="dw-lead">'+esc(c.about.intro)+'</p><p>'+esc(c.about.limit)+'</p><h2>How to use it</h2><p>Choose a resource. Tap Try Now and paste the complete instructions into a compatible AI chat, or download its ZIP and follow START.md. Native skills are listed only when a separate package is available.</p><p>Free for personal, non-commercial use under each resource’s license. Review AI outputs and protect confidential manuscripts.</p><h2>FAQ</h2>'+c.sales.faqs.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a.replace(/\bCopy\b/g,'Try Now'))+'</p></details>').join('')+'<h2>The creator</h2><p>'+esc(c.standard.about)+'</p><p><a href="https://emanuelebdc.com/">Emanuele BDC</a> · <a href="/">Plug My Chat</a> · <a href="https://github.com/emanuelebdc/PLUGMYCHAT">Source on GitHub</a></p><p><a href="'+path+'">Back to the library</a></p></main></body></html>';
+ await writeFile('dist'+aboutPath+'index.html',about);
+ await writeFile('dist'+path+'favorites/index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url='+path+'?view=favorites"><title>Favorites — Dangerous Writers</title></head><body><a href="'+path+'?view=favorites">Open favorites</a></body></html>');
+}
+
 export async function writeCollectionPages(products){
  const cfg=JSON.parse(await readFile('config/curated-collections.json','utf8'));
  no(cfg.version===1&&Array.isArray(cfg.collections)&&cfg.collections.length,'invalid curated collections registry');
@@ -170,6 +199,7 @@ export async function writeCollectionPages(products){
  no(catalog.split(token).length===2&&catalog.includes('<!--CATEGORY_HEADING-->'),'catalog shell anchors missing');
  for(const {c,ids,path} of specs){
   if(c.standard){published.push(...await writeBDCCollection(c,ids.map(id=>byId.get(id))));
+   if(c.slug==='for-writers')await writeSharedWriters(c,ids,byId,catalog,path);
    if(c.slug==='for-writers'){const worksheet=await readFile('assets/collections/for-writers-revision-card.md','utf8');await mkdir('dist/downloads',{recursive:true});await writeFile('dist/downloads/for-writers-revision-card.md',worksheet);published.push(...await publishWriterResources(c));redirects.push(path+'free-bundle/ '+path+'toolkit/ 301',path+'resources/ '+path+'guides/ 301');}
    if(c.legacyPath)redirects.push(c.legacyPath+' '+path+' 301',c.legacyPath.slice(0,-1)+' '+path+' 301');continue; }
   const example='<aside class="collection-example" aria-label="Example"><strong>Example</strong><p>'+esc(c.example)+'</p></aside>';
