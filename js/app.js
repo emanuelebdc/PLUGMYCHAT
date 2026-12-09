@@ -25,10 +25,10 @@ const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.classNam
 function safeURL(value){try{const u=new URL(value,writerLanding?location.origin+'/':document.baseURI);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function purposeTrigger(){return $('purposeMobile')}
 let filterReturnFocus=null;
-const catalogSortOptions={nameAsc:'Name A–Z',nameDesc:'Name Z–A',newest:'Newest first',category:'Group by category',audience:'Group by audience'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+const catalogSortOptions={oldest:'Oldest first',nameAsc:'Name A–Z',nameDesc:'Name Z–A',newest:'Newest first',category:'Group by category',audience:'Group by audience'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
 const sortSequence=collectionScope?['nameAsc','nameDesc','newest','oldest']:['nameAsc','nameDesc','newest','oldest','category','audience'],sortKey='plugmychat-catalog-grouping';
-const sortModeNames={nameAsc:'By name',nameDesc:'By name Z–A',newest:'Newest first',category:'By category',audience:'By audience'};
-const sortGlyph={
+const sortModeNames={oldest:'Oldest first',nameAsc:'By name',nameDesc:'By name Z–A',newest:'Newest first',category:'By category',audience:'By audience'};
+const sortGlyph={oldest:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l-4 2"/>',
  nameDesc:'<path d="M3 4h6L3 11h6M3 21l3-7 3 7M4 19h4M16 4v15m-4-4 4 4 4-4"/>',newest:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  nameAsc:'<path d="M3 9 6 3l3 6M4 7h4M3 14h6l-6 7h6M16 4v15m-4-4 4 4 4-4"/>',
  category:'<rect x="3" y="4" width="7" height="6"/><rect x="14" y="4" width="7" height="6"/><rect x="3" y="14" width="7" height="6"/><rect x="14" y="14" width="7" height="6"/>',
