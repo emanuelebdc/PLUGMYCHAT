@@ -38,3 +38,13 @@ body.pm-unified-catalog[data-catalog-view="card"] .home-system-tiles:not(.is-gro
 }
 body[data-dw-hub="true"].pm-unified-catalog .dw-kicker a{color:inherit;text-underline-offset:3px}
 body[data-dw-hub="true"].pm-unified-catalog .dw-collection-hero{padding-block:14px}
+
+/* Restore the original high-density Mini tiles in the general catalog. */
+body.pm-unified-catalog[data-catalog-view="mini"] .home-system-tiles:not(.is-grouped){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+body.pm-unified-catalog[data-catalog-view="mini"] .pm-mini-entry{display:flex;align-items:center;min-height:60px;padding:5px 7px;text-decoration:none;gap:8px}
+body.pm-unified-catalog[data-catalog-view="mini"] .pm-mini-entry img{width:34px;height:51px;object-fit:contain;flex:none;border-radius:0}
+body.pm-unified-catalog[data-catalog-view="mini"] .pm-mini-entry strong{font-size:.875rem;line-height:1.25;display:block;overflow:visible;overflow-wrap:anywhere;-webkit-line-clamp:unset}
+@media(min-width:570px){body.pm-unified-catalog[data-catalog-view="mini"] .home-system-tiles:not(.is-grouped){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:850px){body.pm-unified-catalog[data-catalog-view="mini"] .home-system-tiles:not(.is-grouped){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:1200px){body.pm-unified-catalog[data-catalog-view="mini"] .home-system-tiles:not(.is-grouped){grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(min-width:1600px){body.pm-unified-catalog[data-catalog-view="mini"] .home-system-tiles:not(.is-grouped){grid-template-columns:repeat(6,minmax(0,1fr))!important}}
