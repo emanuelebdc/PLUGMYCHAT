@@ -6,6 +6,7 @@ import { writeCategoryPages } from './build-category-pages.mjs';
 import { writeCollectionPages } from './build-collections.mjs';
 import {writeWritersSheets} from './build-writers-sheets.mjs';
 import {writePreviewSheet} from './build-preview-sheet.mjs';
+import {writeSimpleHub,collectionSpecs} from './build-simple-hub.mjs';
 const config=JSON.parse(await readFile('config/catalog-taxonomy.json','utf8'));
 const audienceKeys=Object.keys(config.audiences);
 const taxonomy={categories:Object.fromEntries(Object.entries(config.categories).filter(([,c])=>!c.hidden)),writingStages:config.categories.writing?.stages||{},audiences:Object.fromEntries(audienceKeys.map(key=>[key,config.audiences[key].label]))};
@@ -137,7 +138,9 @@ await writeCategoryPages(products,taxonomy);
 await writeCollectionPages(products,taxonomy);
 await writePreviewSheet(products);
 await writeWritersSheets(products,{validateOnly:true});
+await writeSimpleHub(products);
+for(const c of await collectionSpecs(products)){const html=await readFile(join('dist',c.path,'index.html'),'utf8');assert(html.includes('id="library-search"')&&html.includes('id="library-sort"')&&!html.includes('id="viewMobile"'),c.slug+': invalid simple collection controls');assert((html.match(/class="simple-portable" data-id=/g)||[]).length===c.ids.length,c.slug+': mismatched selection');}
 // Every released Portable must resolve to a standalone canonical page.
-for(const p of products.filter(p=>p.status==='Released')){assert(p.webPage,p.id+': missing public product page');const html=await readFile(join('dist','portable',p.id,'index.html'),'utf8');assert(html.includes('id="catalog-back"')&&html.includes('id="copy-system"'),p.id+': incomplete canonical page');for(const section of ['class="portable-landing"','id="landing-benefits-title"','Overview</span>','What’s Inside the ZIP</span>','Technical Specifications</span>','FAQ &amp; Compatibility</span>','License &amp; Credits</span>','class="landing-footer"'])assert(html.includes(section),p.id+': missing full landing section '+section);for(const legacy of ['id="previous-product"','id="next-product"','id="product-position"','id="sheet-view-mini"','class="pm-dock standalone-bottom-nav"','id="page-guide"'])assert(!html.includes(legacy),p.id+': unexpected product navigation '+legacy);}
+for(const p of products.filter(p=>p.status==='Released')){assert(p.webPage,p.id+': missing public product page');const html=await readFile(join('dist','portable',p.id,'index.html'),'utf8');assert(html.includes('id="catalog-back"')&&html.includes('id="copy-system"'),p.id+': incomplete canonical page');for(const section of ['class="portable-landing"','id="landing-benefits-title"','Overview</span>','What’s Inside the ZIP</span>','Technical Specifications</span>','FAQ &amp; Compatibility</span>','License &amp; Credits</span>','class="landing-footer"','id="landing-start-title"','class="landing-context"','FREE REUSABLE AI WORKFLOW'])assert(html.includes(section),p.id+': missing full landing section '+section);for(const legacy of ['id="previous-product"','id="next-product"','id="product-position"','id="sheet-view-mini"','class="pm-dock standalone-bottom-nav"','id="page-guide"'])assert(!html.includes(legacy),p.id+': unexpected product navigation '+legacy);}
 console.log('PLUGMYCHAT: standalone product page contract passed.');
 console.log('PLUGMYCHAT: validated and built '+products.length+' product(s).');
