@@ -59,10 +59,11 @@ for(const p of selected){
   const before=prompt.slice(0,split),payload=prompt.slice(split);
   const old='by [Plug My Chat]('+central+'/)';
   check(before.includes(old),p.id+': unexpected launch credit');
-  prompt=before.replace(old,'by [Emanuele BDC]('+registry.authorUrl+')')+payload;
+  const updatedPrefix=before.replace(old,'by [Emanuele BDC]('+registry.authorUrl+')');
+  prompt=updatedPrefix+payload;
   // Source attribution may exist inside old packages. Activation must not rely on fetching a private URL.
   check(/Do not fetch external activation files/i.test(before),p.id+': missing embedded-activation contract');
-  check(!before.includes(central),p.id+': private activation entrypoint');
+  check(!updatedPrefix.includes(central),p.id+': private activation entrypoint');
  }
  publicCatalog.push({id:p.id,status:'Released',prompt});
  let html=await readFile(join('dist','portable',p.id,'index.html'),'utf8');
