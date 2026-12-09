@@ -1,7 +1,8 @@
 // Public output is a separate, allowlisted snapshot, never the private dist directory.
 import {mkdir,readFile,writeFile,cp,rm,stat} from 'node:fs/promises';
 import {join,dirname,resolve} from 'node:path';
-import {collectionSpecs,listPage,frame,relatedMarkup,productTitle} from './build-simple-hub.mjs';
+import {collectionSpecs,listPage,frame} from './build-simple-hub.mjs';
+import {renderPublicProduct} from './render-public-product.mjs';
 const central='https://plugmychat.emagumroad.workers.dev';
 const registry=JSON.parse(await readFile('config/public-sites.json','utf8'));
 const slug=process.argv[2];
@@ -36,12 +37,12 @@ function cleanPage(html){
  return result;
 }
 function makeFrame(current,title,description,path,body,favorites=false,home=false){
- return cleanPage(frame({title,description,path,current,body,favorites,home})).replace(
+ return cleanPage(frame({title,description,path,current,body,favorites,home})).replace('class="simple-hub"','class="simple-hub public-library"').replace('href="/css/simple-hub.css?v=1"','href="/css/simple-hub.css?v=2"><link rel="stylesheet" href="/css/public-tool.css?v=1"').replace('src="/js/library.js?v=1"','src="/js/library.js?v=2"').replace(
  '<footer class="simple-footer">'+site.brand+' · <a href="/about/">An independent project by Emanuele BDC</a></footer>',
  '<footer class="simple-footer">'+esc(site.tagline)+' · <a href="'+esc(registry.authorUrl)+'">by '+esc(registry.author)+'</a></footer>');
 }
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
-for(const f of ['css/simple-hub.css','css/product-page.css','css/overview-boxes.css','js/library.js','js/product-page.js'])await asset(f);
+for(const f of ['css/simple-hub.css','css/public-tool.css','js/library.js','js/product-page.js'])await asset(f);
 await asset('collections/art/'+slug+'.webp');await cp(join(out,'collections/art',slug+'.webp'),join(out,'cover.webp'));
 const publicCatalog=[];
 for(const p of selected){
@@ -66,29 +67,22 @@ for(const p of selected){
   check(!updatedPrefix.includes(central),p.id+': private activation entrypoint');
  }
  publicCatalog.push({id:p.id,status:'Released',prompt});
- let html=await readFile(join('dist','portable',p.id,'index.html'),'utf8');
- const context='<div class="landing-context"><a href="/">'+esc(site.brand)+'</a><span aria-hidden="true">/</span><span>'+esc(site.tagline)+'</span></div>';
- check(/<div class="landing-context">[\s\S]*?<\/div>/.test(html),p.id+': missing context');
- html=html.replace(/<div class="landing-context">[\s\S]*?<\/div>/,()=>context);
- const related=relatedMarkup(p,selected,[collection]);
- html=html.replace(/<section class="landing-related"[\s\S]*?<\/section>/g,()=>related);
- if(related&&!html.includes('id="related-title"'))html=html.replace('</article><footer',related+'</article><footer');
  // Canonical owner is the first enabled public collection containing the Portable.
  const owner=registry.sites.find(s=>s.enabled&&specs.find(c=>c.slug===s.slug)?.ids.includes(p.id))||site;
- html=cleanPage(html).replace(/<link rel="canonical" href="[^"]*">/,'<link rel="canonical" href="'+esc(owner.origin+'/portable/'+p.id+'/')+'">');
- html=html.replace('FREE REUSABLE AI WORKFLOW','FREE AI TOOL · BY EMANUELE BDC')
- .replace('<span>Explore the catalog</span>','<span>Explore '+esc(site.brand)+'</span>')
- .replace('>Explore the catalog</a>','>Explore '+esc(site.brand)+'</a>');
+ const html=renderPublicProduct({p,site,registry,collection,selected,owner});
+ check(!html.includes(central)&&!/(?:github\.com|raw\.githubusercontent\.com)\/emanuelebdc\/PLUGMYCHAT/i.test(html),p.id+': private link on public landing');
+ check(html.includes('id="what-is-portable"')&&html.includes('id="copy-system"')&&html.includes('application/ld+json'),p.id+': incomplete public landing');
  // Preserve each product page and check that all product links stay within the collection.
  for(const m of html.matchAll(/href="\/portable\/([a-z0-9-]+)\//g))check(ids.has(m[1]),p.id+': leaked unrelated product '+m[1]);
  await put('portable/'+p.id+'/index.html',html);
 }
 await put('catalog.json',JSON.stringify(publicCatalog)+'\n');
 const intro=collection.about.intro;
-const heading=listPage(site.brand,intro,selected,{cover:'/cover.webp',claim:site.tagline,kicker:'BY '+registry.author.toUpperCase()});
+const explainer='<aside class="portable-intro"><p><strong>What’s a Portable?</strong> A ready-to-use AI workflow. Copy it into your chat or keep the ZIP. No installation.</p><a href="/about/#what-is-portable">How it works</a></aside>';
+const heading=listPage(site.brand,intro,selected,{cover:'/cover.webp',claim:site.tagline,kicker:'BY '+registry.author.toUpperCase(),publicMode:true}).replace('<div class="simple-controls">',explainer+'<div class="simple-controls">');
 await put('index.html',makeFrame('home',site.tagline+' by '+registry.author,intro,'/',heading,false,true));
-await put('favorites/index.html',makeFrame('favorites','Favorites','Saved tools on this device.','/favorites/',listPage('Favorites','Your saved AI tools in '+site.brand+'.',selected,{favorites:true,kicker:site.brand}),true));
-const about='<section class="simple-home-intro"><p class="simple-kicker">BY '+esc(registry.author.toUpperCase())+'</p><h1>About '+esc(site.brand)+'</h1><p class="simple-lead">'+esc(intro)+'</p></section><h2>Free AI tools for your work</h2><p>'+esc(collection.promise)+'</p><h2>How to use them</h2><p>Copy a complete workflow into a compatible AI chat or download the ZIP and follow START.md. No account is needed to browse or download. Your AI provider’s fees and limits are separate.</p><h2>License and responsible use</h2><p>Free for personal use under each tool’s license. Review AI outputs and protect confidential inputs. '+esc(collection.about.limit)+'</p><h2>Creator</h2><p><a href="'+esc(registry.authorUrl)+'">'+esc(registry.author)+'</a> · AI educator and consultant.</p>';
+await put('favorites/index.html',makeFrame('favorites','Favorites','Saved tools on this device.','/favorites/',listPage('Favorites','Your saved AI tools in '+site.brand+'.',selected,{favorites:true,kicker:site.brand,publicMode:true}),true));
+const about='<section class="simple-home-intro"><p class="simple-kicker">BY '+esc(registry.author.toUpperCase())+'</p><h1>About '+esc(site.brand)+'</h1><p class="simple-lead">'+esc(intro)+'</p></section><h2>Free AI tools for your work</h2><p>'+esc(collection.promise)+'</p><h2 id="what-is-portable">What is a Portable?</h2><p>A Portable is a complete reusable AI workflow, packaged as text and a downloadable ZIP. It is not a separate app or native plugin.</p><h2>How to use them</h2><p>Copy a complete workflow into a compatible AI chat or download the ZIP and follow START.md. No account is needed to browse or download. Your AI provider’s fees and limits are separate.</p><h2>License and responsible use</h2><p>Free for personal use under each tool’s license. Review AI outputs and protect confidential inputs. '+esc(collection.about.limit)+'</p><h2>Creator</h2><p><a href="'+esc(registry.authorUrl)+'">'+esc(registry.author)+'</a> · AI educator and consultant.</p>';
 await put('about/index.html',makeFrame('about','About '+site.brand,intro,'/about/',about));
 await put('manifest.webmanifest',JSON.stringify({name:site.brand,short_name:site.brand,start_url:'/',scope:'/',display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',description:site.tagline+' by '+registry.author,icons:[{src:'/cover.webp',sizes:'1200x1800',type:'image/webp',purpose:'any'}]},null,2));
 const urls=['/','/about/',...selected.map(p=>'/portable/'+p.id+'/')];
@@ -96,6 +90,6 @@ await put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="
 await put('robots.txt','User-agent: *\nDisallow: /favorites/\nSitemap: '+site.origin+'/sitemap.xml\n');
 await put('404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found</title><body><h1>Page not found</h1><p><a href="/">Return to '+esc(site.brand)+'</a></p></body></html>');
 // Network-first static resources; no private archive and no blanket fallback to an unrelated page.
-await put('sw.js','const CACHE='+JSON.stringify(site.worker+'-public-v1')+';self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()));self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;const net=fetch(e.request);e.waitUntil(net.then(r=>r.ok?caches.open(CACHE).then(c=>c.put(e.request,r.clone())):undefined).catch(()=>{}));e.respondWith(net.catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||Response.error()}))});');
+await put('sw.js','const CACHE='+JSON.stringify(site.worker+'-public-v2')+';self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()));self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;const net=fetch(e.request);e.waitUntil(net.then(r=>r.ok?caches.open(CACHE).then(c=>c.put(e.request,r.clone())):undefined).catch(()=>{}));e.respondWith(net.catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||Response.error()}))});');
 await writeFile('wrangler.public-'+slug+'.json',JSON.stringify({name:site.worker,compatibility_date:'2026-12-04',workers_dev:true,preview_urls:false,assets:{directory:'./'+out,not_found_handling:'404-page'}},null,2)+'\n');
 console.log('Public export PASS: '+slug+' · '+selected.length+' approved products · '+allowed.size+' allowlisted assets · '+site.origin);
