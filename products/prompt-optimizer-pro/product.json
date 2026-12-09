@@ -206,5 +206,6 @@
     },
     "displayName": "Prompt Optimizer Pro",
     "claimLine": "Make an existing prompt clearer and reusable."
-  }
+  },
+  "masterPromptPath": "products/prompt-optimizer-pro/master-prompt.md"
 }

@@ -205,5 +205,6 @@
         "legalInDetails": true
       }
     }
-  }
+  },
+  "masterPromptPath": "products/web-launch-check/master-prompt.md"
 }

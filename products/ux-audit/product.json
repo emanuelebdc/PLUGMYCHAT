@@ -205,5 +205,6 @@
         "legalInDetails": true
       }
     }
-  }
+  },
+  "masterPromptPath": "products/ux-audit/master-prompt.md"
 }

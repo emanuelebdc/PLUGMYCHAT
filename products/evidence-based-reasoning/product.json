@@ -206,5 +206,6 @@
     },
     "displayName": "Evidence-Based Reasoning",
     "claimLine": "Turn incomplete evidence into a decision you can defend."
-  }
+  },
+  "masterPromptPath": "products/evidence-based-reasoning/master-prompt.md"
 }

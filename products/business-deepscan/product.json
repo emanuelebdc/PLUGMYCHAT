@@ -209,5 +209,6 @@
         "legalInDetails": true
       }
     }
-  }
+  },
+  "masterPromptPath": "products/business-deepscan/master-prompt.md"
 }

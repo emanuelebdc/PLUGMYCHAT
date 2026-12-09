@@ -208,5 +208,6 @@
     },
     "displayName": "Source Fidelity",
     "claimLine": "Check which claims your sources actually support."
-  }
+  },
+  "masterPromptPath": "products/source-fidelity/master-prompt.md"
 }
