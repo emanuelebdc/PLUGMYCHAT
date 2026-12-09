@@ -1,4 +1,5 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {collectionSpecs,productTitle,relatedMarkup,siteNav} from './build-simple-hub.mjs';
 export async function writeProductPages(products){
  const site='https://plugmychat.emagumroad.workers.dev';
  const pathFor=p=>'/portable/'+p.id+'/';
@@ -42,6 +43,7 @@ export async function writeProductPages(products){
  const toolbarIcon=(key)=>key==='favorite'?navIcon('favorite'):'<svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+toolbarGlyphs[key]+'</svg>';
  const inventoryRows=(rows,variant='')=>'<ul class="page-inventory'+(variant?' '+variant:'')+'" role="list">'+rows.map(([key,title,copy,extra])=>'<li>'+icon(key)+'<div><strong>'+esc(title)+'</strong>'+(copy?'<span class="inventory-row-copy">'+esc(copy)+'</span>':'')+(extra||'')+'</div></li>').join('')+'</ul>';
  const selected=products.filter(p=>p.webPage!==undefined);
+ const collections=await collectionSpecs(products);
  for(const p of selected){
   const w=p.webPage;
   const points=w?.overviewPoints;
@@ -83,7 +85,7 @@ export async function writeProductPages(products){
   if(sales&&(!str(sales.audience,160)||!str(sales.timing,180)||!Array.isArray(sales.useCases)||sales.useCases.length!==2||!sales.useCases.every(s=>str(s,125))||!Array.isArray(sales.faq)||sales.faq.length!==10||!sales.faq.every(row=>Array.isArray(row)&&row.length===3&&Object.hasOwn(glyphs,row[0])&&str(row[1],110)&&str(row[2],240))))throw Error(p.id+': invalid sales sheet');
   const highlights=w.showHighlights===true?p.description.split(/\r?\n/).flatMap(line=>{const match=line.trim().match(/^[-•]\s+(.+)$/);return match?[match[1]]:[];}):[];
   if(w.showHighlights===true&&(highlights.length!==5||p.descriptionIcons?.length!==5||!p.descriptionIcons.every(key=>Object.hasOwn(glyphs,key))))throw Error(p.id+': expected five public highlights with icons');
-  const cover=site+local(p.cover), url=site+pathFor(p), displayName=w.displayName||p.name, title=w.displayName||w.headline||p.editorialSheet?.headline||p.name, intro=w.intro||p.editorialSheet?.intro||p.description.split(/\r?\n/)[0];
+  const cover=site+local(p.cover), url=site+pathFor(p), displayName=w.displayName||p.name, title=productTitle(p), intro=w.intro||p.editorialSheet?.intro||p.description.split(/\r?\n/)[0];
   const copyParts=intro.match(/^([^.!?]+[.!?])\s+([\s\S]+)$/);
   const titleAndCopy=copyParts?'<strong class="intro-lead">'+esc(copyParts[1])+'</strong> <span class="intro-copy">'+esc(copyParts[2])+'</span>':esc(intro);
   const overview='<ul class="overview-points" role="list">'+w.overviewPoints.map(([key,label,copy])=>'<li>'+icon(key)+'<div><strong>'+esc(label)+'</strong><span>'+esc(copy)+'</span></div></li>').join('')+'</ul>';
@@ -167,7 +169,15 @@ export async function writeProductPages(products){
   const landingLegal=disclosure('License &amp; Credits','shield','store-split-legal',catalogLegal||rights);
   const landingFAQ=disclosure('FAQ &amp; Compatibility','faq','faq-panel',faqList(sales?.faq||standardFaq));
   const landingSections=landingOverview+usagePanel+adaptationPanel+storeStory+disclosure('What’s Inside the ZIP','package','inventory-panel store-split-contents',items)+landingTechnical+landingFAQ+landingLegal;
-  const actionBar=`<nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete portable system, then paste into your AI" disabled>${toolbarIcon('copy')}<span>Copy AI system</span></button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP" title="Download ZIP">${toolbarIcon('download')}<span>Download ZIP</span></a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}<span>Favorite</span></button><button id="share-system" type="button" aria-label="Share" title="Share" disabled>${toolbarIcon('share')}<span>Share</span></button></nav>`;
+  const factValue=label=>[...(simpleSheet?.profile||[]),...(simpleSheet?.rows||[]),...w.overviewPoints].find(r=>r[1]===label)?.[2];
+  const specValue=label=>simpleSheet?.tech?.find(r=>r[0]===label)?.[1];
+  const output=factValue('What you get')||specValue('Output');
+  const facts=[['Best for',factValue('Best for')||sales?.audience],['What you provide',specValue('Input')],output?['What you get',output]:['What it does',factValue('What it does')],['Use it when',factValue('Use it when')||sales?.timing]].filter(([,v])=>typeof v==='string'&&v.trim());
+  const context=collections.filter(c=>c.ids.includes(p.id));
+  const landingContext='<div class="landing-context"><a href="/catalog/">All Portables</a>'+context.map(c=>'<span aria-hidden="true">/</span><a href="'+esc(c.path)+'">'+esc(c.title)+'</a>').join('')+'</div>';
+  const landingFacts=facts.length?'<dl class="landing-facts" aria-label="Product at a glance">'+facts.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>':'';
+  const quickSteps='<section class="landing-start" aria-labelledby="landing-start-title"><h2 id="landing-start-title">How to use it</h2><ol class="landing-steps"><li><strong>'+ (p.prompt?'Copy the AI system':'Download the ZIP') +'</strong>'+ (p.prompt?'Use Copy AI system to copy the complete instructions, or download the ZIP.':'Extract the ZIP and open START.md.') +'</li><li><strong>Open your AI chat</strong>Paste the instructions or follow START.md in a compatible AI chat. Required tools and context limits vary by platform.</li><li><strong>Give it your task</strong>Provide the requested inputs, follow the workflow, and review the result before using it.</li></ol></section>';
+  const actionBar=`<nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete portable system, then paste into your AI" data-copy-available="${p.prompt?'true':'false'}" disabled>${toolbarIcon('copy')}<span>Copy AI system</span></button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP" title="Download ZIP">${toolbarIcon('download')}<span>Download ZIP</span></a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}<span>Favorite</span></button><button id="share-system" type="button" aria-label="Share" title="Share" disabled>${toolbarIcon('share')}<span>Share</span></button></nav>`;
   const installButton=`<button id="install-page-app" class="install-page-app" type="button" aria-describedby="install-page-help" disabled><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8v7m-3-3 3 3 3-3"/></svg><span>Install App</span></button>`;
   const compactLayout=Boolean(store||sales);
   const installHelp=`<p id="install-page-help" class="install-page-help" role="status" hidden></p>`;
@@ -176,16 +186,19 @@ export async function writeProductPages(products){
   const activationFallback=activationUrl?'<noscript><p>Portable AI activation: <a href="'+esc(activationUrl)+'">ACTIVATE.md — complete self-contained system</a>. Read the complete file, including its manifest and runtime instructions. No GitHub connector is required.</p></noscript>':'';
   const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
-<title>${esc(w.title)}</title><meta name="description" content="${esc(w.description)}"><link rel="canonical" href="${esc(url)}">
+<title>${esc(title)} | Plug My Chat</title><meta name="description" content="${esc(w.description)}"><link rel="canonical" href="${esc(url)}">
 ${activationMetadata}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Plug My Chat"><meta property="og:title" content="${esc(w.title)}"><meta property="og:description" content="${esc(w.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(cover)}">
-<link rel="icon" href="/icons/plug.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css?v=3"><link rel="stylesheet" href="/css/overview-boxes.css"><script defer src="/js/product-page.js?v=2"></script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plug My Chat"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(w.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(cover)}">
+<link rel="icon" href="/icons/plug.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css?v=3"><link rel="stylesheet" href="/css/simple-hub.css?v=1"><link rel="stylesheet" href="/css/overview-boxes.css"><script defer src="/js/product-page.js?v=3"></script>
 </head><body data-portable="${esc(p.id)}"><a class="skip-main" href="#sheet-main">Skip to product details</a>
-<header class="catalog-head"><nav aria-label="Catalog"><a href="/" id="catalog-back" title="Back to catalog"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>Back to catalog</span></a><span class="standalone-brand">PLUGMYCHAT</span></nav></header>
-<main id="sheet-main" tabindex="-1"><article class="portable-landing"><header class="masthead landing-hero"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800" fetchpriority="high"><div class="landing-hero-copy"><p class="landing-kicker">PORTABLE AI SYSTEM</p><h1>${esc(title)}</h1><p class="masthead-claim">${esc(w.claimLine||p.claim)}</p><p class="landing-description">${titleAndCopy}</p><div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${actionBar}</div></header>
+${siteNav('',true)}
+<main id="sheet-main" tabindex="-1"><article class="portable-landing">${landingContext}<header class="masthead landing-hero"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800" fetchpriority="high"><div class="landing-hero-copy"><p class="landing-kicker">FREE REUSABLE AI WORKFLOW</p><h1>${esc(title)}</h1><p class="masthead-claim">${esc(w.claimLine||p.claim)}</p><p class="landing-description">${titleAndCopy}</p><div class="product-badges"><span class="badge-free">FREE DOWNLOAD</span><span class="type">${icon('package')}Portable AI System</span></div><p class="landing-explainer">A ready-to-use set of instructions for a specific AI task. Run it in a compatible AI chat; no native plugin installation. Personal-use license terms apply. AI service fees are separate.</p>${actionBar}</div></header>
 ${activationFallback}
+${landingFacts}
+${quickSteps}
 ${landingBenefits}
 ${landingSections}
+${relatedMarkup(p,products,collections)}
 </article><footer class="landing-footer"><p>Plug My Chat · An independent library of reusable AI workflows.</p><p>${esc(notice||'Emanuele BDC')} · <a href="https://emanuelebdc.com/">Emanuele BDC</a></p><a href="/" class="landing-back">Explore the catalog</a></footer></main>
 <p id="page-status" role="status" hidden></p>
 <dialog id="manual-copy" aria-label="Copy manually"><label for="manual-text">Select and copy the text</label><textarea id="manual-text" readonly rows="8"></textarea><form method="dialog"><button>Close</button></form></dialog>
