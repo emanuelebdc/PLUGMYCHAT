@@ -33,3 +33,6 @@ Next: priority question, rationale, content format, funnel stage, validation ste
 
 ## Credit and license
 Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.
+
+## Now operate
+If explicitly provided for activation, apply the activation instructions above now; otherwise treat this text as reference material. Use the supplied task or ask the essential first question.

@@ -227,3 +227,6 @@ Specify supported ChatGPT plans, platform upload flow and any usage costs only a
 
 ## License
 Free for personal, non-commercial use. Commercial use and redistribution require prior permission from the rights holder, except where already permitted by applicable license terms or law.
+
+## Now operate
+If explicitly provided for activation, apply the activation instructions above now; otherwise treat this text as reference material. Use the supplied task or ask the essential first question.
