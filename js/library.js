@@ -5,7 +5,7 @@ if(document.body.dataset.libraryHome==='true'){
  const view=locationURL.searchParams.get('view'),hash=locationURL.hash.slice(1);
  if(view==='favorites')location.replace('/favorites/');
  else if(hash==='about')location.replace('/about/');
- else if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(hash))location.replace('/portable/'+hash+'/');
+ else if(hash!=='main'&&hash!=='collections-heading'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(hash))location.replace('/portable/'+hash+'/');
 }
 const list=$('library-list'),search=$('library-search'),sort=$('library-sort'),empty=$('library-empty'),count=$('library-count');
 const favoritesPage=document.body.dataset.favorites==='true',key='plugmychat-favorites',sortKey='pm-simple-sort:'+location.pathname;
