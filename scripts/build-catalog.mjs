@@ -136,5 +136,8 @@ await writeProductPages(products);
 await writeCategoryPages(products,taxonomy);
 await writeCollectionPages(products,taxonomy);
 await writePreviewSheet(products);
-await writeWritersSheets(products);
+await writeWritersSheets(products,{validateOnly:true});
+// Every released Portable must resolve to a standalone canonical page.
+for(const p of products.filter(p=>p.status==='Released')){assert(p.webPage,p.id+': missing public product page');const html=await readFile(join('dist','portable',p.id,'index.html'),'utf8');assert(html.includes('id="catalog-back"')&&html.includes('id="copy-system"'),p.id+': incomplete canonical page');}
+console.log('PLUGMYCHAT: standalone product page contract passed.');
 console.log('PLUGMYCHAT: validated and built '+products.length+' product(s).');
