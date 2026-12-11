@@ -8,7 +8,7 @@ This is the current release checklist for the public [Plug My Chat catalog](http
 2. Use `products/<slug>/product.json` with a stable lowercase kebab-case `id` matching the folder. Start from the maintained [AI App Finder record](products/ai-app-finder/product.json), not an old schema example. Titles and descriptions are in English. Use a short display name and concrete claim; keep the main description and five distinct highlights within 70 words.
 3. For each new release assign the next permanent `catalogNumber`: maximum in `config/catalog-identities.json` plus one. Add the slug-to-number mapping in the same commit, never renumber or recycle it, and keep registry entries for retired products. IDs do not appear in the UI.
 4. Use a static illustrated WebP cover, **1200 × 1800**, without text. Start with [FixYourEyes](https://github.com/emanuelebdc/FIXYOUREYES-YouTube-Thumbnail-Reference-System), vary references, and borrow the visual technique rather than the content. Verify rights, crop and readability.
-5. The product page uses four closed disclosures: **Overview**, **What’s Inside the ZIP**, **Technical Specifications** and **License & Credits**. Use the actual inventory, requirements and original terms. Project FAQs belong in About, not on every product page.
+5. Follow the [Portable product sheet standard](docs/PORTABLE-SHEET-STANDARD.md) for all released products. Complete the source-checked editorial record and pass the sheet release gate before publishing.
 
 ## First publication date
 
