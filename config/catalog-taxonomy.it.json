@@ -1,0 +1,35 @@
+{
+  "categories": {
+    "research": [
+      "Ricerca e fonti",
+      "Trova fonti affidabili, verifica le affermazioni e confronta le prove."
+    ],
+    "business": [
+      "Business e decisioni",
+      "Metti alla prova le idee, valuta le opportunità e decidi il prossimo passo."
+    ],
+    "design": [
+      "Prompt e assistenti",
+      "Scrivi prompt più chiari e progetta assistenti AI per compiti specifici."
+    ],
+    "workflow": [
+      "Workflow e qualità",
+      "Organizza il lavoro ripetibile, annota le decisioni e trova gli errori prima della consegna."
+    ],
+    "learning": [
+      "Contenuti e formazione",
+      "Crea contenuti chiari, quiz, infografiche e workshop pratici."
+    ],
+    "uncategorized": [
+      "Altro",
+      "Esplora i Portable per attività oltre le categorie principali."
+    ]
+  },
+  "audiences": {
+    "educators": "Docenti e formatori",
+    "creators": "Creator e professionisti del marketing",
+    "business": "Imprenditori e team",
+    "researchers": "Ricercatori e analisti",
+    "builders": "Designer e sviluppatori"
+  }
+}
