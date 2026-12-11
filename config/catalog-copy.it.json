@@ -1,0 +1,186 @@
+{
+  "ai-app-finder": {
+    "claim": "Trova gli strumenti AI gratuiti adatti al lavoro.",
+    "description": "Parti da un compito concreto. Cerca i piani gratuiti sulle pagine ufficiali e confronta limiti, requisiti e informazioni che non è stato possibile verificare."
+  },
+  "evidence-based-reasoning": {
+    "claim": "Scopri quali conclusioni reggono davvero.",
+    "description": "Trasforma appunti e numeri in una nota decisionale: distingue osservazioni, inferenze e stime, esplicita calcoli e indica la verifica che può cambiare la decisione."
+  },
+  "source-fidelity": {
+    "claim": "Ricondurre ogni affermazione importante alla fonte.",
+    "description": "Confronta una bozza con le fonti effettivamente consultate, segnala ciò che non è supportato e riscrive le affermazioni in modo fedele alle prove."
+  },
+  "anti-fuffa": {
+    "claim": "Metti alla prova l’idea prima di costruirla.",
+    "description": "Sottoponi un’offerta a un esame scettico. Separa segnali da supposizioni e scegli l’esperimento più economico capace di farti decidere."
+  },
+  "bdc-tender-hunters": {
+    "claim": "Organizza il lavoro per partecipare a un bando.",
+    "description": "Parti dall’avviso e dalle fonti ufficiali accessibili. Verifica requisiti, documenti mancanti e scadenze prima di investire tempo nella candidatura."
+  },
+  "idea-mixer": {
+    "claim": "Trova nuovi prodotti in materiali che possiedi già.",
+    "description": "Combina appunti, template e workflow esistenti in concetti legati a un bisogno reale. Confronta fattibilità e diritti prima di prototipare."
+  },
+  "bdc-ai-team-builder": {
+    "claim": "Progetta un team AI intorno a un incarico reale.",
+    "description": "Trasforma un brief in ruoli specializzati, consegne, passaggi di mano e revisione. Conserva le istruzioni dei ruoli per riutilizzarle."
+  },
+  "custom-gpt-blueprint": {
+    "claim": "Progetta l’assistente prima di configurarlo.",
+    "description": "Ricava dall’idea un progetto per il tuo GPT: nome, descrizione, istruzioni, strumenti, comportamento in caso di limiti e conversazioni di prova."
+  },
+  "dangerous-prompt-chain-guide": {
+    "claim": "Costruisci un assistente riutilizzabile, una decisione alla volta.",
+    "description": "Trasforma il brief in un’intervista guidata. Usa un prompt iniziale e domande successive per ottenere istruzioni riutilizzabili, con criteri di verifica."
+  },
+  "prompt-optimizer-pro": {
+    "claim": "Trasforma un prompt esistente in uno che puoi verificare e riusare.",
+    "description": "Chiarisce la struttura senza cambiare scopo o vincoli. Consegna un prompt pronto da copiare e spiega cosa è cambiato e perché."
+  },
+  "file-glance": {
+    "claim": "Capisci cosa contiene ogni file, senza leggere un rapporto lungo.",
+    "description": "Ottieni un indice degli allegati nello stesso ordine del caricamento, con una sintesi di massimo 20 parole per file leggibile e le eccezioni esplicite."
+  },
+  "god-mode": {
+    "claim": "Rendi il lavoro con l’AI più rigoroso, dal brief alla consegna.",
+    "description": "Applica un metodo di lavoro proporzionato alla posta in gioco: verifica le fonti, opera con gli strumenti disponibili e confronta il risultato con il brief."
+  },
+  "protocol-router": {
+    "claim": "Scegli solo i controlli che servono davvero.",
+    "description": "Trasforma un brief in un piano breve con uno, due o tre metodi pertinenti. Chiarisce i dati mancanti e definisce come riconoscere il risultato."
+  },
+  "quality-gate": {
+    "claim": "Trova ciò che blocca la consegna.",
+    "description": "Confronta il lavoro con il brief e sette criteri. Separa difetti e prove mancanti, stabilisce cosa correggere e chiarisce se la consegna è pronta."
+  },
+  "quiz-factory": {
+    "claim": "Trasforma una lezione in esercizio con feedback utile.",
+    "description": "Crea domande legate agli obiettivi e al livello del gruppo. Spiega risposte e distrattori, restituisce dati riusabili e include un esempio HTML offline."
+  },
+  "seo-empathizer": {
+    "claim": "Trasforma le domande reali del pubblico in contenuti utili.",
+    "description": "Raggruppa le domande per bisogno e intento di ricerca. Distingue quelle documentate da quelle ipotetiche e le traduce in priorità editoriali."
+  },
+  "repair-regression": {
+    "claim": "Correggi il difetto senza rompere ciò che funziona.",
+    "description": "Registra il problema, scegli la modifica più piccola e ripeti il controllo iniziale. Verifica i comportamenti vicini e segnala i test non eseguiti."
+  },
+  "memory-continuity": {
+    "claim": "Porta le decisioni nella chat successiva.",
+    "description": "Raccoglie decisioni, vincoli e versioni in uno stato di progetto riusabile. Evidenzia i conflitti e indica il prossimo passo senza dipendere dalla memoria della chat."
+  },
+  "skill-to-web-app": {
+    "claim": "Trasforma un workflow AI in una specifica per un’app.",
+    "description": "Da un prompt, una skill o un brief ottieni una specifica mobile-first, con dipendenze, permessi, risultati e test. Non simula una build."
+  },
+  "visual-asset-factory": {
+    "claim": "Trasforma un riferimento visivo in un sistema di design applicabile.",
+    "description": "Parti da uno screenshot o da una moodboard. Estrai regole senza ricalcare, genera elementi riusabili e pianifica solo gli asset necessari."
+  },
+  "deep-dialogue": {
+    "claim": "Fai domande migliori su AI, identità e potere.",
+    "description": "Genera da otto a dodici domande filosofiche autonome, costruite su dilemmi concreti e con un formato di risposta esplicito."
+  },
+  "infographic-studio": {
+    "claim": "Trasforma fatti verificati in un’infografica chiara.",
+    "description": "Lega cifre e affermazioni alle fonti. Produce un’infografica se gli strumenti lo permettono, altrimenti una scheda di produzione."
+  },
+  "bundle-architect": {
+    "claim": "Verifica la domanda prima di costruire un toolkit digitale.",
+    "description": "Parti da problemi ricorrenti, confronta offerte reali e limita la proposta a 4–7 file essenziali. Concludi se procedere, migliorare o fermarti."
+  },
+  "business-deepscan": {
+    "claim": "Scopri quali informazioni su un’azienda puoi verificare.",
+    "description": "Identifica la ragione sociale esatta e prepara un dossier con fonti, dati di cinque esercizi, addetti e contatti ufficiali, senza confondere società e gruppo."
+  },
+  "workshop-lab": {
+    "claim": "Costruisci un workshop AI pratico a partire da un brief.",
+    "description": "Da un obiettivo ottieni una missione, un risultato concreto, materiali di partenza, prompt di esercitazione e un controllo finale."
+  },
+  "zero-friction": {
+    "claim": "Togli i passaggi inutili senza saltare le decisioni importanti.",
+    "description": "Analizza un onboarding, un modulo o un compito; elimina ripetizioni, preserva consenso e controlli e prova il percorso più corto con uno scenario."
+  },
+  "transcript-to-chapter": {
+    "claim": "Trasforma materiale parlato in un capitolo con fonti.",
+    "description": "Scegli un taglio editoriale e rielabora interviste o appunti vocali in un capitolo di saggistica con una mappa delle fonti."
+  },
+  "scene-continuity-check": {
+    "claim": "Trova cronologie impossibili, oggetti spariti e cambi di punto di vista.",
+    "description": "Confronta due o più scene, individua le contraddizioni e suggerisce le correzioni minime senza riscriverle."
+  },
+  "author-interview-builder": {
+    "claim": "Fai emergere il dettaglio mancante prima di riempire la pagina.",
+    "description": "Trasforma i buchi di una scaletta di saggistica in domande neutre che fanno emergere esempi, fatti e prove."
+  },
+  "revision-priority-map": {
+    "claim": "Correggi ciò che cambia la bozza prima di rifinire le frasi.",
+    "description": "Ordina gli interventi strutturali: cosa affrontare nella prima revisione, cosa rimandare e come verificare ogni modifica."
+  },
+  "decision-log": {
+    "claim": "Separa ciò che è stato deciso da ciò che è stato solo discusso.",
+    "description": "Trasforma appunti di riunione in un registro verificabile di decisioni, impegni e questioni aperte, con ruoli e scadenze mancanti in evidenza."
+  },
+  "zero-trust-intake": {
+    "claim": "Individua i rischi prima di condividere un documento.",
+    "description": "Rileva campi sensibili e istruzioni ingannevoli nei materiali forniti. Indica dove si trovano, prepara una copia oscurata e lascia i controlli manuali."
+  },
+  "handoff-brief-builder": {
+    "claim": "Dai a chi subentra il contesto per ripartire.",
+    "description": "Organizza appunti sparsi in una consegna con prossime azioni, dipendenze e un criterio osservabile di completamento."
+  },
+  "course-exercise-builder": {
+    "claim": "Trasforma un obiettivo didattico in un compito concreto.",
+    "description": "Progetta un esercizio a tempo con consegna per i partecipanti, esempio per il formatore e verifica legata a un risultato osservabile."
+  },
+  "spreadsheet-assumptions-check": {
+    "claim": "Trova le ipotesi dietro i numeri prima di riusare un foglio.",
+    "description": "Confronta formule visibili e ipotesi dichiarate. Evidenzia incoerenze e propone prove di sensibilità senza modificare il file."
+  },
+  "case-study-builder": {
+    "claim": "Racconta un progetto senza inventare risultati.",
+    "description": "Costruisci un caso studio da materiali reali, citando le fonti e separando ciò che hai consegnato, misurato e che richiede ancora un via libera."
+  },
+  "dialogue-subtext-lab": {
+    "claim": "Dai a ogni battuta qualcosa da nascondere.",
+    "description": "Mappa la distanza tra ciò che i personaggi dicono e ciò che vogliono. Prova interventi mirati senza appiattire le loro voci."
+  },
+  "reverse-outline-mapper": {
+    "claim": "Scopri qual è l’argomento che hai davvero scritto.",
+    "description": "Ricava da una bozza di saggistica una scaletta paragrafo per paragrafo, distinguendo ciò che ogni sezione dice dalla funzione che svolge."
+  },
+  "ending-payoff-ledger": {
+    "claim": "Mantieni le promesse della storia. Lascia aperte quelle giuste.",
+    "description": "Confronta il finale con ciò che la storia prometteva. Separa ambiguità volute, fili persi e svolte che arrivano senza preparazione."
+  },
+  "synopsis-spine-builder": {
+    "claim": "Scrivi una sinossi che racconti il finale, non un teaser.",
+    "description": "Condensa la scaletta di un romanzo in una catena chiara di scelte e conseguenze, conservando svolte decisive e finale effettivo."
+  },
+  "misconception-mapper": {
+    "claim": "Trova il ragionamento sbagliato dietro una risposta che sembra giusta.",
+    "description": "Da un obiettivo didattico ricava una breve prova diagnostica, una correzione mirata e un nuovo quesito che distingua comprensione e fortuna."
+  },
+  "slide-argument-architect": {
+    "claim": "Dai a ogni slide un ruolo nell’argomentazione.",
+    "description": "Trasforma fonti e dati in una sequenza di slide orientata a una decisione: affermazioni, prove, limiti e prossimo passo."
+  },
+  "first-click-copy-clinic": {
+    "claim": "Rendi ovvio il prossimo clic, senza promesse esagerate.",
+    "description": "Riscrivi i testi di una pagina di ingresso perché chi arriva riconosca l’azione giusta e sappia cosa succederà dopo."
+  },
+  "office-exception-mapper": {
+    "claim": "Trasforma le eccezioni ricorrenti in istruzioni chiare.",
+    "description": "Definisci chi può intervenire, quali controlli fare e quando fermarsi, senza indovinare chi ha il potere di approvare una deroga."
+  },
+  "digital-download-first-run-auditor": {
+    "claim": "Trova gli ostacoli tra l’acquisto e il primo utilizzo.",
+    "description": "Controlla i materiali di consegna di un prodotto digitale rispetto al primo risultato concreto del cliente, prima di pubblicarlo o aggiornarlo."
+  },
+  "release-change-impact-mapper": {
+    "claim": "Capisci cosa cambia, chi se ne accorge e cosa verificare.",
+    "description": "Trasforma un confronto prima/dopo in una verifica di rilascio, con utenti coinvolti, dipendenze e segnali che richiedono un ripristino."
+  }
+}
