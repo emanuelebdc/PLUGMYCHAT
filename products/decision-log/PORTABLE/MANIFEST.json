@@ -1,0 +1,21 @@
+{
+  "id": "decision-log",
+  "name": "Decision Log",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "1c7ac49c1aa72be328bd860a9b410317c3cc8fed6f26e96c619f21a663d5394c",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "56ee14a18380b0724367bdb5281ffccc618dfb618d64e57ae89de60a4cc9a732",
+    "README.md": "39cb3f258b0b7665fa473f9d74768d6c16ad4a1dbcb74afcb255f8ecfc472cb3",
+    "START.md": "7869694a17ab91d5813be7dc679e5641ca9b3c92883c51a14e6ab3bc7dfcb557"
+  }
+}

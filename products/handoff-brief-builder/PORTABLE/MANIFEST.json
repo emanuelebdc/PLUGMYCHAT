@@ -1,0 +1,21 @@
+{
+  "id": "handoff-brief-builder",
+  "name": "Handoff Brief Builder",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "13479aa80ae16f2611d4b6fb055dc49dffdd686d274f6ed5f4f22b7e2453122e",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "cbb439fb06446298042f128c0d032594b37cfa52cc0ac6ba0e72aa5db777f231",
+    "README.md": "48bbbece194f4d4429ae654000e019e251d50d63eb786070954a67f43a169e04",
+    "START.md": "b289fd3ffc3b02c8f191b75d357f4f161e6f7eeba4dbf346ca72977cfd9cd321"
+  }
+}

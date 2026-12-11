@@ -1,0 +1,116 @@
+{
+  "id": "transcript-to-chapter",
+  "catalogNumber": 27,
+  "name": "Transcript to Chapter",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Turn spoken material into a sourced nonfiction chapter.",
+  "description": "For writers with interviews or spoken notes. Choose an editorial angle, then turn the transcript into a chapter with a source map.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Turn spoken material into a sourced nonfiction chapter.",
+    "Includes normal and edge-case acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "For writers with interviews or spoken notes."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Turn spoken material into a sourced nonfiction chapter."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Develop chapters from interview transcripts."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the activation text or attach the ZIP to a compatible chat.",
+    "Give the workflow a fictional or approved sample first."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Normal and edge acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "START.md",
+      "description": "Activation and host limits",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before using the workflow."
+  ],
+  "cover": "products/transcript-to-chapter/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/transcript-to-chapter/transcript-to-chapter.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/transcript-to-chapter/PORTABLE",
+  "purpose": "learning",
+  "summary": "Turn spoken material into a sourced nonfiction chapter.",
+  "topics": [
+    "Nonfiction",
+    "Transcripts"
+  ],
+  "audiences": [
+    "creators"
+  ],
+  "searchKeywords": [
+    "Nonfiction",
+    "Transcripts",
+    "Transcript to Chapter"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Transcript to Chapter | Plug My Chat",
+    "displayName": "Transcript to Chapter",
+    "claimLine": "Turn spoken material into a sourced nonfiction chapter.",
+    "description": "For writers with interviews or spoken notes. Choose an editorial angle, then turn the transcript into a chapter with a source map.",
+    "intro": "For writers with interviews or spoken notes. Choose an editorial angle, then turn the transcript into a chapter with a source map.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "For writers with interviews or spoken notes."
+      ],
+      [
+        "search",
+        "What it does",
+        "Turn spoken material into a sourced nonfiction chapter."
+      ],
+      [
+        "people",
+        "Best for",
+        "Nonfiction writers and editors"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Develop chapters from interview transcripts."
+      ]
+    ]
+  }
+}

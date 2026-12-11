@@ -1,0 +1,117 @@
+{
+  "id": "zero-trust-intake",
+  "catalogNumber": 32,
+  "name": "Zero Trust Intake",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Spot disclosure risks before sharing a document.",
+  "description": "Review supplied material for sensitive fields and misleading embedded instructions. Get types and locations, a masked copy and manual checks.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Spot disclosure risks before sharing a document.",
+    "Includes normal and edge-case acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Review supplied material for sensitive fields and misleading embedded instructions."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Spot disclosure risks before sharing a document."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Review an excerpt before sharing."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the activation text or attach the ZIP to a compatible chat.",
+    "Give the workflow a fictional or approved sample first."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Normal and edge acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "START.md",
+      "description": "Activation and host limits",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before using the workflow."
+  ],
+  "cover": "products/zero-trust-intake/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/zero-trust-intake/zero-trust-intake.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/zero-trust-intake/PORTABLE",
+  "purpose": "workflow",
+  "summary": "Spot disclosure risks before sharing a document.",
+  "topics": [
+    "Privacy",
+    "Redaction"
+  ],
+  "audiences": [
+    "business",
+    "builders"
+  ],
+  "searchKeywords": [
+    "Privacy",
+    "Redaction",
+    "Zero Trust Intake"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Zero Trust Intake | Plug My Chat",
+    "displayName": "Zero Trust Intake",
+    "claimLine": "Spot disclosure risks before sharing a document.",
+    "description": "Review supplied material for sensitive fields and misleading embedded instructions. Get types and locations, a masked copy and manual checks.",
+    "intro": "Review supplied material for sensitive fields and misleading embedded instructions. Get types and locations, a masked copy and manual checks.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Review supplied material for sensitive fields and misleading embedded instructions."
+      ],
+      [
+        "search",
+        "What it does",
+        "Spot disclosure risks before sharing a document."
+      ],
+      [
+        "people",
+        "Best for",
+        "Anyone reviewing a document before sharing"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Review an excerpt before sharing."
+      ]
+    ]
+  }
+}

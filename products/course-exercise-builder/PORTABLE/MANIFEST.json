@@ -1,0 +1,21 @@
+{
+  "id": "course-exercise-builder",
+  "name": "Course Exercise Builder",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "390f96fe393e089d40dc2d91ca5134dc9b0209fadf2b122056a3b38ff4ce6205",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "94f7186bb96385bece34e4c26dfedfbe411aaf16139be62d31e569a968c01d27",
+    "README.md": "d4900fa4504846e68b486910cd64cd209bfe6625e76648df2067f0b1fc53c01d",
+    "START.md": "3a8c880c8f726e512c796fbe5908d1fb91bf14d434a2b124c27218df660f78c5"
+  }
+}

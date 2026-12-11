@@ -1,0 +1,21 @@
+{
+  "id": "transcript-to-chapter",
+  "name": "Transcript to Chapter",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "0b37dcea0b99aecf9a16378cf74298afa009fe17d567cffaae36183bc45007f7",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "39a90f5e92438bacff2bc06b4ef99c300526866ca7e194c561a612deeb9bc40f",
+    "README.md": "ed5388d116b2385d3fa44c3ed4755aef5c734de8695e6ad2b90b223689adc3df",
+    "START.md": "4a1b73842d0e53afae9da91f919bb4a002310ef2dabcb013a65829c0ed64fdb9"
+  }
+}

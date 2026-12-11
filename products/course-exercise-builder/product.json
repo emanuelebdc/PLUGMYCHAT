@@ -1,0 +1,116 @@
+{
+  "id": "course-exercise-builder",
+  "catalogNumber": 34,
+  "name": "Course Exercise Builder",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Turn a learning objective into a task learners can actually do.",
+  "description": "Design one timed exercise with a learner brief, a facilitator exemplar and observable checks tied to a real deliverable.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Turn a learning objective into a task learners can actually do.",
+    "Includes normal and edge-case acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Design one timed exercise with a learner brief, a facilitator exemplar and observable checks tied to a real deliverable."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Turn a learning objective into a task learners can actually do."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Prepare one classroom exercise."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the activation text or attach the ZIP to a compatible chat.",
+    "Give the workflow a fictional or approved sample first."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Normal and edge acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "START.md",
+      "description": "Activation and host limits",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before using the workflow."
+  ],
+  "cover": "products/course-exercise-builder/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/course-exercise-builder/course-exercise-builder.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/course-exercise-builder/PORTABLE",
+  "purpose": "learning",
+  "summary": "Turn a learning objective into a task learners can actually do.",
+  "topics": [
+    "Teaching",
+    "Exercises"
+  ],
+  "audiences": [
+    "educators"
+  ],
+  "searchKeywords": [
+    "Teaching",
+    "Exercises",
+    "Course Exercise Builder"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Course Exercise Builder | Plug My Chat",
+    "displayName": "Course Exercise Builder",
+    "claimLine": "Turn a learning objective into a task learners can actually do.",
+    "description": "Design one timed exercise with a learner brief, a facilitator exemplar and observable checks tied to a real deliverable.",
+    "intro": "Design one timed exercise with a learner brief, a facilitator exemplar and observable checks tied to a real deliverable.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Design one timed exercise with a learner brief, a facilitator exemplar and observable checks tied to a real deliverable."
+      ],
+      [
+        "search",
+        "What it does",
+        "Turn a learning objective into a task learners can actually do."
+      ],
+      [
+        "people",
+        "Best for",
+        "Teachers and trainers"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Prepare one classroom exercise."
+      ]
+    ]
+  }
+}

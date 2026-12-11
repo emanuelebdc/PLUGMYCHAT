@@ -1,0 +1,21 @@
+{
+  "id": "revision-priority-map",
+  "name": "Revision Priority Map",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "1bd8289e9c6441acb615caf9f431a97c4ce1ea38afc8f97eddc25dd86c0aac1e",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "ea42cac7beb67109b7b9473c07a2bd4a7e5b1a4c369ed7fcaf451dad2abf1d47",
+    "README.md": "2eff8e6d1a533472bfd6334d42a38842f431af948dbfdfab527cb23d9ca30ce2",
+    "START.md": "4aaddc32d298508ff74ac8b79fcb73c7def2d4138bc2e252a2bfc5a5612267bf"
+  }
+}

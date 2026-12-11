@@ -26,6 +26,16 @@
     "bundle-architect": 23,
     "business-deepscan": 24,
     "workshop-lab": 25,
-    "zero-friction": 26
+    "zero-friction": 26,
+    "transcript-to-chapter": 27,
+    "scene-continuity-check": 28,
+    "author-interview-builder": 29,
+    "revision-priority-map": 30,
+    "decision-log": 31,
+    "zero-trust-intake": 32,
+    "handoff-brief-builder": 33,
+    "course-exercise-builder": 34,
+    "spreadsheet-assumptions-check": 35,
+    "case-study-builder": 36
   }
 }

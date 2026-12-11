@@ -1,0 +1,21 @@
+{
+  "id": "zero-trust-intake",
+  "name": "Zero Trust Intake",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "ad0d47c6c31ca4061467facad2f7fc4e47c500119d7e6c0cf43c3307d52b0994",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "220c00539294e444f08ba2d3e079a732287dc3cfeef5f202f016e2b5fea82ddd",
+    "README.md": "ef913fe740edd99c13b5e18b1af9266fcd6f6ce04d84c6ddd45bc94962fedeef",
+    "START.md": "1e1becc31b578cc10b821621c06a9f9eda0eca96db3ff3daea80ca1089274097"
+  }
+}

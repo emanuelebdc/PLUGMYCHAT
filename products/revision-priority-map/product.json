@@ -1,0 +1,116 @@
+{
+  "id": "revision-priority-map",
+  "catalogNumber": 30,
+  "name": "Revision Priority Map",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Fix what changes the draft before polishing sentences.",
+  "description": "Prioritize the structural changes a draft actually needs. Get a first pass, a second-pass queue and clear checks for each change.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Fix what changes the draft before polishing sentences.",
+    "Includes normal and edge-case acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Prioritize the structural changes a draft actually needs."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Fix what changes the draft before polishing sentences."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Prioritize repairs in a draft."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the activation text or attach the ZIP to a compatible chat.",
+    "Give the workflow a fictional or approved sample first."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Normal and edge acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "START.md",
+      "description": "Activation and host limits",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before using the workflow."
+  ],
+  "cover": "products/revision-priority-map/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/revision-priority-map/revision-priority-map.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/revision-priority-map/PORTABLE",
+  "purpose": "learning",
+  "summary": "Fix what changes the draft before polishing sentences.",
+  "topics": [
+    "Editing",
+    "Revision"
+  ],
+  "audiences": [
+    "creators"
+  ],
+  "searchKeywords": [
+    "Editing",
+    "Revision",
+    "Revision Priority Map"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Revision Priority Map | Plug My Chat",
+    "displayName": "Revision Priority Map",
+    "claimLine": "Fix what changes the draft before polishing sentences.",
+    "description": "Prioritize the structural changes a draft actually needs. Get a first pass, a second-pass queue and clear checks for each change.",
+    "intro": "Prioritize the structural changes a draft actually needs. Get a first pass, a second-pass queue and clear checks for each change.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Prioritize the structural changes a draft actually needs."
+      ],
+      [
+        "search",
+        "What it does",
+        "Fix what changes the draft before polishing sentences."
+      ],
+      [
+        "people",
+        "Best for",
+        "Authors revising a draft"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Prioritize repairs in a draft."
+      ]
+    ]
+  }
+}

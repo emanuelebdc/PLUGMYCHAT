@@ -1,0 +1,21 @@
+{
+  "id": "spreadsheet-assumptions-check",
+  "name": "Spreadsheet Assumptions Check",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "1d17c5be9ec94747e5147dcfada9401765bcc3a3d17017ac34e7cbb7b614afd1",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "2a5d9aab77d94c821b34154928c837e95261db2e1f59cefa9e9560662a3608e1",
+    "README.md": "2c1172c633a2eb4ceb13a7bd1ce832f4cc4f223c5abe9dbdf8e5bc4b3c4575e8",
+    "START.md": "d36affe884ddd838ce5981bcf041b1e2c533a9d47d1ae5cebfc33d9ea321b78c"
+  }
+}

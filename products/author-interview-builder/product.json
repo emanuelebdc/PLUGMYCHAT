@@ -1,0 +1,116 @@
+{
+  "id": "author-interview-builder",
+  "catalogNumber": 29,
+  "name": "Author Interview Builder",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Ask for the missing detail before you fill the page.",
+  "description": "Build a focused interview for a nonfiction project. Turn gaps in an outline into neutral questions that elicit examples and evidence.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Ask for the missing detail before you fill the page.",
+    "Includes normal and edge-case acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Build a focused interview for a nonfiction project."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Ask for the missing detail before you fill the page."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Plan a nonfiction interview."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the activation text or attach the ZIP to a compatible chat.",
+    "Give the workflow a fictional or approved sample first."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Normal and edge acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "START.md",
+      "description": "Activation and host limits",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before using the workflow."
+  ],
+  "cover": "products/author-interview-builder/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/author-interview-builder/author-interview-builder.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/author-interview-builder/PORTABLE",
+  "purpose": "learning",
+  "summary": "Ask for the missing detail before you fill the page.",
+  "topics": [
+    "Interviews",
+    "Nonfiction"
+  ],
+  "audiences": [
+    "creators"
+  ],
+  "searchKeywords": [
+    "Interviews",
+    "Nonfiction",
+    "Author Interview Builder"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Author Interview Builder | Plug My Chat",
+    "displayName": "Author Interview Builder",
+    "claimLine": "Ask for the missing detail before you fill the page.",
+    "description": "Build a focused interview for a nonfiction project. Turn gaps in an outline into neutral questions that elicit examples and evidence.",
+    "intro": "Build a focused interview for a nonfiction project. Turn gaps in an outline into neutral questions that elicit examples and evidence.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Build a focused interview for a nonfiction project."
+      ],
+      [
+        "search",
+        "What it does",
+        "Ask for the missing detail before you fill the page."
+      ],
+      [
+        "people",
+        "Best for",
+        "Nonfiction writers and editors"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Plan a nonfiction interview."
+      ]
+    ]
+  }
+}

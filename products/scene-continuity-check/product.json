@@ -1,0 +1,116 @@
+{
+  "id": "scene-continuity-check",
+  "catalogNumber": 28,
+  "name": "Scene Continuity Check",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Catch impossible timelines, missing props and point-of-view breaks.",
+  "description": "For editors reviewing two or more scenes. Find contradictions and get the smallest repair options without rewriting the scene.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Catch impossible timelines, missing props and point-of-view breaks.",
+    "Includes normal and edge-case acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "For editors reviewing two or more scenes."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Catch impossible timelines, missing props and point-of-view breaks."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Check continuity across scenes."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the activation text or attach the ZIP to a compatible chat.",
+    "Give the workflow a fictional or approved sample first."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Normal and edge acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "START.md",
+      "description": "Activation and host limits",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before using the workflow."
+  ],
+  "cover": "products/scene-continuity-check/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/scene-continuity-check/scene-continuity-check.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/scene-continuity-check/PORTABLE",
+  "purpose": "learning",
+  "summary": "Catch impossible timelines, missing props and point-of-view breaks.",
+  "topics": [
+    "Fiction",
+    "Continuity"
+  ],
+  "audiences": [
+    "creators"
+  ],
+  "searchKeywords": [
+    "Fiction",
+    "Continuity",
+    "Scene Continuity Check"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Scene Continuity Check | Plug My Chat",
+    "displayName": "Scene Continuity Check",
+    "claimLine": "Catch impossible timelines, missing props and point-of-view breaks.",
+    "description": "For editors reviewing two or more scenes. Find contradictions and get the smallest repair options without rewriting the scene.",
+    "intro": "For editors reviewing two or more scenes. Find contradictions and get the smallest repair options without rewriting the scene.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "For editors reviewing two or more scenes."
+      ],
+      [
+        "search",
+        "What it does",
+        "Catch impossible timelines, missing props and point-of-view breaks."
+      ],
+      [
+        "people",
+        "Best for",
+        "Fiction and script editors"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Check continuity across scenes."
+      ]
+    ]
+  }
+}

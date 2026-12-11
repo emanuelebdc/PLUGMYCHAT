@@ -1,0 +1,21 @@
+{
+  "id": "scene-continuity-check",
+  "name": "Scene Continuity Check",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "e8ad0b1d16811f667a350e9d2e614f31cf4e10fc6000ed5a5d79fc32804d7667",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "f69c2db9c8561b931aeb934aa2e58ec3bd9db8214e4d1bc387f9bf56ccf3daa5",
+    "README.md": "84894ca7923a593331fd5aea28d028459f0ebe0542f94b4ca948cb77d6bcab31",
+    "START.md": "02c407f3cff2b969bc95f32b791a82c5ae94d4a838ee81372e8dae6d53cca800"
+  }
+}

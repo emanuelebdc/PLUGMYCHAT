@@ -1,0 +1,117 @@
+{
+  "id": "decision-log",
+  "catalogNumber": 31,
+  "name": "Decision Log",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Separate what was decided from what was merely discussed.",
+  "description": "Turn meeting notes into an auditable record of confirmed decisions, explicit commitments and open issues. Keep missing owners and dates visible.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Separate what was decided from what was merely discussed.",
+    "Includes normal and edge-case acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn meeting notes into an auditable record of confirmed decisions, explicit commitments and open issues."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Separate what was decided from what was merely discussed."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Capture decisions after a meeting."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the activation text or attach the ZIP to a compatible chat.",
+    "Give the workflow a fictional or approved sample first."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Normal and edge acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "START.md",
+      "description": "Activation and host limits",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before using the workflow."
+  ],
+  "cover": "products/decision-log/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/decision-log/decision-log.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/decision-log/PORTABLE",
+  "purpose": "workflow",
+  "summary": "Separate what was decided from what was merely discussed.",
+  "topics": [
+    "Meetings",
+    "Decisions"
+  ],
+  "audiences": [
+    "business",
+    "builders"
+  ],
+  "searchKeywords": [
+    "Meetings",
+    "Decisions",
+    "Decision Log"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Decision Log | Plug My Chat",
+    "displayName": "Decision Log",
+    "claimLine": "Separate what was decided from what was merely discussed.",
+    "description": "Turn meeting notes into an auditable record of confirmed decisions, explicit commitments and open issues. Keep missing owners and dates visible.",
+    "intro": "Turn meeting notes into an auditable record of confirmed decisions, explicit commitments and open issues. Keep missing owners and dates visible.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn meeting notes into an auditable record of confirmed decisions, explicit commitments and open issues."
+      ],
+      [
+        "search",
+        "What it does",
+        "Separate what was decided from what was merely discussed."
+      ],
+      [
+        "people",
+        "Best for",
+        "Project leads and small teams"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Capture decisions after a meeting."
+      ]
+    ]
+  }
+}

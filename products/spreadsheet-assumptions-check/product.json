@@ -1,0 +1,117 @@
+{
+  "id": "spreadsheet-assumptions-check",
+  "catalogNumber": 35,
+  "name": "Spreadsheet Assumptions Check",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Find the assumptions behind the numbers before reusing a workbook.",
+  "description": "Compare visible formulas with stated assumptions, flag inconsistencies and define sensitivity tests without editing the workbook.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Find the assumptions behind the numbers before reusing a workbook.",
+    "Includes normal and edge-case acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Compare visible formulas with stated assumptions, flag inconsistencies and define sensitivity tests without editing the workbook."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Find the assumptions behind the numbers before reusing a workbook."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Check assumptions behind spreadsheet figures."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the activation text or attach the ZIP to a compatible chat.",
+    "Give the workflow a fictional or approved sample first."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Normal and edge acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "START.md",
+      "description": "Activation and host limits",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before using the workflow."
+  ],
+  "cover": "products/spreadsheet-assumptions-check/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/spreadsheet-assumptions-check/spreadsheet-assumptions-check.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/spreadsheet-assumptions-check/PORTABLE",
+  "purpose": "business",
+  "summary": "Find the assumptions behind the numbers before reusing a workbook.",
+  "topics": [
+    "Spreadsheets",
+    "Assumptions"
+  ],
+  "audiences": [
+    "business",
+    "researchers"
+  ],
+  "searchKeywords": [
+    "Spreadsheets",
+    "Assumptions",
+    "Spreadsheet Assumptions Check"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Spreadsheet Assumptions Check | Plug My Chat",
+    "displayName": "Spreadsheet Assumptions Check",
+    "claimLine": "Find the assumptions behind the numbers before reusing a workbook.",
+    "description": "Compare visible formulas with stated assumptions, flag inconsistencies and define sensitivity tests without editing the workbook.",
+    "intro": "Compare visible formulas with stated assumptions, flag inconsistencies and define sensitivity tests without editing the workbook.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Compare visible formulas with stated assumptions, flag inconsistencies and define sensitivity tests without editing the workbook."
+      ],
+      [
+        "search",
+        "What it does",
+        "Find the assumptions behind the numbers before reusing a workbook."
+      ],
+      [
+        "people",
+        "Best for",
+        "Analysts and operations teams"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Check assumptions behind spreadsheet figures."
+      ]
+    ]
+  }
+}

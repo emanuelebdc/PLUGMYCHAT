@@ -1,0 +1,21 @@
+{
+  "id": "case-study-builder",
+  "name": "Case Study Builder",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "d5beb17e05d9bce32f39a1094ababfe02b3ce363b3fdf651b837243bd1d66b3b",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "72e149153841336602af2d1cad5934e9e33f7bebae6a0afb94ac9c2579f9834e",
+    "README.md": "8c04c56044ae3b2bc5ded9961b5094b9d768b922bb2a563a153a2e4285105000",
+    "START.md": "888d0056dcf3b8da7cfb4f82320c210936ac3952b3846d19239f483aad3d0742"
+  }
+}

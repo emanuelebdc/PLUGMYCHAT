@@ -1,0 +1,117 @@
+{
+  "id": "case-study-builder",
+  "catalogNumber": 36,
+  "name": "Case Study Builder",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Turn project evidence into a case study without inventing results.",
+  "description": "Build a source-linked case study from real project artifacts. Separate what was delivered, what was measured and what still needs clearance.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Turn project evidence into a case study without inventing results.",
+    "Includes normal and edge-case acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Build a source-linked case study from real project artifacts."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Turn project evidence into a case study without inventing results."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Explain the outcome of a project."
+      ]
+    }
+  ],
+  "usage": [
+    "Paste the activation text or attach the ZIP to a compatible chat.",
+    "Give the workflow a fictional or approved sample first."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Normal and edge acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "START.md",
+      "description": "Activation and host limits",
+      "icon": "guide"
+    }
+  ],
+  "guide": [
+    "Read START.md before using the workflow."
+  ],
+  "cover": "products/case-study-builder/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/case-study-builder/case-study-builder.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/case-study-builder/PORTABLE",
+  "purpose": "business",
+  "summary": "Turn project evidence into a case study without inventing results.",
+  "topics": [
+    "Portfolio",
+    "Case studies"
+  ],
+  "audiences": [
+    "business",
+    "creators"
+  ],
+  "searchKeywords": [
+    "Portfolio",
+    "Case studies",
+    "Case Study Builder"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Case Study Builder | Plug My Chat",
+    "displayName": "Case Study Builder",
+    "claimLine": "Turn project evidence into a case study without inventing results.",
+    "description": "Build a source-linked case study from real project artifacts. Separate what was delivered, what was measured and what still needs clearance.",
+    "intro": "Build a source-linked case study from real project artifacts. Separate what was delivered, what was measured and what still needs clearance.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Build a source-linked case study from real project artifacts."
+      ],
+      [
+        "search",
+        "What it does",
+        "Turn project evidence into a case study without inventing results."
+      ],
+      [
+        "people",
+        "Best for",
+        "Consultants and portfolio authors"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Explain the outcome of a project."
+      ]
+    ]
+  }
+}

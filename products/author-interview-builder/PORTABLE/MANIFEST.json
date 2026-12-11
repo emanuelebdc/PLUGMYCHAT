@@ -1,0 +1,21 @@
+{
+  "id": "author-interview-builder",
+  "name": "Author Interview Builder",
+  "version": "0.1.0",
+  "edition": "portable pilot",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "098fc8e14452661d7e212899e83fb3ecda86f52867019fdbfcf8776d62601c1d",
+    "LICENSE.md": "bd01addd6584d5b80ebbedc477b1e970891c1bbebc776bbdd7b9b9459976dce1",
+    "MASTER.md": "72266d593301021ac125942e0756ce4a5db934943f2b220ba84f31004723c293",
+    "README.md": "335a8846398ccd73e2e06c137c72eb92bdeaedb3ca8f5793d8fd27a0c3f1a5bf",
+    "START.md": "3fcdc19fdcd9f8afa4d9df6835dbdc037c7b775e8b3af3763c10ca78d7d3e211"
+  }
+}
