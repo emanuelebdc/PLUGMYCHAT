@@ -14,6 +14,13 @@
         "What if only one app qualifies?",
         "Show one; never invent alternatives."
       ]
+    ],
+    "keyPoints": [
+      "Find tools for one specific task.",
+      "Verify current plans when browsing is available.",
+      "Skip trials and paid-only features.",
+      "Compare quotas and card requirements.",
+      "See what couldn’t be verified."
     ]
   },
   "evidence-based-reasoning": {
@@ -31,6 +38,13 @@
         "What if a dataset is missing?",
         "Ask for it or leave the claim unresolved."
       ]
+    ],
+    "keyPoints": [
+      "Turn a messy evidence pile into a decision brief.",
+      "Show the numbers and units behind a calculation.",
+      "Label estimates before they start reading like facts.",
+      "Separate what you observed from what you inferred.",
+      "Identify the next check that could change your decision."
     ]
   },
   "source-fidelity": {
@@ -48,6 +62,13 @@
         "Does it distinguish contradiction from missing evidence?",
         "Yes. They are different findings."
       ]
+    ],
+    "keyPoints": [
+      "Find the important claims in a draft before publishing.",
+      "Trace them to the references actually consulted.",
+      "Record the dates and versions that affect the interpretation.",
+      "Flag claims the sources don’t support.",
+      "Rewrite unsupported wording to match the available evidence."
     ]
   },
   "anti-fuffa": {
@@ -65,6 +86,13 @@
         "Can I use it without browsing?",
         "Yes with supplied evidence; current market claims remain unverified."
       ]
+    ],
+    "keyPoints": [
+      "Check what buyers already pay for.",
+      "Pick which of two offers to test first.",
+      "Spot weak evidence before you commit.",
+      "Plan a small demand test or paid pilot.",
+      "Set a clear rule for going ahead or stopping."
     ]
   },
   "bdc-tender-hunters": {
@@ -82,6 +110,13 @@
         "Does it sign or submit a bid?",
         "No. The team reviews and acts itself."
       ]
+    ],
+    "keyPoints": [
+      "Find tender notices when official sources are accessible.",
+      "Screen eligibility before investing time in a bid.",
+      "Spot missing evidence that could block submission.",
+      "Turn the notice into a document checklist.",
+      "Give the bid team a plan for meeting deadlines."
     ]
   },
   "idea-mixer": {
@@ -99,6 +134,13 @@
         "Will it build or publish the winning idea?",
         "Not from this assessment alone."
       ]
+    ],
+    "keyPoints": [
+      "Take stock of notes, templates and workflows you own.",
+      "Combine two existing assets into a useful product concept.",
+      "Compare concepts against a specific buyer’s need.",
+      "Catch rights or feasibility problems before building.",
+      "Pick something you can prototype with what’s available."
     ]
   },
   "bdc-ai-team-builder": {
@@ -116,6 +158,13 @@
         "Are the roles parallel agents?",
         "Not in the Portable itself. Its default is one simulated workflow."
       ]
+    ],
+    "keyPoints": [
+      "Build a team of AI roles around a real brief.",
+      "Give each specialist a job and a concrete deliverable.",
+      "Map who takes over after each step.",
+      "Put a reviewer between the draft and the final handoff.",
+      "Package your team’s role instructions for reuse."
     ]
   },
   "custom-gpt-blueprint": {
@@ -133,6 +182,13 @@
         "Can it work without image tools?",
         "Yes. It can write asset briefs, not claim to make images."
       ]
+    ],
+    "keyPoints": [
+      "Name your GPT and draft its public description.",
+      "Get system instructions ready to paste into the builder.",
+      "Specify the files, tools and fallback behavior it needs.",
+      "Preview its behavior with sample conversations.",
+      "Test the configuration before handing it to users."
     ]
   },
   "dangerous-prompt-chain-guide": {
@@ -150,6 +206,13 @@
         "Should I paste every block at once?",
         "Run the interview one decision at a time."
       ]
+    ],
+    "keyPoints": [
+      "Build a starter prompt and four to six follow-ups.",
+      "Turn assistant design into an interview you can run.",
+      "Define when to retry an answer, continue, or stop.",
+      "Consolidate your decisions into one reusable activation prompt.",
+      "Check the finished assistant with practice scenarios."
     ]
   },
   "prompt-optimizer-pro": {
@@ -167,6 +230,13 @@
         "Can I get just the prompt?",
         "Yes. Ask for the single copyable block."
       ]
+    ],
+    "keyPoints": [
+      "Keep your original goal and constraints intact.",
+      "Replace vague instructions with a clearer working structure.",
+      "Get an English prompt ready to copy into your AI.",
+      "See what changed and why before adopting the rewrite.",
+      "Use the short guide to put the prompt to work."
     ]
   },
   "file-glance": {
@@ -184,6 +254,13 @@
         "Can I request Italian summaries?",
         "Yes. English is the default unless another language is requested."
       ]
+    ],
+    "keyPoints": [
+      "Identify each readable attachment in 20 words or fewer.",
+      "Keep the index in the same order as the uploads.",
+      "Find the relevant file without relying on its name.",
+      "Spot files your AI couldn’t read instead of guessing.",
+      "Triage a mixed folder before opening longer reports."
     ]
   },
   "god-mode": {
@@ -201,6 +278,13 @@
         "What does the audit do?",
         "It reviews the supplied work and flags material gaps; it cannot claim unrun tests."
       ]
+    ],
+    "keyPoints": [
+      "Match the effort to the stakes of the task.",
+      "Check sources before basing a decision on them.",
+      "See which actions depend on tools your AI actually has.",
+      "Compare the deliverable with your original brief.",
+      "Catch material errors before handing the work over."
     ]
   },
   "protocol-router": {
@@ -218,6 +302,13 @@
         "Does choosing a method execute it?",
         "Only where the required inputs, tools and authorization are available."
       ]
+    ],
+    "keyPoints": [
+      "Start from the output you need, not a random method.",
+      "Pick one to three methods instead of stacking protocols.",
+      "Gather missing inputs before doing unnecessary work.",
+      "Turn the chosen methods into one plan.",
+      "Define a concrete check for when you’re done."
     ]
   },
   "quality-gate": {
@@ -235,6 +326,13 @@
         "Does missing evidence prove an error?",
         "No. Mark the evidence gap and state whether it blocks delivery."
       ]
+    ],
+    "keyPoints": [
+      "Check your draft against seven criteria and the brief.",
+      "Separate real defects from evidence that’s still missing.",
+      "Find the issues that would block delivery.",
+      "Get actionable repairs instead of vague feedback.",
+      "See whether the deliverable is ready to send."
     ]
   },
   "quiz-factory": {
@@ -252,6 +350,13 @@
         "Can I use an offline example?",
         "Yes. The bundled HTML is a sample, not the new quiz it generates."
       ]
+    ],
+    "keyPoints": [
+      "Turn lesson objectives into questions your learners can practice.",
+      "Explain the right answer and the misconception behind distractors.",
+      "Match question difficulty to the group you teach.",
+      "Reuse structured quiz data in another format.",
+      "Try the included HTML example offline."
     ]
   },
   "seo-empathizer": {
@@ -269,6 +374,13 @@
         "Does it have to write a full article?",
         "No. Research alone yields the question map."
       ]
+    ],
+    "keyPoints": [
+      "Find the questions your audience needs answered.",
+      "Group questions by need and search intent.",
+      "Keep sourced questions separate from hypotheses.",
+      "Decide which questions deserve your attention first.",
+      "Turn priorities into an article outline or content cluster."
     ]
   },
   "repair-regression": {
@@ -286,6 +398,13 @@
         "What if tests cannot run?",
         "Mark those checks NOT RUN."
       ]
+    ],
+    "keyPoints": [
+      "Record what fails before changing anything.",
+      "Keep the patch focused on the root cause.",
+      "Re-run the failing check after the patch.",
+      "Check the nearest unaffected behaviors.",
+      "Mark tests you could not run."
     ]
   },
   "memory-continuity": {
@@ -303,6 +422,13 @@
         "Does a newer note always win?",
         "No. Prefer the latest explicitly approved decision."
       ]
+    ],
+    "keyPoints": [
+      "Capture decisions and approved constraints.",
+      "Keep artifact versions and dates together.",
+      "Flag conflicting or missing context.",
+      "Assign a concrete next action.",
+      "Resume from a state file you control."
     ]
   },
   "skill-to-web-app": {
@@ -320,6 +446,13 @@
         "Can it update an earlier spec?",
         "Yes. Preserve approved decisions not requested to change."
       ]
+    ],
+    "keyPoints": [
+      "Find the one action worth turning into an app.",
+      "Separate browser behavior from AI dependencies.",
+      "Generate an APP_SPEC.json against the bundled schema.",
+      "Define permissions and expected outputs.",
+      "Hand off acceptance tests without claiming a build."
     ]
   },
   "visual-asset-factory": {
@@ -337,6 +470,13 @@
         "Will I always get a ZIP?",
         "No. It requires real file creation and verification."
       ]
+    ],
+    "keyPoints": [
+      "Extract design rules without tracing.",
+      "Build reusable UI tokens.",
+      "Plan only necessary assets.",
+      "Prototype when tools allow.",
+      "Check the evidence before handoff."
     ]
   },
   "deep-dialogue": {
@@ -354,6 +494,13 @@
         "Does it reveal an AI’s private thoughts?",
         "No. Speculation is clearly fictional."
       ]
+    ],
+    "keyPoints": [
+      "Explore distinct tensions about AI and people.",
+      "Replace vague questions with concrete dilemmas.",
+      "Give every question a clear answer format.",
+      "Copy any question on its own.",
+      "Keep speculation clearly marked as fiction."
     ]
   },
   "infographic-studio": {
@@ -371,6 +518,13 @@
         "What if rendering is unavailable?",
         "Provide a full scene specification instead of claiming an image."
       ]
+    ],
+    "keyPoints": [
+      "Trace every figure to a source.",
+      "Choose one clear message.",
+      "Match the visual to the data.",
+      "Render only when tools allow.",
+      "Check every label before export."
     ]
   },
   "bundle-architect": {
@@ -388,6 +542,13 @@
         "Does it validate without browsing?",
         "No. It supplies an explicitly unvalidated evidence plan."
       ]
+    ],
+    "keyPoints": [
+      "Find tasks buyers repeat weekly.",
+      "Check evidence before trusting a niche.",
+      "Compare real offers and gaps.",
+      "Scope only 4–7 essential files.",
+      "Reach a clear go, improve, or no-go."
     ]
   },
   "business-deepscan": {
@@ -405,6 +566,13 @@
         "What if only three years are available?",
         "Keep all five rows and mark the unavailable years."
       ]
+    ],
+    "keyPoints": [
+      "Resolve the exact legal entity.",
+      "Trace revenue across five fiscal years.",
+      "Separate subsidiary and group figures.",
+      "Verify identifiers and official contacts.",
+      "Mark gaps instead of guessing."
     ]
   },
   "workshop-lab": {
@@ -422,6 +590,13 @@
         "Can it make slides?",
         "It can outline them on request; that is not a rendered deck."
       ]
+    ],
+    "keyPoints": [
+      "Define one mission and deliverable.",
+      "Make five learning outcomes explicit.",
+      "Guide practice with 3–8 steps.",
+      "Give learners real starter materials.",
+      "Check the work and save progress."
     ]
   },
   "zero-friction": {
@@ -439,6 +614,13 @@
         "Can it count the savings?",
         "Only when the original and proposed paths are known and comparable."
       ]
+    ],
+    "keyPoints": [
+      "Find questions you already answered.",
+      "Combine dependent steps.",
+      "Set defaults that users can change.",
+      "Keep consent and important checks visible.",
+      "Test the new path with one scenario."
     ]
   },
   "transcript-to-chapter": {
@@ -456,6 +638,13 @@
         "Will it immediately draft?",
         "No. It waits for the author’s angle choice."
       ]
+    ],
+    "keyPoints": [
+      "Label the passages before interpreting them.",
+      "Compare two angles grounded in the transcript.",
+      "Choose the angle before drafting starts.",
+      "Map each paragraph to its source passage.",
+      "Keep quotations exact or switch to paraphrase."
     ]
   },
   "scene-continuity-check": {
@@ -473,6 +662,13 @@
         "What if one scene is missing?",
         "It says exactly what evidence is missing instead of confirming the break."
       ]
+    ],
+    "keyPoints": [
+      "Track time, place, knowledge and object state.",
+      "Find exactly where a contradiction appears.",
+      "Separate missing transitions from deliberate ambiguity.",
+      "Compare two small repairs for each confirmed break.",
+      "See what a repair changes in later scenes."
     ]
   },
   "author-interview-builder": {
@@ -490,6 +686,13 @@
         "Does it write likely answers?",
         "No. It specifies what a usable answer would contain."
       ]
+    ],
+    "keyPoints": [
+      "Choose up to five consequential information gaps.",
+      "Turn assumptions into neutral interview questions.",
+      "Use probes to get concrete examples and evidence.",
+      "Plan a focused 15–30 minute conversation.",
+      "Ask for permission before using identifiable material."
     ]
   },
   "revision-priority-map": {
@@ -507,6 +710,13 @@
         "Will it rewrite my voice?",
         "No. It prioritizes changes and rewrites only if asked."
       ]
+    ],
+    "keyPoints": [
+      "Rank structural changes before line edits.",
+      "Tie each problem to a specific passage.",
+      "Separate first-pass work from later refinements.",
+      "Name what should stay untouched.",
+      "Give every proposed change an observable check."
     ]
   },
   "decision-log": {
@@ -524,6 +734,13 @@
         "What happens to “next Friday”?",
         "Preserve it verbatim unless a confirmed date and timezone resolve it."
       ]
+    ],
+    "keyPoints": [
+      "Trace decisions and actions to numbered passages.",
+      "Separate accepted decisions from open proposals.",
+      "Keep unassigned work clearly unassigned.",
+      "Preserve ambiguous dates rather than guessing.",
+      "Know which items need confirmation first."
     ]
   },
   "zero-trust-intake": {
@@ -541,6 +758,13 @@
         "Does a clean result cover metadata or hidden tabs?",
         "No. It covers only the supplied accessible view."
       ]
+    ],
+    "keyPoints": [
+      "Review synthetic or pre-redacted material.",
+      "Classify risks by type and location.",
+      "Mask values with consistent placeholders.",
+      "Separate review, hold and no-issue observations.",
+      "Check what is outside the accessible view manually."
     ]
   },
   "handoff-brief-builder": {
@@ -558,6 +782,13 @@
         "Does it assign the work?",
         "It preserves explicit assignments and labels suggestions."
       ]
+    ],
+    "keyPoints": [
+      "Separate finished, active and unverified work.",
+      "Distinguish assigned owners from suggestions.",
+      "Put blocker checks before dependent steps.",
+      "Give the next owner up to three ordered actions.",
+      "Define what completion looks like."
     ]
   },
   "course-exercise-builder": {
@@ -575,6 +806,13 @@
         "Does it make a whole course?",
         "No. It creates one exercise with one named artifact."
       ]
+    ],
+    "keyPoints": [
+      "Build one exercise around an observable result.",
+      "Budget time for independent work and debrief.",
+      "Provide a learner brief and facilitator exemplar.",
+      "Offer a paper route when tools are unavailable.",
+      "Evaluate one named artifact with three checks."
     ]
   },
   "spreadsheet-assumptions-check": {
@@ -592,6 +830,13 @@
         "Will it recalculate the whole workbook?",
         "No. It only recalculates explicitly supplied formulas."
       ]
+    ],
+    "keyPoints": [
+      "Trace visible formulas to stated assumptions.",
+      "Catch mistaken units, periods and denominators.",
+      "Mark which findings cannot be verified.",
+      "Use focused sensitivity checks for material inputs.",
+      "Review findings without overwriting the workbook."
     ]
   },
   "case-study-builder": {
@@ -609,6 +854,13 @@
         "Is changing the client name enough?",
         "No. Omit identifying details and unapproved quotations."
       ]
+    ],
+    "keyPoints": [
+      "Link claims to source materials.",
+      "Separate shipped work from measured outcomes.",
+      "Keep reported outcomes separate from verified facts.",
+      "Screen identifying details and quotation permissions.",
+      "List what still needs confirmation before publication."
     ]
   },
   "dialogue-subtext-lab": {
@@ -626,6 +878,13 @@
         "Does plain speech have to hide something?",
         "No. Do not invent hostility when the wording works at face value."
       ]
+    ],
+    "keyPoints": [
+      "Distinguish what speakers say from what they want.",
+      "Find the line that shifts leverage.",
+      "Tie interpretations to words on the page.",
+      "See where silence could do more than explanation.",
+      "Request critique only or two short variants."
     ]
   },
   "reverse-outline-mapper": {
@@ -643,6 +902,13 @@
         "Does it fact-check the survey?",
         "No. It explains the evidentiary role and what to verify."
       ]
+    ],
+    "keyPoints": [
+      "Give each paragraph a purpose label.",
+      "Separate what it says from what it does.",
+      "Find evidence that arrives too late or not at all.",
+      "Choose what to move, merge, split or support.",
+      "See the actual argument before revising it."
     ]
   },
   "ending-payoff-ledger": {
@@ -660,6 +926,13 @@
         "Will it close deliberately open threads?",
         "No. It preserves supported ambiguity and labels unknown intent."
       ]
+    ],
+    "keyPoints": [
+      "Track the promises readers encounter.",
+      "Match earlier setup to later payoff.",
+      "Separate earned ambiguity from loose ends.",
+      "Catch twists that lack supplied setup.",
+      "Favor small repairs over replacing the ending."
     ]
   },
   "synopsis-spine-builder": {
@@ -677,6 +950,13 @@
         "What if the ending is not written?",
         "It can give a labeled partial draft and ask for the ending."
       ]
+    ],
+    "keyPoints": [
+      "Find the protagonist’s decisive choice.",
+      "Connect turning points through cause and consequence.",
+      "Keep agency clear when reducing supporting characters.",
+      "Include the actual resolution, not a tease.",
+      "Flag the missing ending rather than inventing one."
     ]
   },
   "misconception-mapper": {
@@ -694,6 +974,13 @@
         "What if I have no observed mistakes?",
         "It labels plausible wrong rules as hypotheses."
       ]
+    ],
+    "keyPoints": [
+      "Tie one question to one learning objective.",
+      "Make distractors express different wrong rules.",
+      "Use reasoning to distinguish a guess from mastery.",
+      "Match errors to focused corrective contrasts.",
+      "Check transfer with a fresh item and separate key."
     ]
   },
   "slide-argument-architect": {
@@ -711,6 +998,13 @@
         "Does it render slides?",
         "No. It specifies the visual or evidence to use."
       ]
+    ],
+    "keyPoints": [
+      "Give every slide one job in the argument.",
+      "Link claims to evidence or mark the gap.",
+      "Keep essential caveats visible on the slide.",
+      "Protect the core proof when cutting the deck.",
+      "Check the sequence and timing before presenting."
     ]
   },
   "first-click-copy-clinic": {
@@ -728,6 +1022,13 @@
         "Does it handle icon-only controls?",
         "It proposes accessible names for them."
       ]
+    ],
+    "keyPoints": [
+      "Map each link to its real destination.",
+      "Rewrite competing actions with distinct labels.",
+      "Disclose required logins, cost or commitment early.",
+      "Give icon-only controls accessible names.",
+      "Test whether visitors can predict what the click does."
     ]
   },
   "office-exception-mapper": {
@@ -745,6 +1046,13 @@
         "Can I start with one case?",
         "Yes, as a provisional result."
       ]
+    ],
+    "keyPoints": [
+      "Find the trigger and the work it stops.",
+      "Separate recurring exceptions from isolated symptoms.",
+      "Name the role that has authority to decide.",
+      "Put reversible actions before escalations.",
+      "Rehearse the proposed route before changing policy."
     ]
   },
   "digital-download-first-run-auditor": {
@@ -762,6 +1070,13 @@
         "What if offline use depends on an account-only editor?",
         "Flag the unsupported promise as a blocker."
       ]
+    ],
+    "keyPoints": [
+      "Walk from delivery to first observable success.",
+      "Check filenames against the actual file tree.",
+      "Surface missing prerequisites before they block use.",
+      "Rank findings by their effect on first use.",
+      "Prepare a manual acceptance check and clearer handoff."
     ]
   },
   "release-change-impact-mapper": {
@@ -779,6 +1094,13 @@
         "Does it roll back releases?",
         "No. It proposes when to roll back and what to verify afterwards."
       ]
+    ],
+    "keyPoints": [
+      "Map changes to users and affected journeys.",
+      "Separate confirmed behavior from unverified reports.",
+      "Define one check for each high-risk change.",
+      "Set a rollback trigger and a recovery check.",
+      "Separate customer-facing notes from maintainer steps."
     ]
   }
 }

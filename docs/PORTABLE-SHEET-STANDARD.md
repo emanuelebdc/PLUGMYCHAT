@@ -1,5 +1,7 @@
 # Portable product sheet · release gate
 
+Repair & Regression is the canonical layout, not merely an example of good copy. Every released Portable uses the same visible headings and order: hero and actions, short description, five visible Key Points, then Overview, How it works, What’s Inside the ZIP, Technical Specifications, License & Credits, and FAQ. These are build-checked on the rendered page, in addition to the data checks.
+
 Every released Portable keeps its stable ID and existing product URL, artwork, primary actions and license. A complete sheet includes: plain-language purpose, audience and use cases; concrete inputs, method, outputs and limits; a marked illustrative example; Copy and ZIP quick start; two or more product-specific FAQs; technical requirements, license/credits and an exact ZIP file inventory. The ZIP file list is generated from the downloaded archive contents, not from its Copy manifest.
 
 Before shipping, review the sheet against the actual source and archive. Make a separate second pass for accuracy, missing steps, forbidden or impossible claims, repetition and plain language. No untested compatibility or measured results may be presented as verified. Test product URL, real cover decoding, completed copy, ZIP download and archive integrity; verify mobile and desktop. Block publication if a required review fails. Use config/product-sheet-quality.json for source-checked editorial records.
