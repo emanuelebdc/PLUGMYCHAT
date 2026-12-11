@@ -21,8 +21,8 @@ function readBrowseContext(){
  try{
   const context=JSON.parse(sessionStorage.getItem('plugmychat-browse-return')||'null');
   const ids=JSON.parse(sessionStorage.getItem('plugmychat-browse-order')||'[]');
-  if(!context||!(context.path==='/'||isCategoryPath(context.path))||!Array.isArray(ids)||!ids.includes(id)||!(Date.now()-context.at<=86400000))return null;
-  if(referrer.pathname!=='/'&&!isCategoryPath(referrer.pathname)&&!referrer.pathname.startsWith('/portable/'))return null;
+  if(!context||!(context.path==='/catalog/'||isCategoryPath(context.path))||!Array.isArray(ids)||!ids.includes(id)||!(Date.now()-context.at<=86400000))return null;
+  if(referrer.pathname!=='/catalog/'&&!isCategoryPath(referrer.pathname)&&!referrer.pathname.startsWith('/portable/'))return null;
   return {context,ids};
  }catch{return null;}
 }
@@ -50,7 +50,7 @@ const prev=q('previous-product'),next=q('next-product');
 function link(pr,anchor){
  anchor.hidden=!pr;
  if(!pr){anchor.removeAttribute('href');return;}
- anchor.href=pr.webPage?'/portable/'+encodeURIComponent(pr.id)+'/':'/?view=browse#'+encodeURIComponent(pr.id);
+ anchor.href=pr.webPage?'/portable/'+encodeURIComponent(pr.id)+'/':'/catalog/?view=browse#'+encodeURIComponent(pr.id);
 }
 loadCatalog().then(catalog=>{
  const order=browseOrder(catalog),i=order.findIndex(p=>p.id===id);

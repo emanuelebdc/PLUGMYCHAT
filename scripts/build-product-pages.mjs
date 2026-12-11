@@ -41,7 +41,7 @@ export async function writeProductPages(products){
  const toolbarGlyphs={"copy":"<rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V4H4v12h4\"/>","download":"<path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"/>","share":"<circle cx=\"18\" cy=\"4\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"20\" r=\"3\"/><path d=\"m8.6 10.4 6.8-4.8M8.6 13.6l6.8 4.8\"/>"};
  const toolbarIcon=(key)=>key==='favorite'?navIcon('favorite'):'<svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+toolbarGlyphs[key]+'</svg>';
  const navItem=(key,label,url)=>'<a href="'+esc(url)+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+navIcon(key)+'<span>'+label+'</span></a>';
- const bottomNav='<nav class="pm-dock standalone-bottom-nav" aria-label="Catalog navigation">'+navItem('home','Catalog','/')+navItem('favorite','Favorites','/?view=favorites')+navItem('info','About the project','/#about')+'</nav>';
+ const bottomNav='<nav class="pm-dock standalone-bottom-nav" aria-label="Catalog navigation">'+navItem('home','Catalog','/catalog/')+navItem('favorite','Favorites','/catalog/?view=favorites')+navItem('info','About the project','/catalog/#about')+'</nav>';
  const inventoryRows=(rows,variant='')=>'<ul class="page-inventory'+(variant?' '+variant:'')+'" role="list">'+rows.map(([key,title,copy,extra])=>'<li>'+icon(key)+'<div><strong>'+esc(title)+'</strong>'+(copy?'<span class="inventory-row-copy">'+esc(copy)+'</span>':'')+(extra||'')+'</div></li>').join('')+'</ul>';
  const selected=products.filter(p=>p.webPage!==undefined);
  for(const p of selected){
@@ -94,7 +94,7 @@ export async function writeProductPages(products){
   const terms=p.rights.replace(/\s+Copyright \d{4} Emanuele BDC \/ EmaF205\.$/,'');
   const rights='<p class="copyright-notice"><strong>'+esc(notice)+'</strong></p><p class="license-terms">'+esc(terms)+'</p><p class="license-credit"><a class="creator-link" href="https://linktr.ee/emaf205">'+icon('people')+'<span>Emanuele BDC</span></a></p>';
   const at=products.indexOf(p);
-  const pager=(neighbor,id,label,arrow)=>neighbor?'<a class="pager-link" id="'+id+'" href="'+esc(neighbor.webPage?pathFor(neighbor):'/#'+neighbor.id)+'" aria-label="'+label+'">'+arrow+'</a>':'<a class="pager-link" id="'+id+'" hidden aria-label="'+label+'">'+arrow+'</a>';
+  const pager=(neighbor,id,label,arrow)=>neighbor?'<a class="pager-link" id="'+id+'" href="'+esc(neighbor.webPage?pathFor(neighbor):'/catalog/#'+neighbor.id)+'" aria-label="'+label+'">'+arrow+'</a>':'<a class="pager-link" id="'+id+'" hidden aria-label="'+label+'">'+arrow+'</a>';
   const pages='<div class="page-pager" aria-label="Browse Portable systems">'+pager(products[at-1],'previous-product','Previous product','‹')+'<span id="product-position">'+(at+1)+' / '+products.length+'</span>'+pager(products[at+1],'next-product','Next product','›')+'</div>';
   const highlightList=(className,label)=>'<ul class="'+className+'" '+label+' role="list">'+highlights.map((copy,i)=>'<li><span class="highlight-icon">'+icon(p.descriptionIcons[i])+'</span><span class="highlight-copy">'+esc(copy)+'</span></li>').join('')+'</ul>';
   const specs=sales?inventoryRows([
@@ -174,7 +174,7 @@ ${activationMetadata}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Plug My Chat"><meta property="og:title" content="${esc(w.title)}"><meta property="og:description" content="${esc(w.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(cover)}">
 <link rel="icon" href="/icons/plug.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css"><link rel="stylesheet" href="/css/overview-boxes.css"><link rel="stylesheet" href="/css/dock.css"><script defer src="/js/product-page.js"></script>
 </head><body data-portable="${esc(p.id)}"><a class="skip-main" href="#sheet-main">Skip to product details</a>
-<div class="catalog-head"><nav aria-label="Product navigation"><a href="/" id="catalog-back" aria-label="Close and return to catalog" title="Close and return to catalog"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></a>${pages}<a class="sheet-view-control" id="sheet-view-mini" href="/?display=mini" aria-label="View: Full Sheet. Switch to Mini" title="View: Full Sheet. Switch to Mini"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16"/><path d="M9 7h6m-6 5h6m-6 5h6"/></svg><span>Full Sheet</span></a></nav></div>
+<div class="catalog-head"><nav aria-label="Product navigation"><a href="/catalog/" id="catalog-back" aria-label="Close and return to catalog" title="Close and return to catalog"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></a>${pages}<a class="sheet-view-control" id="sheet-view-mini" href="/catalog/?display=mini" aria-label="View: Full Sheet. Switch to Mini" title="View: Full Sheet. Switch to Mini"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16"/><path d="M9 7h6m-6 5h6m-6 5h6"/></svg><span>Full Sheet</span></a></nav></div>
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
 <main id="sheet-main" tabindex="-1"><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1>${w.claimLine?'<p class="masthead-claim">'+esc(w.claimLine)+'</p>':''}<div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${compactLayout?'':installButton}</div></header>${actionBar}${compactLayout?'':installHelp}
 ${activationFallback}
@@ -193,7 +193,7 @@ ${catalogOverview?compactOverview+disclosure('What’s Inside the ZIP','package'
   if(!home.includes('<main class="swiss-main">'))throw Error('Missing root catalog main');
   await writeFile('dist/index.html',home.replace('<main class="swiss-main">','<main class="swiss-main">'+anchor));
  }
- const urls=[site+'/',...selected.map(p=>site+pathFor(p))];
+ const urls=[site+'/',site+'/catalog/',...selected.map(p=>site+pathFor(p))];
  await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
  await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml\n');
  console.log('PLUGMYCHAT: built '+selected.length+' standalone product page(s).');
