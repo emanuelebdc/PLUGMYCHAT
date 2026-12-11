@@ -1,0 +1,136 @@
+{
+  "id": "ending-payoff-ledger",
+  "catalogNumber": 39,
+  "name": "Ending Payoff Ledger",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "End what you promised. Leave the right things open.",
+  "description": "Compare a draft ending with earlier story promises. Separate earned ambiguity from loose ends and unseeded surprises.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "End what you promised. Leave the right things open.",
+    "Seed a late reversal with an earlier, quieter beat.",
+    "Includes two synthetic acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Compare a draft ending with earlier story promises. Separate earned ambiguity from loose ends and unseeded surprises."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "End what you promised. Leave the right things open."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Check what a mystery ending resolves and what it leaves open.",
+        "Seed a late reversal with an earlier, quieter beat."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "Ending plus relevant setup, intended effect and genre; accept partial scene notes with boundaries."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "File registry and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview and catalog link",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "A missing excerpt does not prove a missing setup. Intentionality is unknown unless supplied; not every thread needs closure."
+  ],
+  "cover": "products/ending-payoff-ledger/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/ending-payoff-ledger/ending-payoff-ledger.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/ending-payoff-ledger/PORTABLE",
+  "purpose": "writing",
+  "summary": "End what you promised. Leave the right things open.",
+  "topics": [
+    "Story structure"
+  ],
+  "audiences": [
+    "creators"
+  ],
+  "searchKeywords": [
+    "Story structure",
+    "Ending Payoff Ledger"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Ending Payoff Ledger | Plug My Chat",
+    "displayName": "Ending Payoff Ledger",
+    "claimLine": "End what you promised. Leave the right things open.",
+    "description": "Compare a draft ending with earlier story promises. Separate earned ambiguity from loose ends and unseeded surprises.",
+    "intro": "Compare a draft ending with earlier story promises. Separate earned ambiguity from loose ends and unseeded surprises.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Compare a draft ending with earlier story promises. Separate earned ambiguity from loose ends and unseeded surprises."
+      ],
+      [
+        "search",
+        "What it does",
+        "End what you promised. Leave the right things open."
+      ],
+      [
+        "people",
+        "Best for",
+        "Creators"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Check what a mystery ending resolves and what it leaves open."
+      ]
+    ]
+  }
+}

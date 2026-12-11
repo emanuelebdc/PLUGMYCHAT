@@ -1,0 +1,21 @@
+{
+  "id": "misconception-mapper",
+  "name": "Misconception Mapper",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "21268b5977d989f027a0f417bb9b2949bdbd16f83516c7a91c8728609d6bc456",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "2509f5f1c4158eded5fd22484137e196fbce6c6e6f59633446acb5547d3c6008",
+    "README.md": "34bc82fcb83c915975823062fae571d2a8b11b4c8a317a8dccc601cbaeac2a08",
+    "START.md": "9103d25372890a87d02f22a45128a354c42eab6182fdd85ccdd913989195e187"
+  }
+}

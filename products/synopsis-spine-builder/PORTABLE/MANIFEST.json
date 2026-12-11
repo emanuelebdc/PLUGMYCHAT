@@ -1,0 +1,21 @@
+{
+  "id": "synopsis-spine-builder",
+  "name": "Synopsis Spine Builder",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "a94c2ada47361984106e0f79fc6121abe291dc8f56c577e0e30180e5d2620129",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "5f787ba325b7d352736fe7dbf5a3567edb5524dd9cc4e19ba55bee5e272a4332",
+    "README.md": "dda7d6c84e6eae6f6d7fe80deaeeafd64699d5ebe06c95457df1bb875ae3a3ed",
+    "START.md": "2b570e82d00bf0aadc7884dc456069e4b18fa261762429da71c32edeebbdbca1"
+  }
+}

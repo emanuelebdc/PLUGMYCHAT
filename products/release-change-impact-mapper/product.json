@@ -1,0 +1,136 @@
+{
+  "id": "release-change-impact-mapper",
+  "catalogNumber": 46,
+  "name": "Release Change Impact Mapper",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Know what changes, who notices and what to verify.",
+  "description": "Turn a before-and-after diff into a release check for affected users, dependencies and rollback signals.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Know what changes, who notices and what to verify.",
+    "Write a rollback trigger and check for a small release.",
+    "Includes two synthetic acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn a before-and-after diff into a release check for affected users, dependencies and rollback signals."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Know what changes, who notices and what to verify."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Identify what downstream users may notice after a file-format change.",
+        "Write a rollback trigger and check for a small release."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "Before/after diff, supported versions, known user journeys/dependencies, validation and rollback mechanisms."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "File registry and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview and catalog link",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Mark untested cases NOT RUN. Treat unknown dependencies as hypotheses. Do not run exploits, modify a live system or claim rollout or compatibility beyond evidence."
+  ],
+  "cover": "products/release-change-impact-mapper/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/release-change-impact-mapper/release-change-impact-mapper.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/release-change-impact-mapper/PORTABLE",
+  "purpose": "workflow",
+  "summary": "Know what changes, who notices and what to verify.",
+  "topics": [
+    "Releases"
+  ],
+  "audiences": [
+    "builders"
+  ],
+  "searchKeywords": [
+    "Releases",
+    "Release Change Impact Mapper"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Release Change Impact Mapper | Plug My Chat",
+    "displayName": "Release Change Impact Mapper",
+    "claimLine": "Know what changes, who notices and what to verify.",
+    "description": "Turn a before-and-after diff into a release check for affected users, dependencies and rollback signals.",
+    "intro": "Turn a before-and-after diff into a release check for affected users, dependencies and rollback signals.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn a before-and-after diff into a release check for affected users, dependencies and rollback signals."
+      ],
+      [
+        "search",
+        "What it does",
+        "Know what changes, who notices and what to verify."
+      ],
+      [
+        "people",
+        "Best for",
+        "Builders"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Identify what downstream users may notice after a file-format change."
+      ]
+    ]
+  }
+}

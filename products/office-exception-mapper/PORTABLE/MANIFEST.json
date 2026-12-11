@@ -1,0 +1,21 @@
+{
+  "id": "office-exception-mapper",
+  "name": "Office Exception Mapper",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "bd6f49c3ed6d83d91f5133cf49cd1fa0db85570add381fb25b1771abae9eed63",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "7e4b7f7569c2406a1956a46f31b3fc036d54f35333cfcd80312157d5bdbea133",
+    "README.md": "a48edb9c7d2a7e267b42fcf0d3c35d7e1d600c2f41b2d0aa84f8b3d13fce02ad",
+    "START.md": "9e7e31c0671207ce4e65c8c574b0ed01c1a90c1cd37443f8aecb130e229e809c"
+  }
+}

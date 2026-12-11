@@ -1,0 +1,136 @@
+{
+  "id": "reverse-outline-mapper",
+  "catalogNumber": 38,
+  "name": "Reverse Outline Mapper",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "See the argument you actually wrote.",
+  "description": "Turn a nonfiction draft into a paragraph-by-paragraph outline that separates what each section says from what it does.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "See the argument you actually wrote.",
+    "Decide whether an anecdote earns its space.",
+    "Includes two synthetic acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn a nonfiction draft into a paragraph-by-paragraph outline that separates what each section says from what it does."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "See the argument you actually wrote."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Restructure an essay that makes its best argument too late.",
+        "Decide whether an anecdote earns its space."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "Draft or bounded excerpt, intended reader and purpose; ask for thesis if unclear."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "File registry and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview and catalog link",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Not a line editor or external fact-checker. Do not infer missing text outside an excerpt or invent sources."
+  ],
+  "cover": "products/reverse-outline-mapper/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/reverse-outline-mapper/reverse-outline-mapper.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/reverse-outline-mapper/PORTABLE",
+  "purpose": "writing",
+  "summary": "See the argument you actually wrote.",
+  "topics": [
+    "Nonfiction"
+  ],
+  "audiences": [
+    "creators"
+  ],
+  "searchKeywords": [
+    "Nonfiction",
+    "Reverse Outline Mapper"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Reverse Outline Mapper | Plug My Chat",
+    "displayName": "Reverse Outline Mapper",
+    "claimLine": "See the argument you actually wrote.",
+    "description": "Turn a nonfiction draft into a paragraph-by-paragraph outline that separates what each section says from what it does.",
+    "intro": "Turn a nonfiction draft into a paragraph-by-paragraph outline that separates what each section says from what it does.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn a nonfiction draft into a paragraph-by-paragraph outline that separates what each section says from what it does."
+      ],
+      [
+        "search",
+        "What it does",
+        "See the argument you actually wrote."
+      ],
+      [
+        "people",
+        "Best for",
+        "Creators"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Restructure an essay that makes its best argument too late."
+      ]
+    ]
+  }
+}

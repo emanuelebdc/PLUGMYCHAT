@@ -231,7 +231,20 @@ First GitHub releases, newest first (Europe/Rome). Edits don’t reset the relea
 
 <!-- RELEASES:START -->
 
-**11 December 2026** · 10 new Portables
+**11 December 2026** · 10 new Portables and 10 cover illustrations refreshed
+
+- [Dialogue Subtext Lab](<https://plugmychat.emagumroad.workers.dev/portable/dialogue-subtext-lab/>)
+- [Reverse Outline Mapper](<https://plugmychat.emagumroad.workers.dev/portable/reverse-outline-mapper/>)
+- [Ending Payoff Ledger](<https://plugmychat.emagumroad.workers.dev/portable/ending-payoff-ledger/>)
+- [Synopsis Spine Builder](<https://plugmychat.emagumroad.workers.dev/portable/synopsis-spine-builder/>)
+- [Misconception Mapper](<https://plugmychat.emagumroad.workers.dev/portable/misconception-mapper/>)
+- [Slide Argument Architect](<https://plugmychat.emagumroad.workers.dev/portable/slide-argument-architect/>)
+- [First-Click Copy Clinic](<https://plugmychat.emagumroad.workers.dev/portable/first-click-copy-clinic/>)
+- [Office Exception Mapper](<https://plugmychat.emagumroad.workers.dev/portable/office-exception-mapper/>)
+- [Digital Download First-Run Auditor](<https://plugmychat.emagumroad.workers.dev/portable/digital-download-first-run-auditor/>)
+- [Release Change Impact Mapper](<https://plugmychat.emagumroad.workers.dev/portable/release-change-impact-mapper/>)
+
+**11 December 2026** · 10 earlier releases
 
 - [Transcript to Chapter](<https://plugmychat.emagumroad.workers.dev/portable/transcript-to-chapter/>)
 - [Scene Continuity Check](<https://plugmychat.emagumroad.workers.dev/portable/scene-continuity-check/>)
@@ -296,7 +309,7 @@ First GitHub releases, newest first (Europe/Rome). Edits don’t reset the relea
 
 <!-- PORTABLES:START -->
 
-**26 published Portables** · [Browse in the app](https://plugmychat.emagumroad.workers.dev/)
+**46 published Portables** · [Browse in the app](https://plugmychat.emagumroad.workers.dev/)
 
 | Portable | Download |
 | --- | --- |
@@ -313,24 +326,34 @@ First GitHub releases, newest first (Europe/Rome). Edits don’t reset the relea
 | **[Dangerous Prompt Chain Guide](<https://plugmychat.emagumroad.workers.dev/portable/dangerous-prompt-chain-guide/>)**<br>Turn a sequence of questions into a reusable guide and activation prompt. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/dangerous-prompt-chain-guide/dangerous-prompt-chain-guide.zip>) |
 | **[Decision Log](<https://plugmychat.emagumroad.workers.dev/portable/decision-log/>)**<br>Separate what was decided from what was merely discussed. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/decision-log/decision-log.zip>) |
 | **[Deep Dialogue](<https://plugmychat.emagumroad.workers.dev/portable/deep-dialogue/>)**<br>Create copy-ready philosophical questions to ask an AI. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/deep-dialogue/deep-dialogue.zip>) |
+| **[Dialogue Subtext Lab](<https://plugmychat.emagumroad.workers.dev/portable/dialogue-subtext-lab/>)**<br>Give every line something to hide. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/dialogue-subtext-lab/dialogue-subtext-lab.zip>) |
+| **[Digital Download First-Run Auditor](<https://plugmychat.emagumroad.workers.dev/portable/digital-download-first-run-auditor/>)**<br>Catch the dead ends between purchase and first use. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/digital-download-first-run-auditor/digital-download-first-run-auditor.zip>) |
+| **[Ending Payoff Ledger](<https://plugmychat.emagumroad.workers.dev/portable/ending-payoff-ledger/>)**<br>End what you promised. Leave the right things open. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/ending-payoff-ledger/ending-payoff-ledger.zip>) |
 | **[Evidence-Based Reasoning](<https://plugmychat.emagumroad.workers.dev/portable/evidence-based-reasoning/>)**<br>Separate facts, assumptions and estimates in a decision brief. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/evidence-based-reasoning/evidence-based-reasoning.zip>) |
 | **[File Glance](<https://plugmychat.emagumroad.workers.dev/portable/file-glance/>)**<br>Describe each readable file in one sentence of no more than 20 words. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/file-glance/file-glance.zip>) |
+| **[First-Click Copy Clinic](<https://plugmychat.emagumroad.workers.dev/portable/first-click-copy-clinic/>)**<br>Make the next click obvious without overpromising. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/first-click-copy-clinic/first-click-copy-clinic.zip>) |
 | **[God Mode](<https://plugmychat.emagumroad.workers.dev/portable/god-mode/>)**<br>Choose how to research, build and review a task before handing it over. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/god-mode/god-mode.zip>) |
 | **[Handoff Brief Builder](<https://plugmychat.emagumroad.workers.dev/portable/handoff-brief-builder/>)**<br>Give the next owner enough context to pick up the work. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/handoff-brief-builder/handoff-brief-builder.zip>) |
 | **[Idea Mixer](<https://plugmychat.emagumroad.workers.dev/portable/idea-mixer/>)**<br>Combine materials you already own into product ideas you can test. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/idea-mixer/idea-mixer.zip>) |
 | **[Infographic Studio](<https://plugmychat.emagumroad.workers.dev/portable/infographic-studio/>)**<br>Turn verified facts into a clear infographic. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/infographic-studio/infographic-studio.zip>) |
 | **[Memory Continuity](<https://plugmychat.emagumroad.workers.dev/portable/memory-continuity/>)**<br>Preserve decisions and resume work with a handoff document you control. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/memory-continuity/memory-continuity.zip>) |
+| **[Misconception Mapper](<https://plugmychat.emagumroad.workers.dev/portable/misconception-mapper/>)**<br>Find the wrong rule behind the right-looking answer. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/misconception-mapper/misconception-mapper.zip>) |
+| **[Office Exception Mapper](<https://plugmychat.emagumroad.workers.dev/portable/office-exception-mapper/>)**<br>Turn recurring exceptions into explicit next moves. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/office-exception-mapper/office-exception-mapper.zip>) |
 | **[Prompt Optimizer Pro](<https://plugmychat.emagumroad.workers.dev/portable/prompt-optimizer-pro/>)**<br>Rewrite an existing prompt and show what improved without changing its goal. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/prompt-optimizer-pro/prompt-optimizer-pro.zip>) |
 | **[Protocol Router](<https://plugmychat.emagumroad.workers.dev/portable/protocol-router/>)**<br>Pick the few methods and checks a request actually needs. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/protocol-router/protocol-router.zip>) |
 | **[Quality Gate](<https://plugmychat.emagumroad.workers.dev/portable/quality-gate/>)**<br>Review a deliverable against its brief and find what blocks release. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/quality-gate/quality-gate.zip>) |
 | **[Quiz Factory](<https://plugmychat.emagumroad.workers.dev/portable/quiz-factory/>)**<br>Turn a lesson into a practice quiz with answers and explanations. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/quiz-factory/quiz-factory.zip>) |
+| **[Release Change Impact Mapper](<https://plugmychat.emagumroad.workers.dev/portable/release-change-impact-mapper/>)**<br>Know what changes, who notices and what to verify. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/release-change-impact-mapper/release-change-impact-mapper.zip>) |
 | **[Repair &amp; Regression](<https://plugmychat.emagumroad.workers.dev/portable/repair-regression/>)**<br>Fix a functional defect with a before-and-after check and a targeted regression pass. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/repair-regression/repair-regression.zip>) |
+| **[Reverse Outline Mapper](<https://plugmychat.emagumroad.workers.dev/portable/reverse-outline-mapper/>)**<br>See the argument you actually wrote. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/reverse-outline-mapper/reverse-outline-mapper.zip>) |
 | **[Revision Priority Map](<https://plugmychat.emagumroad.workers.dev/portable/revision-priority-map/>)**<br>Fix what changes the draft before polishing sentences. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/revision-priority-map/revision-priority-map.zip>) |
 | **[Scene Continuity Check](<https://plugmychat.emagumroad.workers.dev/portable/scene-continuity-check/>)**<br>Catch impossible timelines, missing props and point-of-view breaks. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/scene-continuity-check/scene-continuity-check.zip>) |
 | **[SEO Empathizer](<https://plugmychat.emagumroad.workers.dev/portable/seo-empathizer/>)**<br>Map what an audience asks and use it to plan useful search content. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/seo-empathizer/seo-empathizer.zip>) |
 | **[Skill to Web App](<https://plugmychat.emagumroad.workers.dev/portable/skill-to-web-app/>)**<br>Turn a prompt or skill into a schema-backed web app brief and developer handoff. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/skill-to-web-app/skill-to-web-app.zip>) |
+| **[Slide Argument Architect](<https://plugmychat.emagumroad.workers.dev/portable/slide-argument-architect/>)**<br>Give every slide a job in the argument. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/slide-argument-architect/slide-argument-architect.zip>) |
 | **[Source Fidelity](<https://plugmychat.emagumroad.workers.dev/portable/source-fidelity/>)**<br>Check whether the sources really support the claims in a draft. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/source-fidelity/source-fidelity.zip>) |
 | **[Spreadsheet Assumptions Check](<https://plugmychat.emagumroad.workers.dev/portable/spreadsheet-assumptions-check/>)**<br>Find the assumptions behind the numbers before reusing a workbook. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/spreadsheet-assumptions-check/spreadsheet-assumptions-check.zip>) |
+| **[Synopsis Spine Builder](<https://plugmychat.emagumroad.workers.dev/portable/synopsis-spine-builder/>)**<br>Write an ending-inclusive synopsis, not a teaser. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/synopsis-spine-builder/synopsis-spine-builder.zip>) |
 | **[Transcript to Chapter](<https://plugmychat.emagumroad.workers.dev/portable/transcript-to-chapter/>)**<br>Turn spoken material into a sourced nonfiction chapter. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/transcript-to-chapter/transcript-to-chapter.zip>) |
 | **[Visual Asset Factory](<https://plugmychat.emagumroad.workers.dev/portable/visual-asset-factory/>)**<br>Turn visual references into UI tokens, asset plans and implementation rules. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/visual-asset-factory/visual-asset-factory.zip>) |
 | **[Workshop Lab](<https://plugmychat.emagumroad.workers.dev/portable/workshop-lab/>)**<br>Lead a hands-on AI workshop from one brief. | [ZIP](<https://plugmychat.emagumroad.workers.dev/products/workshop-lab/workshop-lab.zip>) |

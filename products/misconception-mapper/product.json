@@ -1,0 +1,136 @@
+{
+  "id": "misconception-mapper",
+  "catalogNumber": 41,
+  "name": "Misconception Mapper",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Find the wrong rule behind the right-looking answer.",
+  "description": "Turn one learning objective into a short diagnostic, a targeted correction and a transfer check that distinguishes understanding from guessing.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Find the wrong rule behind the right-looking answer.",
+    "Design one follow-up to distinguish understanding from a lucky guess.",
+    "Includes two synthetic acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn one learning objective into a short diagnostic, a targeted correction and a transfer check that distinguishes understanding from guessing."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Find the wrong rule behind the right-looking answer."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Find why learners keep picking the same distractor.",
+        "Design one follow-up to distinguish understanding from a lucky guess."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "One learning objective and expected correct rule; optional learner level, sample mistakes and time limit."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "File registry and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview and catalog link",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Do not diagnose learners or imply classroom validation. Ask for the rule if absent or flag proposed rule for teacher review."
+  ],
+  "cover": "products/misconception-mapper/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/misconception-mapper/misconception-mapper.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/misconception-mapper/PORTABLE",
+  "purpose": "learning",
+  "summary": "Find the wrong rule behind the right-looking answer.",
+  "topics": [
+    "Assessment"
+  ],
+  "audiences": [
+    "educators"
+  ],
+  "searchKeywords": [
+    "Assessment",
+    "Misconception Mapper"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Misconception Mapper | Plug My Chat",
+    "displayName": "Misconception Mapper",
+    "claimLine": "Find the wrong rule behind the right-looking answer.",
+    "description": "Turn one learning objective into a short diagnostic, a targeted correction and a transfer check that distinguishes understanding from guessing.",
+    "intro": "Turn one learning objective into a short diagnostic, a targeted correction and a transfer check that distinguishes understanding from guessing.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn one learning objective into a short diagnostic, a targeted correction and a transfer check that distinguishes understanding from guessing."
+      ],
+      [
+        "search",
+        "What it does",
+        "Find the wrong rule behind the right-looking answer."
+      ],
+      [
+        "people",
+        "Best for",
+        "Educators"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Find why learners keep picking the same distractor."
+      ]
+    ]
+  }
+}

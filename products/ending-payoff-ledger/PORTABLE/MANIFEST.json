@@ -1,0 +1,21 @@
+{
+  "id": "ending-payoff-ledger",
+  "name": "Ending Payoff Ledger",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "a650a394dd43048963fd2de92ecccb2e7e905de63901d8daddd1ae67fa941d26",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "ad9141f0d7da8278e358e67179a51df06eefcd6e7705732586796c51aedafc06",
+    "README.md": "d2e7e1954cca96bb8083ec96a8f85c22996d7876653d977fbc35675b5c2ed61e",
+    "START.md": "dd4ba6b5f8e8a67c246a107544e01f55757e2e446c2b25b79b8718926c7e95b3"
+  }
+}

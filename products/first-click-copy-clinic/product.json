@@ -1,0 +1,136 @@
+{
+  "id": "first-click-copy-clinic",
+  "catalogNumber": 43,
+  "name": "First-Click Copy Clinic",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Make the next click obvious without overpromising.",
+  "description": "Rewrite entry-page language so visitors can identify the right action and know what will happen next.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Make the next click obvious without overpromising.",
+    "Make an account requirement clear before someone clicks.",
+    "Includes two synthetic acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Rewrite entry-page language so visitors can identify the right action and know what will happen next."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Make the next click obvious without overpromising."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Choose labels for two competing actions on a landing page.",
+        "Make an account requirement clear before someone clicks."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "Page goal, audience, current visible copy and what actions actually do; optional screenshot and competing links."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "File registry and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview and catalog link",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "No invented features, dark patterns or untested usability claims. Ask for unknown destination or use a labeled placeholder."
+  ],
+  "cover": "products/first-click-copy-clinic/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/first-click-copy-clinic/first-click-copy-clinic.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/first-click-copy-clinic/PORTABLE",
+  "purpose": "design",
+  "summary": "Make the next click obvious without overpromising.",
+  "topics": [
+    "UX writing"
+  ],
+  "audiences": [
+    "builders"
+  ],
+  "searchKeywords": [
+    "UX writing",
+    "First-Click Copy Clinic"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "First-Click Copy Clinic | Plug My Chat",
+    "displayName": "First-Click Copy Clinic",
+    "claimLine": "Make the next click obvious without overpromising.",
+    "description": "Rewrite entry-page language so visitors can identify the right action and know what will happen next.",
+    "intro": "Rewrite entry-page language so visitors can identify the right action and know what will happen next.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Rewrite entry-page language so visitors can identify the right action and know what will happen next."
+      ],
+      [
+        "search",
+        "What it does",
+        "Make the next click obvious without overpromising."
+      ],
+      [
+        "people",
+        "Best for",
+        "Builders"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Choose labels for two competing actions on a landing page."
+      ]
+    ]
+  }
+}

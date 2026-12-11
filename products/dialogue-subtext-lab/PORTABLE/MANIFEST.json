@@ -1,0 +1,21 @@
+{
+  "id": "dialogue-subtext-lab",
+  "name": "Dialogue Subtext Lab",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "f885efeecba4714040b71b5782e1bb4ed5b1e4960ae7aa054c8a535c45000a74",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "37c1272e4b472c2aa27710c0d3b753fbe65b5892c6b567384c013172e06f9d71",
+    "README.md": "c5b85250afed810740fde4a6f9304f067f2cbce9dae21e86ce4c728e1c1caa70",
+    "START.md": "582dfecccdb00aebd36d5a655ad5649bd287ef72e0a85bd6a85c2c589862febb"
+  }
+}

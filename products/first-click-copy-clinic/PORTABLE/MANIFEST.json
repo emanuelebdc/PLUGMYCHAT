@@ -1,0 +1,21 @@
+{
+  "id": "first-click-copy-clinic",
+  "name": "First-Click Copy Clinic",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "c4f142bd035c904c599c95845e2f962ad642c5d7c5a26041947b8199b4c6faea",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "7af6d85b26aa8dc8265cb30507226ca6c9d5de24a1640a4a22c8a6356628a0a4",
+    "README.md": "ef104e5d291d064d4c39dea217103dfaa7897026d9b227b25bf6f81b7ed7614a",
+    "START.md": "c36d92823f2e752d65e2182ad8b2e63f57d4eaf77e463bbe2cd4836389bd1cda"
+  }
+}

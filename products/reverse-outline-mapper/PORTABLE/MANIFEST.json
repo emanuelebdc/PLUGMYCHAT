@@ -1,0 +1,21 @@
+{
+  "id": "reverse-outline-mapper",
+  "name": "Reverse Outline Mapper",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "eb81fce5447b70c36b9296441847b65f4cefa8921580b615e9e6862686b18f1f",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "4dca4561846d4ec11bb8d3e267d14c7727f8672e6dafe8f3546e28ee36ff486f",
+    "README.md": "1c5591b09489c66380b12623fa1f04fc75675fe296b41c36e2ed36991e88eb12",
+    "START.md": "c63357b0bb279908cb319d0338e3d827e70d4a5560410bb4fc3d8fb3bd489520"
+  }
+}

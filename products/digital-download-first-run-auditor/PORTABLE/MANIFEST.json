@@ -1,0 +1,21 @@
+{
+  "id": "digital-download-first-run-auditor",
+  "name": "Digital Download First-Run Auditor",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "90345218e94fb449182e26cee2b1eb4901d95559adef068e6c9d75c622f074d7",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "21ba230b12affb0fc78479e0ae06cdfeda5f3dc89b6957fc44392a7833727553",
+    "README.md": "cf2b5dc1bd7eae678267ef52085e80e6b1219b49ebc2f6964c8207b4e8cf4e64",
+    "START.md": "017b57abb2099a2a101abb6ff3bdd35644baa5d8bb1f662a5194039c4bb195f9"
+  }
+}

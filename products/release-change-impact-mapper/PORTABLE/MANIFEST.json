@@ -1,0 +1,21 @@
+{
+  "id": "release-change-impact-mapper",
+  "name": "Release Change Impact Mapper",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "ce22ecba7d300567d583239fc671fa9ea95fa664b44ad0dc455a5ea6f2e7eeba",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "4ef61036dc29b240185c71e49119c67fb55e46d1d510130ae65aabc89586fac7",
+    "README.md": "78c6a35f65d0140f4baf579f059faa6b899073c0b4c0472e0ee6b825587b034d",
+    "START.md": "d367483f3b0397f328ffc7db607ef8bb3a7c0c9f945e746b1355dde082a7bd99"
+  }
+}

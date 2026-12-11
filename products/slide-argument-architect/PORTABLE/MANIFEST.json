@@ -1,0 +1,21 @@
+{
+  "id": "slide-argument-architect",
+  "name": "Slide Argument Architect",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "ae88bff6786af66eb19bfa711885658cf2c1989f202e837a6d13ace01eef0589",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "eff350b6246e6ca6c90dc367d8e9e8d323a67543fb8af8f371abe2bfddcfb457",
+    "README.md": "81d6f77efea48f17c6b37a477cfce37bead6e222298a142fb8e84cb8a8951932",
+    "START.md": "4af31c1311b1ff7f4d903788a9dc181e8b9ef49309e3673a409d9d9ba6e96a61"
+  }
+}

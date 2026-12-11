@@ -1,0 +1,136 @@
+{
+  "id": "office-exception-mapper",
+  "catalogNumber": 44,
+  "name": "Office Exception Mapper",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "claim": "Turn recurring exceptions into explicit next moves.",
+  "description": "Create a routing table for recurring process exceptions without guessing who can approve a workaround.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Turn recurring exceptions into explicit next moves.",
+    "Rehearse a reversible response when an owner is unclear.",
+    "Includes two synthetic acceptance fixtures."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Create a routing table for recurring process exceptions without guessing who can approve a workaround."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Turn recurring exceptions into explicit next moves."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Document who handles a recurring invoice exception.",
+        "Rehearse a reversible response when an owner is unclear."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "Normal process and roles, two anonymized exception cases, existing approval rules and where work stalls; accept a single case provisionally."
+  ],
+  "contents": [
+    {
+      "name": "MASTER.md",
+      "description": "The operating workflow",
+      "icon": "prompt"
+    },
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic acceptance fixtures",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "File registry and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview and catalog link",
+      "icon": "document"
+    }
+  ],
+  "guide": [
+    "Never infer approval rights, bypass a control, or change live systems."
+  ],
+  "cover": "products/office-exception-mapper/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/office-exception-mapper/office-exception-mapper.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/office-exception-mapper/PORTABLE",
+  "purpose": "workflow",
+  "summary": "Turn recurring exceptions into explicit next moves.",
+  "topics": [
+    "Operations"
+  ],
+  "audiences": [
+    "business"
+  ],
+  "searchKeywords": [
+    "Operations",
+    "Office Exception Mapper"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Office Exception Mapper | Plug My Chat",
+    "displayName": "Office Exception Mapper",
+    "claimLine": "Turn recurring exceptions into explicit next moves.",
+    "description": "Create a routing table for recurring process exceptions without guessing who can approve a workaround.",
+    "intro": "Create a routing table for recurring process exceptions without guessing who can approve a workaround.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Create a routing table for recurring process exceptions without guessing who can approve a workaround."
+      ],
+      [
+        "search",
+        "What it does",
+        "Turn recurring exceptions into explicit next moves."
+      ],
+      [
+        "people",
+        "Best for",
+        "Business"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Document who handles a recurring invoice exception."
+      ]
+    ]
+  }
+}
