@@ -11,7 +11,7 @@ function purposeOf(p){const key=p.purpose==='writing'?'learning':p.purpose;retur
 let archiveMode=true;
 let products=[],active=pageCategory,filtered=[],selected=-1,deferredInstall=null,lastFullId=null;
 const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-function safeURL(value){try{const u=new URL(value,document.baseURI);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+function safeURL(value){try{const u=new URL(value,location.origin+'/');return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function purposeTrigger(){return $('purposeMobile')}
 let filterReturnFocus=null;
 const catalogSortOptions={nameAsc:'Name A–Z',nameDesc:'Name Z–A',newest:'Newest first',category:'Group by category',audience:'Group by audience'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
