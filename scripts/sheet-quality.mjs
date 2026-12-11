@@ -2,10 +2,10 @@
 const text=(s,min=1,max=410)=>typeof s==='string'&&s.trim().length>=min&&s.length<=max;
 export function validateEditorialSheet(id,sheet){
  const fields=['input','method','output','limit','example'];
- if(!sheet||!fields.every(k=>text(sheet[k],24))||new Set(fields.map(k=>sheet[k].trim().toLowerCase())).size!==fields.length||
+ if(!sheet||!Array.isArray(sheet.keyPoints)||sheet.keyPoints.length!==5||!sheet.keyPoints.every(p=>text(p,12,130))||new Set(sheet.keyPoints.map(p=>p.trim().toLowerCase())).size!==5||!fields.every(k=>text(sheet[k],24))||new Set(fields.map(k=>sheet[k].trim().toLowerCase())).size!==fields.length||
   !Array.isArray(sheet.faq)||sheet.faq.length<2||sheet.faq.length>5||
   !sheet.faq.every(q=>Array.isArray(q)&&q.length===2&&text(q[0],8,130)&&text(q[1],3,260))||
-  new Set(sheet.faq.map(q=>q[0].trim().toLowerCase())).size!==sheet.faq.length)throw Error(id+': incomplete workflow sheet (input, method, output, limits, example and specific FAQs required)');
+  new Set(sheet.faq.map(q=>q[0].trim().toLowerCase())).size!==sheet.faq.length)throw Error(id+': incomplete workflow sheet (five distinct Key Points, input, method, output, limits, example and specific FAQs required)');
 }
 export function archivePaths(data,id){
  const fail=reason=>{throw Error(id+': '+reason)};
