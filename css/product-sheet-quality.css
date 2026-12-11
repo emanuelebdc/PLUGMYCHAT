@@ -1,0 +1,13 @@
+.portable-workflow-grid,.portable-common-technical dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.5rem 0 1.15rem}
+.portable-workflow-grid>div,.portable-common-technical dl>div{border:1px solid currentColor;padding:.75rem;min-width:0}
+.portable-workflow-grid dt,.portable-specific-faq dt,.portable-common-technical dt{font-weight:750}
+.portable-workflow-grid dd,.portable-specific-faq dd,.portable-common-technical dd{margin:.3rem 0 0;overflow-wrap:anywhere}
+.portable-example,.portable-start,.portable-use-cases{margin-top:1rem}
+.portable-example h3,.portable-start h3,.portable-use-cases h3{margin:0 0 .4rem;font-size:1.04rem}
+.portable-example p,.portable-start ul,.portable-use-cases ul{margin:.4rem 0}
+.portable-example-note{font-size:.875rem}
+.portable-specific-faq dl>div+div{margin-top:1rem;padding-top:1rem;border-top:1px solid currentColor}
+.portable-file-list{margin-top:.75rem}
+.portable-file-list>summary{cursor:pointer;min-height:44px}
+.portable-file-list code{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:620px){.portable-workflow-grid,.portable-common-technical dl{grid-template-columns:minmax(0,1fr)}}

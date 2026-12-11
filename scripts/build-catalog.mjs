@@ -4,8 +4,10 @@ import { join, dirname } from 'node:path';
 import { writeProductPages } from './build-product-pages.mjs';
 import { writeCategoryPages } from './build-category-pages.mjs';
 import { writeProjectHome } from './build-project-home.mjs';
+import { archivePaths, validateEditorialSheet } from './sheet-quality.mjs';
 const config=JSON.parse(await readFile('config/catalog-taxonomy.json','utf8'));
 const audienceKeys=Object.keys(config.audiences);
+const qualitySheets=JSON.parse(await readFile('config/product-sheet-quality.json','utf8'));
 const taxonomy={categories:config.categories,audiences:Object.fromEntries(audienceKeys.map(key=>[key,config.audiences[key].label]))};
 const types=new Set(['Plugins','Skills','Prompts','Portable Systems','Agents','Bundles']);
 const purposes=new Set(["research","writing","learning","business","design","workflow","uncategorized"]);
@@ -71,9 +73,10 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  await validateCover(p.cover,slug);
  assert(p.links&&typeof p.links==='object'&&!Array.isArray(p.links),slug+': links must be an object');
  assert(p.prompt===null||typeof p.prompt==='string',slug+': invalid prompt');
- let downloadBytes=null;
+ let downloadBytes=null, zipPaths=[];
  if(p.status==='Released'){
   assert(p.distributionApproved===true,slug+': distribution approval required');
+  validateEditorialSheet(slug,qualitySheets[slug]);
   assert(isText(p.links.download),slug+': released product requires download');
   for(const [k,v] of Object.entries(p.links)){
    assert(['install','source','download'].includes(k)&&isText(v),slug+': invalid action');
@@ -81,6 +84,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
    else {const u=new URL(v);assert(u.protocol==='https:'&&!u.username&&!u.password,slug+': external action must use public HTTPS')}
   }
   p.links.source='https://github.com/emanuelebdc/PLUGMYCHAT/tree/main/products/'+slug;
+  if(p.links.download.startsWith('products/')&&/\.zip$/i.test(p.links.download))zipPaths=archivePaths(await readFile(p.links.download),slug);
   if(p.activationRoot){
    const root=p.activationRoot;
    assert(typeof root==='string'&&(root==='products/'+slug||root.startsWith('products/'+slug+'/'))&&/^[a-zA-Z0-9._/-]+$/.test(root)&&!root.split('/').some(s=>s==='.'||s==='..'||s===''),slug+': invalid activation root');
@@ -120,7 +124,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  const compatibility=isText(p.compatibility)?p.compatibility.trim():p.activationRoot?'AI chat with text input':'See Overview';
  const audiences=p.audiences??audienceKeys.filter(key=>config.audiences[key].products.includes(id));
  assert(Array.isArray(audiences)&&new Set(audiences).size===audiences.length&&audiences.every(key=>audienceKeys.includes(key)),slug+': invalid audience keys');
- products.push({id,name,catalogNumber,type,purpose,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
+ products.push({id,name,catalogNumber,type,purpose,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,qualitySheet:qualitySheets[id],zipPaths,activationRoot:p.activationRoot,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});

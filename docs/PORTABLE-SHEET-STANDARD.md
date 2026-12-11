@@ -1,0 +1,9 @@
+# Portable product sheet · release gate
+
+Every released Portable keeps its stable ID and existing product URL, artwork, primary actions and license. A complete sheet includes: plain-language purpose, audience and use cases; concrete inputs, method, outputs and limits; a marked illustrative example; Copy and ZIP quick start; two or more product-specific FAQs; technical requirements, license/credits and an exact ZIP file inventory. The ZIP file list is generated from the downloaded archive contents, not from its Copy manifest.
+
+Before shipping, review the sheet against the actual source and archive. Make a separate second pass for accuracy, missing steps, forbidden or impossible claims, repetition and plain language. No untested compatibility or measured results may be presented as verified. Test product URL, real cover decoding, completed copy, ZIP download and archive integrity; verify mobile and desktop. Block publication if a required review fails. Use config/product-sheet-quality.json for source-checked editorial records.
+
+## Cover references for future additions
+
+Collect several relevant references rather than reproducing one house template. Use contrasting composition, subjects, materials and illustration or photographic approaches across a batch. Choose an image that communicates this workflow even beside the other covers. Preserve catalog artwork dimensions and make every design legible at thumbnail size. Record reference provenance and avoid copying protected work or unowned assets. No changes to existing covers are implied by this rule.

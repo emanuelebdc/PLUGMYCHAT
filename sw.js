@@ -1,5 +1,5 @@
-const CACHE='plugmychat-v7.206';
-const SHELL=['/','/index.html','/catalog/','/css/project-home.css','/js/project-home.js','/css/style.css','/css/catalog.css','/css/dock.css','/css/overview-boxes.css','/css/product-page.css','/js/app.js','/js/product-page.js','/catalog.json','/manifest.webmanifest','/icons/plug.svg','/icons/plug-192.png','/icons/plug-512.png','/icons/plug-maskable-512.png','/icons/apple-touch-icon.png'];
+const CACHE='plugmychat-v7.207';
+const SHELL=['/','/index.html','/catalog/','/css/project-home.css','/js/project-home.js','/css/style.css','/css/catalog.css','/css/dock.css','/css/overview-boxes.css','/css/product-page.css','/css/product-sheet-quality.css','/js/app.js','/js/product-page.js','/catalog.json','/manifest.webmanifest','/icons/plug.svg','/icons/plug-192.png','/icons/plug-512.png','/icons/plug-maskable-512.png','/icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('plugmychat-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

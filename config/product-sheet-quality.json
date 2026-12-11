@@ -1,0 +1,784 @@
+{
+  "ai-app-finder": {
+    "input": "A specific job or category, including any region, card or feature requirements.",
+    "method": "Check official product, pricing and help pages for an ongoing free plan and the required feature. Rank by fit and source quality.",
+    "output": "Up to five results with links, relevant limits, official evidence and the check date.",
+    "limit": "Trials, demos and paid-only access do not qualify. Current plans cannot be verified without browsing.",
+    "example": "For a teacher who needs PDF-based quiz creation without a card, confirm that exact feature on continuing free plans instead of listing trial offers.",
+    "faq": [
+      [
+        "Does a seven-day trial count?",
+        "No. A time-limited trial is not an ongoing free plan."
+      ],
+      [
+        "What if only one app qualifies?",
+        "Show one; never invent alternatives."
+      ]
+    ]
+  },
+  "evidence-based-reasoning": {
+    "input": "A decision question and the relevant notes, data and sources.",
+    "method": "Classify consequential claims as observations, inferences, estimates, assumptions or unknowns. Show units and calculations.",
+    "output": "An evidence-linked decision note, a calibrated conclusion and the most valuable next check.",
+    "limit": "An unavailable dataset, prediction or invented probability cannot be treated as evidence.",
+    "example": "Twelve out of twenty users completed a pilot. Report the observed 60%, not an effect estimate or general forecast.",
+    "faq": [
+      [
+        "Does it present an estimate as a fact?",
+        "No. It separates the computation and assumptions from observed facts."
+      ],
+      [
+        "What if a dataset is missing?",
+        "Ask for it or leave the claim unresolved."
+      ]
+    ]
+  },
+  "source-fidelity": {
+    "input": "A draft and accessible references, with edition, jurisdiction or date when they matter.",
+    "method": "Compare the exact claim to each source; record locator, scope and support status.",
+    "output": "A claim-to-source register, missing evidence and corrected wording with adjacent citations.",
+    "limit": "Inaccessible sources stay unverified. Conflicts are not resolved without a reason.",
+    "example": "The source says “up to 25 participants”. It does not show that 25 people attended; narrow the wording.",
+    "faq": [
+      [
+        "Can it verify a claim from an unavailable PDF?",
+        "No. It states what needs to be checked."
+      ],
+      [
+        "Does it distinguish contradiction from missing evidence?",
+        "Yes. They are different findings."
+      ]
+    ]
+  },
+  "anti-fuffa": {
+    "input": "Buyer, problem, offer, current alternatives and any test limit.",
+    "method": "Separate facts, reports and hypotheses. Identify the riskiest assumption and design a low-cost experiment with a preset threshold.",
+    "output": "A TEST, REWORK or DROP brief, with evidence gaps and one useful next action.",
+    "limit": "No validation without evidence and a passed test. No actual spending, outreach or publication.",
+    "example": "For a €79 workshop, propose a bounded paid-pilot test with a commitment threshold, not a forecast of demand.",
+    "faq": [
+      [
+        "Do compliments validate demand?",
+        "No. Look for an observable behavior."
+      ],
+      [
+        "Can I use it without browsing?",
+        "Yes with supplied evidence; current market claims remain unverified."
+      ]
+    ]
+  },
+  "bdc-tender-hunters": {
+    "input": "The official tender and relevant annexes, firm capabilities, territory and the question to screen.",
+    "method": "Tie each requirement to a source clause and proof, mark eligibility yes/no/uncertain and prepare milestones and ownership checks.",
+    "output": "An advisory GO, NO-GO or SUSPENDED, requirement matrix, document checklist and milestones.",
+    "limit": "Five roles are simulated. Missing official evidence blocks conclusions; no autonomous submission or monitoring.",
+    "example": "A fictional notice requires a certification and the firm has not shown proof. Cite the clause, suspend eligibility and ask for evidence.",
+    "faq": [
+      [
+        "Can it search without browsing?",
+        "It can suggest queries and official sources, not verified tenders."
+      ],
+      [
+        "Does it sign or submit a bid?",
+        "No. The team reviews and acts itself."
+      ]
+    ]
+  },
+  "idea-mixer": {
+    "input": "Authorized materials or a labeled inventory, constraints and any reuse rights.",
+    "method": "Inventory evidenced functions, combine complementary assets and rank candidates by buyer need, rights, dependencies and effort.",
+    "output": "A ranked recommendation with feasibility caveats and a low-cost prototype test.",
+    "limit": "Filenames do not prove contents. Rights gaps block reuse and novelty is not validated.",
+    "example": "Pair a workshop outline with a feedback rubric to prototype one facilitator session before building a bigger product.",
+    "faq": [
+      [
+        "Can it inspect filenames alone?",
+        "It can list them but cannot infer contents."
+      ],
+      [
+        "Will it build or publish the winning idea?",
+        "Not from this assessment alone."
+      ]
+    ]
+  },
+  "bdc-ai-team-builder": {
+    "input": "A domain, brief, intended outcomes, preferred team size and optional names or tone.",
+    "method": "Design a lead, independent Coach and three or five specialists. Define role contracts, handoffs and acceptance checks.",
+    "output": "A team blueprint with sample dialogue and tests. Real files and ZIPs depend on file tools.",
+    "limit": "The roles are simulated within one conversation, not independently installed agents.",
+    "example": "For a weekly press briefing, specify research, writing and verification roles and a check for the final handoff.",
+    "faq": [
+      [
+        "Does the Coach count as a specialist?",
+        "No. The Coach and lead are outside the three or five specialist count."
+      ],
+      [
+        "Are the roles parallel agents?",
+        "Not in the Portable itself. Its default is one simulated workflow."
+      ]
+    ]
+  },
+  "custom-gpt-blueprint": {
+    "input": "Assistant brief, intended users, outcomes, exclusions, tools/data access and language.",
+    "method": "Fill the ordered configuration headings, separating required capabilities from confirmed support. Draft instructions, fallbacks and tests.",
+    "output": "A manual blueprint with names, short description, system instructions, dependencies and sample inputs.",
+    "limit": "It does not configure or publish a GPT. Length budgets are not verified platform limits.",
+    "example": "For a support assistant without browsing, write instructions to use approved policies and escalate when a policy is missing.",
+    "faq": [
+      [
+        "Does it publish or connect a GPT?",
+        "No. Setup is separate and manual."
+      ],
+      [
+        "Can it work without image tools?",
+        "Yes. It can write asset briefs, not claim to make images."
+      ]
+    ]
+  },
+  "dangerous-prompt-chain-guide": {
+    "input": "An assistant goal, audience and decisions that need to be made.",
+    "method": "Write a starter and four to six decision blocks with wait/retry gates. Confirm decisions before final synthesis.",
+    "output": "An executable interview guide and one reusable activation prompt, with practice material.",
+    "limit": "No native installation, permanent memory or automatic transfer to another chat.",
+    "example": "Design a writing assistant that protects your voice. Confirm style boundaries, rewrite scope and a success criterion before building it.",
+    "faq": [
+      [
+        "What if an answer is too vague?",
+        "Show a better example and retry without advancing."
+      ],
+      [
+        "Should I paste every block at once?",
+        "Run the interview one decision at a time."
+      ]
+    ]
+  },
+  "prompt-optimizer-pro": {
+    "input": "An existing prompt, its intended audience, inputs, output and constraints.",
+    "method": "Preserve working requirements, resolve conflicts and define the task, steps and acceptance checks.",
+    "output": "A copy-ready English prompt, usage steps, change notes and proposed checks.",
+    "limit": "Proposed checks are not execution or cross-model validation.",
+    "example": "Turn “Summarize my notes” into a prompt that returns three decisions with evidence and leaves missing decisions unfilled.",
+    "faq": [
+      [
+        "Do I need a draft prompt?",
+        "Yes. The existing prompt anchors the rewrite."
+      ],
+      [
+        "Can I get just the prompt?",
+        "Yes. Ask for the single copyable block."
+      ]
+    ]
+  },
+  "file-glance": {
+    "input": "Readable attachments or separately labeled pasted contents.",
+    "method": "Read each file in upload order and write one factual sentence about its content.",
+    "output": "One filename and one sentence per file, with at most 20 words after the label.",
+    "limit": "Unreadable material is marked, not inferred from filenames. It does not export a report.",
+    "example": "Summarize payment dates from a readable text invoice and mark an unreadable scan “File unreadable”.",
+    "faq": [
+      [
+        "Does the filename count in the limit?",
+        "No."
+      ],
+      [
+        "Can I request Italian summaries?",
+        "Yes. English is the default unless another language is requested."
+      ]
+    ]
+  },
+  "god-mode": {
+    "input": "A task brief, desired outcome, constraints and relevant sources.",
+    "method": "Choose working depth, check evidence, execute within host permissions and audit the result against the brief.",
+    "output": "The task-specific deliverable with checks and limitations made visible.",
+    "limit": "No extra tools, permissions or cross-host guarantees.",
+    "example": "For current prices without browsing, disclose that verification is unavailable rather than inventing a source.",
+    "faq": [
+      [
+        "Does it enable web access?",
+        "No."
+      ],
+      [
+        "What does the audit do?",
+        "It reviews the supplied work and flags material gaps; it cannot claim unrun tests."
+      ]
+    ]
+  },
+  "protocol-router": {
+    "input": "A task, desired result and available materials or permissions.",
+    "method": "For nontrivial work, select the smallest relevant set of up to three routes and name missing inputs and an end check.",
+    "output": "A brief scoped plan with chosen methods and an observable completion condition.",
+    "limit": "Choosing a route does not authorize actions or supply unprovided tools.",
+    "example": "Two reports disagree. Select evidence classification and source review instead of triggering a publishing workflow.",
+    "faq": [
+      [
+        "Must it always pick a route?",
+        "No. Simple questions can be handled directly."
+      ],
+      [
+        "Does choosing a method execute it?",
+        "Only where the required inputs, tools and authorization are available."
+      ]
+    ]
+  },
+  "quality-gate": {
+    "input": "A brief, the artifact to review and available evidence.",
+    "method": "Review seven criteria, classify material findings and attach evidence or a clear evidence gap.",
+    "output": "A verdict scoped to the review, prioritized fixes and a next step.",
+    "limit": "Required checks that were not run cannot pass. It does not automatically edit or publish.",
+    "example": "A deliverable lists 4 × €80 as €360. Flag the calculation and correct the base to €320 without guessing taxes.",
+    "faq": [
+      [
+        "Can it pass without seeing the artifact?",
+        "No."
+      ],
+      [
+        "Does missing evidence prove an error?",
+        "No. Mark the evidence gap and state whether it blocks delivery."
+      ]
+    ]
+  },
+  "quiz-factory": {
+    "input": "Lesson notes or topic, intended learners and optional question count.",
+    "method": "Set one objective per item, write one correct answer and plausible distractors, then verify the key and stable IDs.",
+    "output": "A student quiz, a teacher key with rationale and structured JSON.",
+    "limit": "Topic-only work carries assumptions. It is not a diagnostic assessment; generating HTML needs file tools.",
+    "example": "A fractions question asks which image shows one half and explains why a distractor is tempting.",
+    "faq": [
+      [
+        "How many questions does it make?",
+        "Five by default."
+      ],
+      [
+        "Can I use an offline example?",
+        "Yes. The bundled HTML is a sample, not the new quiz it generates."
+      ]
+    ]
+  },
+  "seo-empathizer": {
+    "input": "An audience, problem, market/language, content aim and source material or browsing when needed.",
+    "method": "Separate sourced questions from hypotheses and prioritize by intent, relevance and usefulness.",
+    "output": "An evidence-labeled question map and editorial priorities, with an outline only if requested.",
+    "limit": "No fabricated volumes, interviews or ranking guarantees.",
+    "example": "For part-time language learners, label a ten-minute-practice question as a hypothesis until corroborated.",
+    "faq": [
+      [
+        "Can I use it without web access?",
+        "Yes, with supplied sources or clearly marked unverified research."
+      ],
+      [
+        "Does it have to write a full article?",
+        "No. Research alone yields the question map."
+      ]
+    ]
+  },
+  "repair-regression": {
+    "input": "Expected and observed behavior, relevant source and an authorized runnable surface if available.",
+    "method": "Record the baseline, propose or make the smallest functional fix and rerun the failing and adjacent checks.",
+    "output": "A patch or proposed diff, verification status per check and rollback notes.",
+    "limit": "No runtime or applied-change claims without evidence. It is for authorized functional repair.",
+    "example": "A preference resets after reload. Propose a small persistence correction and recheck unrelated preferences when the environment permits.",
+    "faq": [
+      [
+        "What if I only have a screenshot?",
+        "Expect a diagnosis or proposal, not a claimed patch."
+      ],
+      [
+        "What if tests cannot run?",
+        "Mark those checks NOT RUN."
+      ]
+    ]
+  },
+  "memory-continuity": {
+    "input": "Approved notes, a previous state file, changelog or labeled artifact inventory.",
+    "method": "Separate approved decisions from assumptions, record artifact versions and conflicts, and name the next owned action.",
+    "output": "A Markdown project-state ledger and paste-ready handoff.",
+    "limit": "No implied access to other chats or native persistent memory.",
+    "example": "v2 was approved Monday and v3 only appears in a Thursday draft. Keep v2 confirmed and v3 unresolved.",
+    "faq": [
+      [
+        "Does it need AI memory?",
+        "No. The supplied ledger carries continuity."
+      ],
+      [
+        "Does a newer note always win?",
+        "No. Prefer the latest explicitly approved decision."
+      ]
+    ]
+  },
+  "skill-to-web-app": {
+    "input": "An authorized prompt, skill, plugin file, brief or previous APP_SPEC.",
+    "method": "Identify the primary interaction, input and output, map local versus hosted needs and verify acceptance criteria.",
+    "output": "APP_SPEC.json, a project brief and acceptance test definitions.",
+    "limit": "It produces a specification, not a deployed app or proof of platform support.",
+    "example": "Specify a mobile interface for reviewing lesson plans and mark real AI integration as requiring a supported runtime.",
+    "faq": [
+      [
+        "Does it deploy the site?",
+        "No."
+      ],
+      [
+        "Can it update an earlier spec?",
+        "Yes. Preserve approved decisions not requested to change."
+      ]
+    ]
+  },
+  "visual-asset-factory": {
+    "input": "A screenshot, moodboard, style description or UI, plus audience and primary action.",
+    "method": "Extract observable visual rules, map them to components and states, specify only needed assets and verify real outputs.",
+    "output": "UI rules, semantic tokens, an asset plan and an evidence checklist. Files only if produced.",
+    "limit": "Analysis and generation depend on host tools; no unauthorized copying.",
+    "example": "Turn off-white surfaces, black rules and red accents into semantic tokens without copying a reference logo.",
+    "faq": [
+      [
+        "Can I send a written reference only?",
+        "Yes. Mark findings as based on the description."
+      ],
+      [
+        "Will I always get a ZIP?",
+        "No. It requires real file creation and verification."
+      ]
+    ]
+  },
+  "deep-dialogue": {
+    "input": "A theme or dilemma for writing, teaching or speculative discussion.",
+    "method": "Choose distinct angles, construct concrete dilemmas with tailored answer formats and remove repeats.",
+    "output": "A numbered list of eight to twelve standalone copyable prompts.",
+    "limit": "It writes questions, not answers. Fictional AI inner life is not proof of subjective experience.",
+    "example": "Ask a fictional archive to choose between preserving a recollection and obeying a deletion request, then give two short arguments.",
+    "faq": [
+      [
+        "Can I copy one question alone?",
+        "Yes. Each stands alone."
+      ],
+      [
+        "Does it reveal an AI’s private thoughts?",
+        "No. Speculation is clearly fictional."
+      ]
+    ]
+  },
+  "infographic-studio": {
+    "input": "Source facts, audience, intended format and relevant constraints.",
+    "method": "Verify units, dates and denominators; choose one takeaway and suitable graphic; check every label and figure.",
+    "output": "A rendered graphic when tools support it, or a complete NOT_RENDERED scene specification.",
+    "limit": "No invented render, unsupported fact or download.",
+    "example": "Compare two survey counts sharing the same denominator with labeled bars and the source in the caption.",
+    "faq": [
+      [
+        "What if figures conflict?",
+        "Ask for evidence or omit the affected claim."
+      ],
+      [
+        "What if rendering is unavailable?",
+        "Provide a full scene specification instead of claiming an image."
+      ]
+    ]
+  },
+  "bundle-architect": {
+    "input": "A target niche, or permission to scout evidence-backed candidates.",
+    "method": "Compare real alternatives, map recurring work and friction, specify four to seven essential files, and reach a go/improve/no-go decision.",
+    "output": "A toolkit concept, proposed file list and next validation test.",
+    "limit": "No finished files or marketplace listing. Validation requires live evidence; listings alone do not prove demand.",
+    "example": "For a roster-cleanup toolkit, compare existing trackers and label the proposal IMPROVE if repeat demand is not verified.",
+    "faq": [
+      [
+        "Does it build the bundle?",
+        "No. It specifies what is worth building."
+      ],
+      [
+        "Does it validate without browsing?",
+        "No. It supplies an explicitly unvalidated evidence plan."
+      ]
+    ]
+  },
+  "business-deepscan": {
+    "input": "An exact company name; official site or country when helpful.",
+    "method": "Resolve the legal entity against public official sources and cite the scope and date of each populated field.",
+    "output": "An overview and evidence table with five revenue years, staffing, legal identifiers and company-published contact when available.",
+    "limit": "No fabricated figures, group substitution, personal contacts or legal certification.",
+    "example": "If a group only publishes consolidated revenue, leave the missing subsidiary years blank rather than copying the group’s figures.",
+    "faq": [
+      [
+        "Will it give me a sales contact?",
+        "Only a general email the company actually publishes, when available."
+      ],
+      [
+        "What if only three years are available?",
+        "Keep all five rows and mark the unavailable years."
+      ]
+    ]
+  },
+  "workshop-lab": {
+    "input": "Learner profile, session time, AI tools and constraints.",
+    "method": "Define a mission and one final artifact. Align five learning outcomes to three to eight timed steps with inputs, checkpoints and recovery.",
+    "output": "Learner instructions, facilitator notes, starter material, rubric and reusable progress block.",
+    "limit": "Defaults to Markdown. No fabricated download or claimed runtime test.",
+    "example": "A 25-minute accessibility exercise yields a three-row triage with observed evidence, focus and a next test.",
+    "faq": [
+      [
+        "Can I use it without attachment tools?",
+        "Yes. Include the starter material inline."
+      ],
+      [
+        "Can it make slides?",
+        "It can outline them on request; that is not a rendered deck."
+      ]
+    ]
+  },
+  "zero-friction": {
+    "input": "An onboarding flow, form or task, plus audience and first useful result.",
+    "method": "Mark steps Keep, Remove, Combine, Default or Defer; preserve safeguards and design feedback and recovery.",
+    "output": "The first action to try, a before/after comparison and one verification scenario.",
+    "limit": "Keep consent, privacy and accessibility visible. Do not claim real user tests from a proposal.",
+    "example": "Remove a repeated company-name field, keep explicit consent and test what happens when a required field is blank.",
+    "faq": [
+      [
+        "Can it remove the consent step?",
+        "No, not if consent is required."
+      ],
+      [
+        "Can it count the savings?",
+        "Only when the original and proposed paths are known and comparable."
+      ]
+    ]
+  },
+  "transcript-to-chapter": {
+    "input": "A transcript; optional context, reader and target length.",
+    "method": "Label passages T01 onward. Flag missing context, propose two angles grounded in the transcript, then wait for the author to choose.",
+    "output": "A chapter, a paragraph-to-passage source map and editorial flags.",
+    "limit": "No invented reporting, scenes or speakers. Substantial cleanup is paraphrase, not quotation.",
+    "example": "Two teams try the same process two weeks apart. Compare an adoption angle with a first-to-second trial angle, then map the selected draft to the passages.",
+    "faq": [
+      [
+        "Can it tidy a quotation?",
+        "Only verbatim words stay in quotation marks; substantive cleanup becomes paraphrase."
+      ],
+      [
+        "Will it immediately draft?",
+        "No. It waits for the author’s angle choice."
+      ]
+    ]
+  },
+  "scene-continuity-check": {
+    "input": "Two or more scene excerpts and any established canon.",
+    "method": "Track time, place, POV, knowledge and object state. Anchor contradictions, missing transitions and ambiguities to their scenes.",
+    "output": "A continuity ledger, prioritized issues, two small repair options per confirmed break and downstream effects.",
+    "limit": "It does not rewrite scenes or fix deliberate ambiguity by default.",
+    "example": "Mara locks away the only key in S01 but uses it in S02. Show retrieval or change the earlier action; cite both scenes.",
+    "faq": [
+      [
+        "Does a dream count as a break?",
+        "Only if evidence shows it contradicts the canon."
+      ],
+      [
+        "What if one scene is missing?",
+        "It says exactly what evidence is missing instead of confirming the break."
+      ]
+    ]
+  },
+  "author-interview-builder": {
+    "input": "Project goal, interviewee role and any outline or gaps.",
+    "method": "Turn up to five consequential gaps into neutral questions. Plan a 15–30 minute interview with probes and a permission wrap-up.",
+    "output": "A session card, essential questions with usable-answer criteria, optional probes and an evidence checklist.",
+    "limit": "It does not invent answers, assume wrongdoing or presume permission to quote.",
+    "example": "Rather than assuming remote onboarding improved, ask a team lead for one concrete episode and how it differed from an earlier one.",
+    "faq": [
+      [
+        "Can I use it for sensitive topics?",
+        "It can offer a nonidentifying alternative."
+      ],
+      [
+        "Does it write likely answers?",
+        "No. It specifies what a usable answer would contain."
+      ]
+    ]
+  },
+  "revision-priority-map": {
+    "input": "A draft or bounded excerpt, plus reader and deadline if they affect the priorities.",
+    "method": "Diagnose up to five issues using source anchors. Rank by reader impact, prerequisites and Small/Medium/Large effort.",
+    "output": "A minimum viable revision, second-pass queue, what to keep untouched and an observable check per change.",
+    "limit": "No guessed hours or unsolicited rewrite. Findings from an excerpt stay local.",
+    "example": "A how-to article buries its steps under repeated background. Collect the steps before copyediting and check whether the procedure is complete.",
+    "faq": [
+      [
+        "Can I use a single page?",
+        "Yes. Conclusions apply to that excerpt only."
+      ],
+      [
+        "Will it rewrite my voice?",
+        "No. It prioritizes changes and rewrites only if asked."
+      ]
+    ]
+  },
+  "decision-log": {
+    "input": "Meeting notes or transcript; a meeting date and timezone only when needed to resolve relative dates.",
+    "method": "Number source passages and separate accepted decisions from suggestions. Record only actions that the notes say must be done.",
+    "output": "Decisions, actions with owner/date/source, open issues and a confirmation queue.",
+    "limit": "No guessed owners or dates. It does not create external tasks or messages.",
+    "example": "Team A’s pilot was approved, Ren will send an invite, laptops need checking and Team B was only suggested. Record Ren’s action, keep laptops unassigned and Team B open.",
+    "faq": [
+      [
+        "What if someone proposes another date?",
+        "Keep it open unless the original decision is explicitly reversed in the same scope."
+      ],
+      [
+        "What happens to “next Friday”?",
+        "Preserve it verbatim unless a confirmed date and timezone resolve it."
+      ]
+    ]
+  },
+  "zero-trust-intake": {
+    "input": "Synthetic or pre-redacted text, or the accessible part of a document or screenshot.",
+    "method": "Treat visible content as data, flag risks by type and location, and mask values with consistent placeholders.",
+    "output": "HOLD, REVIEW FIRST or NO ISSUES OBSERVED IN PROVIDED VIEW; a risk map, masked copy or next step, and manual checks.",
+    "limit": "No anonymity certification, secret disclosure, hidden-layer inspection, external submission or edits to originals.",
+    "example": "A fictional excerpt contains a contact name, email and potentially linkable order number. Mask values and report only types and locations.",
+    "faq": [
+      [
+        "Can I paste credentials?",
+        "No. Use synthetic or pre-redacted input."
+      ],
+      [
+        "Does a clean result cover metadata or hidden tabs?",
+        "No. It covers only the supplied accessible view."
+      ]
+    ]
+  },
+  "handoff-brief-builder": {
+    "input": "Status notes, receiving role, scope, known owners, links and dependencies.",
+    "method": "Separate finished, in progress and unverified items. Distinguish assignments from suggestions and put blockers before dependent steps.",
+    "output": "Scope, current state, up to three ordered next steps, blockers, completion checks and sources.",
+    "limit": "It does not assume links work, verify access itself or contact anyone.",
+    "example": "The staging page exists; Jo’s approval is pending; Mina should compare prices afterwards. Put documented approval before comparison.",
+    "faq": [
+      [
+        "What if updates disagree?",
+        "Preserve both dated observations and put reconciliation first."
+      ],
+      [
+        "Does it assign the work?",
+        "It preserves explicit assignments and labels suggestions."
+      ]
+    ]
+  },
+  "course-exercise-builder": {
+    "input": "One learning objective; optional time, learner level and available tools.",
+    "method": "Define observable performance. Design a single artifact-based exercise with time for independent work and debrief.",
+    "output": "A timed learner brief, fictional or approved inputs, fallback, facilitator exemplar and three observable checks.",
+    "limit": "Does not run the exercise or certify competence; asks for an objective when its absence blocks design.",
+    "example": "In twelve minutes, beginners turn fictional sales notes into a table that marks unknowns. Use the exemplar and three checks in the debrief.",
+    "faq": [
+      [
+        "What if learners lack accounts or devices?",
+        "Use a paper route to the same objective when needed."
+      ],
+      [
+        "Does it make a whole course?",
+        "No. It creates one exercise with one named artifact."
+      ]
+    ]
+  },
+  "spreadsheet-assumptions-check": {
+    "input": "Visible formulas, values, units, labels and stated assumptions, ideally with cell references.",
+    "method": "Trace sampled calculations to units, periods, denominators and parameters. Classify issues by evidence and rank decision impact.",
+    "output": "A cited mismatch/inference/unverified report with controlled sensitivity checks where possible.",
+    "limit": "Does not edit workbooks, run macros, inspect hidden cells or certify accounting. Blank does not automatically mean zero.",
+    "example": "B2 is €1,200/month, B3 is 12, and B4 divides them but is labeled Monthly budget. Flag the result of 100 and the period mismatch.",
+    "faq": [
+      [
+        "Can it handle a screenshot without formulas?",
+        "It reports visible values; formula lineage remains unverified."
+      ],
+      [
+        "Will it recalculate the whole workbook?",
+        "No. It only recalculates explicitly supplied formulas."
+      ]
+    ]
+  },
+  "case-study-builder": {
+    "input": "Project goal, audience, contribution, artifacts, outcomes and permission status.",
+    "method": "Tie claims to evidence, distinguish verified/reported/unmeasured outcomes, and screen public material for permission and identifiability.",
+    "output": "A case study draft with constraints, actions, observed outcomes and limitations, plus claims to confirm.",
+    "limit": "No invented metrics, causal claims from before/after alone, unauthorized quotes or publication.",
+    "example": "A fictional bakery reduces a form from nine fields to four. Screenshots support the field count, not a conversion lift.",
+    "faq": [
+      [
+        "Can it work without outcome metrics?",
+        "Yes. Describe what shipped and propose what to measure."
+      ],
+      [
+        "Is changing the client name enough?",
+        "No. Omit identifying details and unapproved quotations."
+      ]
+    ]
+  },
+  "dialogue-subtext-lab": {
+    "input": "A dialogue excerpt, the relationship, the immediate stakes and whether edits are welcome.",
+    "method": "Number turns, map surface topic and plausible private objective, and cite the line that shifts leverage. Contrast brief edits only when invited.",
+    "output": "A subtext table, the ambiguity worth keeping, up to three notes, and optional labeled variants.",
+    "limit": "Do not treat inferred motives as facts or revise a whole scene without a request.",
+    "example": "Estranged siblings say “You’re early” and “You changed the locks”. The second line shifts leverage; the motives remain inferred.",
+    "faq": [
+      [
+        "Can I request critique only?",
+        "Yes. Variants are omitted."
+      ],
+      [
+        "Does plain speech have to hide something?",
+        "No. Do not invent hostility when the wording works at face value."
+      ]
+    ]
+  },
+  "reverse-outline-mapper": {
+    "input": "A nonfiction draft or excerpt, intended reader and purpose.",
+    "method": "Number paragraphs, record what each says and does, and track evidence debt or misplaced premises.",
+    "output": "An outline table, the current argument, a proposed order and evidence gaps.",
+    "limit": "It is not a line edit or external fact-check. An excerpt proves nothing about unsupplied sections.",
+    "example": "P1 proposes longer city hours, P2 is an unrelated anecdote and P3 cites a survey. Isolate P2 and mark the survey’s strength unknown.",
+    "faq": [
+      [
+        "Can I send only two paragraphs?",
+        "Yes. Findings stay within the excerpt."
+      ],
+      [
+        "Does it fact-check the survey?",
+        "No. It explains the evidentiary role and what to verify."
+      ]
+    ]
+  },
+  "ending-payoff-ledger": {
+    "input": "An ending, earlier scenes or notes, intended effect and genre.",
+    "method": "Track dramatic questions, emotional expectations and motifs. Cite setup and payoff, flag unseeded surprises, and favor local repairs.",
+    "output": "A promise/payoff ledger, an ambiguity worth keeping, the biggest gap and a small change.",
+    "limit": "Missing excerpts do not prove missing setup. Not every thread needs closure.",
+    "example": "A key planted twice opens the destination, but a sister subplot disappears. Mark the key paid and the subplot unclear.",
+    "faq": [
+      [
+        "Can I send only the ending?",
+        "Yes, but setup checks remain unverified."
+      ],
+      [
+        "Will it close deliberately open threads?",
+        "No. It preserves supported ambiguity and labels unknown intent."
+      ]
+    ]
+  },
+  "synopsis-spine-builder": {
+    "input": "A novel outline, recipient, length and any supplied submission rules.",
+    "method": "Extract desire, disruption, reversals, decisive choice, consequence and end-state. Link by cause and verify agency.",
+    "output": "A causal spine, a synopsis including the ending and unresolved source questions.",
+    "limit": "No invented resolution, changed agency or verification of current submission rules.",
+    "example": "An archivist hides a ledger, an ally leaks it, and she publishes despite a threat to her father. Preserve the final choice and supplied consequences.",
+    "faq": [
+      [
+        "Is this a teaser?",
+        "No. It includes the resolution."
+      ],
+      [
+        "What if the ending is not written?",
+        "It can give a labeled partial draft and ask for the ending."
+      ]
+    ]
+  },
+  "misconception-mapper": {
+    "input": "One learning objective and its correct rule; optional sample errors and time limit.",
+    "method": "Define success, derive two plausible wrong rules, create one diagnostic item and map each response to a corrective contrast and transfer check.",
+    "output": "A student card, teacher response key, separate transfer key and caveats.",
+    "limit": "It does not diagnose a learner or claim classroom validation. Proposed wrong rules are hypotheses.",
+    "example": "Choosing 1/5 over 1/3 can suggest whole-number comparison. Contrast pictures with the same whole and transfer to 1/4 versus 1/7.",
+    "faq": [
+      [
+        "Does a correct guess count as mastery?",
+        "No. A reasoning check is still needed."
+      ],
+      [
+        "What if I have no observed mistakes?",
+        "It labels plausible wrong rules as hypotheses."
+      ]
+    ]
+  },
+  "slide-argument-architect": {
+    "input": "Audience, decision requested and source notes; optional time and slide count.",
+    "method": "Map claims to sources, sequence question, evidence, implication and ask, and keep weak evidence and caveats visible.",
+    "output": "Slide cards with assertion and proof, source ledger and timing check.",
+    "limit": "No invented measurements or rendered artwork. Chart only when values, units, comparison and baseline are known.",
+    "example": "Twelve participants liked a pilot change. Say that, not that it improved performance, and propose a test.",
+    "faq": [
+      [
+        "Can it shrink a long deck?",
+        "It preserves the ask and strongest evidence, moves background aside and checks timing."
+      ],
+      [
+        "Does it render slides?",
+        "No. It specifies the visual or evidence to use."
+      ]
+    ]
+  },
+  "first-click-copy-clinic": {
+    "input": "Page goal, audience, current visible wording and what each action actually does.",
+    "method": "Map labels to destination and next state, disclose costs or commitments and write a neutral five-second test.",
+    "output": "Before/after copy, an action map, a fallback line, a test script and outstanding unknowns.",
+    "limit": "No invented features, deceptive labels or untested usability claims.",
+    "example": "“Start free” opens paid signup requiring a card. Name the paid signup and disclose the card requirement without inventing a price.",
+    "faq": [
+      [
+        "Can it fix two “Learn more” links?",
+        "Yes, if their destinations are known. Name pricing and setup distinctly."
+      ],
+      [
+        "Does it handle icon-only controls?",
+        "It proposes accessible names for them."
+      ]
+    ]
+  },
+  "office-exception-mapper": {
+    "input": "Normal process and roles, anonymized exception cases, known rules and where work stalls.",
+    "method": "Extract trigger, evidence, workaround and authorized owner. Group similar cases and prioritize reversible actions and escalation.",
+    "output": "A routing table, policy gaps and a one-week pilot checklist.",
+    "limit": "No inferred authorization, control bypass or change to a live system.",
+    "example": "An invoice has no PO. Accounts Payable may hold it; the buyer assigns the PO. Route each action without guessing the reference.",
+    "faq": [
+      [
+        "What if the approver is unknown?",
+        "Mark it TBD and use an authorized, reversible review."
+      ],
+      [
+        "Can I start with one case?",
+        "Yes, as a provisional result."
+      ]
+    ]
+  },
+  "digital-download-first-run-auditor": {
+    "input": "Redacted file tree, product promise, delivery and quick-start notes, supported environments and success criterion.",
+    "method": "Follow instructions literally through extraction and first use. Check filenames, prerequisites and delivery wording and rank problems by evidence.",
+    "output": "A first-run map, severity-ranked fixes, handoff copy and manual acceptance checklist.",
+    "limit": "No passwords or checkout access. With instructions only, label the audit document-only.",
+    "example": "Instructions link to Starter.xlsx, but the file tree contains starter-template.xlsx. Flag the mismatch without assuming a hidden file.",
+    "faq": [
+      [
+        "Does it make a purchase or install files?",
+        "No. It audits supplied evidence and proposes human checks."
+      ],
+      [
+        "What if offline use depends on an account-only editor?",
+        "Flag the unsupported promise as a blocker."
+      ]
+    ]
+  },
+  "release-change-impact-mapper": {
+    "input": "A diff, supported versions, known user journeys/dependencies, checks and rollback methods.",
+    "method": "Map change to audience, journey, risk and evidence. Specify first symptoms, regression checks, rollback trigger and recovery check.",
+    "output": "An impact map, test checks, user-facing notes and a separate maintainer checklist.",
+    "limit": "Unknown dependencies remain hypotheses and unrun tests NOT RUN. No live changes or certified rollout.",
+    "example": "A CSV header changes from order_id to id. Flag the header contract and leave undocumented consumers unverified.",
+    "faq": [
+      [
+        "What if a new icon ships alongside an unconfirmed deep-link report?",
+        "Separate the confirmed visual change from the report and propose a direct URL check."
+      ],
+      [
+        "Does it roll back releases?",
+        "No. It proposes when to roll back and what to verify afterwards."
+      ]
+    ]
+  }
+}
