@@ -175,11 +175,11 @@ export async function writeProductPages(products){
   const standardSummary=qs?'<p class="intro store-intro">'+esc(intro)+'</p><h2 id="portable-key-points" class="store-benefits-title"><span>Key Points</span></h2><ul class="store-highlights store-description-checks" role="list" aria-labelledby="portable-key-points" data-key-points>'+qs.keyPoints.map(point=>'<li data-key-point><span class="store-point-icon" aria-hidden="true">'+icon('check')+'</span><span>'+esc(point)+'</span></li>').join('')+'</ul>':'';
   const standardOverview=qs?disclosure('Overview','info','overview-panel store-catalog-overview',
     catalogFacts||overview+'<div class="portable-summary-output"><strong>What you get</strong><p>'+esc(qs.output)+'</p></div>'):'';
-  const standardBody=qs?'<div data-portable-standard="repair-regression-v1">'+
+  const standardBody=qs?
    standardOverview+workflowPanel+
    disclosure('What’s Inside the ZIP','package','inventory-panel store-split-contents',items+allZipFiles)+
    (catalogOverview?disclosure('Technical Specifications','document','store-split-technical',catalogDetails):newTechnical)+
-   disclosure('License &amp; Credits','shield','store-split-legal',catalogLegal||overviewLicense)+specificFAQ+'</div>':'';
+   disclosure('License &amp; Credits','shield','store-split-legal',catalogLegal||overviewLicense)+specificFAQ:'';
   const actionBar=`<nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete portable system, then paste into your AI" disabled>${toolbarIcon('copy')}</button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP" title="Download ZIP">${toolbarIcon('download')}</a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}</button><button id="share-system" type="button" aria-label="Share" title="Share" disabled>${toolbarIcon('share')}</button></nav>`;
   const installButton=`<button id="install-page-app" class="install-page-app" type="button" aria-describedby="install-page-help" disabled><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8v7m-3-3 3 3 3-3"/></svg><span>Install App</span></button>`;
   const compactLayout=Boolean(store||sales);
@@ -196,7 +196,7 @@ ${activationMetadata}
 </head><body data-portable="${esc(p.id)}"><a class="skip-main" href="#sheet-main">Skip to product details</a>
 <div class="catalog-head"><nav aria-label="Product navigation"><a href="/catalog/" id="catalog-back" aria-label="Close and return to catalog" title="Close and return to catalog"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></a>${pages}<a class="sheet-view-control" id="sheet-view-mini" href="/catalog/?display=mini" aria-label="View: Full Sheet. Switch to Mini" title="View: Full Sheet. Switch to Mini"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16"/><path d="M9 7h6m-6 5h6m-6 5h6"/></svg><span>Full Sheet</span></a></nav></div>
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
-<main id="sheet-main" tabindex="-1"><article><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1>${w.claimLine?'<p class="masthead-claim">'+esc(w.claimLine)+'</p>':''}<div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${compactLayout?'':installButton}</div></header>${actionBar}${compactLayout?'':installHelp}
+<main id="sheet-main" tabindex="-1"><article data-portable-standard="repair-regression-v1"><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800"><div><h1>${esc(title)}</h1>${w.claimLine?'<p class="masthead-claim">'+esc(w.claimLine)+'</p>':''}<div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${compactLayout?'':installButton}</div></header>${actionBar}${compactLayout?'':installHelp}
 ${activationFallback}
 <div class="product-summary">${standardSummary}
 </div>
