@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile, mkdir, cp, rm, stat } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { writeProductPages } from './build-product-pages.mjs';
-import { writeCategoryPages } from './build-category-pages.mjs';
+
 import { writeProjectHome } from './build-project-home.mjs';
 import { archivePaths, validateEditorialSheet } from './sheet-quality.mjs';
 const config=JSON.parse(await readFile('config/catalog-taxonomy.json','utf8'));
@@ -127,11 +127,10 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  products.push({id,name,catalogNumber,type,purpose,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,qualitySheet:qualitySheets[id],zipPaths,activationRoot:p.activationRoot,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
-for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons','fonts'])await cp(join("site",f),join('dist',f),{recursive:true});
+for(const f of ['manifest.webmanifest','sw.js','css','js','icons','fonts'])await cp(join("site",f),join('dist',f),{recursive:true});
 for(const f of assets){const out=join('dist',f);await mkdir(dirname(out),{recursive:true});await cp(f,out)}
 await writeFile('dist/catalog.json',JSON.stringify(products,null,2)+'\n');
 await writeProductPages(products);
-await writeCategoryPages(products,taxonomy);
-await writeProjectHome(products);
+await writeProjectHome(products,taxonomy);
 console.log('PLUGMYCHAT: validated and built '+products.length+' product(s).');
 await writeFile('dist/version.json',JSON.stringify({commit:process.env.WORKERS_CI_COMMIT_SHA||'local',released:products.filter(p=>p.status==='Released').length}));

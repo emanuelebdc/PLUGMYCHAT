@@ -15,24 +15,10 @@ favorite.addEventListener('click',()=>{try{const set=new Set(saved());if(set.has
 window.addEventListener('storage',e=>{if(e.key==='plugmychat-favorites')sync()});
 const catalogBack=q('catalog-back');
 const referrer=(()=>{try{const url=new URL(document.referrer);return url.origin===location.origin?url:null}catch{return null}})();
-const isCategoryPath=p=>/^\/category\/[a-z-]+\/$/.test(p);
-function readBrowseContext(){
- if(!referrer)return null;
- try{
-  const context=JSON.parse(sessionStorage.getItem('plugmychat-browse-return')||'null');
-  const ids=JSON.parse(sessionStorage.getItem('plugmychat-browse-order')||'[]');
-  if(!context||!(context.path==='/catalog/'||isCategoryPath(context.path))||!Array.isArray(ids)||!ids.includes(id)||!(Date.now()-context.at<=86400000))return null;
-  if(referrer.pathname!=='/catalog/'&&!isCategoryPath(referrer.pathname)&&!referrer.pathname.startsWith('/portable/'))return null;
-  return {context,ids};
- }catch{return null;}
+if(referrer && /^\/(portablez|favorites|category|latest|categories)\//.test(referrer.pathname)){
+ catalogBack.href=referrer.href;
+ catalogBack.textContent='← Back';
 }
-const browseContext=readBrowseContext();
-if(browseContext){
- const path=new URL(browseContext.context.path,location.origin);
- if(browseContext.context.favorites)path.searchParams.set('view','favorites');
- path.searchParams.set('resume','1');catalogBack.href=path.pathname+path.search;
- path.searchParams.set('display','mini');q('sheet-view-mini').href=path.pathname+path.search;
-}else if(referrer&&isCategoryPath(referrer.pathname))catalogBack.href=referrer.pathname;
 share.addEventListener('click',async()=>{const url=document.querySelector('link[rel="canonical"]').href;if(navigator.share){try{await navigator.share({title:document.querySelector('h1').textContent,url});return}catch(e){if(e.name==='AbortError')return}}await copy(url)});
 let catalogPromise;
 function loadCatalog(){
@@ -42,8 +28,6 @@ function loadCatalog(){
 copyButton.addEventListener('click',async()=>{markTip('copy');copyButton.disabled=true;try{if(!payload){const p=(await loadCatalog()).find(x=>x.id===id);if(!p?.prompt||p.status!=='Released')throw Error('not released');payload=p.prompt}await copy(payload)}catch{notify('Could not load the complete system. Try again or use ZIP.')}finally{copyButton.disabled=false}});
 const browseKey='plugmychat-browse-order';
 function browseOrder(catalog){
- const byId=new Map(catalog.map(p=>[p.id,p]));
- if(browseContext)return [...new Set(browseContext.ids)].map(x=>byId.get(x)).filter(Boolean);
  return catalog.filter(p=>p.status==='Released'&&p.webPage);
 }
 const prev=q('previous-product'),next=q('next-product');
@@ -81,7 +65,7 @@ function go(direction,fromSwipe=false){
  traveling=true;if(fromSwipe)markTip('swipe');
  const url=new URL(anchor.href);
  if(url.pathname.startsWith('/portable/'))try{sessionStorage.setItem('plugmychat-entry-motion',JSON.stringify({path:url.pathname,direction,at:Date.now()}))}catch{}
- const jump=()=>browseContext?location.replace(url.href):location.assign(url.href);
+ const jump=()=>location.assign(url.href);
  if(!canAnimate()){clearDrag();jump();return true;}
  const x=dragX;flight?.cancel();
  flight=product.animate([{transform:'translateX('+x+'px)',opacity:product.style.opacity||1},{transform:'translateX('+(-direction*105)+'px)',opacity:.3}],{duration:145,easing:'ease-in',fill:'forwards'});

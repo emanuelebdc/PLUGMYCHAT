@@ -2,12 +2,13 @@ const $=s=>document.querySelector(s);
 const cards=[...document.querySelectorAll('article')], grid=$('.grid'), search=$('input');
 const filters=[...document.querySelectorAll('.filters button')];
 const key='plugmychat-favorites';
-let category='',onlySaved=false,installEvent,saved=new Set();
+let category='',onlySaved=location.pathname==='/favorites/'||new URLSearchParams(location.search).get('view')==='favorites',installEvent,saved=new Set();
 function restore(){
  try{ saved=new Set(JSON.parse(localStorage.getItem(key)||'[]')) }catch{}
  render();
 }
 function render(){
+ if(!grid)return;grid.hidden=false;
  let count=0;
  const terms=search.value.toLowerCase().trim().split(/\s+/);
  for(const card of cards){
@@ -25,10 +26,11 @@ function render(){
  for(const button of filters) button.setAttribute('aria-pressed',button.dataset.group===category);
 }
 filters.forEach(b=>b.onclick=()=>{category=b.dataset.group;render()});
+if(grid){
 search.oninput=render;
-$('#saved').onclick=()=>{onlySaved=!onlySaved;render()};
-$('#empty button').onclick=()=>{category=search.value='';onlySaved=false;render()};
-$('select').onchange=e=>{
+$('#saved').onclick=()=>{if(location.pathname==='/favorites/')location.href='/portablez/';else{onlySaved=!onlySaved;render()}};
+$('#empty button').onclick=()=>{if(location.pathname==='/favorites/'){location.href='/portablez/';return}category=search.value='';onlySaved=false;render()};
+$('.tools select').onchange=e=>{
  const order=e.target.selectedIndex,list=cards.slice();
  if(order===1)list.sort((a,b)=>a.querySelector('h2').textContent.localeCompare(b.querySelector('h2').textContent));
  if(order===2)list.reverse();
@@ -41,6 +43,7 @@ grid.onclick=e=>{
  try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{}
  render();
 };
+}
 window.addEventListener('pageshow',restore);
 window.addEventListener('storage',restore);
 restore();

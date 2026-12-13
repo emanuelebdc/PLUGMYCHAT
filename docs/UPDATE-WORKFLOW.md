@@ -12,9 +12,8 @@ GitHub is the source. Cloudflare serves the generated PWA. Start from the curren
 
 ## App behavior to preserve
 
-- The catalog opens with search and Mini cards. Its utility controls cycle **Name → Category → Audience** and **Mini → Expanded → Full Sheet**. The bottom dock is **Catalog · Favorites · About**, including in About and full product pages. Favorites stay in the browser; its own filters use accessible native controls.
-- Mini opens the quick sheet and attempts to copy on a deliberate tap. A completed swipe or navigation action in that quick sheet copies the newly selected item; a canceled gesture or boundary does not. Expanded shows actions inline and does not open a second quick sheet.
-- Preserve the essential action row: Copy, ZIP, Favorite, Share and Full Sheet where applicable. Keep accessible names and clipboard fallbacks. Full Sheet uses the stable `/portable/<slug>/` URL online; offline fallback and catalog return state should still work.
+- The shared menu links to Portablez, Categories, Latest, Favorites and About. Keep /catalog/ as a compatible alias.
+- Test Auto, Light and Dark on mobile and desktop. Preserve Copy, ZIP, Save and Share on every product page.
 - Preserve desktop and mobile layouts, reduced motion, browser keyboard support, install icons and offline cache. Bump the service-worker cache for shell changes, and test fresh and updated sessions. Keep category URLs and the existing search and favorites behavior intact.
 
 ## Catalog maintenance

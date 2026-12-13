@@ -1,4 +1,5 @@
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {head as commonHead,menu,footer} from './layout.mjs';
+import {mkdir,writeFile} from 'node:fs/promises';
 export async function writeProductPages(products){
  const site='https://archivez.emabdc.uk';
  const pathFor=p=>'/portable/'+p.id+'/';
@@ -40,8 +41,6 @@ export async function writeProductPages(products){
  const navIcon=(key)=>navGlyphs[key]?'<svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+navGlyphs[key]+'</svg>':icon(key);
  const toolbarGlyphs={"copy":"<rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V4H4v12h4\"/>","download":"<path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"/>","share":"<circle cx=\"18\" cy=\"4\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"20\" r=\"3\"/><path d=\"m8.6 10.4 6.8-4.8M8.6 13.6l6.8 4.8\"/>"};
  const toolbarIcon=(key)=>key==='favorite'?navIcon('favorite'):'<svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+toolbarGlyphs[key]+'</svg>';
- const navItem=(key,label,url)=>'<a href="'+esc(url)+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+navIcon(key)+'<span>'+label+'</span></a>';
- const bottomNav='<nav class="pm-dock standalone-bottom-nav" aria-label="Catalog navigation">'+navItem('home','Catalog','/catalog/')+navItem('favorite','Favorites','/catalog/?view=favorites')+navItem('info','About the project','/catalog/#about')+'</nav>';
  const inventoryRows=(rows,variant='')=>'<ul class="page-inventory'+(variant?' '+variant:'')+'" role="list">'+rows.map(([key,title,copy,extra])=>'<li>'+icon(key)+'<div><strong>'+esc(title)+'</strong>'+(copy?'<span class="inventory-row-copy">'+esc(copy)+'</span>':'')+(extra||'')+'</div></li>').join('')+'</ul>';
  const selected=products.filter(p=>p.webPage!==undefined);
  for(const p of selected){
@@ -192,15 +191,17 @@ export async function writeProductPages(products){
 <title>${esc(w.title)}</title><meta name="description" content="${esc(w.description)}"><link rel="canonical" href="${esc(url)}">
 ${activationMetadata}
 <meta property="og:type" content="website"><meta property="og:site_name" content="THE DAMN ARCHIVEZ"><meta property="og:title" content="${esc(w.title)}"><meta property="og:description" content="${esc(w.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(cover)}">
-<link rel="icon" href="/icons/plug.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css"><link rel="stylesheet" href="/css/product-sheet-quality.css"><link rel="stylesheet" href="/css/overview-boxes.css"><link rel="stylesheet" href="/css/dock.css"><script defer src="/js/product-page.js"></script>
-<link rel="stylesheet" href="/css/archive.css"></head><body data-portable="${esc(p.id)}"><a class="skip-main" href="#sheet-main">Skip to product details</a>
-<div class="catalog-head"><nav aria-label="Product navigation"><a href="/catalog/" id="catalog-back" aria-label="Close and return to catalog" title="Close and return to catalog"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></a>${pages}<a class="sheet-view-control" id="sheet-view-mini" href="/catalog/?display=mini" aria-label="View: Full Sheet. Switch to Mini" title="View: Full Sheet. Switch to Mini"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16"/><path d="M9 7h6m-6 5h6m-6 5h6"/></svg><span>Full Sheet</span></a></nav></div>
+<link rel="icon" href="/icons/plug.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css"><link rel="stylesheet" href="/css/product-sheet-quality.css"><link rel="stylesheet" href="/css/overview-boxes.css"><script defer src="/js/product-page.js"></script>
+<link rel="stylesheet" href="/css/archive.css">${commonHead}</head><body data-portable="${esc(p.id)}">${menu("portablez")}<a class="skip-main" href="#sheet-main">Skip to product details</a>
+<div class="catalog-head"><nav aria-label="Product navigation"><a href="/portablez/" id="catalog-back">← Portablez</a>${pages}</nav></div>
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
-<main id="sheet-main" tabindex="-1"><article data-portable-standard="repair-regression-v1"><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800"><div><a class="release" href="/#files">ARCHIVEZ / #${String(p.catalogNumber).padStart(3,'0')}</a><h1>${esc(title)}</h1>${w.claimLine?'<p class="masthead-claim">'+esc(w.claimLine)+'</p>':''}<div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${compactLayout?'':installButton}</div></header>${actionBar}${compactLayout?'':installHelp}
+<main id="sheet-main" tabindex="-1"><article data-portable-standard="repair-regression-v1"><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800"><div><a class="release" href="/#files">ARCHIVEZ / #${String(p.catalogNumber).padStart(3,'0')} · v${esc(p.version)}</a><h1>${esc(title)}</h1>${w.claimLine?'<p class="masthead-claim">'+esc(w.claimLine)+'</p>':''}<div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${compactLayout?'':installButton}</div></header>${actionBar}${compactLayout?'':installHelp}
 ${activationFallback}
-<div class="product-summary">${standardSummary}
+<p class="az-compat"><strong>Works with</strong> · ${esc(p.compatibility)}</p><div class="product-summary">${standardSummary}
 </div>
-${standardBody}</article></main>${bottomNav}
+${standardBody}</article>
+<section class="az-related"><h2>Related Portablez</h2>${selected.filter(other=>other.id!==p.id).sort((a,b)=>Number(b.purpose===p.purpose)-Number(a.purpose===p.purpose)).slice(0,3).map(other=>'<a href="'+pathFor(other)+'"><img loading="lazy" src="'+esc(local(other.cover))+'" alt="">'+esc(other.webPage.displayName||other.name)+'</a>').join('')}</section>
+</main>${footer}
 <p id="page-status" role="status" hidden></p>
 <dialog id="manual-copy" aria-label="Copy manually"><label for="manual-text">Select and copy the text</label><textarea id="manual-text" readonly rows="8"></textarea><form method="dialog"><button>Close</button></form></dialog>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"912abcf842b24c7b807062b20a57be20","spa":false}'></script></body></html>`;
@@ -209,14 +210,7 @@ ${standardBody}</article></main>${bottomNav}
   if(!qs||pointCount!==5||!html.includes('data-portable-standard="repair-regression-v1"')||offsets.some((pos,i)=>pos<0||(i>0&&pos<=offsets[i-1])))throw Error(p.id+': rendered sheet does not follow the Repair & Regression standard');
   const dir='dist'+pathFor(p);await mkdir(dir,{recursive:true});await writeFile(dir+'index.html',html);
  }
- const home=await readFile('dist/index.html','utf8');
- if(selected.length){
-  const links=selected.map(p=>'<li><a href="'+esc(pathFor(p))+'">'+esc(p.webPage.displayName||p.name)+'</a></li>').join('');
-  const anchor='<noscript><nav aria-label="Portable product pages"><ul>'+links+'</ul></nav></noscript>';
-  if(!home.includes('<main class="swiss-main">'))throw Error('Missing root catalog main');
-  await writeFile('dist/index.html',home.replace('<main class="swiss-main">','<main class="swiss-main">'+anchor));
- }
- const urls=[site+'/',site+'/catalog/',...selected.map(p=>site+pathFor(p))];
+ const urls=[site+'/',...selected.map(p=>site+pathFor(p))];
  await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
  await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml\n');
  console.log('PLUGMYCHAT: built '+selected.length+' standalone product page(s).');

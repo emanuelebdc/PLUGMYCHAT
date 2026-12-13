@@ -1,5 +1,5 @@
-const CACHE='plugmychat-archivez-2';
-const SHELL=['/','/index.html','/catalog/','/fonts/Anton.ttf','/icons/disk.svg','/css/project-home.css','/js/project-home.js','/css/style.css','/css/catalog.css','/css/dock.css','/css/archive.css','/css/overview-boxes.css','/css/product-page.css','/css/product-sheet-quality.css','/js/app.js','/js/product-page.js','/catalog.json','/manifest.webmanifest','/icons/plug.svg','/icons/plug-192.png','/icons/plug-512.png','/icons/plug-maskable-512.png','/icons/apple-touch-icon.png'];
+const CACHE='plugmychat-archivez-3';
+const SHELL=['/','/index.html','/catalog/','/fonts/Anton.ttf','/icons/disk.svg','/css/project-home.css','/js/project-home.js','/css/navigation.css','/js/navigation.js','/portablez/','/favorites/','/latest/','/categories/','/about/','/css/archive.css','/css/overview-boxes.css','/css/product-page.css','/css/product-sheet-quality.css','/js/product-page.js','/catalog.json','/manifest.webmanifest','/icons/plug.svg','/icons/plug-192.png','/icons/plug-512.png','/icons/plug-maskable-512.png','/icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('plugmychat-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

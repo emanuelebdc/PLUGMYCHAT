@@ -1,0 +1,63 @@
+:root{--surface:#10110f;--text:#f6f3e7;--edge:#45493e;--accent:#baff32;--muted:#c6c7ba;--panel:#1c1e19}
+html[data-theme=light]{color-scheme:light;--surface:#f7f6ee;--text:#141710;--edge:#b4b6a8;--accent:#416500;--muted:#494d41;--panel:#eaece0;--ink:var(--surface);--paper:var(--text);--line:var(--edge);--rule:var(--edge);--acid:var(--accent)}
+.az-bar,.az-foot{box-sizing:border-box;max-width:1310px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--edge);color:var(--text);font:700 14px/1.35 'Courier New',monospace;position:relative;z-index:20}
+.az-foot{border-top:1px solid var(--edge);border-bottom:0;flex-wrap:wrap;margin-top:3rem;padding-block:22px}
+body[data-portable] .az-bar,body[data-portable] .az-foot{width:92%}
+.az-bar a,.az-foot a{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:8px}
+.az-bar a{min-height:44px}
+.az-bar .az-logo{font:24px Anton,sans-serif}
+.az-bar a:hover,.az-bar [aria-current],.az-foot a{color:var(--accent)}
+.az-bar nav,.az-tools{display:flex;align-items:center;gap:clamp(12px,1.7vw,27px);font:inherit}
+.az-tools{gap:10px}
+.az-tools a{justify-content:center;width:34px}
+.az-tools select,.az-tools button{border:1px solid var(--edge);border-radius:0;font:inherit;background:var(--surface);color:inherit;height:42px;padding:0 6px;cursor:pointer}
+#az-toggle{display:none}
+.az-title{font:clamp(45px,7vw,90px)/1.1 Anton;text-transform:uppercase;letter-spacing:-.02em;transform:none;padding:0;margin:32px 0 22px}
+.az-related{max-width:920px;margin:2rem auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.az-related h2{grid-column:1/-1;font:30px Anton;text-transform:uppercase;color:var(--accent)}
+.az-related a{display:flex;align-items:center;gap:12px;color:var(--text);border-top:1px solid var(--edge);padding-top:14px;text-decoration:none;font:bold 16px/1.25 Arial}
+.az-related img{width:64px;height:auto}
+.az-related a:hover{color:var(--accent)}
+.az-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.az-cats a{border:1px solid var(--edge);padding:24px;font:30px Anton}
+.az-cats small{display:block;color:var(--accent);font:14px monospace;margin-top:16px}
+html[data-theme=light] :is(.topline,.hero p,article p,output){color:var(--muted)}
+html[data-theme=light] .tools label{background:white;border:1px solid var(--edge)}
+html[data-theme=light] .tools input{color:var(--text)}
+html[data-theme=light] .disk{filter:drop-shadow(7px 10px 0 #0002)}
+html[data-theme=light] .filters [aria-pressed=true],html[data-theme=light] #saved[aria-pressed=true],html[data-theme=light] #install,html[data-theme=light] .actions .zip,html[data-theme=light] .masthead .badge-free{background:#baff32;color:#10110f;border-color:#789f32}
+html[data-theme=light] .meta button[aria-pressed=true]{color:#416500}
+html[data-theme=light] .actions a:last-child{color:#416500}
+body[data-portable]{padding-bottom:0}
+body[data-portable] .catalog-head nav{justify-content:space-between}
+#catalog-back{color:var(--accent);font:700 13px monospace}
+@media(max-width:980px){
+ #az-toggle{display:block;width:42px;font-size:22px}
+ .az-bar nav{display:none;position:absolute;inset:100% 0 auto;background:var(--surface);border:1px solid var(--edge);padding:12px;box-shadow:0 20px 30px #0003}
+ .az-bar nav.open{display:grid;grid-template-columns:1fr 1fr;gap:0}
+ .az-bar nav a{padding:0 10px;display:flex}
+ .az-bar{gap:4px;padding-block:9px}
+ .az-bar .az-logo{font-size:19px;gap:5px}
+ .az-logo img{width:24px;height:24px}
+ .az-tools{gap:5px}
+ .az-related{grid-template-columns:1fr}
+ .az-related a{font-size:18px}
+}
+:root{--shade:#30332b;--middle:#969a8b}
+html[data-theme=light]{--shade:#dfe3d4;--middle:#606655}
+html[data-theme=light] body[data-portable] .actions .zip,html[data-theme=light] body[data-portable] .badge-free{color:#10110f;background:#baff32}
+html[data-theme=light] body[data-portable] .release:hover{color:#10110f}
+html[data-theme=light] .az-related a:hover{color:#416500}
+.az-bar nav a{display:inline-flex}
+#files{scroll-margin-top:12px}
+#install{margin-top:24px}
+@media(max-width:600px){.az-foot{font-size:12px}}
+body[data-portable] .catalog-head nav #catalog-back{flex:0 0 auto;width:auto;white-space:nowrap;min-width:85px;text-decoration:none}
+body[data-portable] .catalog-head nav #catalog-back:hover{color:var(--accent)}
+body[data-portable] .az-foot{position:relative;z-index:1}
+html[data-theme=light] .tools label{color:#141710}
+html[data-theme=light] .store-description-checks li{color:#262a20}
+body[data-portable] .masthead .release{display:inline-block}
+.grid[hidden]{display:none}
+.az-compat{font-size:.92rem;line-height:1.45;color:var(--muted)}
+.az-compat strong{color:var(--accent)}

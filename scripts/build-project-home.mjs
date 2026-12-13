@@ -1,12 +1,10 @@
+import {head,menu,footer} from './layout.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-export async function writeProjectHome(products){
- const source=await readFile('dist/index.html','utf8');
- const beacon=source.match(/<script\b[^>]*src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js"[^>]*><\/script>/)?.[0]||'';
- await mkdir('dist/catalog',{recursive:true});
- await writeFile('dist/catalog/index.html',source.replace('<head>','<head><link rel="canonical" href="https://archivez.emabdc.uk/catalog/">'));
+export async function writeProjectHome(products,taxonomy){
+ const beacon='<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token":"912abcf842b24c7b807062b20a57be20","spa":false}\'></script>';
  const list=products.filter(p=>p.status==='Released').sort((a,b)=>b.catalogNumber-a.catalogNumber);
- const cards=list.map((p,i)=>{
+ const cards=items=>items.map((p,i)=>{
   const name=esc(p.webPage?.displayName||p.name),url='/portable/'+p.id+'/';
   return `<article data-group="${esc(p.purpose)}" data-id="${p.id}" data-tags="${esc(p.searchKeywords.join(' '))}">
    <a class="poster" href="${url}" aria-label="${name}"><img src="/${p.cover}" alt="" loading="${i<4?'eager':'lazy'}" width="1200" height="1800"></a>
@@ -16,7 +14,37 @@ export async function writeProjectHome(products){
   </article>`;
  }).join('\n');
  const template=await readFile('site/home.html','utf8');
- await writeFile('dist/index.html',template.replaceAll('@count',list.length)
-  .replace('@filters',()=>[...new Set(list.map(p=>p.purpose))].sort().map(g=>`<button data-group="${esc(g)}">${esc(g)}</button>`).join(''))
-  .replace('@cards',()=>cards).replace('@analytics',()=>beacon));
+ const base='https://archivez.emabdc.uk';
+ const paths=[];
+ const groupList=Object.entries(taxonomy.categories).map(([key,c])=>({
+  ...c,items:list.filter(p=>(p.purpose==='writing'?'learning':p.purpose)===key)
+ })).filter(c=>c.items.length);
+ async function page(slug,title,items=list,active=slug,extra=''){
+  const path=slug?'/'+slug+'/':'/';
+  let html=template.replace('@menu',()=>menu(active)).replace('@head',head).replace('@footer',()=>footer).replace('@analytics',()=>beacon);
+  if(slug){
+   html=html.replace(/<title>.*?<\/title>/,'<title>'+esc(title)+' · THE DAMN ARCHIVEZ</title>')
+    .replace('href="'+base+'/"','href="'+base+(slug==='catalog'?'/portablez/':path)+'"')
+    .replace(/<section class="hero">[\s\S]*?<\/section>/,()=>'<h1 class="az-title">'+esc(title)+'</h1>'+extra);
+  }
+  if(slug!=='about'&&slug)html=html.replace(/<section id="guide">[\s\S]*?<\/section>/,'');
+  if(['about','categories'].includes(slug))html=html.replace(/<section id="files"[\s\S]*?<\/section>/,'');
+  if(slug==='favorites')html=html.replace('<div class="grid">','<div class="grid" hidden>').replace('No matches.','No saved matches. Star a Portable to keep it on this device.').replace('Clear filters','Browse Portablez');
+  html=html.replaceAll('@count',items.length)
+   .replace('@filters',()=>[...new Set(items.map(p=>p.purpose))].sort().map(g=>`<button data-group="${esc(g)}">${esc(g)}</button>`).join(''))
+   .replace('@cards',()=>cards(items));
+  await mkdir('dist'+path,{recursive:true});
+  await writeFile('dist'+path+'index.html',html);
+  if(slug&&slug!=='catalog')paths.push(base+path);
+ }
+ await page('','Home');
+ await page('portablez','Portablez');
+ await page('catalog','Portablez',list,'portablez');
+ await page('latest','Latest releases',list.slice(0,10));
+ await page('favorites','Favorites');
+ await page('about','About Archivez');
+ await page('categories','Categories',list,'categories','<div class="az-cats">'+groupList.map(c=>`<a href="/category/${c.slug}/">${esc(c.label)}<small>${c.items.length} Portablez →</small></a>`).join('')+'</div>');
+ for(const c of groupList)await page('category/'+c.slug,c.label,c.items,'categories','<p>'+esc(c.description)+'</p>');
+ const xml=await readFile('dist/sitemap.xml','utf8');
+ await writeFile('dist/sitemap.xml',xml.replace('</urlset>',paths.map(path=>'<url><loc>'+path+'</loc></url>').join('\n')+'</urlset>'));
 }
