@@ -1,6 +1,6 @@
 # Publishing contract
 
-This is the current release checklist for the public [Plug My Chat catalog](https://plugmychat.emagumroad.workers.dev/). [Make a Portable](tools/make-a-portable/) is a conversion tool, not a way to publish into this repository.
+This is the current release checklist for the public [THE DAMN ARCHIVEZ catalog](https://archivez.emabdc.uk/). [Make a Portable](tools/make-a-portable/) is a conversion tool, not a way to publish into this repository.
 
 ## Prepare a product
 

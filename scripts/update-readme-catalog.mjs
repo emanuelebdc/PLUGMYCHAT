@@ -1,6 +1,6 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 
-const base = 'https://plugmychat.emagumroad.workers.dev';
+const base = 'https://archivez.emabdc.uk';
 const start = '<!-- PORTABLES:START -->';
 const end = '<!-- PORTABLES:END -->';
 const cell = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replace(/[|\[\]\\*_`]/g, '\\$&').replace(/\s+/g,' ').trim();

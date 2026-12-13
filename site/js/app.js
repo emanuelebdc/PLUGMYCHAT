@@ -589,7 +589,7 @@ function showInstallHelp(){
  installHelp.hidden=false;
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;installHelp.hidden=true;syncInstall();});
-window.addEventListener('appinstalled',()=>{installed=true;deferredInstall=null;installHelp.hidden=false;installHelp.textContent='Plug My Chat is installed.';syncInstall();});
+window.addEventListener('appinstalled',()=>{installed=true;deferredInstall=null;installHelp.hidden=false;installHelp.textContent='THE DAMN ARCHIVEZ is installed.';syncInstall();});
 installButton.onclick=async()=>{
  if(!deferredInstall){showInstallHelp();return;}
  const prompt=deferredInstall;deferredInstall=null;installHelp.hidden=true;

@@ -1,6 +1,6 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 export async function writeProductPages(products){
- const site='https://plugmychat.emagumroad.workers.dev';
+ const site='https://archivez.emabdc.uk';
  const pathFor=p=>'/portable/'+p.id+'/';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
  const local=s=>s.startsWith('products/')?'/'+s:s;
@@ -8,7 +8,7 @@ export async function writeProductPages(products){
  const standardFaq=[
  [
   "info",
-  "What is Plug My Chat?",
+  "What is THE DAMN ARCHIVEZ?",
   "Emanuele BDC’s independent library of reusable AI workflows."
  ],
  [
@@ -191,7 +191,7 @@ export async function writeProductPages(products){
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <title>${esc(w.title)}</title><meta name="description" content="${esc(w.description)}"><link rel="canonical" href="${esc(url)}">
 ${activationMetadata}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Plug My Chat"><meta property="og:title" content="${esc(w.title)}"><meta property="og:description" content="${esc(w.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(cover)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="THE DAMN ARCHIVEZ"><meta property="og:title" content="${esc(w.title)}"><meta property="og:description" content="${esc(w.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(cover)}">
 <link rel="icon" href="/icons/plug.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/css/product-page.css"><link rel="stylesheet" href="/css/product-sheet-quality.css"><link rel="stylesheet" href="/css/overview-boxes.css"><link rel="stylesheet" href="/css/dock.css"><script defer src="/js/product-page.js"></script>
 </head><body data-portable="${esc(p.id)}"><a class="skip-main" href="#sheet-main">Skip to product details</a>
 <div class="catalog-head"><nav aria-label="Product navigation"><a href="/catalog/" id="catalog-back" aria-label="Close and return to catalog" title="Close and return to catalog"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></a>${pages}<a class="sheet-view-control" id="sheet-view-mini" href="/catalog/?display=mini" aria-label="View: Full Sheet. Switch to Mini" title="View: Full Sheet. Switch to Mini"><svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16"/><path d="M9 7h6m-6 5h6m-6 5h6"/></svg><span>Full Sheet</span></a></nav></div>
@@ -203,7 +203,7 @@ ${activationFallback}
 ${standardBody}</article></main>${bottomNav}
 <p id="page-status" role="status" hidden></p>
 <dialog id="manual-copy" aria-label="Copy manually"><label for="manual-text">Select and copy the text</label><textarea id="manual-text" readonly rows="8"></textarea><form method="dialog"><button>Close</button></form></dialog>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6834169f1c644019b7c37dadb8ce40b6","spa":false}'></script></body></html>`;
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"912abcf842b24c7b807062b20a57be20","spa":false}'></script></body></html>`;
   const sections=['store-catalog-overview','portable-workflow-panel','store-split-contents',catalogOverview?'store-split-technical':'portable-common-technical','store-split-legal','portable-specific-faq'];
   const offsets=sections.map(k=>html.indexOf(k));const pointCount=(html.match(/<li data-key-point>/g)||[]).length;
   if(!qs||pointCount!==5||!html.includes('data-portable-standard="repair-regression-v1"')||offsets.some((pos,i)=>pos<0||(i>0&&pos<=offsets[i-1])))throw Error(p.id+': rendered sheet does not follow the Repair & Regression standard');

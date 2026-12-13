@@ -101,7 +101,7 @@
   ],
   "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
   "webPage": {
-    "title": "Release Change Impact Mapper | Plug My Chat",
+    "title": "Release Change Impact Mapper | THE DAMN ARCHIVEZ",
     "displayName": "Release Change Impact Mapper",
     "claimLine": "Know what changes, who notices and what to verify.",
     "description": "Turn a before-and-after diff into a release check for affected users, dependencies and rollback signals.",

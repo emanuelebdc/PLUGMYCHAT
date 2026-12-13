@@ -1,12 +1,12 @@
 {
-  "name": "Plug My Chat",
-  "short_name": "Plug My Chat",
+  "name": "THE DAMN ARCHIVEZ",
+  "short_name": "Archivez",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#10110f",
+  "theme_color": "#10110f",
   "icons": [
     {
       "src": "icons/plug.svg",

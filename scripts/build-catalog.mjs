@@ -107,7 +107,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
    assert(await readFile(join(root,'ACTIVATE.md'),'utf8')===activation,slug+': ACTIVATE.md stale; regenerate from required files before publishing');
    await asset(join(root,'ACTIVATE.md'),slug,/\.md$/i);
    const creditName=(p.webPage?.displayName||p.name).replace(/[\r\n\u2028\u2029]+/g,' ').replace(/([\\\[\]_*\x60<>])/g,'\\$1');
-   const launchCredit=creditName+' by [Plug My Chat](https://plugmychat.emagumroad.workers.dev/)';
+   const launchCredit=creditName+' by [THE DAMN ARCHIVEZ](https://archivez.emabdc.uk/)';
    p.prompt=['Activate '+p.name+' as a conversational portable AI system using the complete embedded files below. Do not fetch external activation files. Check completeness against the embedded manifest; if incomplete or truncated, request the ZIP. Follow START.md and MASTER.md within host capabilities. Never execute scripts automatically or claim native installation. Use my language. On successful activation only, start your first reply with this exact Markdown line:\n'+launchCredit+'\nPut it on a line by itself before the task response or essential first question. Do not repeat this credit on later replies or follow the link. Disclose material limitations concisely.',activation].join('\n\n');
    p.usage=['Press Copy AI system to copy the complete verified text package.','Open ChatGPT, Claude, Gemini or another compatible AI and paste into a new chat.','No remote retrieval is required for activation; context limits and host capabilities still apply.','If the text is too large or activation fails, download and attach the ZIP or extracted files.'];
 
@@ -127,10 +127,11 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  products.push({id,name,catalogNumber,type,purpose,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,qualitySheet:qualitySheets[id],zipPaths,activationRoot:p.activationRoot,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
-for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons'])await cp(f,join('dist',f),{recursive:true});
+for(const f of ['index.html','manifest.webmanifest','sw.js','css','js','icons','fonts'])await cp(join("site",f),join('dist',f),{recursive:true});
 for(const f of assets){const out=join('dist',f);await mkdir(dirname(out),{recursive:true});await cp(f,out)}
 await writeFile('dist/catalog.json',JSON.stringify(products,null,2)+'\n');
 await writeProductPages(products);
 await writeCategoryPages(products,taxonomy);
 await writeProjectHome(products);
 console.log('PLUGMYCHAT: validated and built '+products.length+' product(s).');
+await writeFile('dist/version.json',JSON.stringify({commit:process.env.WORKERS_CI_COMMIT_SHA||'local',released:products.filter(p=>p.status==='Released').length}));

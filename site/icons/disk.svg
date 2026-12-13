@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340">
+<defs>
+<pattern id="rib" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#52564e"/></pattern>
+<pattern id="bar" width="19" height="30" patternUnits="userSpaceOnUse"><path d="M0 0V30M6 0V30M9 0V30M15 0V30" stroke="#151610" stroke-width="2"/><path d="M1 0V30" stroke="#151610" stroke-width="4"/></pattern>
+<linearGradient id="alloy"><stop stop-color="#898e8b"/><stop offset=".35" stop-color="#f8f6ea"/><stop offset=".6" stop-color="#969c94"/><stop offset="1" stop-color="#d5dacd"/></linearGradient>
+</defs>
+<g transform="rotate(-12 210 170)">
+<path d="M76 37H320L350 67V307H76Z" fill="#baff32" stroke="#101110" stroke-width="5"/>
+<path d="M68 28H312L342 58V298H68Z" fill="#232522" stroke="#989d90" stroke-width="2"/>
+<path d="M74 34H308L336 62V292H74Z" fill="url(#rib)"/>
+<rect x="114" y="28" width="180" height="110" rx="8" fill="#0c0d0a"/>
+<path d="M138 28H289V128Q289 133 284 133H143Q138 133 138 128Z" fill="url(#alloy)"/>
+<rect x="243" y="39" width="29" height="80" fill="#0e100f"/>
+<text x="149" y="118" font-size="12" font-family="monospace" font-weight="bold">HD / 1.44</text>
+<rect x="97" y="149" width="216" height="149" rx="6" fill="#f3f0dc"/>
+<path d="M97 173H313" stroke="#baff32" stroke-width="36"/>
+<text x="109" y="181" font-size="22" font-weight="900" font-family="sans-serif" letter-spacing="-1">ARCHIVEZ</text>
+<path d="M105 221H305M105 247H305" stroke="#9e9c92"/>
+<text x="113" y="237" font-family="monospace" font-weight="bold" font-style="italic" font-size="38" transform="rotate(-4 113 237)">.ZIP</text>
+<path d="M111 272H224" stroke="url(#bar)" stroke-width="27"/>
+<text x="239" y="282" font-family="monospace" font-weight="bold" font-size="12">MILANO</text>
+<path d="M77 271H90V285H77ZM320 271H333V285H320Z" fill="#000"/>
+</g>
+<g transform="rotate(12 316 179)"><circle cx="316" cy="179" r="52" stroke="#10110f" stroke-width="4" fill="#ff652e"/><circle cx="316" cy="179" r="45" stroke="#10110f" stroke-dasharray="2 3" stroke-width="2" fill="none"/><path d="M300 156V175M329 156V175M289 183Q316 222 343 183" fill="none" stroke="#10110f" stroke-width="7"/></g>
+</svg>

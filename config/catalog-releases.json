@@ -105,6 +105,66 @@
     "zero-friction": {
       "publishedOn": "2026-12-07",
       "sourceCommit": "64e30518dca9ee7ce847d2d59d9fef4b3697fbfd"
+    },
+    "dialogue-subtext-lab": {
+      "publishedOn": "2026-12-11"
+    },
+    "reverse-outline-mapper": {
+      "publishedOn": "2026-12-11"
+    },
+    "ending-payoff-ledger": {
+      "publishedOn": "2026-12-11"
+    },
+    "synopsis-spine-builder": {
+      "publishedOn": "2026-12-11"
+    },
+    "misconception-mapper": {
+      "publishedOn": "2026-12-11"
+    },
+    "slide-argument-architect": {
+      "publishedOn": "2026-12-11"
+    },
+    "first-click-copy-clinic": {
+      "publishedOn": "2026-12-11"
+    },
+    "office-exception-mapper": {
+      "publishedOn": "2026-12-11"
+    },
+    "digital-download-first-run-auditor": {
+      "publishedOn": "2026-12-11"
+    },
+    "release-change-impact-mapper": {
+      "publishedOn": "2026-12-11"
+    },
+    "transcript-to-chapter": {
+      "publishedOn": "2026-12-11"
+    },
+    "scene-continuity-check": {
+      "publishedOn": "2026-12-11"
+    },
+    "author-interview-builder": {
+      "publishedOn": "2026-12-11"
+    },
+    "revision-priority-map": {
+      "publishedOn": "2026-12-11"
+    },
+    "decision-log": {
+      "publishedOn": "2026-12-11"
+    },
+    "zero-trust-intake": {
+      "publishedOn": "2026-12-11"
+    },
+    "handoff-brief-builder": {
+      "publishedOn": "2026-12-11"
+    },
+    "course-exercise-builder": {
+      "publishedOn": "2026-12-11"
+    },
+    "spreadsheet-assumptions-check": {
+      "publishedOn": "2026-12-11"
+    },
+    "case-study-builder": {
+      "publishedOn": "2026-12-11"
     }
   }
 }

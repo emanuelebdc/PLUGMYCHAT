@@ -1,14 +1,14 @@
-# Plug My Chat · update and release workflow
+# THE DAMN ARCHIVEZ · update and release workflow
 
 GitHub is the source. Cloudflare serves the generated PWA. Start from the current `main` revision, identify the requested change, and avoid moving the branch over unrelated work.
 
 | Change | Edit here |
 | --- | --- |
-| Catalog or product layout | `index.html`, `css/`, `js/`, or the product/category page generator |
+| Catalog or product layout | `site/`, or the product/category page generator |
 | Product metadata, cover or ZIP | `products/<slug>/`; follow the [publishing checklist](../PUBLISHING.md) |
 | App install and offline behavior | `manifest.webmanifest`, `sw.js`, `icons/` |
 | Taxonomy and IDs | `config/catalog-taxonomy.json`, `config/catalog-identities.json` |
-| Public presentation and tools | `README.md`, `covers/`, `social-kit/`, `tools/` |
+| Public presentation and tools | `README.md`, `tools/` |
 
 ## App behavior to preserve
 
