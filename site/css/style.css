@@ -8,18 +8,18 @@
 
 /* --- CSS Variables & Design Tokens --- */
 :root {
-  --bg-pure: #ffffff;
-  --bg-card: #ffffff;
-  --bg-subtle: #f8f8f8;
-  --text-primary: #000000;
-  --text-secondary: #666666;
-  --text-muted: #888888;
-  --border-color: #000000;
+  --bg-pure: #10110f;
+  --bg-card: #10110f;
+  --bg-subtle: #1c1e19;
+  --text-primary: #f6f3e7;
+  --text-secondary: #b8bbae;
+  --text-muted: #969a8b;
+  --border-color: #f6f3e7;
   --border-width: 1.5px;
   --border-thick: 2px;
   
-  --accent-red: #ff0000;
-  --accent-red-hover: #d90000;
+  --accent-red: #baff32;
+  --accent-red-hover: #baff32;
   
   --font-swiss: 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, 'Plus Jakarta Sans', sans-serif;
   --ease-sharp: cubic-bezier(0.16, 1, 0.3, 1);
@@ -254,7 +254,7 @@ button {
 .vault-ref-card {
   position: relative;
   aspect-ratio: 16 / 9;
-  background-color: #000000;
+  background-color: #f6f3e7;
   border: var(--border-thick) solid var(--border-color);
   overflow: hidden;
   cursor: pointer;
@@ -269,7 +269,7 @@ button {
 .vault-ref-card:focus-visible {
   border-color: var(--border-color);
   transform: translateY(-2px);
-  box-shadow: 4px 4px 0px #000000;
+  box-shadow: 4px 4px 0px #f6f3e7;
 }
 
 .card-image {
@@ -302,15 +302,15 @@ button {
 
 .card-tag.tag-format {
   left: 0.65rem;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #f6f3e7;
+  color: #10110f;
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .card-tag.tag-platform {
   right: 0.65rem;
   background-color: var(--accent-red);
-  color: #ffffff;
+  color: #10110f;
 }
 
 /* Empty State */
@@ -436,7 +436,7 @@ button {
   max-height: 92vh;
   background-color: var(--bg-pure);
   border: var(--border-thick) solid var(--border-color);
-  box-shadow: 8px 8px 0px #000000;
+  box-shadow: 8px 8px 0px #f6f3e7;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -524,7 +524,7 @@ button {
   width: 100%;
   aspect-ratio: 16 / 9;
   flex-shrink: 0; /* CRUCIAL: PREVENTS FLEXBOX SQUISHING 16:9 RATIO */
-  background-color: #000000;
+  background-color: #f6f3e7;
   border-bottom: var(--border-thick) solid var(--border-color);
   overflow: hidden;
   display: flex;
@@ -541,7 +541,7 @@ button {
 }
 
 .modal-preview-img:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid #10110f;
   outline-offset: -5px;
 }
 
@@ -561,15 +561,15 @@ button {
 
 .media-overlay-tag.format {
   left: 0.85rem;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #f6f3e7;
+  color: #10110f;
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .media-overlay-tag.platform {
   right: 0.85rem;
   background-color: var(--accent-red);
-  color: #ffffff;
+  color: #10110f;
 }
 
 
@@ -633,7 +633,7 @@ button {
 
 .color-swatch-item:hover {
   transform: translateY(-3px);
-  box-shadow: 2px 2px 0px #000000;
+  box-shadow: 2px 2px 0px #f6f3e7;
 }
 
 /* Action Buttons */
@@ -659,7 +659,7 @@ button {
 .swiss-action-btn:hover {
   background-color: var(--border-color);
   color: var(--bg-pure);
-  box-shadow: 2px 2px 0px #000000;
+  box-shadow: 2px 2px 0px #f6f3e7;
 }
 
 .swiss-action-btn:active {
@@ -673,9 +673,9 @@ button {
   gap: 0.5rem;
   height: 42px;
   padding: 0 0.9rem;
-  background-color: #000000;
-  color: #ffffff;
-  border: var(--border-thick) solid #000000;
+  background-color: #f6f3e7;
+  color: #10110f;
+  border: var(--border-thick) solid #f6f3e7;
   font-size: 0.82rem;
   font-weight: 900;
   letter-spacing: 0.04em;
@@ -686,8 +686,8 @@ button {
 .swiss-btn-chatgpt:hover {
   background-color: var(--accent-red);
   border-color: var(--accent-red);
-  color: #ffffff;
-  box-shadow: 2px 2px 0px #000000;
+  color: #10110f;
+  box-shadow: 2px 2px 0px #f6f3e7;
 }
 
 /* ==========================================================================
@@ -777,9 +777,9 @@ button {
   font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.04em;
-  background-color: #000000;
-  color: #ffffff;
-  border: 1.5px solid #000000;
+  background-color: #f6f3e7;
+  color: #10110f;
+  border: 1.5px solid #f6f3e7;
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -794,7 +794,7 @@ button {
   font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.4;
-  color: #111111;
+  color: #f6f3e7;
 }
 
 
@@ -1073,9 +1073,9 @@ button {
 }
 
 .swiss-toast {
-  background-color: #000000;
-  color: #ffffff;
-  border: var(--border-thick) solid #ffffff;
+  background-color: #f6f3e7;
+  color: #10110f;
+  border: var(--border-thick) solid #10110f;
   padding: 0.75rem 1.4rem;
   font-size: 0.88rem;
   font-weight: 900;
