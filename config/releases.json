@@ -1,0 +1,334 @@
+{
+  "ai-app-finder": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "70789b4235"
+    ]
+  ],
+  "anti-fuffa": [
+    [
+      "2026-12-05",
+      "0.2.0",
+      "f6cb826ee6"
+    ],
+    [
+      "2026-12-05",
+      "0.1.0",
+      "b2318d4d78"
+    ]
+  ],
+  "author-interview-builder": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "0e961d4bae"
+    ]
+  ],
+  "bdc-ai-team-builder": [
+    [
+      "2026-12-04",
+      "0.2.0",
+      "f032b786f2"
+    ]
+  ],
+  "bdc-tender-hunters": [
+    [
+      "2026-12-04",
+      "0.1.1",
+      "ca9e1da0f9"
+    ]
+  ],
+  "bundle-architect": [
+    [
+      "2026-12-06",
+      "0.1.0",
+      "0781356bec"
+    ]
+  ],
+  "business-deepscan": [
+    [
+      "2026-12-06",
+      "0.1.0",
+      "0781356bec"
+    ]
+  ],
+  "case-study-builder": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "0e961d4bae"
+    ]
+  ],
+  "course-exercise-builder": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "0e961d4bae"
+    ]
+  ],
+  "custom-gpt-blueprint": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "50eedc5c9b"
+    ]
+  ],
+  "dangerous-prompt-chain-guide": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "188a8d19e7"
+    ]
+  ],
+  "decision-log": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "0e961d4bae"
+    ]
+  ],
+  "deep-dialogue": [
+    [
+      "2026-12-06",
+      "0.1.0",
+      "3c162be5a4"
+    ]
+  ],
+  "dialogue-subtext-lab": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "55fdb5c907"
+    ]
+  ],
+  "digital-download-first-run-auditor": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "55fdb5c907"
+    ]
+  ],
+  "ending-payoff-ledger": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "55fdb5c907"
+    ]
+  ],
+  "evidence-based-reasoning": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "3d58dabbfb"
+    ]
+  ],
+  "file-glance": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "72ffe8ea5d"
+    ]
+  ],
+  "first-click-copy-clinic": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "55fdb5c907"
+    ]
+  ],
+  "god-mode": [
+    [
+      "2026-12-05",
+      "1.0.0",
+      "4b20a95f67"
+    ]
+  ],
+  "handoff-brief-builder": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "0e961d4bae"
+    ]
+  ],
+  "idea-mixer": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "72ffe8ea5d"
+    ]
+  ],
+  "infographic-studio": [
+    [
+      "2026-12-06",
+      "0.1.0",
+      "0781356bec"
+    ]
+  ],
+  "memory-continuity": [
+    [
+      "2026-12-06",
+      "0.1.0",
+      "8dbc0d2408"
+    ]
+  ],
+  "misconception-mapper": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "55fdb5c907"
+    ]
+  ],
+  "office-exception-mapper": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "55fdb5c907"
+    ]
+  ],
+  "prompt-optimizer-pro": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "3d58dabbfb"
+    ]
+  ],
+  "protocol-router": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "50eedc5c9b"
+    ]
+  ],
+  "quality-gate": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "72ffe8ea5d"
+    ]
+  ],
+  "quiz-factory": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "3d58dabbfb"
+    ]
+  ],
+  "release-change-impact-mapper": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "55fdb5c907"
+    ]
+  ],
+  "repair-regression": [
+    [
+      "2026-12-06",
+      "0.1.0",
+      "8dbc0d2408"
+    ]
+  ],
+  "reverse-outline-mapper": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "55fdb5c907"
+    ]
+  ],
+  "revision-priority-map": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "0e961d4bae"
+    ]
+  ],
+  "scene-continuity-check": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "0e961d4bae"
+    ]
+  ],
+  "seo-empathizer": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "cb8fe6ead8"
+    ]
+  ],
+  "skill-to-web-app": [
+    [
+      "2026-12-06",
+      "0.1.0",
+      "8dbc0d2408"
+    ]
+  ],
+  "slide-argument-architect": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "55fdb5c907"
+    ]
+  ],
+  "source-fidelity": [
+    [
+      "2026-12-05",
+      "0.1.0",
+      "50eedc5c9b"
+    ]
+  ],
+  "spreadsheet-assumptions-check": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "0e961d4bae"
+    ]
+  ],
+  "synopsis-spine-builder": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "55fdb5c907"
+    ]
+  ],
+  "transcript-to-chapter": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "0e961d4bae"
+    ],
+    [
+      "2026-12-08",
+      "0.1.0",
+      "af093e8281"
+    ]
+  ],
+  "visual-asset-factory": [
+    [
+      "2026-12-06",
+      "0.1.0",
+      "173b7e9ce6"
+    ]
+  ],
+  "workshop-lab": [
+    [
+      "2026-12-06",
+      "0.1.0",
+      "0781356bec"
+    ]
+  ],
+  "zero-friction": [
+    [
+      "2026-12-07",
+      "0.1.0",
+      "64e30518dc"
+    ]
+  ],
+  "zero-trust-intake": [
+    [
+      "2026-12-11",
+      "0.1.0",
+      "0e961d4bae"
+    ]
+  ]
+}

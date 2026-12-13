@@ -25,7 +25,7 @@ function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(e=>{catalogPromise=null;throw e;});
  return catalogPromise;
 }
-copyButton.addEventListener('click',async()=>{markTip('copy');copyButton.disabled=true;try{if(!payload){const p=(await loadCatalog()).find(x=>x.id===id);if(!p?.prompt||p.status!=='Released')throw Error('not released');payload=p.prompt}await copy(payload)}catch{notify('Could not load the complete system. Try again or use ZIP.')}finally{copyButton.disabled=false}});
+copyButton.addEventListener('click',async()=>{markTip('copy');copyButton.disabled=true;try{if(!payload){const p=(await loadCatalog()).find(x=>x.id===id);if(!p?.prompt||p.status!=='Released')throw Error('not released');payload=p.prompt}if(await copy(payload))window.recordCopy(id)}catch{notify('Could not load the complete system. Try again or use ZIP.')}finally{copyButton.disabled=false}});
 const browseKey='plugmychat-browse-order';
 function browseOrder(catalog){
  return catalog.filter(p=>p.status==='Released'&&p.webPage);

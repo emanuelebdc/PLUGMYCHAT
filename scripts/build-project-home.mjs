@@ -1,3 +1,4 @@
+import {buildKits} from './kits.mjs';
 import {head,menu,footer} from './layout.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -8,7 +9,7 @@ export async function writeProjectHome(products,taxonomy){
   const name=esc(p.webPage?.displayName||p.name),url='/portable/'+p.id+'/';
   return `<article data-group="${esc(p.purpose)}" data-id="${p.id}" data-tags="${esc(p.searchKeywords.join(' '))}">
    <a class="poster" href="${url}" aria-label="${name}"><img src="/${p.cover}" alt="" loading="${i<4?'eager':'lazy'}" width="1200" height="1800"></a>
-   <div class="meta">#${String(p.catalogNumber).padStart(3,'0')} / ${esc(p.purpose)} <button aria-pressed="false" aria-label="Save ${name}">☆</button></div>
+   <div class="meta">AZ-${String(p.catalogNumber).padStart(3,'0')} / ${esc(p.purpose)} <button aria-pressed="false" aria-label="Save ${name}">☆</button></div>
    <h2><a href="${url}">${name}</a></h2><p>${esc(p.summary)}</p>
    <div class="actions"><a href="${url}">Details →</a><a href="/${p.links.download}" download>↓ ZIP · ${Math.ceil(p.downloadBytes/1024)} KB</a></div>
   </article>`;
@@ -30,14 +31,18 @@ export async function writeProjectHome(products,taxonomy){
   if(!slug){
    const picks=['ai-app-finder','anti-fuffa','author-interview-builder','visual-asset-factory'].map(id=>list.find(p=>p.id===id)).filter(Boolean);
    const preview=picks.map(p=>`<a href="/portable/${p.id}/"><img src="/${p.cover}" alt="" width="1200" height="1800"><strong>${esc(p.webPage.displayName||p.name)} ↗</strong><span>${esc(p.summary)}</span></a>`).join('');
-   html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>'<section id="files"><div class="section-top"><h2>Start here</h2><a href="/catalog/">All '+list.length+' Portablez →</a></div><div class="picks">'+preview+'</div></section>');
+   html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>'<section id="files"><div class="section-top"><h2>Emanuele’s Picks</h2><a href="/catalog/">All '+list.length+' Portablez →</a></div><div class="picks">'+preview+'</div></section>');
+   const drops=list.slice(0,4).map(p=>`<a href="/portable/${p.id}/"><img loading="lazy" src="/${p.cover}" alt=""><small>AZ-${String(p.catalogNumber).padStart(3,'0')}</small>${esc(p.webPage.displayName||p.name)}<span>↗</span></a>`).join('');
+   html=html.replace('<section id="guide">',`<section class="drops"><div class="section-top"><h2>Fresh Drops</h2><a href="/latest/">All releases →</a></div>${drops}</section><section class="close-archive"><h2>Five curated kits.</h2><a href="/collections/" class="cta">Explore collections ↗</a></section><section id="guide">`);
   }else html=html.replace(/<!--landing-->[\s\S]*?<!--endlanding-->/g,'');
   if(slug!=='about'&&slug)html=html.replace(/<section id="guide">[\s\S]*?<\/section>/,'');
-  if(['about','categories'].includes(slug))html=html.replace(/<section id="files"[\s\S]*?<\/section>/,'');
+  if(['about','categories','collections','404'].includes(slug))html=html.replace(/<section id="files"[\s\S]*?<\/section>/,'');
   if(slug==='favorites')html=html.replace('<div class="grid">','<div class="grid" hidden>').replace('No matches.','No saved matches. Star a Portable to keep it on this device.').replace('Clear filters','Browse Portablez');
   html=html.replaceAll('@count',items.length)
    .replace('@filters',()=>[...new Set(items.map(p=>p.purpose))].sort().map(g=>`<button data-group="${esc(g)}">${esc(g)}</button>`).join(''))
    .replace('@cards',()=>cards(items));
+  if(slug==='favorites')html=html.replace('</main>','<section class="recent" hidden><h2>Recently viewed</h2><button>Clear history</button></section></main>');
+  if(slug==='404')return writeFile('dist/404.html',html.replace('<head>','<head><meta name="robots" content="noindex">'));
   await mkdir('dist'+path,{recursive:true});
   await writeFile('dist'+path+'index.html',html);
   if(slug&&slug!=='catalog')paths.push(base+path);
@@ -50,6 +55,10 @@ export async function writeProjectHome(products,taxonomy){
   await writeFile('dist/'+slug+'/index.html',archive);
  }
  paths.push(base+'/catalog/');
+ await mkdir('dist/collections',{recursive:true});
+ await page('collections','Collections',list,'collections','<p>Pick a kit or <a href="/categories/"><u>browse by category →</u></a></p>'+buildKits(list,esc));
+ await page('404','404 / Disk missing',list,'404','<a class="cta" href="/catalog/">Return to the archive →</a>');
+ await writeFile('dist/index-list.json',JSON.stringify(list.map(p=>[p.id,p.webPage.displayName||p.name,p.cover])));
  await page('latest','Latest releases',list.slice(0,10));
  await page('favorites','Favorites');
  await page('about','About Archivez');

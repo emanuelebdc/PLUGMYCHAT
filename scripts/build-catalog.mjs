@@ -129,6 +129,11 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['manifest.webmanifest','sw.js','css','js','icons','fonts'])await cp(join("site",f),join('dist',f),{recursive:true});
 for(const f of assets){const out=join('dist',f);await mkdir(dirname(out),{recursive:true});await cp(f,out)}
+const history=JSON.parse(await readFile('config/releases.json','utf8'));
+for(const p of products){
+ p.releases=history[p.id]||[];
+ if(p.releases[0]?.[1]!==p.version)p.releases.unshift([new Date().toISOString().slice(0,10),p.version,process.env.WORKERS_CI_COMMIT_SHA||'main']);
+}
 await writeFile('dist/catalog.json',JSON.stringify(products,null,2)+'\n');
 await writeProductPages(products);
 await writeProjectHome(products,taxonomy);

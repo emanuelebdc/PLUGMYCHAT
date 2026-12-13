@@ -1,4 +1,4 @@
-const links=[['','Home'],['catalog','Archive'],['categories','Categories'],['latest','Latest'],['favorites','Favorites'],['about','About']];
+const links=[['','Home'],['catalog','Archive'],['collections','Collections'],['latest','Latest'],['favorites','Saved'],['about','About']];
 export const head='<script src="/js/navigation.js"></script><link rel="stylesheet" href="/css/navigation.css">';
 export function menu(active){
  return `<div class="az-bar">

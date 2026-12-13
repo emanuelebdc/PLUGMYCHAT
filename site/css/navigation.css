@@ -61,3 +61,7 @@ body[data-portable] .masthead .release{display:inline-block}
 .grid[hidden]{display:none}
 .az-compat{font-size:.92rem;line-height:1.45;color:var(--muted)}
 .az-compat strong{color:var(--accent)}
+.az-record{border-top:1px solid var(--edge);margin:24px 0;padding:16px 0;color:var(--text)}
+.az-record summary{padding:10px 0;cursor:pointer;font-weight:bold}
+.az-record pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:var(--panel);padding:16px}
+.az-flag{font:bold 10px monospace;color:var(--accent);margin-left:9px;letter-spacing:1px}

@@ -12,7 +12,7 @@ GitHub is the source. Cloudflare serves the generated PWA. Start from the curren
 
 ## App behavior to preserve
 
-- The shared menu links to Archive, Categories, Latest, Favorites and About. Keep /portablez/ as a compatible alias.
+- The shared menu links to Archive, Collections, Latest, Saved and About. Keep /portablez/ as a compatible alias.
 - Test Auto, Light and Dark on mobile and desktop. Preserve Copy, ZIP, Save and Share on every product page.
 - Preserve desktop and mobile layouts, reduced motion, browser keyboard support, install icons and offline cache. Bump the service-worker cache for shell changes, and test fresh and updated sessions. Keep category URLs and the existing search and favorites behavior intact.
 
@@ -35,3 +35,8 @@ python3 -m http.server 8000 --directory dist
 3. Match the successful build to the exact commit and verify the live routes and assets touched. For a docs-only change, verify the GitHub pages and downloads. If a rollback is needed, use a targeted revert.
 
 [Earlier app decisions in Git history](https://github.com/emanuelebdc/PLUGMYCHAT/blob/5d0668c1adb00a62d4cad746cc7dd374084f9f52/docs/UPDATE-WORKFLOW.md).
+
+## Archivez releases
+Run node scripts/build-catalog.mjs with Node 24 and Python 3. This also packages the five editorial selections in scripts/kits.mjs. A missing selection fails the build. When a ZIP changes, the README workflow records the Git date and commit in config/releases.json. Run node scripts/update-history.mjs manually with full Git history if needed.
+
+Use Wrangler dev for end-to-end testing. ArchiveStats stores aggregate counts per Portable only. GET /api/counts returns pairs of successful clipboard reports and HTTP 200 ZIP requests. These are event counts, including repeats, not unique visitors or completed downloads. Collection downloads and cache hits served offline are excluded. Popularity uses the sum of both counters. No platform-specific compatibility testing is implied by prompt size.

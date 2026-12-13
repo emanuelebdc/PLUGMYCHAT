@@ -195,11 +195,14 @@ ${activationMetadata}
 <link rel="stylesheet" href="/css/archive.css">${commonHead}</head><body data-portable="${esc(p.id)}">${menu("catalog")}<a class="skip-main" href="#sheet-main">Skip to product details</a>
 <div class="catalog-head"><nav aria-label="Product navigation"><a href="/catalog/" id="catalog-back">← Archive</a>${pages}</nav></div>
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
-<main id="sheet-main" tabindex="-1"><article data-portable-standard="repair-regression-v1"><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800"><div><a class="release" href="/catalog/">ARCHIVEZ / #${String(p.catalogNumber).padStart(3,'0')} · v${esc(p.version)}</a><h1>${esc(title)}</h1>${w.claimLine?'<p class="masthead-claim">'+esc(w.claimLine)+'</p>':''}<div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${compactLayout?'':installButton}</div></header>${actionBar}${compactLayout?'':installHelp}
+<main id="sheet-main" tabindex="-1"><article data-portable-standard="repair-regression-v1"><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800"><div><a class="release" href="/catalog/">ARCHIVEZ / AZ-${String(p.catalogNumber).padStart(3,'0')} · v${esc(p.version)}</a><h1>${esc(title)}</h1>${w.claimLine?'<p class="masthead-claim">'+esc(w.claimLine)+'</p>':''}<div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${compactLayout?'':installButton}</div></header>${actionBar}${compactLayout?'':installHelp}
 ${activationFallback}
 <p class="az-compat"><strong>Works with</strong> · ${esc(p.compatibility)}</p><div class="product-summary">${standardSummary}
 </div>
-${standardBody}</article>
+${standardBody}
+<div class="az-record"><p id="stats"></p>
+<details><summary>Preview instructions · ${p.prompt.length.toLocaleString('en')} characters</summary><pre>${esc(p.prompt.slice(0,1600))}…</pre></details>
+<details><summary>Package history · ${p.releases[0][0]}</summary>${p.releases.map(([date,v,sha])=>`<p><a href="https://github.com/emanuelebdc/PLUGMYCHAT/commit/${sha}">${date} · v${esc(v)} ↗</a></p>`).join('')}</details></div></article>
 <section class="az-related"><h2>Related Portablez</h2>${selected.filter(other=>other.id!==p.id).sort((a,b)=>Number(b.purpose===p.purpose)-Number(a.purpose===p.purpose)).slice(0,3).map(other=>'<a href="'+pathFor(other)+'"><img loading="lazy" src="'+esc(local(other.cover))+'" alt="">'+esc(other.webPage.displayName||other.name)+'</a>').join('')}</section>
 </main>${footer}
 <p id="page-status" role="status" hidden></p>
