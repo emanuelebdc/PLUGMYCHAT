@@ -27,6 +27,11 @@ export async function writeProjectHome(products,taxonomy){
     .replace('href="'+base+'/"','href="'+base+(slug==='catalog'?'/portablez/':path)+'"')
     .replace(/<section class="hero">[\s\S]*?<\/section>/,()=>'<h1 class="az-title">'+esc(title)+'</h1>'+extra);
   }
+  if(!slug){
+   const picks=['ai-app-finder','anti-fuffa','author-interview-builder','visual-asset-factory'].map(id=>list.find(p=>p.id===id)).filter(Boolean);
+   const preview=picks.map(p=>`<a href="/portable/${p.id}/"><img src="/${p.cover}" alt="" width="1200" height="1800"><strong>${esc(p.webPage.displayName||p.name)} ↗</strong><span>${esc(p.summary)}</span></a>`).join('');
+   html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>'<section id="files"><div class="section-top"><h2>Start here</h2><a href="/catalog/">All '+list.length+' Portablez →</a></div><div class="picks">'+preview+'</div></section>');
+  }else html=html.replace(/<!--landing-->[\s\S]*?<!--endlanding-->/g,'');
   if(slug!=='about'&&slug)html=html.replace(/<section id="guide">[\s\S]*?<\/section>/,'');
   if(['about','categories'].includes(slug))html=html.replace(/<section id="files"[\s\S]*?<\/section>/,'');
   if(slug==='favorites')html=html.replace('<div class="grid">','<div class="grid" hidden>').replace('No matches.','No saved matches. Star a Portable to keep it on this device.').replace('Clear filters','Browse Portablez');
@@ -38,8 +43,13 @@ export async function writeProjectHome(products,taxonomy){
   if(slug&&slug!=='catalog')paths.push(base+path);
  }
  await page('','Home');
- await page('portablez','Portablez');
- await page('catalog','Portablez',list,'portablez');
+ const archive=(await readFile('site/catalog.html','utf8')).replace('@head',head)
+  .replace('<!--CATALOG_TAXONOMY-->',()=>'<script type="application/json" id="catalogTaxonomy">'+JSON.stringify(taxonomy).replaceAll('<','\\u003c')+'</script>');
+ for(const slug of ['portablez','catalog']){
+  await mkdir('dist/'+slug,{recursive:true});
+  await writeFile('dist/'+slug+'/index.html',archive);
+ }
+ paths.push(base+'/catalog/');
  await page('latest','Latest releases',list.slice(0,10));
  await page('favorites','Favorites');
  await page('about','About Archivez');

@@ -53,3 +53,9 @@ body :focus-visible{outline-color:var(--acid)}
 .catalog-quick-actions .tile-quick:nth-child(3)[aria-pressed=true]::after{content:"Saved";color:var(--acid)}
 .catalog-quick-actions .tile-quick:nth-child(4)::after{content:"Share"}
 .catalog-quick-actions .tile-quick:nth-child(5)::after{content:"Full"}
+.swiss-header #az-theme{position:absolute;right:0;top:8px;background:var(--surface);color:var(--text);border:1px solid var(--edge);padding:7px;font:13px monospace}
+.swiss-header .header-container{position:relative}
+a.expanded-head{text-decoration:none}
+.catalog-quick-actions .tile-quick-actions .quick-copy-action{color:#10110f;background:#baff32;border-color:#baff32}
+html[data-theme=light] .home-system-tiles .favorite-shelf-item{background:var(--panel);color:var(--text)}
+html[data-theme=light] .catalog-search-row input::placeholder{color:var(--muted)}

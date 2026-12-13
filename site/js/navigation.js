@@ -17,6 +17,13 @@
    try{localStorage.setItem('archivez-theme',mode)}catch{}
    apply();
   };
+  window.addEventListener('pageshow',()=>{
+   try{mode=localStorage.getItem('archivez-theme')||'auto'}catch{}
+   select.value=mode;apply();
+   if(toggle)open(false);
+  });
+  if(location.hash==='#search')document.getElementById('search')?.focus();
+  if(!toggle)return;
   function open(on){
    menu.classList.toggle('open',on);
    toggle.setAttribute('aria-expanded',on);
@@ -25,10 +32,5 @@
   toggle.onclick=()=>open(!menu.classList.contains('open'));
   document.addEventListener('click',e=>{if(e.target!==toggle)open(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){open(false);toggle.focus()}});
-  window.addEventListener('pageshow',()=>{
-   try{mode=localStorage.getItem('archivez-theme')||'auto'}catch{}
-   select.value=mode;apply();open(false);
-  });
-  if(location.hash==='#search')document.getElementById('search')?.focus();
  });
 })();

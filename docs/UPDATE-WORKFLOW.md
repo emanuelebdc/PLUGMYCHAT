@@ -12,7 +12,7 @@ GitHub is the source. Cloudflare serves the generated PWA. Start from the curren
 
 ## App behavior to preserve
 
-- The shared menu links to Portablez, Categories, Latest, Favorites and About. Keep /catalog/ as a compatible alias.
+- The shared menu links to Archive, Categories, Latest, Favorites and About. Keep /portablez/ as a compatible alias.
 - Test Auto, Light and Dark on mobile and desktop. Preserve Copy, ZIP, Save and Share on every product page.
 - Preserve desktop and mobile layouts, reduced motion, browser keyboard support, install icons and offline cache. Bump the service-worker cache for shell changes, and test fresh and updated sessions. Keep category URLs and the existing search and favorites behavior intact.
 

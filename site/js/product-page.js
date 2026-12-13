@@ -15,7 +15,7 @@ favorite.addEventListener('click',()=>{try{const set=new Set(saved());if(set.has
 window.addEventListener('storage',e=>{if(e.key==='plugmychat-favorites')sync()});
 const catalogBack=q('catalog-back');
 const referrer=(()=>{try{const url=new URL(document.referrer);return url.origin===location.origin?url:null}catch{return null}})();
-if(referrer && /^\/(portablez|favorites|category|latest|categories)\//.test(referrer.pathname)){
+if(referrer && /^\/(catalog|portablez|favorites|category|latest|categories)\//.test(referrer.pathname)){
  catalogBack.href=referrer.href;
  catalogBack.textContent='← Back';
 }
