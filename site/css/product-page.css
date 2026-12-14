@@ -220,3 +220,10 @@ body[data-portable] .masthead>div{min-width:0}
  body[data-portable] .intro,body[data-portable] .product-summary p{max-width:66ch}
  body[data-portable] main article>.actions{width:min(100%,420px);margin:14px 0;justify-content:start}
 }
+
+/* Copy is the quick start. ZIP remains an equal-size, distinct secondary action. */
+body[data-portable] main article>.actions #copy-system:not(:disabled){background:var(--accent);color:var(--surface);border:1px solid var(--accent)}
+body[data-portable] main article>.actions #copy-system:not(:disabled):hover{filter:brightness(.91)}
+body[data-portable] main article>.actions a.zip,html[data-theme=light] body[data-portable] main article>.actions a.zip{background:var(--surface);color:var(--text);border:1px solid var(--edge)}
+body[data-portable] main article>.actions a.zip:hover,html[data-theme=light] body[data-portable] main article>.actions a.zip:hover{background:var(--panel)}
+body[data-portable] #sheet-main{padding-top:clamp(.75rem,2vw,1.4rem)}

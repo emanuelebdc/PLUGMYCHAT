@@ -86,20 +86,15 @@ function clearDisplayQuery(){
 function finishFilterScreen(){setPurposeExpanded(false);const previous=filterReturnFocus;filterReturnFocus=null;if(previous?.isConnected&&previous.getClientRects().length)previous.focus({preventScroll:true});else purposeTrigger().focus({preventScroll:true})}
 function filters(){
  const available=new Set(products.map(p=>purposeOf(p)));if(active!=='all'&&!available.has(active))active=pageCategory;
- const b=$('purposeMobile'),changed=active!==pageCategory||audience!=='all';
+ const b=$('purposeMobile'),changed=active!==pageCategory||audience!=='all'||capacity!=='all';
  b.disabled=!products.length;
- b.querySelector('svg').innerHTML=sortGlyph[favoritesOnly?'filters':catalogSort]||sortGlyph.nameAsc;
- if(favoritesOnly){
-  b.dataset.active=String(changed);
-  b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','filterScreen');
-  b.setAttribute('aria-expanded',String($('filterScreen').open));
-  b.title=changed?'Filter favorites, options active':'Filter favorites';
- }else{
-  b.dataset.active=String(catalogSort!=='nameAsc');
-  b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','filterScreen');
-  b.title='Filters and sorting · '+catalogSortOptions[catalogSort];
- }
- b.setAttribute('aria-label',b.title);
+ b.querySelector('svg').innerHTML=sortGlyph.filters;
+ b.dataset.active=String(changed);
+ b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','filterScreen');
+ b.setAttribute('aria-expanded',String($('filterScreen').open));
+ b.title=favoritesOnly?'Filter favorites':'Filters and sorting';
+ b.setAttribute('aria-label',b.title+(changed?' · filters active':''));
+
 }
 let favorites=new Set(),favoritesOnly=false;try{const saved=JSON.parse(localStorage.getItem('plugmychat-favorites')||'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(x=>typeof x==='string'))}catch{}
 function toggleFavorite(p,button){const on=!favorites.has(p.id);if(on)favorites.add(p.id);else favorites.delete(p.id);try{localStorage.setItem('plugmychat-favorites',JSON.stringify([...favorites]))}catch{notify('Favorites could not be saved on this device')}const buttons=new Set([button]);for(const article of $('homeSystemTiles').querySelectorAll('[data-favorite-product]'))if(article.dataset.favoriteProduct===p.id){const mirror=article.querySelector('.mirrored-favorite-action');if(mirror)buttons.add(mirror)}
@@ -213,7 +208,7 @@ homeView=persistView(initialOptions.get('display'))||homeView;
 const viewGlyph={poster:'<rect x="3" y="4" width="7" height="12"/><rect x="14" y="4" width="7" height="12"/><path d="M3 20h7m4 0h7"/>',expanded:'<path d="M4 5h16M4 12h16M4 19h16m-16-3v3"/>'};
 function syncViewMode(){
  const b=$('viewMobile'),next=homeView==='poster'?'expanded':'poster';
- b.querySelector('span').textContent=homeViewLabels[homeView];
+ b.querySelector('.catalog-current-view').textContent=homeViewLabels[homeView];
  b.querySelector('svg').innerHTML=viewGlyph[homeView];
  const label='View: '+homeViewLabels[homeView]+'. Switch to '+homeViewLabels[next];
  b.setAttribute('aria-label',label);b.title=label;
@@ -364,14 +359,22 @@ function showCatalogResults(q){
  renderHomeSystems(has&&listing);renderSavedSystems(favoritesOnly,q);
  $('grid').hidden=has||favoritesOnly;$('pages').hidden=true;
  const context=[
-  active!==pageCategory?purposeLabels[active]:null,audience!=='all'?(audienceShort[audience]||audienceLabels[audience]):null,
-  !favoritesOnly&&catalogSort!=='nameAsc'?catalogSortOptions[catalogSort]:null,
-  homeView!=='poster'?homeViewLabels[homeView]:null
- ].filter(Boolean).join(' · ');
- $('catalogResults').hidden=!q&&!context;
- const total=products.filter(p=>(p.status==='Released'&&(pageCategory==='all'||purposeOf(p)===pageCategory))&&(!scopeIsFavorites()||favorites.has(p.id))).length;
- $('count').textContent=filtered.length.toLocaleString('en')+' of '+total.toLocaleString('en');
- const resultContext=$('resultsContext');resultContext.hidden=!context;resultContext.textContent=context;syncViewMode();
+  audience!=='all'?audienceLabels[audience]:null,
+  active!==pageCategory?purposeLabels[active]:null,
+  capacity!=='all'?'Prompt ≤ '+Number(capacity).toLocaleString('en')+' characters':null,
+  !favoritesOnly&&catalogSort!=='nameAsc'?catalogSortOptions[catalogSort]:null
+ ].filter(Boolean);
+ const isScoped=!!q||active!==pageCategory||audience!=='all'||capacity!=='all';
+ $('catalogResults').hidden=!!explore&&!explore.hidden&&!isScoped;
+ $('resetCatalog').hidden=!isScoped;
+ const total=products.filter(p=>p.status==='Released'&&(active==='all'||purposeOf(p)===active)&&matchesAudience(p)&&(!favoritesOnly||favorites.has(p.id))).length;
+ const count=filtered.length,term=count===1?'Portable':'Portables';
+ $('count').textContent=count===total?count.toLocaleString('en')+' '+term:count.toLocaleString('en')+' of '+total.toLocaleString('en')+' Portables';
+ const resultContext=$('resultsContext');
+ resultContext.hidden=!context.length;
+ resultContext.replaceChildren(...context.map(label=>make('span','catalog-context-chip',label)));
+ syncViewMode();
+
 }
 let quickSelected=-1,quickAnimation=null;
 let catalogReturn=null,routePending=false;
