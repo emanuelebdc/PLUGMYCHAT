@@ -93,3 +93,5 @@ body:has(.catalog-search-group)>.az-bar{width:calc(100% - 28px);max-width:1132px
 .az-bar #az-menu #az-theme{width:auto;min-width:5.25rem;font:inherit;min-height:44px;padding:0 .45rem;border:1px solid var(--edge);background:var(--surface);color:var(--text);text-transform:none}
 
 body:has(.catalog-search-group)>.az-bar .az-tools>a[aria-label="Search Portablez"]{display:none}
+
+.az-nav-disclosure #az-toggle::after{content:none}

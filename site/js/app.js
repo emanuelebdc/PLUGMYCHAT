@@ -183,6 +183,7 @@ let fullBrowse=false,drawerReturn=null,drawerOriginId=null,drawerFavoritesDirty=
 const drawer=$('portableDrawer'),drawerFrame=$('portableDrawerFrame'),drawerClose=$('portableDrawerClose'),drawerStatus=$('portableDrawerStatus');
 function openPortableDrawer(p,origin=null,fromHistory=false){
  if(!p?.webPage)return;
+ drawerClosing=false;
  if(typeof drawer.showModal!=='function'){location.assign(productPagePath(p));return;}
  if(!drawer.open){
   drawerReturn={node:origin,y:window.scrollY};drawerOriginId=p.id;
@@ -196,13 +197,13 @@ function openPortableDrawer(p,origin=null,fromHistory=false){
  drawerStatus.textContent='Loading sheet…';drawerStatus.hidden=false;drawerFrame.hidden=true;
  if(!drawer.open)drawer.showModal();
  drawerClose.focus({preventScroll:true});
- drawerFrame.src=path+'?drawer=1';
+ drawerFrame.contentWindow.location.replace(new URL(path+'?drawer=1',location.origin).href);
 }
 function restoreFromPortableDrawer(){
  const prior=drawerReturn,id=drawerOriginId,dirty=drawerFavoritesDirty;
  drawerReturn=null;drawerOriginId=null;drawerFavoritesDirty=false;
  if(drawer.open)drawer.close();
- drawerFrame.hidden=true;drawerStatus.hidden=true;drawerFrame.removeAttribute('src');
+ drawerFrame.hidden=true;drawerStatus.hidden=true;drawerFrame.contentWindow.location.replace('about:blank');
  if(dirty){filters();render();}
  requestAnimationFrame(()=>{
   const saved=prior?.node?.isConnected?prior.node:null;
@@ -214,8 +215,10 @@ function restoreFromPortableDrawer(){
 let drawerClosing=false;
 function closePortableDrawer(){
  if(!drawer.open||drawerClosing)return;
- if(history.state?.pmLayer==='portableDrawer'){drawerClosing=true;history.back();}
- else restoreFromPortableDrawer();
+ const withHistory=history.state?.pmLayer==='portableDrawer';
+ drawerClosing=withHistory;
+ restoreFromPortableDrawer();
+ if(withHistory)history.back();
 }
 drawerClose.addEventListener('click',closePortableDrawer);
 drawer.addEventListener('cancel',e=>{e.preventDefault();closePortableDrawer();});
