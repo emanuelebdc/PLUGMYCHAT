@@ -1,10 +1,20 @@
 'use strict';
 const q=id=>document.getElementById(id);
 const id=document.body.dataset.portable;
-let messageTimer,payload;
+const inDrawer=window.self!==window.top&&new URLSearchParams(location.search).get('drawer')==='1';
+if(inDrawer){
+ document.body.dataset.drawer='true';
+ for(const link of document.querySelectorAll('a[href]')){
+  if(link.hasAttribute('download')||link.getAttribute('href').startsWith('#'))continue;
+  if(link.origin!==location.origin){link.target='_blank';link.rel='noopener';}
+  else if(!link.getAttribute('href').startsWith('mailto:'))link.target='_top';
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')){e.preventDefault();window.parent.postMessage({type:'archivez:close-drawer'},location.origin);}});
+}
+let messageTimer;
 function notify(s){clearTimeout(messageTimer);q('page-status').textContent=s;q('page-status').hidden=false;messageTimer=setTimeout(()=>q('page-status').hidden=true,3000)}
 async function copy(s){
- try{await navigator.clipboard.writeText(s);notify(s===payload?'Copied. Paste into your AI chat.':'Link copied');return true}
+ try{await navigator.clipboard.writeText(s);notify(s===q('master-prompt-text')?.textContent?'Copied. Paste into your AI chat.':'Link copied');return true}
  catch{const d=q('manual-copy'),t=q('manual-text');t.value=s;d.showModal();t.focus();t.select();return false}
 }
 function saved(){try{const a=JSON.parse(localStorage.getItem('plugmychat-favorites')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]}catch{return []}}
@@ -84,9 +94,9 @@ function go(direction,fromSwipe=false){
  flight.finished.then(jump,jump);return true;
 }
 for(const [anchor,dir] of [[prev,-1],[next,1]])anchor.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!target(dir))return;e.preventDefault();go(dir);});
-document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.target.closest?.(control)||q('manual-copy').open)return;const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(dir&&go(dir)){e.preventDefault();}});
+document.addEventListener('keydown',e=>{if(inDrawer||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.target.closest?.(control)||q('manual-copy').open)return;const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(dir&&go(dir)){e.preventDefault();}});
 surface.addEventListener('touchstart',e=>{
- gesture=null;if(traveling||e.touches.length!==1||e.target.closest(control)||window.getSelection()?.toString())return;
+ gesture=null;if(inDrawer||traveling||e.touches.length!==1||e.target.closest(control)||window.getSelection()?.toString())return;
  flight?.cancel();clearDrag();const t=e.touches[0];gesture={id:t.identifier,x:t.clientX,y:t.clientY,at:Date.now(),locked:false};
 },{passive:true});
 surface.addEventListener('touchmove',e=>{
@@ -118,7 +128,7 @@ function markTip(key){
  if(tip===key){clearTimeout(tipTimer);tipBox.hidden=true;tip=null;}
 }
 q('page-guide-close').addEventListener('click',()=>{markTip(tip);copyButton.focus({preventScroll:true});});
-setTimeout(()=>{if(traveling||scrollY>45||q('manual-copy').open)return;const seen=seenTips();tip=!seen.has('swipe')&&(target(-1)||target(1))?'swipe':!seen.has('copy')?'copy':null;if(!tip)return;q('page-guide-text').textContent=tip==='swipe'?'Swipe left or right to browse.':'Tap Copy, then paste into your AI chat.';tipBox.hidden=false;tipTimer=setTimeout(()=>markTip(tip),10000);},1400);
+setTimeout(()=>{if(inDrawer||traveling||scrollY>45||q('manual-copy').open)return;const seen=seenTips();tip=!seen.has('swipe')&&(target(-1)||target(1))?'swipe':!seen.has('copy')?'copy':null;if(!tip)return;q('page-guide-text').textContent=tip==='swipe'?'Swipe left or right to browse.':'Tap Copy, then paste into your AI chat.';tipBox.hidden=false;tipTimer=setTimeout(()=>markTip(tip),10000);},1400);
 startAnimation();
 
 if(q('install-page-app')){

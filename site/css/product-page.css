@@ -233,3 +233,9 @@ body[data-portable] #sheet-main{padding-top:clamp(.75rem,2vw,1.4rem)}
 .master-prompt-tools>*:hover{background:var(--panel)}
 .az-record .master-prompt-source{max-height:min(65vh,36rem);overscroll-behavior:contain;border:1px solid var(--edge);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:.86rem}
 .master-prompt-source:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Embedded sheet: the drawer owns its close and canonical-page controls. */
+body[data-drawer=true]>.az-bar,body[data-drawer=true]>.catalog-head,body[data-drawer=true]>.az-foot,body[data-drawer=true] .az-related,body[data-drawer=true] #page-guide{display:none!important}
+body[data-drawer=true] #sheet-main{padding:clamp(.65rem,2vw,1.3rem) clamp(.8rem,3vw,1.65rem) 2rem;width:100%;max-width:760px}
+body[data-drawer=true] .masthead{margin-block:0 .45rem}
+body[data-drawer=true] .page-pager{display:none}

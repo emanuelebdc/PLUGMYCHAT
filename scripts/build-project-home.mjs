@@ -69,13 +69,13 @@ export async function writeProjectHome(products,taxonomy){
   if(!matches.length)return '';
   const leads=(leadCovers[key]??[]).map(id=>matches.find(p=>p.id===id)).filter(Boolean);
   const picks=[...leads,...matches.filter(p=>!leads.includes(p))].slice(0,2);
-  return '<a class="audience-tile" href="/catalog/?audience='+encodeURIComponent(key)+'&amp;display=poster&amp;order=newest">'+
+  return '<a class="audience-tile" href="/catalog/?audience='+encodeURIComponent(key)+'&amp;order=newest">'+
     '<span class="audience-art" aria-hidden="true">'+picks.map(p=>'<img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async">').join('')+'</span>'+
     '<span class="audience-tile-copy"><strong>'+esc(label)+'</strong><span class="audience-description">'+esc(audienceCopy[key]??'Browse matching workflows.')+'</span>'+
     '<span class="audience-count">'+matches.length+' '+(matches.length===1?'Portable':'Portables')+'</span></span></a>';
  }).join('');
  function renderAudienceExplorer(onHome=false){
-  const heading=onHome?'h2':'h1',all=onHome?'/catalog/?view=all&amp;display=poster&amp;order=nameAsc':'#homeSystems',direction=onHome?'↗':'↓';
+  const heading=onHome?'h2':'h1',all=onHome?'/catalog/?view=all&amp;order=nameAsc':'#homeSystems',direction=onHome?'↗':'↓';
   const allLink=onHome?'':'<a href="'+all+'" id="browseAllAudiences">All '+list.length+' Portables <span aria-hidden="true">'+direction+'</span></a>';
   return '<section id="audienceExplorer" class="audience-explorer" aria-labelledby="audienceTitle"><div class="audience-top"><'+heading+' id="audienceTitle">Browse by audience</'+heading+'>'+allLink+'</div><div class="audience-grid">'+audienceCards+'</div></section>';
  }
