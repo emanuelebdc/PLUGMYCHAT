@@ -117,7 +117,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
    assert(await readFile(join(root,'ACTIVATE.md'),'utf8')===activation,slug+': ACTIVATE.md stale; regenerate from required files before publishing');
    await asset(join(root,'ACTIVATE.md'),slug,/\.md$/i);
    p.prompt=compileMasterPrompt(p,sourceParts);
-   p.usage=['Press Copy to copy the complete Master Prompt.','Paste it into a new compatible AI chat and supply the requested input.','No remote retrieval is required for conversational setup; host and context limits still apply.','Use the ZIP if you want the source files separately.'];
+   p.usage=['Press Copy to copy the complete Master Prompt.','Paste it into a new compatible AI chat to activate it, then supply any requested input.','No file upload, installation or remote retrieval is required for setup; host and context limits still apply.','Use the ZIP if you want the source files separately.'];
 
   }else p.prompt=null;
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');
