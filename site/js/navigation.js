@@ -10,28 +10,22 @@
  apply();
  media.addEventListener('change',apply);
  document.addEventListener('DOMContentLoaded',()=>{
-  const select=document.querySelector('#az-theme'), toggle=document.querySelector('#az-toggle'),menu=document.querySelector('#az-menu');
-  select.value=mode;
-  select.onchange=()=>{
+  const select=document.querySelector('#az-theme'), toggle=document.querySelector('#az-toggle'),disclosure=document.querySelector('#az-nav-disclosure');
+  if(select){select.value=mode;select.onchange=()=>{
    mode=select.value;
    try{localStorage.setItem('archivez-theme',mode)}catch{}
    apply();
-  };
+  };}
   window.addEventListener('pageshow',()=>{
    try{mode=localStorage.getItem('archivez-theme')||'auto'}catch{}
-   select.value=mode;apply();
-   if(toggle)open(false);
+   if(select)select.value=mode;apply();
+   if(disclosure)disclosure.open=false;
   });
   if(location.hash==='#search')document.getElementById('search')?.focus();
-  if(!toggle)return;
-  function open(on){
-   menu.classList.toggle('open',on);
-   toggle.setAttribute('aria-expanded',on);
-   toggle.textContent=on?'×':'☰';
-  }
-  toggle.onclick=()=>open(!menu.classList.contains('open'));
-  document.addEventListener('click',e=>{if(e.target!==toggle)open(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){open(false);toggle.focus()}});
+  if(!disclosure||!toggle)return;
+  document.addEventListener('click',e=>{if(disclosure.open&&!disclosure.contains(e.target))disclosure.open=false});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&disclosure.open){disclosure.open=false;toggle.focus();e.preventDefault()}});
+  disclosure.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{disclosure.open=false}));
  });
 })();
 
