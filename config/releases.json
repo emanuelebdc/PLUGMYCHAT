@@ -372,5 +372,33 @@
       "0.1.0",
       "8b47fe8af6"
     ]
+  ],
+  "constraint-collision-review": [
+    [
+      "2026-12-14",
+      "0.1.0",
+      "f41454fbd4"
+    ]
+  ],
+  "decision-log-distiller": [
+    [
+      "2026-12-14",
+      "0.1.0",
+      "f41454fbd4"
+    ]
+  ],
+  "facilitation-run-of-show": [
+    [
+      "2026-12-14",
+      "0.1.0",
+      "f41454fbd4"
+    ]
+  ],
+  "scene-promise-audit": [
+    [
+      "2026-12-14",
+      "0.1.0",
+      "f41454fbd4"
+    ]
   ]
 }
