@@ -1,0 +1,140 @@
+{
+  "id": "acceptance-criteria-builder",
+  "catalogNumber": 49,
+  "name": "Acceptance Criteria Builder",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "publishedOn": "2026-12-14",
+  "claim": "Turn vague requirements into checks anyone can run.",
+  "description": "Convert a user story into observable acceptance criteria and separate required behavior from open decisions.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Specify observable outcomes.",
+    "Trace each test to a requirement.",
+    "Separate proposed edge cases.",
+    "Expose unagreed thresholds.",
+    "Avoid dictating implementation."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Convert a user story into observable acceptance criteria and separate required behavior from open decisions."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Specify observable outcomes.",
+        "Trace each test to a requirement.",
+        "Separate proposed edge cases."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "A monthly receipts export becomes checks for date scope and refund signs, plus an open empty-state decision."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "One story, explicit scope, roles, rules, and any agreed thresholds."
+  ],
+  "contents": [
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "MASTER.md",
+      "description": "Operating workflow and decision rules",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic fixtures, including a boundary case",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview, input and expected output",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "Required files and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    }
+  ],
+  "guide": [
+    "Does not run tests, set missing thresholds, or certify compliance."
+  ],
+  "cover": "products/acceptance-criteria-builder/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/acceptance-criteria-builder/acceptance-criteria-builder.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/acceptance-criteria-builder/PORTABLE",
+  "purpose": "workflow",
+  "summary": "Turn vague requirements into checks anyone can run.",
+  "topics": [
+    "Acceptance testing"
+  ],
+  "audiences": [
+    "builders"
+  ],
+  "searchKeywords": [
+    "Acceptance testing",
+    "Acceptance Criteria Builder"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Acceptance Criteria Builder | THE DAMN ARCHIVEZ",
+    "displayName": "Acceptance Criteria Builder",
+    "claimLine": "Turn vague requirements into checks anyone can run.",
+    "description": "Convert a user story into observable acceptance criteria and separate required behavior from open decisions.",
+    "intro": "Convert a user story into observable acceptance criteria and separate required behavior from open decisions.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Convert a user story into observable acceptance criteria and separate required behavior from open decisions."
+      ],
+      [
+        "search",
+        "What it does",
+        "A must-pass checklist plus proposed coverage and owner decisions."
+      ],
+      [
+        "people",
+        "Best for",
+        "Designers & Developers"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "A monthly receipts export becomes checks for date scope and refund signs, plus an open empty-state decision."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "acceptance-criteria-builder",
+  "name": "Acceptance Criteria Builder",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "034e1c7e878fb3a58522d26171d0230df60f1933fff3cd7a2fcbf38f2ea9105c",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "6fe3b3ac8c6002e3966e4306d9ed45f8fba86fd63646386f37c42c3c53ec35c8",
+    "README.md": "32887d7b1c4dd7047a9d38b428b2d42c34930d4bab5b28b938979e8efc463b7a",
+    "START.md": "a6c1e36c628293b4effa56e30f9fb965e0708863cc40ad23c45d96ea68d543f8"
+  }
+}

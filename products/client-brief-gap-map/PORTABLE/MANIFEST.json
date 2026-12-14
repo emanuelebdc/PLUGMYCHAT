@@ -1,0 +1,21 @@
+{
+  "id": "client-brief-gap-map",
+  "name": "Client Brief Gap Map",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "12d86971b218ef8b788c0b572b63a9718de59a8953c84aac3f45a312c12c3bb4",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "bfd60187445e070fd8ac3649b300e1d8b9454376d0a098d245c386aadf3a37af",
+    "README.md": "5ab4bfb6a059b0f5fe71f7e26180cf8d4c17b77bc8102f6096ebe5053f2b3c4c",
+    "START.md": "d79f3156417f52f4a84f1e10b56eaead651f08dd7080e83ebf4d807c02bc2f01"
+  }
+}

@@ -1102,5 +1102,149 @@
       "Set a rollback trigger and a recovery check.",
       "Separate customer-facing notes from maintainer steps."
     ]
+  },
+  "objection-to-exercise": {
+    "input": "An anonymized learner objection, target skill, and available time.",
+    "method": "Separate testable trade-offs from external blockers; compare methods under matched conditions.",
+    "output": "A timed activity, observation sheet, and facilitator debrief.",
+    "limit": "Does not diagnose learners or resolve policy or access concerns.",
+    "example": "Compare two mock handovers, counting omitted facts and time with and without a checklist.",
+    "faq": [
+      [
+        "What if it concerns an accommodation?",
+        "Record the access issue and route it for resolution; do not make learners disprove it."
+      ],
+      [
+        "What if both approaches tie?",
+        "Report the tie and name what different condition would justify a new trial."
+      ]
+    ],
+    "keyPoints": [
+      "Keep the real objection visible.",
+      "Identify constraints practice cannot fix.",
+      "Compare approaches on equivalent tasks.",
+      "Measure evidence, not agreement.",
+      "Finish with a transfer rule."
+    ]
+  },
+  "outline-to-scene-cards": {
+    "input": "Fiction beats, known story facts, and any fixed reveal, timeline, or viewpoint.",
+    "method": "Map beats to scenes and define the choice or change each scene must deliver.",
+    "output": "Ordered scene cards, beat coverage, and a short author decision queue.",
+    "limit": "Does not draft finished fiction or invent canon.",
+    "example": "A delayed ferry sets up a choice between waiting and risking a missed meeting.",
+    "faq": [
+      [
+        "Does every beat need a card?",
+        "No. Merge compatible beats and track summary or deferred beats in coverage."
+      ],
+      [
+        "What if viewpoint is missing?",
+        "Mark it open or present two labeled alternatives without committing the author."
+      ]
+    ],
+    "keyPoints": [
+      "Trace cards to the source outline.",
+      "Name the viewpoint and objective.",
+      "Flag exposition that belongs in summary.",
+      "Define what changes by scene exit.",
+      "Keep suggested details out of canon."
+    ]
+  },
+  "acceptance-criteria-builder": {
+    "input": "One story, explicit scope, roles, rules, and any agreed thresholds.",
+    "method": "Trace each rule to a small set of observable scenarios and separate proposed edge cases.",
+    "output": "A must-pass checklist plus proposed coverage and owner decisions.",
+    "limit": "Does not run tests, set missing thresholds, or certify compliance.",
+    "example": "A monthly receipts export becomes checks for date scope and refund signs, plus an open empty-state decision.",
+    "faq": [
+      [
+        "Are all edge cases mandatory?",
+        "No. Mark them proposed until supported by a confirmed requirement."
+      ],
+      [
+        "How do you handle “fast”?",
+        "Record a proposed metric but leave threshold and test conditions open until agreed."
+      ]
+    ],
+    "keyPoints": [
+      "Specify observable outcomes.",
+      "Trace each test to a requirement.",
+      "Separate proposed edge cases.",
+      "Expose unagreed thresholds.",
+      "Avoid dictating implementation."
+    ]
+  },
+  "source-quote-ledger": {
+    "input": "Proposed quotations, intended use, and source passages or accessible originals.",
+    "method": "Compare wording and surrounding context and document an exact locator and editorial decision.",
+    "output": "A per-quote ledger with wording, attribution, context, rights status, and next step.",
+    "limit": "Does not clear reuse rights or verify speech against audio it cannot inspect.",
+    "example": "A headline drops “in our pilot”; restore the qualifier to preserve scope.",
+    "faq": [
+      [
+        "Can a snippet verify a quote?",
+        "No. Use it as a lead; mark the quotation unverified until enough source context is inspectable."
+      ],
+      [
+        "Does verification allow publication?",
+        "No. Record permission only when documented."
+      ]
+    ],
+    "keyPoints": [
+      "Compare wording against the source.",
+      "Record a precise passage locator.",
+      "Separate excerpts from paraphrases.",
+      "Flag meaning-changing omissions.",
+      "Keep permission distinct from verification."
+    ]
+  },
+  "voice-constraint-card": {
+    "input": "Two or more approved samples from one genre, plus the intended use.",
+    "method": "Find recurring, observable choices and distinguish genre, subject, and uncertainty from durable voice.",
+    "output": "A portable voice card with evidence, guardrails, and a practical review check.",
+    "limit": "Does not imitate a third party or claim to infer identity or personality.",
+    "example": "Two dispatches open with concrete objects; keep that move without copying their phrases.",
+    "faq": [
+      [
+        "Is one sample enough?",
+        "Only for a preliminary card; mark every rule tentative until it recurs."
+      ],
+      [
+        "Does it rewrite the draft?",
+        "No. The default result is a reference card and review checklist."
+      ]
+    ],
+    "keyPoints": [
+      "Cite patterns across samples.",
+      "Separate voice from subject matter.",
+      "Turn observations into usable constraints.",
+      "Flag habits seen only once.",
+      "Review drafts without rewriting them."
+    ]
+  },
+  "client-brief-gap-map": {
+    "input": "A provided brief, quotes or notes and any confirmed scope decisions.",
+    "method": "Separate explicit asks from inferred needs and rank gaps by impact and reversibility.",
+    "output": "A scope map, three priority questions, and a short safe-start list.",
+    "limit": "Does not promise dates, money, or scope or contact the client.",
+    "example": "An unclear launch deadline becomes a question about delivery versus publication.",
+    "faq": [
+      [
+        "What if two stakeholders disagree?",
+        "Keep both positions attributed and ask who has decision authority."
+      ],
+      [
+        "Can it quote a price?",
+        "No. It flags the inputs a quote would require without committing a price."
+      ]
+    ],
+    "keyPoints": [
+      "Separate requests from assumptions.",
+      "Name exclusions supported by the brief.",
+      "Rank gaps by downstream cost.",
+      "Ask three high-impact questions.",
+      "Identify reversible work you can start."
+    ]
   }
 }

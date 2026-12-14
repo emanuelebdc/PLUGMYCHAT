@@ -1,0 +1,140 @@
+{
+  "id": "client-brief-gap-map",
+  "catalogNumber": 52,
+  "name": "Client Brief Gap Map",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "publishedOn": "2026-12-14",
+  "claim": "Ask the questions that stop scope creep.",
+  "description": "Turn a messy client brief into confirmed scope, costly unknowns, and a tight clarification agenda.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Separate requests from assumptions.",
+    "Name exclusions supported by the brief.",
+    "Rank gaps by downstream cost.",
+    "Ask three high-impact questions.",
+    "Identify reversible work you can start."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn a messy client brief into confirmed scope, costly unknowns, and a tight clarification agenda."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Separate requests from assumptions.",
+        "Name exclusions supported by the brief.",
+        "Rank gaps by downstream cost."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "An unclear launch deadline becomes a question about delivery versus publication."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "A provided brief, quotes or notes and any confirmed scope decisions."
+  ],
+  "contents": [
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "MASTER.md",
+      "description": "Operating workflow and decision rules",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic fixtures, including a boundary case",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview, input and expected output",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "Required files and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    }
+  ],
+  "guide": [
+    "Does not promise dates, money, or scope or contact the client."
+  ],
+  "cover": "products/client-brief-gap-map/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/client-brief-gap-map/client-brief-gap-map.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/client-brief-gap-map/PORTABLE",
+  "purpose": "business",
+  "summary": "Ask the questions that stop scope creep.",
+  "topics": [
+    "Project scoping"
+  ],
+  "audiences": [
+    "business"
+  ],
+  "searchKeywords": [
+    "Project scoping",
+    "Client Brief Gap Map"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Client Brief Gap Map | THE DAMN ARCHIVEZ",
+    "displayName": "Client Brief Gap Map",
+    "claimLine": "Ask the questions that stop scope creep.",
+    "description": "Turn a messy client brief into confirmed scope, costly unknowns, and a tight clarification agenda.",
+    "intro": "Turn a messy client brief into confirmed scope, costly unknowns, and a tight clarification agenda.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn a messy client brief into confirmed scope, costly unknowns, and a tight clarification agenda."
+      ],
+      [
+        "search",
+        "What it does",
+        "A scope map, three priority questions, and a short safe-start list."
+      ],
+      [
+        "people",
+        "Best for",
+        "Founders & Teams"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "An unclear launch deadline becomes a question about delivery versus publication."
+      ]
+    ]
+  }
+}

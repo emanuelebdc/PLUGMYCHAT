@@ -1,0 +1,21 @@
+{
+  "id": "outline-to-scene-cards",
+  "name": "Outline-to-Scene Cards",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "5c40128c7b3e2d7e1a6ec2891f1958d1cbb6ec67d99713d9f3f801fefc3ba75f",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "9e1ea2f1d76bdef0f764d00b0bc942ee7a74dcf301b48da87dc7631d5e65d7da",
+    "README.md": "683a40c70ea9fe6933e48b02d2717b19ad0c5e3ac31318dfe00f50f2ea55af8d",
+    "START.md": "f80f5ee9ad39deda1d1679c0552caf1dfee7cdcb8f328675aa3ac0609bca05b5"
+  }
+}

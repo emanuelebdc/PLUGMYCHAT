@@ -23,6 +23,18 @@ Run `node scripts/build-catalog.mjs` and serve `dist` with `python3 -m http.serv
 
 <!-- RELEASES:START -->
 
+**14 December 2026** · 6 new Portables
+
+- [Acceptance Criteria Builder](<https://archivez.emabdc.uk/portable/acceptance-criteria-builder/>)
+- [Client Brief Gap Map](<https://archivez.emabdc.uk/portable/client-brief-gap-map/>)
+- [Objection-to-Exercise](<https://archivez.emabdc.uk/portable/objection-to-exercise/>)
+- [Outline-to-Scene Cards](<https://archivez.emabdc.uk/portable/outline-to-scene-cards/>)
+- [Source Quote Ledger](<https://archivez.emabdc.uk/portable/source-quote-ledger/>)
+- [Voice Constraint Card](<https://archivez.emabdc.uk/portable/voice-constraint-card/>)
+
+<details>
+<summary><strong>Earlier releases</strong></summary>
+
 **11 December 2026** · 20 new Portables
 
 - [Author Interview Builder](<https://archivez.emabdc.uk/portable/author-interview-builder/>)
@@ -45,9 +57,6 @@ Run `node scripts/build-catalog.mjs` and serve `dist` with `python3 -m http.serv
 - [Synopsis Spine Builder](<https://archivez.emabdc.uk/portable/synopsis-spine-builder/>)
 - [Transcript to Chapter](<https://archivez.emabdc.uk/portable/transcript-to-chapter/>)
 - [Zero Trust Intake](<https://archivez.emabdc.uk/portable/zero-trust-intake/>)
-
-<details>
-<summary><strong>Earlier releases</strong></summary>
 
 **7 December 2026** · 1 new Portable
 
@@ -98,10 +107,11 @@ Run `node scripts/build-catalog.mjs` and serve `dist` with `python3 -m http.serv
 
 <!-- PORTABLES:START -->
 
-**46 published Portables** · [Browse in the app](https://archivez.emabdc.uk/)
+**52 published Portables** · [Browse in the app](https://archivez.emabdc.uk/)
 
 | Portable | Download |
 | --- | --- |
+| **[Acceptance Criteria Builder](<https://archivez.emabdc.uk/portable/acceptance-criteria-builder/>)**<br>Turn vague requirements into checks anyone can run. | [ZIP](<https://archivez.emabdc.uk/products/acceptance-criteria-builder/acceptance-criteria-builder.zip>) |
 | **[AI App Finder](<https://archivez.emabdc.uk/portable/ai-app-finder/>)**<br>Find free AI apps for a task and see what each plan actually includes. | [ZIP](<https://archivez.emabdc.uk/products/ai-app-finder/ai-app-finder.zip>) |
 | **[AntiFuffa](<https://archivez.emabdc.uk/portable/anti-fuffa/>)**<br>Pressure-test a business idea and identify the cheapest useful experiment. | [ZIP](<https://archivez.emabdc.uk/products/anti-fuffa/anti-fuffa.zip>) |
 | **[Author Interview Builder](<https://archivez.emabdc.uk/portable/author-interview-builder/>)**<br>Ask for the missing detail before you fill the page. | [ZIP](<https://archivez.emabdc.uk/products/author-interview-builder/author-interview-builder.zip>) |
@@ -110,6 +120,7 @@ Run `node scripts/build-catalog.mjs` and serve `dist` with `python3 -m http.serv
 | **[Bundle Architect](<https://archivez.emabdc.uk/portable/bundle-architect/>)**<br>Test demand before building a digital toolkit. | [ZIP](<https://archivez.emabdc.uk/products/bundle-architect/bundle-architect.zip>) |
 | **[Business DeepScan](<https://archivez.emabdc.uk/portable/business-deepscan/>)**<br>Know which company facts you can actually verify. | [ZIP](<https://archivez.emabdc.uk/products/business-deepscan/business-deepscan.zip>) |
 | **[Case Study Builder](<https://archivez.emabdc.uk/portable/case-study-builder/>)**<br>Turn project evidence into a case study without inventing results. | [ZIP](<https://archivez.emabdc.uk/products/case-study-builder/case-study-builder.zip>) |
+| **[Client Brief Gap Map](<https://archivez.emabdc.uk/portable/client-brief-gap-map/>)**<br>Ask the questions that stop scope creep. | [ZIP](<https://archivez.emabdc.uk/products/client-brief-gap-map/client-brief-gap-map.zip>) |
 | **[Course Exercise Builder](<https://archivez.emabdc.uk/portable/course-exercise-builder/>)**<br>Turn a learning objective into a task learners can actually do. | [ZIP](<https://archivez.emabdc.uk/products/course-exercise-builder/course-exercise-builder.zip>) |
 | **[Custom GPT Blueprint](<https://archivez.emabdc.uk/portable/custom-gpt-blueprint/>)**<br>Draft a Custom GPT configuration with instructions, examples and tests. | [ZIP](<https://archivez.emabdc.uk/products/custom-gpt-blueprint/custom-gpt-blueprint.zip>) |
 | **[Dangerous Prompt Chain Guide](<https://archivez.emabdc.uk/portable/dangerous-prompt-chain-guide/>)**<br>Turn a sequence of questions into a reusable guide and activation prompt. | [ZIP](<https://archivez.emabdc.uk/products/dangerous-prompt-chain-guide/dangerous-prompt-chain-guide.zip>) |
@@ -127,7 +138,9 @@ Run `node scripts/build-catalog.mjs` and serve `dist` with `python3 -m http.serv
 | **[Infographic Studio](<https://archivez.emabdc.uk/portable/infographic-studio/>)**<br>Turn verified facts into a clear infographic. | [ZIP](<https://archivez.emabdc.uk/products/infographic-studio/infographic-studio.zip>) |
 | **[Memory Continuity](<https://archivez.emabdc.uk/portable/memory-continuity/>)**<br>Preserve decisions and resume work with a handoff document you control. | [ZIP](<https://archivez.emabdc.uk/products/memory-continuity/memory-continuity.zip>) |
 | **[Misconception Mapper](<https://archivez.emabdc.uk/portable/misconception-mapper/>)**<br>Find the wrong rule behind the right-looking answer. | [ZIP](<https://archivez.emabdc.uk/products/misconception-mapper/misconception-mapper.zip>) |
+| **[Objection-to-Exercise](<https://archivez.emabdc.uk/portable/objection-to-exercise/>)**<br>Give a learner’s objection something to test. | [ZIP](<https://archivez.emabdc.uk/products/objection-to-exercise/objection-to-exercise.zip>) |
 | **[Office Exception Mapper](<https://archivez.emabdc.uk/portable/office-exception-mapper/>)**<br>Turn recurring exceptions into explicit next moves. | [ZIP](<https://archivez.emabdc.uk/products/office-exception-mapper/office-exception-mapper.zip>) |
+| **[Outline-to-Scene Cards](<https://archivez.emabdc.uk/portable/outline-to-scene-cards/>)**<br>Turn plot beats into scenes you can draft. | [ZIP](<https://archivez.emabdc.uk/products/outline-to-scene-cards/outline-to-scene-cards.zip>) |
 | **[Prompt Optimizer Pro](<https://archivez.emabdc.uk/portable/prompt-optimizer-pro/>)**<br>Rewrite an existing prompt and show what improved without changing its goal. | [ZIP](<https://archivez.emabdc.uk/products/prompt-optimizer-pro/prompt-optimizer-pro.zip>) |
 | **[Protocol Router](<https://archivez.emabdc.uk/portable/protocol-router/>)**<br>Pick the few methods and checks a request actually needs. | [ZIP](<https://archivez.emabdc.uk/products/protocol-router/protocol-router.zip>) |
 | **[Quality Gate](<https://archivez.emabdc.uk/portable/quality-gate/>)**<br>Review a deliverable against its brief and find what blocks release. | [ZIP](<https://archivez.emabdc.uk/products/quality-gate/quality-gate.zip>) |
@@ -141,10 +154,12 @@ Run `node scripts/build-catalog.mjs` and serve `dist` with `python3 -m http.serv
 | **[Skill to Web App](<https://archivez.emabdc.uk/portable/skill-to-web-app/>)**<br>Turn a prompt or skill into a schema-backed web app brief and developer handoff. | [ZIP](<https://archivez.emabdc.uk/products/skill-to-web-app/skill-to-web-app.zip>) |
 | **[Slide Argument Architect](<https://archivez.emabdc.uk/portable/slide-argument-architect/>)**<br>Give every slide a job in the argument. | [ZIP](<https://archivez.emabdc.uk/products/slide-argument-architect/slide-argument-architect.zip>) |
 | **[Source Fidelity](<https://archivez.emabdc.uk/portable/source-fidelity/>)**<br>Check whether the sources really support the claims in a draft. | [ZIP](<https://archivez.emabdc.uk/products/source-fidelity/source-fidelity.zip>) |
+| **[Source Quote Ledger](<https://archivez.emabdc.uk/portable/source-quote-ledger/>)**<br>Know what belongs in quotation marks. | [ZIP](<https://archivez.emabdc.uk/products/source-quote-ledger/source-quote-ledger.zip>) |
 | **[Spreadsheet Assumptions Check](<https://archivez.emabdc.uk/portable/spreadsheet-assumptions-check/>)**<br>Find the assumptions behind the numbers before reusing a workbook. | [ZIP](<https://archivez.emabdc.uk/products/spreadsheet-assumptions-check/spreadsheet-assumptions-check.zip>) |
 | **[Synopsis Spine Builder](<https://archivez.emabdc.uk/portable/synopsis-spine-builder/>)**<br>Write an ending-inclusive synopsis, not a teaser. | [ZIP](<https://archivez.emabdc.uk/products/synopsis-spine-builder/synopsis-spine-builder.zip>) |
 | **[Transcript to Chapter](<https://archivez.emabdc.uk/portable/transcript-to-chapter/>)**<br>Turn spoken material into a sourced nonfiction chapter. | [ZIP](<https://archivez.emabdc.uk/products/transcript-to-chapter/transcript-to-chapter.zip>) |
 | **[Visual Asset Factory](<https://archivez.emabdc.uk/portable/visual-asset-factory/>)**<br>Turn visual references into UI tokens, asset plans and implementation rules. | [ZIP](<https://archivez.emabdc.uk/products/visual-asset-factory/visual-asset-factory.zip>) |
+| **[Voice Constraint Card](<https://archivez.emabdc.uk/portable/voice-constraint-card/>)**<br>Capture your voice without hiring a ghostwriter. | [ZIP](<https://archivez.emabdc.uk/products/voice-constraint-card/voice-constraint-card.zip>) |
 | **[Workshop Lab](<https://archivez.emabdc.uk/portable/workshop-lab/>)**<br>Lead a hands-on AI workshop from one brief. | [ZIP](<https://archivez.emabdc.uk/products/workshop-lab/workshop-lab.zip>) |
 | **[Zero Friction](<https://archivez.emabdc.uk/portable/zero-friction/>)**<br>Simplify onboarding and forms without skipping consent or critical checks. | [ZIP](<https://archivez.emabdc.uk/products/zero-friction/zero-friction.zip>) |
 | **[Zero Trust Intake](<https://archivez.emabdc.uk/portable/zero-trust-intake/>)**<br>Spot disclosure risks before sharing a document. | [ZIP](<https://archivez.emabdc.uk/products/zero-trust-intake/zero-trust-intake.zip>) |

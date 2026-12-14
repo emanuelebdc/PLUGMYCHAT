@@ -1,0 +1,140 @@
+{
+  "id": "voice-constraint-card",
+  "catalogNumber": 51,
+  "name": "Voice Constraint Card",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "publishedOn": "2026-12-14",
+  "claim": "Capture your voice without hiring a ghostwriter.",
+  "description": "Turn writing samples you own into a compact style reference with evidence and boundaries.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Cite patterns across samples.",
+    "Separate voice from subject matter.",
+    "Turn observations into usable constraints.",
+    "Flag habits seen only once.",
+    "Review drafts without rewriting them."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn writing samples you own into a compact style reference with evidence and boundaries."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Cite patterns across samples.",
+        "Separate voice from subject matter.",
+        "Turn observations into usable constraints."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Two dispatches open with concrete objects."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "Two or more approved samples from one genre, plus the intended use."
+  ],
+  "contents": [
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "MASTER.md",
+      "description": "Operating workflow and decision rules",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic fixtures, including a boundary case",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview, input and expected output",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "Required files and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    }
+  ],
+  "guide": [
+    "Does not imitate a third party or claim to infer identity or personality."
+  ],
+  "cover": "products/voice-constraint-card/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/voice-constraint-card/voice-constraint-card.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/voice-constraint-card/PORTABLE",
+  "purpose": "writing",
+  "summary": "Capture your voice without hiring a ghostwriter.",
+  "topics": [
+    "Authorial voice"
+  ],
+  "audiences": [
+    "creators"
+  ],
+  "searchKeywords": [
+    "Authorial voice",
+    "Voice Constraint Card"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Voice Constraint Card | THE DAMN ARCHIVEZ",
+    "displayName": "Voice Constraint Card",
+    "claimLine": "Capture your voice without hiring a ghostwriter.",
+    "description": "Turn writing samples you own into a compact style reference with evidence and boundaries.",
+    "intro": "Turn writing samples you own into a compact style reference with evidence and boundaries.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn writing samples you own into a compact style reference with evidence and boundaries."
+      ],
+      [
+        "search",
+        "What it does",
+        "A portable voice card with evidence, guardrails, and a practical review check."
+      ],
+      [
+        "people",
+        "Best for",
+        "Creators & Marketers"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Two dispatches open with concrete objects; keep that move without copying their phrases."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "outline-to-scene-cards",
+  "catalogNumber": 48,
+  "name": "Outline-to-Scene Cards",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "publishedOn": "2026-12-14",
+  "claim": "Turn plot beats into scenes you can draft.",
+  "description": "Convert outline beats into draft-ready scene cards without turning suggestions into canon.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Trace cards to the source outline.",
+    "Name the viewpoint and objective.",
+    "Flag exposition that belongs in summary.",
+    "Define what changes by scene exit.",
+    "Keep suggested details out of canon."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Convert outline beats into draft-ready scene cards without turning suggestions into canon."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Trace cards to the source outline.",
+        "Name the viewpoint and objective.",
+        "Flag exposition that belongs in summary."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "A delayed ferry sets up a choice between waiting and risking a missed meeting."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "Fiction beats, known story facts, and any fixed reveal, timeline, or viewpoint."
+  ],
+  "contents": [
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "MASTER.md",
+      "description": "Operating workflow and decision rules",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic fixtures, including a boundary case",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview, input and expected output",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "Required files and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    }
+  ],
+  "guide": [
+    "Does not draft finished fiction or invent canon."
+  ],
+  "cover": "products/outline-to-scene-cards/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/outline-to-scene-cards/outline-to-scene-cards.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/outline-to-scene-cards/PORTABLE",
+  "purpose": "writing",
+  "summary": "Turn plot beats into scenes you can draft.",
+  "topics": [
+    "Fiction planning"
+  ],
+  "audiences": [
+    "creators"
+  ],
+  "searchKeywords": [
+    "Fiction planning",
+    "Outline-to-Scene Cards"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Outline-to-Scene Cards | THE DAMN ARCHIVEZ",
+    "displayName": "Outline-to-Scene Cards",
+    "claimLine": "Turn plot beats into scenes you can draft.",
+    "description": "Convert outline beats into draft-ready scene cards without turning suggestions into canon.",
+    "intro": "Convert outline beats into draft-ready scene cards without turning suggestions into canon.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Convert outline beats into draft-ready scene cards without turning suggestions into canon."
+      ],
+      [
+        "search",
+        "What it does",
+        "Ordered scene cards, beat coverage, and a short author decision queue."
+      ],
+      [
+        "people",
+        "Best for",
+        "Creators & Marketers"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "A delayed ferry sets up a choice between waiting and risking a missed meeting."
+      ]
+    ]
+  }
+}

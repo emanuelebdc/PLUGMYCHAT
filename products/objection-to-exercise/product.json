@@ -1,0 +1,140 @@
+{
+  "id": "objection-to-exercise",
+  "catalogNumber": 47,
+  "name": "Objection-to-Exercise",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "publishedOn": "2026-12-14",
+  "claim": "Give a learner’s objection something to test.",
+  "description": "Turn one classroom objection into a fair comparison learners can run and discuss.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Keep the real objection visible.",
+    "Identify constraints practice cannot fix.",
+    "Compare approaches on equivalent tasks.",
+    "Measure evidence, not agreement.",
+    "Finish with a transfer rule."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn one classroom objection into a fair comparison learners can run and discuss."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Keep the real objection visible.",
+        "Identify constraints practice cannot fix.",
+        "Compare approaches on equivalent tasks."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Compare two mock handovers, counting omitted facts and time with and without a checklist."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "An anonymized learner objection, target skill, and available time."
+  ],
+  "contents": [
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "MASTER.md",
+      "description": "Operating workflow and decision rules",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic fixtures, including a boundary case",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview, input and expected output",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "Required files and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    }
+  ],
+  "guide": [
+    "Does not diagnose learners or resolve policy or access concerns."
+  ],
+  "cover": "products/objection-to-exercise/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/objection-to-exercise/objection-to-exercise.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/objection-to-exercise/PORTABLE",
+  "purpose": "learning",
+  "summary": "Give a learner’s objection something to test.",
+  "topics": [
+    "Classroom practice"
+  ],
+  "audiences": [
+    "educators"
+  ],
+  "searchKeywords": [
+    "Classroom practice",
+    "Objection-to-Exercise"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Objection-to-Exercise | THE DAMN ARCHIVEZ",
+    "displayName": "Objection-to-Exercise",
+    "claimLine": "Give a learner’s objection something to test.",
+    "description": "Turn one classroom objection into a fair comparison learners can run and discuss.",
+    "intro": "Turn one classroom objection into a fair comparison learners can run and discuss.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn one classroom objection into a fair comparison learners can run and discuss."
+      ],
+      [
+        "search",
+        "What it does",
+        "A timed activity, observation sheet, and facilitator debrief."
+      ],
+      [
+        "people",
+        "Best for",
+        "Teachers & Trainers"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Compare two mock handovers, counting omitted facts and time with and without a checklist."
+      ]
+    ]
+  }
+}

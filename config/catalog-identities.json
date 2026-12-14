@@ -46,6 +46,12 @@
     "first-click-copy-clinic": 43,
     "office-exception-mapper": 44,
     "digital-download-first-run-auditor": 45,
-    "release-change-impact-mapper": 46
+    "release-change-impact-mapper": 46,
+    "objection-to-exercise": 47,
+    "outline-to-scene-cards": 48,
+    "acceptance-criteria-builder": 49,
+    "source-quote-ledger": 50,
+    "voice-constraint-card": 51,
+    "client-brief-gap-map": 52
   }
 }

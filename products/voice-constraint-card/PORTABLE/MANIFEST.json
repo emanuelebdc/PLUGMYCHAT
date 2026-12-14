@@ -1,0 +1,21 @@
+{
+  "id": "voice-constraint-card",
+  "name": "Voice Constraint Card",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "52b1f08e1f35d192ca7c3f70a276ca8d4be2d5108e1c029013273dbe75552a07",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "302e58a554640edd21ab7047ebfdf900db9549d9267dca178f621b1037809440",
+    "README.md": "9bcb5eb0daa63943eeb1f1520015b6afe0f7e8d90d76233d95f220e36f375d6e",
+    "START.md": "5800cbd034e885418f1a2213c173e00ff483151f5425963e1e93645d78d07749"
+  }
+}

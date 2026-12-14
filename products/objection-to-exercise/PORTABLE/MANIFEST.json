@@ -1,0 +1,21 @@
+{
+  "id": "objection-to-exercise",
+  "name": "Objection-to-Exercise",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "2ac26845000311dde74147adb079ed1d5cba2e0d3f22c490c9f9e2ec2303d27b",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "c3b90de13cb1aa5cbaa342e5a016c1ff53f2371170b2df170ddc0fc9f3b39132",
+    "README.md": "efe785a46e5a47f6ea208aa2dfbc021ed42b44d1321a78d4e4875cc7f80027b4",
+    "START.md": "b3d630221913bdd0ba47a4ecc87c2da355312230dccee0a592b8de06fa94b2b1"
+  }
+}

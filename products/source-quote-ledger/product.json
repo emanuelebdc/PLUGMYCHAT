@@ -1,0 +1,140 @@
+{
+  "id": "source-quote-ledger",
+  "catalogNumber": 50,
+  "name": "Source Quote Ledger",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "publishedOn": "2026-12-14",
+  "claim": "Know what belongs in quotation marks.",
+  "description": "Check proposed quotations against supplied originals for wording, attribution, and context.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Compare wording against the source.",
+    "Record a precise passage locator.",
+    "Separate excerpts from paraphrases.",
+    "Flag meaning-changing omissions.",
+    "Keep permission distinct from verification."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Check proposed quotations against supplied originals for wording, attribution, and context."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "Compare wording against the source.",
+        "Record a precise passage locator.",
+        "Separate excerpts from paraphrases."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "A headline drops “in our pilot”."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the complete activation or download the ZIP and follow START.md.",
+    "Proposed quotations, intended use, and source passages or accessible originals."
+  ],
+  "contents": [
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "MASTER.md",
+      "description": "Operating workflow and decision rules",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic fixtures, including a boundary case",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview, input and expected output",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "Required files and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    }
+  ],
+  "guide": [
+    "Does not clear reuse rights or verify speech against audio it cannot inspect."
+  ],
+  "cover": "products/source-quote-ledger/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/source-quote-ledger/source-quote-ledger.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/source-quote-ledger/PORTABLE",
+  "purpose": "research",
+  "summary": "Know what belongs in quotation marks.",
+  "topics": [
+    "Quotation checking"
+  ],
+  "audiences": [
+    "researchers"
+  ],
+  "searchKeywords": [
+    "Quotation checking",
+    "Source Quote Ledger"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Source Quote Ledger | THE DAMN ARCHIVEZ",
+    "displayName": "Source Quote Ledger",
+    "claimLine": "Know what belongs in quotation marks.",
+    "description": "Check proposed quotations against supplied originals for wording, attribution, and context.",
+    "intro": "Check proposed quotations against supplied originals for wording, attribution, and context.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Check proposed quotations against supplied originals for wording, attribution, and context."
+      ],
+      [
+        "search",
+        "What it does",
+        "A per-quote ledger with wording, attribution, context, rights status, and next step."
+      ],
+      [
+        "people",
+        "Best for",
+        "Researchers & Analysts"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "A headline drops “in our pilot”; restore the qualifier to preserve scope."
+      ]
+    ]
+  }
+}

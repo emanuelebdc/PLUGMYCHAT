@@ -1,0 +1,21 @@
+{
+  "id": "source-quote-ledger",
+  "name": "Source Quote Ledger",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "6b7d78279e3cbec31fb015a8a05ec036852d87e6f28813c93b65889f340fa36a",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "128ebdad929703b6af32caef0438ba7543271f8c6deb5b730b1b209687e9ce03",
+    "README.md": "c16f2a4e0790ad09b17243cd9b9e873fa73d1b2f6f4569221508edcbe4cc22d6",
+    "START.md": "10cebf56e03bcaffcb5cc21e76301c4fc848dbd6170b476711b0aa723e72f83e"
+  }
+}
