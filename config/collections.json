@@ -12,9 +12,12 @@
       "synopsis-spine-builder",
       "voice-constraint-card"
     ],
+    "covers": [
+      "outline-to-scene-cards",
+      "scene-promise-audit"
+    ],
     "audience": "Fiction writers",
-    "purpose": "Writing & revision",
-    "cover": "outline-to-scene-cards"
+    "purpose": "Writing & revision"
   },
   {
     "id": "evidence-desk",
@@ -28,9 +31,12 @@
       "spreadsheet-assumptions-check",
       "file-glance"
     ],
+    "covers": [
+      "source-quote-ledger",
+      "evidence-based-reasoning"
+    ],
     "audience": "Editors & researchers",
-    "purpose": "Fact-checking",
-    "cover": "source-quote-ledger"
+    "purpose": "Fact-checking"
   },
   {
     "id": "workshop-bench",
@@ -44,9 +50,12 @@
       "misconception-mapper",
       "quiz-factory"
     ],
+    "covers": [
+      "objection-to-exercise",
+      "facilitation-run-of-show"
+    ],
     "audience": "Teachers & trainers",
-    "purpose": "Training design",
-    "cover": "objection-to-exercise"
+    "purpose": "Training design"
   },
   {
     "id": "product-build",
@@ -61,9 +70,12 @@
       "release-change-impact-mapper",
       "skill-to-web-app"
     ],
+    "covers": [
+      "acceptance-criteria-builder",
+      "constraint-collision-review"
+    ],
     "audience": "Product teams",
-    "purpose": "UX & quality",
-    "cover": "constraint-collision-review"
+    "purpose": "UX & quality"
   },
   {
     "id": "decide-and-deliver",
@@ -78,9 +90,12 @@
       "memory-continuity",
       "quality-gate"
     ],
+    "covers": [
+      "client-brief-gap-map",
+      "decision-log-distiller"
+    ],
     "audience": "Client & ops teams",
-    "purpose": "Scope & handoffs",
-    "cover": "decision-log-distiller"
+    "purpose": "Scope & handoffs"
   },
   {
     "id": "assistant-workbench",
@@ -94,9 +109,12 @@
       "protocol-router",
       "god-mode"
     ],
+    "covers": [
+      "prompt-optimizer-pro",
+      "bdc-ai-team-builder"
+    ],
     "audience": "AI builders",
-    "purpose": "Assistant design",
-    "cover": "bdc-ai-team-builder"
+    "purpose": "Assistant design"
   },
   {
     "id": "interviews-to-nonfiction",
@@ -109,9 +127,12 @@
       "revision-priority-map",
       "case-study-builder"
     ],
+    "covers": [
+      "author-interview-builder",
+      "transcript-to-chapter"
+    ],
     "audience": "Nonfiction authors",
-    "purpose": "Interview to chapter",
-    "cover": "author-interview-builder"
+    "purpose": "Interview to chapter"
   },
   {
     "id": "evidence-to-visuals",
@@ -123,9 +144,12 @@
       "infographic-studio",
       "visual-asset-factory"
     ],
+    "covers": [
+      "slide-argument-architect",
+      "infographic-studio"
+    ],
     "audience": "Presenters & educators",
-    "purpose": "Visual communication",
-    "cover": "infographic-studio"
+    "purpose": "Visual communication"
   },
   {
     "id": "test-an-offer",
@@ -138,8 +162,11 @@
       "anti-fuffa",
       "digital-download-first-run-auditor"
     ],
+    "covers": [
+      "anti-fuffa",
+      "bundle-architect"
+    ],
     "audience": "Founders & digital creators",
-    "purpose": "Offer validation",
-    "cover": "anti-fuffa"
+    "purpose": "Offer validation"
   }
 ]

@@ -18,24 +18,24 @@ export async function writeProjectHome(products,taxonomy){
  const collectionIDs=new Set(),releaseById=new Map(list.map(p=>[p.id,p]));
  const directoryCovers=new Set();
  for(const col of collectionEntries){
-  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(col.id)||collectionIDs.has(col.id)||typeof col.title!=='string'||!col.title.trim()||typeof col.desc!=='string'||!col.desc.trim()||![col.audience,col.purpose].every(label=>typeof label==='string'&&label.trim()&&label.length<=34)||!Array.isArray(col.items)||col.items.length<3||new Set(col.items).size!==col.items.length||col.items.some(id=>!releaseById.has(id))||!col.items.includes(col.cover))throw Error('Invalid curated collection: '+col.id);
-  if(directoryCovers.has(col.cover))throw Error('Repeated collection cover: '+col.cover);directoryCovers.add(col.cover);
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(col.id)||collectionIDs.has(col.id)||typeof col.title!=='string'||!col.title.trim()||typeof col.desc!=='string'||!col.desc.trim()||![col.audience,col.purpose].every(label=>typeof label==='string'&&label.trim()&&label.length<=34)||!Array.isArray(col.items)||col.items.length<3||new Set(col.items).size!==col.items.length||col.items.some(id=>!releaseById.has(id))||!Array.isArray(col.covers)||col.covers.length!==2||new Set(col.covers).size!==2||col.covers.some(id=>!col.items.includes(id)))throw Error('Invalid curated collection: '+col.id);
+  for(const id of col.covers){if(directoryCovers.has(id))throw Error('Repeated collection cover: '+id);directoryCovers.add(id);}
   collectionIDs.add(col.id);
  }
-
- function collectionCover(col,loading='lazy'){
-  const p=releaseById.get(col.cover);
-  return '<img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" loading="'+loading+'" decoding="async">';
+ function collectionCovers(col,loading='lazy'){
+  return col.covers.map(id=>{
+   const p=releaseById.get(id);
+   return '<img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" loading="'+loading+'" decoding="async">';
+  }).join('');
  }
  function collectionTags(col){
   return '<span class="collection-tags"><span class="collection-tag collection-for">For '+esc(col.audience)+'</span><span class="collection-tag collection-purpose">'+esc(col.purpose)+'</span></span>';
  }
  function collectionDirectory(){
-  const tiles=collectionEntries.map((col,i)=>'<a class="collection-tile collection-editorial-card" href="/collections/'+col.id+'/">'+
-   collectionTags(col)+
-   '<span class="collection-card-body"><span class="collection-card-copy"><strong>'+esc(col.title)+'</strong><span class="collection-card-description">'+esc(col.desc)+'</span><span class="collection-card-open">'+col.items.length+' Portables <span aria-hidden="true">↗</span></span></span>'+
-   '<span class="collection-card-art" aria-hidden="true">'+collectionCover(col,i<3?'eager':'lazy')+'</span></span></a>').join('');
-  return '<section id="homeCollections" class="audience-explorer home-collections" aria-labelledby="collectionsTitle"><div class="audience-top"><h2 id="collectionsTitle">Collections</h2></div><div class="collection-editorial-grid">'+tiles+'</div></section>';
+  const tiles=collectionEntries.map((col,i)=>'<a class="audience-tile collection-tile" href="/collections/'+col.id+'/">'+
+   collectionTags(col)+'<span class="audience-art" aria-hidden="true">'+collectionCovers(col,i<2?'eager':'lazy')+'</span>'+
+   '<span class="audience-tile-copy"><strong>'+esc(col.title)+'</strong><span class="audience-description">'+esc(col.desc)+'</span><span class="audience-count">'+col.items.length+' Portables</span></span></a>').join('');
+  return '<section id="homeCollections" class="audience-explorer home-collections" aria-labelledby="collectionsTitle"><div class="audience-top"><h2 id="collectionsTitle">Collections</h2></div><div class="audience-grid">'+tiles+'</div></section>';
  }
  const aboutHome='<section id="about" class="home-about" aria-labelledby="home-about-title">'+
   '<div class="section-top"><h2 id="home-about-title">About</h2></div>'+
@@ -58,6 +58,8 @@ export async function writeProjectHome(products,taxonomy){
     .replace(/<section class="hero(?:\s[^"]*)?">[\s\S]*?<\/section>/,()=>'<h1 class="az-title">'+esc(title)+'</h1>'+extra);
   }
   if(!slug){
+   const heroPosters=["client-brief-gap-map","voice-constraint-card","constraint-collision-review"].map(id=>releaseById.get(id)).filter(Boolean).map(p=>'<a href="/portable/'+p.id+'/" aria-label="'+esc(p.webPage?.displayName||p.name)+'"><img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" decoding="async"></a>').join('');
+   html=html.replace('@heroPosters',()=>heroPosters);
    html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>collectionDirectory());
    const drops=list.slice(0,4).map(p=>`<a href="/portable/${p.id}/"><img loading="lazy" src="/${p.thumbnail||p.cover}" alt=""><small>AZ-${String(p.catalogNumber).padStart(3,'0')}</small>${esc(p.webPage.displayName||p.name)}<span>↗</span></a>`).join('');
    html=html.replace('<section id="guide">',`<section class="drops"><div class="section-top"><h2>Fresh Drops</h2><a href="/latest/">All releases →</a></div>${drops}</section><section id="guide">`);
@@ -122,7 +124,7 @@ export async function writeProjectHome(products,taxonomy){
   const href='/collections/'+col.id+'/';
   const heading='<section class="catalog-intro collection-intro collection-hero" aria-labelledby="collection-title">'+
    '<div class="collection-hero-copy"><a class="collection-back" href="/#homeCollections">← All collections</a><h1 id="collection-title">'+esc(col.title)+'</h1><p>'+esc(col.desc)+'</p>'+collectionTags(col)+'</div>'+
-   '<div class="collection-hero-art" aria-hidden="true">'+collectionCover(col,'eager')+'</div></section>';
+   '<div class="collection-hero-art" aria-hidden="true">'+collectionCovers(col,'eager')+'</div></section>';
   const data=JSON.stringify({...taxonomy,collection:{id:col.id,title:col.title,audience:col.audience,purpose:col.purpose,items:col.items}}).replaceAll('<','\\u003c');
   const html=(await readFile('site/catalog.html','utf8')).replace('@head',head).replace('@menu',()=>menu('catalog'))
    .replace('<!--COLLECTION_INTRO-->',()=>heading)
