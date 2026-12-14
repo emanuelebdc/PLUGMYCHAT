@@ -977,10 +977,13 @@ body:has(.catalog-search-group) .catalog-intro h1{font-size:clamp(1.95rem,4.7vw,
  .home-header .catalog-preset-filters{grid-column:2}
 }
 
-/* Describe the job before the decoration: the original 2:3 cover is a small identifier. */
-.archive-poster-card .archive-poster-link{display:grid;grid-template-columns:clamp(42px,23%,60px) minmax(0,1fr);gap:.52rem;align-items:start;padding:.55rem .56rem .32rem}
-.archive-poster-card .archive-poster-image{align-self:start;aspect-ratio:2/3;border:1px solid var(--edge)}
-.archive-poster-card .archive-poster-name{padding:0;font-size:clamp(.97rem,1.42vw,1.17rem);line-height:1.17;font-weight:850}
+
+/* Compact illustrated cards: full-width artwork with room for the workflow and actions. */
+.archive-poster-card .archive-poster-link{display:block;padding:0}
+.archive-poster-card .archive-poster-link:focus-visible{outline-offset:-3px}
+.archive-poster-card .archive-poster-image{display:block;width:100%;aspect-ratio:4/3;border:0;border-bottom:1px solid var(--edge)}
+.archive-poster-card .archive-poster-image img{object-fit:cover;object-position:center 42%;width:100%;height:100%}
+.archive-poster-card .archive-poster-name{padding:.49rem .56rem .16rem;font-size:clamp(.97rem,1.42vw,1.17rem);line-height:1.16;font-weight:850}
 .archive-poster-card>.listing-focus{margin:.16rem .56rem .36rem}
 .archive-poster-card .listing-focus-use{font-size:.79rem;line-height:1.2}
 .archive-poster-card .listing-focus-audience{font-size:.76rem;line-height:1.2}
@@ -990,7 +993,7 @@ body:has(.catalog-search-group) .catalog-intro h1{font-size:clamp(1.95rem,4.7vw,
 .archive-poster-actions .poster-action-label{font-size:.71rem;font-weight:800}
 .archive-poster-actions .quick-copy-action{background:var(--panel)}
 @media(max-width:620px){
- .archive-poster-card .archive-poster-link{padding:.48rem .44rem .30rem;gap:.38rem}
+ .archive-poster-card .archive-poster-name{padding-inline:.44rem}
  .archive-poster-card>.listing-focus{margin-inline:.44rem}
  .archive-poster-output{padding-inline:.44rem;font-size:.88rem}
  .archive-poster-actions .tile-quick{flex-direction:row;gap:.26rem}
