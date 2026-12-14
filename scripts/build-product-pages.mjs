@@ -1,10 +1,10 @@
 import {head as commonHead,menu,footer} from './layout.mjs';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,writeFile,readFile,access} from 'node:fs/promises';
 export async function writeProductPages(products){
  const site='https://archivez.emabdc.uk';
  const pathFor=p=>'/portable/'+p.id+'/';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
- const local=s=>s.startsWith('products/')?'/'+s:s;
+ const local=s=>/^(products|thumbs)\//.test(s)?'/'+s:s;
  const str=(s,max)=>typeof s==='string'&&s.trim().length>0&&s.length<=max;
  const standardFaq=[
  [
@@ -42,6 +42,13 @@ export async function writeProductPages(products){
  const toolbarGlyphs={"copy":"<rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V4H4v12h4\"/>","download":"<path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"/>","share":"<circle cx=\"18\" cy=\"4\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"20\" r=\"3\"/><path d=\"m8.6 10.4 6.8-4.8M8.6 13.6l6.8 4.8\"/>"};
  const toolbarIcon=(key)=>key==='favorite'?navIcon('favorite'):'<svg class="page-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+toolbarGlyphs[key]+'</svg>';
  const inventoryRows=(rows,variant='')=>'<ul class="page-inventory'+(variant?' '+variant:'')+'" role="list">'+rows.map(([key,title,copy,extra])=>'<li>'+icon(key)+'<div><strong>'+esc(title)+'</strong>'+(copy?'<span class="inventory-row-copy">'+esc(copy)+'</span>':'')+(extra||'')+'</div></li>').join('')+'</ul>';
+ const collections=JSON.parse(await readFile('config/collections.json','utf8'));
+ function relatedTo(current){
+  const siblings=new Set(collections.filter(c=>c.items.includes(current.id)).flatMap(c=>c.items));
+  const score=other=>8*Number(siblings.has(other.id))+4*Number(other.purpose===current.purpose)
+   +(other.audiences||[]).filter(a=>current.audiences?.includes(a)).length;
+  return selected.filter(other=>other.id!==current.id).sort((a,b)=>score(b)-score(a)).slice(0,3);
+ }
  const selected=products.filter(p=>p.webPage!==undefined);
  for(const p of selected){
   const w=p.webPage;
@@ -201,7 +208,7 @@ ${standardBody}
 <div class="az-record"><p id="stats"></p>
 <details class="portable-master-prompt"><summary>Master Prompt</summary><div class="detail-body"><p>Paste it into your AI chat to start. No upload needed.</p><div class="master-prompt-tools"><button id="copy-master-prompt" type="button" disabled>Copy Master Prompt</button><a href="${esc(pathFor(p))}master-prompt.md" download>Download Markdown</a></div><pre class="master-prompt-source" tabindex="0" aria-label="Complete master prompt"><code id="master-prompt-text">${esc(p.prompt)}</code></pre></div></details>
 <details><summary>Package history · ${p.releases[0][0]}</summary>${p.releases.map(([date,v,sha])=>`<p><a href="https://github.com/emanuelebdc/PLUGMYCHAT/commit/${sha}">${date} · v${esc(v)} ↗</a></p>`).join('')}</details></div></article>
-<section class="az-related"><h2>Related Portablez</h2>${selected.filter(other=>other.id!==p.id).sort((a,b)=>Number(b.purpose===p.purpose)-Number(a.purpose===p.purpose)).slice(0,3).map(other=>'<a href="'+pathFor(other)+'"><img loading="lazy" src="'+esc(local(other.thumbnail||other.cover))+'" alt="">'+esc(other.webPage.displayName||other.name)+'</a>').join('')}</section>
+<section class="az-related"><h2>Related Portablez</h2>${relatedTo(p).map(other=>'<a href="'+pathFor(other)+'"><img loading="lazy" src="'+esc(local(other.thumbnail||other.cover))+'" alt="">'+esc(other.webPage.displayName||other.name)+'</a>').join('')}</section>
 </main>${footer}
 <p id="page-status" role="status" hidden></p>
 <dialog id="manual-copy" aria-label="Copy manually"><label for="manual-text">Select and copy the text</label><textarea id="manual-text" readonly rows="8"></textarea><form method="dialog"><button>Close</button></form></dialog>
@@ -209,6 +216,11 @@ ${standardBody}
   const sections=['store-catalog-overview','portable-workflow-panel','store-split-contents',catalogOverview?'store-split-technical':'portable-common-technical','store-split-legal','portable-specific-faq'];
   const offsets=sections.map(k=>html.indexOf(k));const pointCount=(html.match(/<li data-key-point>/g)||[]).length;
   if(!qs||pointCount!==5||(html.match(/data-sheet-output/g)||[]).length!==1||html.includes('data-sheet-example')||!html.includes('data-portable-standard="repair-regression-v1"')||offsets.some((pos,i)=>pos<0||(i>0&&pos<=offsets[i-1])))throw Error(p.id+': rendered sheet does not follow the Repair & Regression standard');
+  // Check generated URLs as the browser resolves them on nested product pages.
+  for(const [,src] of html.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)){
+   const image=new URL(src,site+pathFor(p));
+   if(image.origin===site)await access('dist'+decodeURIComponent(image.pathname));
+  }
   const dir='dist'+pathFor(p);await mkdir(dir,{recursive:true});await writeFile(dir+'index.html',html);await writeFile(dir+'master-prompt.md',p.prompt);
  }
  const urls=[site+'/',...selected.map(p=>site+pathFor(p))];
