@@ -330,5 +330,47 @@
       "0.1.0",
       "0e961d4bae"
     ]
+  ],
+  "acceptance-criteria-builder": [
+    [
+      "2026-12-14",
+      "0.1.0",
+      "8b47fe8af6"
+    ]
+  ],
+  "client-brief-gap-map": [
+    [
+      "2026-12-14",
+      "0.1.0",
+      "8b47fe8af6"
+    ]
+  ],
+  "objection-to-exercise": [
+    [
+      "2026-12-14",
+      "0.1.0",
+      "8b47fe8af6"
+    ]
+  ],
+  "outline-to-scene-cards": [
+    [
+      "2026-12-14",
+      "0.1.0",
+      "8b47fe8af6"
+    ]
+  ],
+  "source-quote-ledger": [
+    [
+      "2026-12-14",
+      "0.1.0",
+      "8b47fe8af6"
+    ]
+  ],
+  "voice-constraint-card": [
+    [
+      "2026-12-14",
+      "0.1.0",
+      "8b47fe8af6"
+    ]
   ]
 }
