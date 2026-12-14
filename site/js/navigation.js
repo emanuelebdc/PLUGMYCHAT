@@ -32,10 +32,12 @@
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
   e.preventDefault();
-  if(/^\/(catalog|portablez)\//.test(location.pathname)){
-   document.querySelector('dialog[open]')?.close();
-   document.getElementById('search').focus();
-  }else location.assign('/catalog/#search');
+  const search=document.getElementById('search');
+  if(search){
+   const drawer=document.getElementById('portableDrawer');
+   if(drawer?.open){document.getElementById('portableDrawerClose')?.click();setTimeout(()=>search.focus(),220);}
+   else{document.querySelector('dialog[open]')?.close();search.focus();}
+  }else location.assign('/catalog/?view=all#search');
  }
 });
 window.recordCopy=id=>fetch('/api/copy/'+id,{method:'POST',keepalive:true}).catch(()=>{});
