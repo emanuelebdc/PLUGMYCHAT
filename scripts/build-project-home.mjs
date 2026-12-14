@@ -69,7 +69,7 @@ export async function writeProjectHome(products,taxonomy){
     .replace(/<section class="hero(?:\s[^"]*)?">[\s\S]*?<\/section>/,()=>'<h1 class="az-title">'+esc(title)+'</h1>'+extra);
   }
   if(!slug){
-   const heroPosters=["client-brief-gap-map","voice-constraint-card","constraint-collision-review"].map(id=>releaseById.get(id)).filter(Boolean).map(p=>'<a href="/portable/'+p.id+'/" aria-label="'+esc(p.webPage?.displayName||p.name)+'"><img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" decoding="async"><span class="archivez-hero-plate">'+esc(p.webPage?.displayName||p.name)+'</span></a>').join('');
+   const heroPosters=["client-brief-gap-map","voice-constraint-card","constraint-collision-review"].map(id=>releaseById.get(id)).filter(Boolean).map(p=>'<a href="/portable/'+p.id+'/" aria-label="'+esc(p.webPage?.displayName||p.name)+'"><img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" decoding="async"><span class="issue-cover-title">'+esc(p.webPage?.displayName||p.name)+'</span></a>').join('');
    html=html.replace('@heroPosters',()=>heroPosters);
    html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>collectionDirectory());
    const drops=list.slice(0,4).map(p=>'<a class="drop-plate" href="/portable/'+p.id+'/"><img width="384" height="576" loading="lazy" decoding="async" src="/'+esc(p.thumbnail||p.cover)+'" alt=""><span>'+esc(p.webPage?.displayName||p.name)+' <span aria-hidden="true">↗</span></span></a>').join('');
