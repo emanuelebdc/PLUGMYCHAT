@@ -127,3 +127,9 @@ dialog::backdrop{background:#000b}
 .listing-focus>span{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:700 .76rem/1.26 Arial,sans-serif;padding:.2rem .36rem;border-radius:3px}
 .listing-focus .listing-focus-use{background:var(--panel);color:var(--text);border:1px solid var(--edge)}
 .listing-focus .listing-focus-audience{color:var(--muted);border:1px solid var(--edge)}
+
+.home-about{display:grid;gap:.45rem;max-width:60ch;margin:1.75rem 0 0;padding-top:1rem;border-top:1px solid var(--edge)}
+.home-about h2{font:clamp(1.5rem,3vw,2rem)/1 Anton,Arial,sans-serif;text-transform:uppercase}
+.home-about p{margin:0;color:var(--muted);font-size:1rem}
+.home-about>a{display:inline-flex;align-items:center;min-height:44px;width:fit-content;font-weight:800;text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em}
+.home-collections .audience-top h2{text-transform:uppercase}

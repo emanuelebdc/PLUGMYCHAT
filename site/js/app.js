@@ -1,6 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const taxonomy=JSON.parse($('catalogTaxonomy').textContent),categoryData=taxonomy.categories,audienceLabels=taxonomy.audiences;
+const collection=taxonomy.collection??null,collectionOrder=new Map((collection?.items||[]).map((id,i)=>[id,i]));
+const inCollection=p=>!collection||collectionOrder.has(p.id);
 const audienceShort={writers:'For Writers',educators:'For Teachers',creators:'For Creators',business:'For Teams',researchers:'For Researchers',builders:'For Designers & Developers'};
 const purposeLabels=Object.fromEntries(Object.entries(categoryData).map(([key,c])=>[key,c.label]));
 const pageCategory=document.body.dataset.category||'all',initialOptions=new URLSearchParams(location.search);
@@ -16,7 +18,7 @@ function safeURL(value){try{const u=new URL(value,location.origin+'/');return ['
 function purposeTrigger(){return $('presetAudience').querySelector('button')||$('search')}
 let capacity='all',counts={};
 const popularity=p=>(counts[p.id]||[0,0]).reduce((a,b)=>a+b,0);
-const catalogSortOptions={nameAsc:'Name A–Z',nameDesc:'Name Z–A',newest:'Newest first',popular:'Most copied + downloaded',category:'Group by category',audience:'Group by audience'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+const catalogSortOptions={curated:'Collection order',nameAsc:'Name A–Z',nameDesc:'Name Z–A',newest:'Newest first',popular:'Most copied + downloaded',category:'Group by category',audience:'Group by audience'},catalogNameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
 const sortSequence=['nameAsc','category','audience'],sortKey='plugmychat-catalog-grouping';
 const sortModeNames={nameAsc:'By name',category:'By category',audience:'By audience'};
 const sortGlyph={
@@ -25,8 +27,8 @@ const sortGlyph={
  audience:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m3 9v-2a5 5 0 0 0-3-4.5"/>',
  filters:'<path d="M3 5h18l-7 8v5l-4 2v-7z"/>'
 };
-let catalogSort=Object.hasOwn(catalogSortOptions,initialOptions.get('order'))?initialOptions.get('order'):'nameAsc';
-if(!initialOptions.has('order'))try{const saved=localStorage.getItem(sortKey);if(sortSequence.includes(saved))catalogSort=saved;}catch{}
+let catalogSort=Object.hasOwn(catalogSortOptions,initialOptions.get('order'))?initialOptions.get('order'):collection?'curated':'nameAsc';
+if(!collection&&!initialOptions.has('order'))try{const saved=localStorage.getItem(sortKey);if(sortSequence.includes(saved))catalogSort=saved;}catch{}
 function nextSortMode(){return sortSequence[(sortSequence.indexOf(catalogSort)+1)%sortSequence.length]}
 function saveSort(){try{if(sortSequence.includes(catalogSort))localStorage.setItem(sortKey,catalogSort)}catch{}}
 function cycleCatalogGrouping(){
@@ -66,7 +68,7 @@ function renderPresetGroup(id,group,options,selected){
  for(const button of holder.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.value===selected));
 }
 function filters(){
- const source=products.filter(p=>p.status==='Released'&&(!favoritesOnly||favorites.has(p.id)));
+ const source=products.filter(p=>p.status==='Released'&&inCollection(p)&&(!favoritesOnly||favorites.has(p.id)));
  const available=new Set(source.map(p=>purposeOf(p)));
  const have=new Set(source.flatMap(p=>p.audiences||[]));
  if(active!==pageCategory&&!available.has(active))active=pageCategory;
@@ -179,11 +181,11 @@ function resumeCatalog(){
 }
 function resumeBrowseOrder(slug){try{const ids=JSON.parse(sessionStorage.getItem('plugmychat-browse-order')||'[]');if(!Array.isArray(ids)||!ids.includes(slug))return;const byId=new Map(products.map(p=>[p.id,p]));const order=[...new Set(ids)].map(id=>byId.get(id)).filter(Boolean);if(order.length)filtered=order}catch{}}
 
-let fullBrowse=false,drawerReturn=null,drawerOriginId=null,drawerFavoritesDirty=false;
+let fullBrowse=false,drawerReturn=null,drawerOriginId=null,drawerFavoritesDirty=false,drawerFocusPending=null;
 const drawer=$('portableDrawer'),drawerFrame=$('portableDrawerFrame'),drawerClose=$('portableDrawerClose'),drawerStatus=$('portableDrawerStatus');
 function openPortableDrawer(p,origin=null,fromHistory=false){
  if(!p?.webPage)return;
- drawerClosing=false;
+ drawerClosing=false;drawerFocusPending=null;
  if(typeof drawer.showModal!=='function'){location.assign(productPagePath(p));return;}
  if(!drawer.open){
   drawerReturn={node:origin,y:window.scrollY};drawerOriginId=p.id;
@@ -199,26 +201,33 @@ function openPortableDrawer(p,origin=null,fromHistory=false){
  drawerClose.focus({preventScroll:true});
  drawerFrame.contentWindow.location.replace(new URL(path+'?drawer=1',location.origin).href);
 }
-function restoreFromPortableDrawer(){
- const prior=drawerReturn,id=drawerOriginId,dirty=drawerFavoritesDirty;
- drawerReturn=null;drawerOriginId=null;drawerFavoritesDirty=false;
- if(drawer.open)drawer.close();
- drawerFrame.hidden=true;drawerStatus.hidden=true;drawerFrame.contentWindow.location.replace('about:blank');
- if(dirty){filters();render();}
- requestAnimationFrame(()=>{
+function runDrawerFocus(){
+ const state=drawerFocusPending;drawerFocusPending=null;if(!state)return;
+ const {prior,id}=state;
+ setTimeout(()=>{
+  if(drawer.open)return;
   const saved=prior?.node?.isConnected?prior.node:null;
   const entry=[...document.querySelectorAll('.archive-poster-link')].find(x=>x.dataset.productId===id);
   (saved||entry||$('search')).focus({preventScroll:true});
   if(prior)window.scrollTo(0,prior.y);
- });
+ },0);
+}
+function restoreFromPortableDrawer(waitForPop=false){
+ const prior=drawerReturn,id=drawerOriginId,dirty=drawerFavoritesDirty;
+ drawerReturn=null;drawerOriginId=null;drawerFavoritesDirty=false;
+ if(drawer.open)drawer.close();
+ drawerFrame.hidden=true;drawerStatus.hidden=true;
+ if(dirty){filters();render();}
+ drawerFocusPending={prior,id};
+ if(!waitForPop)runDrawerFocus();
 }
 let drawerClosing=false;
 function closePortableDrawer(){
  if(!drawer.open||drawerClosing)return;
  const withHistory=history.state?.pmLayer==='portableDrawer';
  drawerClosing=withHistory;
- restoreFromPortableDrawer();
- if(withHistory)history.back();
+ restoreFromPortableDrawer(withHistory);
+ if(withHistory){history.back();setTimeout(()=>{if(!drawer.open)runDrawerFocus()},180);}
 }
 drawerClose.addEventListener('click',closePortableDrawer);
 drawer.addEventListener('cancel',e=>{e.preventDefault();closePortableDrawer();});
@@ -348,18 +357,18 @@ function renderSavedSystems(visible,q=''){
 }
 function showCatalogResults(q){
  const listing=!favoritesOnly,has=filtered.length>0,nav=$('homeMobile'),search=$('search');
- const allView=initialOptions.get('view')==='all';
- const explore=$('audienceExplorer');if(explore)explore.hidden=allView||!isSearchHome(q)||pageCategory!=='all'||capacity!=='all';
+ const allView=initialOptions.get('view')!=='audiences'&&!collection;
+ const explore=$('audienceExplorer');if(explore)explore.hidden=allView||!!collection||!isSearchHome(q)||pageCategory!=='all'||capacity!=='all';
  const navPortablez=document.querySelector('#az-menu [data-nav="catalog"]'),navFavorites=document.querySelector('#az-menu [data-nav="favorites"]');
  if(navPortablez&&navFavorites){(favoritesOnly?navPortablez:navFavorites).removeAttribute('aria-current');(favoritesOnly?navFavorites:navPortablez).setAttribute('aria-current','page');}
  const allTitle=$('allPortablezHeading');if(allTitle)allTitle.hidden=!listing||!allView||audience!=='all';
- const audienceContext=$('audienceContext');if(audienceContext){audienceContext.hidden=!listing||audience==='all';$('audienceContextTitle').textContent=audienceLabels[audience]||'';}
+ const audienceContext=$('audienceContext');if(audienceContext){audienceContext.hidden=!listing||!!collection||audience==='all';$('audienceContextTitle').textContent=audienceLabels[audience]||'';}
  if(!favoritesOnly&&pageCategory==='all')nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
  document.body.classList.toggle('favorites-active',favoritesOnly);
  $('savedHeading').hidden=!favoritesOnly;
  const published=products.filter(p=>p.status==='Released').length,badge=$('archiveCount');badge.textContent=published+(published===1?' Portable':' Portables');badge.hidden=false;
- search.placeholder=favoritesOnly?'Search favorites':pageCategory!=='all'?'Search this category':'Search Portables';
- search.setAttribute('aria-label',favoritesOnly?'Search favorites':pageCategory!=='all'?'Search '+purposeLabels[pageCategory]:'Search AI systems');
+ search.placeholder=favoritesOnly?'Search favorites':collection?'Search this collection':pageCategory!=='all'?'Search this category':'Search Portables';
+ search.setAttribute('aria-label',favoritesOnly?'Search favorites':collection?'Search '+collection.title:pageCategory!=='all'?'Search '+purposeLabels[pageCategory]:'Search AI systems');
  $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':'All systems';
  renderHomeSystems(has&&listing);renderSavedSystems(favoritesOnly,q);
  $('grid').hidden=has||favoritesOnly;$('pages').hidden=true;
@@ -367,12 +376,12 @@ function showCatalogResults(q){
   audience!=='all'?audienceLabels[audience]:null,
   active!==pageCategory?purposeLabels[active]:null,
   capacity!=='all'?'Prompt ≤ '+Number(capacity).toLocaleString('en')+' characters':null,
-  !favoritesOnly&&catalogSort!=='nameAsc'?catalogSortOptions[catalogSort]:null
+  !favoritesOnly&&catalogSort!=='nameAsc'&&catalogSort!=='curated'?catalogSortOptions[catalogSort]:null
  ].filter(Boolean);
  const isScoped=!!q||active!==pageCategory||audience!=='all'||capacity!=='all';
  $('catalogResults').hidden=!!explore&&!explore.hidden&&!isScoped;
  $('resetCatalog').hidden=!isScoped;
- const total=products.filter(p=>p.status==='Released'&&(active==='all'||purposeOf(p)===active)&&matchesAudience(p)&&(!favoritesOnly||favorites.has(p.id))).length;
+ const total=products.filter(p=>p.status==='Released'&&inCollection(p)&&(active==='all'||purposeOf(p)===active)&&matchesAudience(p)&&(!favoritesOnly||favorites.has(p.id))).length;
  const count=filtered.length,term=count===1?'Portable':'Portables';
  $('count').textContent=count===total?count.toLocaleString('en')+' '+term:count.toLocaleString('en')+' of '+total.toLocaleString('en')+' Portables';
  const resultContext=$('resultsContext');
@@ -409,6 +418,7 @@ function applyCatalogRoute(state){
   if(p){openPortableDrawer(p,null,true);return;}
  }
  if(drawer.open){restoreFromPortableDrawer();return;}
+ if(drawerFocusPending){runDrawerFocus();return;}
  const layer=state?.pmLayer,slug=layer==='quick'?state.id:currentSlug();
  const index=filtered.findIndex(p=>p.id===slug);
  if(index>=0&&!$('detail').open&&!$('catalogQuick').open&&!catalogReturn)rememberCatalogFocus(slug);
@@ -474,9 +484,10 @@ function showQuickProduct(p,cover,tools,released){
  $('quickToast').hidden=true;$('quickSummary').textContent=p.summary||p.description;$('quickActions').replaceChildren(tools);$('quickHint').hidden=!(released&&p.prompt);
  if(!d.open){d.showModal();d.scrollTop=0}
 }
-function render(){if(favoritesOnly&&active!=='all'&&!products.some(p=>favorites.has(p.id)&&purposeOf(p)===active)){active='all';filters();}const q=$('search').value.trim(),matches=products.filter(p=>(p.status==='Released'||!!currentSlug()&&currentSlug()===p.id)&&(capacity==='all'||p.prompt.length<=Number(capacity))&&matchesAudience(p)&&(!scopeIsFavorites()||favorites.has(p.id))&&(active==='all'||purposeOf(p)===active));const savedRank=favoritesOnly&&!q?new Map([...favorites].reverse().map((id,i)=>[id,i])):null;filtered=rankCatalog(savedRank?[...matches].sort((a,b)=>savedRank.get(a.id)-savedRank.get(b.id)):matches,q);if(!favoritesOnly){
+function render(){if(favoritesOnly&&active!=='all'&&!products.some(p=>favorites.has(p.id)&&purposeOf(p)===active)){active='all';filters();}const q=$('search').value.trim(),matches=products.filter(p=>inCollection(p)&&(p.status==='Released'||!!currentSlug()&&currentSlug()===p.id)&&(capacity==='all'||p.prompt.length<=Number(capacity))&&matchesAudience(p)&&(!scopeIsFavorites()||favorites.has(p.id))&&(active==='all'||purposeOf(p)===active));const savedRank=favoritesOnly&&!q?new Map([...favorites].reverse().map((id,i)=>[id,i])):null;filtered=rankCatalog(savedRank?[...matches].sort((a,b)=>savedRank.get(a.id)-savedRank.get(b.id)):matches,q);if(!favoritesOnly){
  // Permanent catalog numbers are allocated in publication order, not edit order.
- if(catalogSort==='popular')filtered.sort((a,b)=>popularity(b)-popularity(a));
+ if(catalogSort==='curated'&&collection&&!q)filtered.sort((a,b)=>collectionOrder.get(a.id)-collectionOrder.get(b.id));
+ else if(catalogSort==='popular')filtered.sort((a,b)=>popularity(b)-popularity(a));
  else if(catalogSort==='newest'){filtered=[...filtered].sort((a,b)=>(b.catalogNumber??0)-(a.catalogNumber??0)||catalogNameCollator.compare(catalogProductName(a),catalogProductName(b)));}
  else if(catalogSort==='nameAsc'||catalogSort==='nameDesc'){const dir=catalogSort==='nameAsc'?1:-1;filtered=[...filtered].sort((a,b)=>dir*catalogNameCollator.compare(catalogProductName(a),catalogProductName(b)));}
  else if(catalogSort==='category'&&pageCategory==='all')filtered=homePurposeOrder(filtered);

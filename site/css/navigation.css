@@ -81,7 +81,7 @@ body[data-portable] .masthead .release{display:inline-block}
 .az-bar #az-menu a::after{content:"↗";font-size:.8rem;opacity:.7}
 .az-bar #az-menu a+a{border-top:1px solid var(--edge)}
 .az-bar #az-menu a:hover{background:var(--panel)}
-body:has(.catalog-search-group)>.az-bar{width:calc(100% - 28px);max-width:1132px}
+body:has(.catalog-search-group)>.az-bar{width:min(92%,1310px);max-width:1310px}
 @media(max-width:395px){.az-nav-disclosure #az-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 /* UI labels in capitals; artwork captions and product titles keep their original names. */

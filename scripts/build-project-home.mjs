@@ -1,4 +1,3 @@
-import {buildKits} from './kits.mjs';
 import {head,menu,footer} from './layout.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -15,6 +14,19 @@ export async function writeProjectHome(products,taxonomy){
    <div class="actions"><a href="${url}">Details →</a><a href="/${p.links.download}" download>↓ ZIP · ${Math.ceil(p.downloadBytes/1024)} KB</a></div>
   </article>`;
  }).join('\n');
+ const collectionEntries=JSON.parse(await readFile('config/collections.json','utf8'));
+ const collectionIDs=new Set(),releaseById=new Map(list.map(p=>[p.id,p]));
+ for(const col of collectionEntries){
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(col.id)||collectionIDs.has(col.id)||typeof col.title!=='string'||!col.title.trim()||typeof col.desc!=='string'||!col.desc.trim()||!Array.isArray(col.items)||col.items.length<3||new Set(col.items).size!==col.items.length||col.items.some(id=>!releaseById.has(id))||!Array.isArray(col.covers)||col.covers.length!==2||new Set(col.covers).size!==2||col.covers.some(id=>!col.items.includes(id)))throw Error('Invalid curated collection: '+col.id);
+  collectionIDs.add(col.id);
+ }
+ function collectionDirectory(){
+  const tiles=collectionEntries.map((col,i)=>'<a class="audience-tile collection-tile" href="/collections/'+col.id+'/">'+
+   '<span class="audience-art" aria-hidden="true">'+col.covers.map(id=>{const p=releaseById.get(id);return '<img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async">';}).join('')+'</span>'+
+   '<span class="audience-tile-copy"><strong>'+esc(col.title)+'</strong><span class="audience-description">'+esc(col.desc)+'</span><span class="audience-count">'+col.items.length+' Portables</span></span></a>').join('');
+  return '<section id="homeCollections" class="audience-explorer home-collections" aria-labelledby="collectionsTitle"><div class="audience-top"><h2 id="collectionsTitle">Collections</h2></div><div class="audience-grid">'+tiles+'</div></section>';
+ }
+ const aboutHome='<section id="about" class="home-about" aria-labelledby="home-about-title"><h2 id="home-about-title">About</h2><p>I built Archivez to keep my workflows when I switch AI tools. Take what works, adapt it, and keep a copy. <strong>Made by Emanuele BDC.</strong></p><a href="/about/">More about Archivez ↗</a></section>';
  const template=await readFile('site/home.html','utf8');
  const base='https://archivez.emabdc.uk';
  const paths=[];
@@ -30,12 +42,12 @@ export async function writeProjectHome(products,taxonomy){
     .replace(/<section class="hero(?:\s[^"]*)?">[\s\S]*?<\/section>/,()=>'<h1 class="az-title">'+esc(title)+'</h1>'+extra);
   }
   if(!slug){
-   html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>renderAudienceExplorer(true));
+   html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>collectionDirectory());
    const drops=list.slice(0,4).map(p=>`<a href="/portable/${p.id}/"><img loading="lazy" src="/${p.thumbnail||p.cover}" alt=""><small>AZ-${String(p.catalogNumber).padStart(3,'0')}</small>${esc(p.webPage.displayName||p.name)}<span>↗</span></a>`).join('');
    html=html.replace('<section id="guide">',`<section class="drops"><div class="section-top"><h2>Fresh Drops</h2><a href="/latest/">All releases →</a></div>${drops}</section><section id="guide">`);
   }
   if(slug!=='about'){
-   html=html.replace(/<!--landing-->[\s\S]*?<!--endlanding-->/g,'').replace(/<section id="guide">[\s\S]*?<\/section>/,'');
+   html=html.replace(/<!--landing-->[\s\S]*?<!--endlanding-->/g,'').replace(/<section id="guide">[\s\S]*?<\/section>/,()=>slug?'':aboutHome);
   }else html=html.replaceAll('<!--landing-->','').replaceAll('<!--endlanding-->','');
   if(['about','categories','collections','404'].includes(slug))html=html.replace(/<section id="files"[\s\S]*?<\/section>/,'');
   if(slug==='favorites')html=html.replace('<div class="grid">','<div class="grid" hidden>').replace('No matches.','No saved matches. Star a Portable to keep it on this device.').replace('Clear filters','Browse Portablez');
@@ -81,7 +93,7 @@ export async function writeProjectHome(products,taxonomy){
  }
  await page('','Home');
  const audienceExplorer=renderAudienceExplorer();
- const archive=(await readFile('site/catalog.html','utf8')).replace('@head',head).replace('@menu',()=>menu('catalog')).replace('<!--AUDIENCE_EXPLORER-->',()=>audienceExplorer)
+ const archive=(await readFile('site/catalog.html','utf8')).replace('@head',head).replace('@menu',()=>menu('catalog')).replace('<!--COLLECTION_INTRO-->','').replace('<!--AUDIENCE_EXPLORER-->',()=>audienceExplorer)
   .replace('<!--CATALOG_TAXONOMY-->',()=>'<script type="application/json" id="catalogTaxonomy">'+JSON.stringify(taxonomy).replaceAll('<','\\u003c')+'</script>');
  for(const slug of ['portablez','catalog']){
   await mkdir('dist/'+slug,{recursive:true});
@@ -89,7 +101,19 @@ export async function writeProjectHome(products,taxonomy){
  }
  paths.push(base+'/catalog/');
  await mkdir('dist/collections',{recursive:true});
- await page('collections','Collections',list,'collections','<p>Pick a kit or <a href="/categories/"><u>browse by category →</u></a></p>'+buildKits(list,esc));
+ await page('collections','Collections',list,'collections',collectionDirectory());
+ for(const col of collectionEntries){
+  const href='/collections/'+col.id+'/';
+  const heading='<div class="catalog-intro collection-intro"><a href="/#homeCollections">← All collections</a><h1>'+esc(col.title)+'</h1><p>'+esc(col.desc)+'</p></div>';
+  const data=JSON.stringify({...taxonomy,collection:{id:col.id,title:col.title,items:col.items}}).replaceAll('<','\\u003c');
+  const html=(await readFile('site/catalog.html','utf8')).replace('@head',head).replace('@menu',()=>menu('catalog'))
+   .replace('<!--COLLECTION_INTRO-->',()=>heading)
+   .replace('<!--AUDIENCE_EXPLORER-->','')
+   .replace('<!--CATALOG_TAXONOMY-->',()=>'<script type="application/json" id="catalogTaxonomy">'+data+'</script>')
+   .replace('<title>Portablez | THE DAMN ARCHIVEZ</title>','<title>'+esc(col.title)+' | THE DAMN ARCHIVEZ</title>')
+   .replace('href="'+base+'/catalog/"','href="'+base+href+'"');
+  await mkdir('dist'+href,{recursive:true});await writeFile('dist'+href+'index.html',html);paths.push(base+href);
+ }
  await page('404','404 / Disk missing',list,'404','<a class="cta" href="/catalog/">Return to the archive →</a>');
  await writeFile('dist/index-list.json',JSON.stringify(list.map(p=>[p.id,p.webPage.displayName||p.name,p.thumbnail||p.cover])));
  await page('latest','Latest releases',list.slice(0,10));

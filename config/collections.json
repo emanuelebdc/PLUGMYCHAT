@@ -1,0 +1,107 @@
+[
+  {
+    "id": "writing-room",
+    "title": "Plan & revise fiction",
+    "desc": "Build scenes, protect continuity and sharpen your draft.",
+    "items": [
+      "outline-to-scene-cards",
+      "scene-promise-audit",
+      "dialogue-subtext-lab",
+      "scene-continuity-check",
+      "ending-payoff-ledger",
+      "synopsis-spine-builder",
+      "voice-constraint-card"
+    ],
+    "covers": [
+      "outline-to-scene-cards",
+      "scene-promise-audit"
+    ]
+  },
+  {
+    "id": "evidence-desk",
+    "title": "Check claims & sources",
+    "desc": "Trace quotations, figures and conclusions to real evidence.",
+    "items": [
+      "source-fidelity",
+      "source-quote-ledger",
+      "evidence-based-reasoning",
+      "business-deepscan",
+      "spreadsheet-assumptions-check",
+      "file-glance"
+    ],
+    "covers": [
+      "source-quote-ledger",
+      "evidence-based-reasoning"
+    ]
+  },
+  {
+    "id": "workshop-bench",
+    "title": "Build a workshop",
+    "desc": "Turn a learning goal into practice, feedback and checks.",
+    "items": [
+      "workshop-lab",
+      "course-exercise-builder",
+      "objection-to-exercise",
+      "facilitation-run-of-show",
+      "misconception-mapper",
+      "quiz-factory"
+    ],
+    "covers": [
+      "objection-to-exercise",
+      "facilitation-run-of-show"
+    ]
+  },
+  {
+    "id": "product-build",
+    "title": "Design & test products",
+    "desc": "Clarify requirements, simplify flows and verify changes.",
+    "items": [
+      "constraint-collision-review",
+      "acceptance-criteria-builder",
+      "first-click-copy-clinic",
+      "zero-friction",
+      "repair-regression",
+      "release-change-impact-mapper",
+      "skill-to-web-app"
+    ],
+    "covers": [
+      "acceptance-criteria-builder",
+      "constraint-collision-review"
+    ]
+  },
+  {
+    "id": "decide-and-deliver",
+    "title": "Brief, decide & hand off",
+    "desc": "Find scope gaps and turn decisions into usable handoffs.",
+    "items": [
+      "client-brief-gap-map",
+      "decision-log",
+      "decision-log-distiller",
+      "office-exception-mapper",
+      "handoff-brief-builder",
+      "memory-continuity",
+      "quality-gate"
+    ],
+    "covers": [
+      "client-brief-gap-map",
+      "decision-log-distiller"
+    ]
+  },
+  {
+    "id": "assistant-workbench",
+    "title": "Build better AI assistants",
+    "desc": "Write prompts, design specialist roles and test workflows.",
+    "items": [
+      "prompt-optimizer-pro",
+      "dangerous-prompt-chain-guide",
+      "custom-gpt-blueprint",
+      "bdc-ai-team-builder",
+      "protocol-router",
+      "god-mode"
+    ],
+    "covers": [
+      "prompt-optimizer-pro",
+      "bdc-ai-team-builder"
+    ]
+  }
+]
