@@ -288,7 +288,9 @@ function makePosterTile(p){
  else frame.append(inventoryIcon('package'));
  link.append(frame,make('span','archive-poster-name',catalogProductName(p)));
  title.append(link);article.append(title);
- const claim=p.webPage?.claimLine||p.claim;if(claim)article.append(make('p','archive-poster-claim',claim));const focus=makeListingFocus(p);if(focus)article.append(focus);
+ const focus=makeListingFocus(p);if(focus)article.append(focus);
+ const output=p.qualitySheet?.output||p.webPage?.claimLine||p.claim;
+ if(output)article.append(make('p','archive-poster-claim archive-poster-output',output));
  if(p.status==='Released'){const actions=make('div','archive-poster-actions');const tools=makeCatalogActions(p,false);[...tools.children].forEach((el,i)=>el.append(make('span','poster-action-label',['Copy','ZIP','Save','Share'][i])));actions.append(tools);article.append(actions);}
  return article;
 }

@@ -976,3 +976,23 @@ body:has(.catalog-search-group) .catalog-intro h1{font-size:clamp(1.95rem,4.7vw,
  .home-header .catalog-search-group{grid-column:1}
  .home-header .catalog-preset-filters{grid-column:2}
 }
+
+/* Describe the job before the decoration: the original 2:3 cover is a small identifier. */
+.archive-poster-card .archive-poster-link{display:grid;grid-template-columns:clamp(42px,23%,60px) minmax(0,1fr);gap:.52rem;align-items:start;padding:.55rem .56rem .32rem}
+.archive-poster-card .archive-poster-image{align-self:start;aspect-ratio:2/3;border:1px solid var(--edge)}
+.archive-poster-card .archive-poster-name{padding:0;font-size:clamp(.97rem,1.42vw,1.17rem);line-height:1.17;font-weight:850}
+.archive-poster-card>.listing-focus{margin:.16rem .56rem .36rem}
+.archive-poster-card .listing-focus-use{font-size:.79rem;line-height:1.2}
+.archive-poster-card .listing-focus-audience{font-size:.76rem;line-height:1.2}
+.archive-poster-output{margin:.05rem 0 .58rem;padding:0 .56rem;font-size:.92rem;line-height:1.37;color:var(--text);font-weight:550}
+.archive-poster-actions{padding:.17rem .24rem}
+.archive-poster-actions .tile-quick{min-height:44px}
+.archive-poster-actions .poster-action-label{font-size:.71rem;font-weight:800}
+.archive-poster-actions .quick-copy-action{background:var(--panel)}
+@media(max-width:620px){
+ .archive-poster-card .archive-poster-link{padding:.48rem .44rem .30rem;gap:.38rem}
+ .archive-poster-card>.listing-focus{margin-inline:.44rem}
+ .archive-poster-output{padding-inline:.44rem;font-size:.88rem}
+ .archive-poster-actions .tile-quick{flex-direction:row;gap:.26rem}
+ .archive-poster-actions .tile-quick .ui-icon{width:16px;height:16px}
+}
