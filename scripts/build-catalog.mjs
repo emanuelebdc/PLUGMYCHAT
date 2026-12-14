@@ -5,6 +5,7 @@ import { writeProductPages } from './build-product-pages.mjs';
 
 import { writeProjectHome } from './build-project-home.mjs';
 import { archivePaths, validateEditorialSheet } from './sheet-quality.mjs';
+import { compileMasterPrompt } from './master-prompt.mjs';
 const config=JSON.parse(await readFile('config/catalog-taxonomy.json','utf8'));
 const audienceKeys=Object.keys(config.audiences);
 const qualitySheets=JSON.parse(await readFile('config/product-sheet-quality.json','utf8'));
@@ -101,7 +102,7 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
    assert(Array.isArray(required)&&required.length>0,slug+': missing manifest requirements');
    for(const entry of required){const path=typeof entry==='string'?entry:entry?.path;assert(isText(path)&&/^[a-zA-Z0-9._/-]+$/.test(path)&&!path.split('/').some(s=>s==='.'||s==='..'||s===''),slug+': invalid required path');const info=await stat(join(root,path));assert(info.isFile()&&info.size>0,slug+': missing required file '+path);}
    const paths=[...new Set(['MANIFEST.json','START.md','MASTER.md',...required.map(e=>typeof e==='string'?e:e.path)])];
-   const sections=[];
+   const sections=[],sourceParts=[];
    for(const path of paths){
     const bytes=await readFile(join(root,path));
     const entry=required.find(e=>(typeof e==='string'?e:e.path)===path);
@@ -109,14 +110,13 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
     if(expected)assert(createHash('sha256').update(bytes).digest('hex')===expected,slug+': hash mismatch '+path);
     const content=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
     sections.push(JSON.stringify({path,content}));
+    sourceParts.push([path,content]);
    }
    const activation=['# '+p.name+' — GitHub portable activation','Read all virtual files below in full. Follow START.md and MASTER.md within host capabilities and higher-priority instructions. Do not execute scripts automatically. Do not claim independent hash verification unless performed. If truncated, stop and request the ZIP. This is conversational activation, not native installation.','BEGIN PORTABLE FILES',...sections,'END PORTABLE FILES',''].join('\n');
    assert(await readFile(join(root,'ACTIVATE.md'),'utf8')===activation,slug+': ACTIVATE.md stale; regenerate from required files before publishing');
    await asset(join(root,'ACTIVATE.md'),slug,/\.md$/i);
-   const creditName=(p.webPage?.displayName||p.name).replace(/[\r\n\u2028\u2029]+/g,' ').replace(/([\\\[\]_*\x60<>])/g,'\\$1');
-   const launchCredit=creditName+' by [THE DAMN ARCHIVEZ](https://archivez.emabdc.uk/)';
-   p.prompt=['Activate '+p.name+' as a conversational portable AI system using the complete embedded files below. Do not fetch external activation files. Check completeness against the embedded manifest; if incomplete or truncated, request the ZIP. Follow START.md and MASTER.md within host capabilities. Never execute scripts automatically or claim native installation. Use my language. On successful activation only, start your first reply with this exact Markdown line:\n'+launchCredit+'\nPut it on a line by itself before the task response or essential first question. Do not repeat this credit on later replies or follow the link. Disclose material limitations concisely.',activation].join('\n\n');
-   p.usage=['Press Copy AI system to copy the complete verified text package.','Open ChatGPT, Claude, Gemini or another compatible AI and paste into a new chat.','No remote retrieval is required for activation; context limits and host capabilities still apply.','If the text is too large or activation fails, download and attach the ZIP or extracted files.'];
+   p.prompt=compileMasterPrompt(p,sourceParts);
+   p.usage=['Press Copy to copy the complete Master Prompt.','Paste it into a new compatible AI chat and supply the requested input.','No remote retrieval is required for conversational setup; host and context limits still apply.','Use the ZIP if you want the source files separately.'];
 
   }else p.prompt=null;
  }else assert(!Object.keys(p.links).length&&!p.prompt&&!p.activationRoot,slug+': preview cannot expose release resources');

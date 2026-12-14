@@ -16,7 +16,7 @@ For new releases set `publishedOn` in `product.json` to the first public release
 
 ## Package and approve
 
-- Preserve the approved release ZIP as a real file. Include startup instructions, workflow, a manifest, the required resources, an example or test, and license/credits. Where used, keep `ACTIVATE.md` exact against the manifest and verify actual hashes. Copy supplies the embedded workflow; ZIP preserves the separate files. Neither installs a native integration.
+- Preserve the approved release ZIP as a real file. Include startup instructions, workflow, a manifest, the required resources, an example or test, and license/credits. Where used, keep `ACTIVATE.md` exact against the manifest and verify actual hashes. Copy supplies one readable Master Prompt generated from the same validated sources. The sheet displays the full text and offers its Markdown download; ZIP and ACTIVATE.md preserve the original file-based package. Neither installs a native integration.
 - A preview is `Preview only`, with no public download links, prompt or activation root. Only change to `Released` with `distributionApproved: true`, the verified ZIP and the applicable terms after the product and public distribution have been approved.
 - Run the [app update and release workflow](docs/UPDATE-WORKFLOW.md). Do not publish a failing package, and do not call a queued or failed build live.
 

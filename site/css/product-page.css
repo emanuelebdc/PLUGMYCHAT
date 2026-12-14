@@ -227,3 +227,9 @@ body[data-portable] main article>.actions #copy-system:not(:disabled):hover{filt
 body[data-portable] main article>.actions a.zip,html[data-theme=light] body[data-portable] main article>.actions a.zip{background:var(--surface);color:var(--text);border:1px solid var(--edge)}
 body[data-portable] main article>.actions a.zip:hover,html[data-theme=light] body[data-portable] main article>.actions a.zip:hover{background:var(--panel)}
 body[data-portable] #sheet-main{padding-top:clamp(.75rem,2vw,1.4rem)}
+
+.master-prompt-tools{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
+.master-prompt-tools>*{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .65rem;background:var(--surface);color:var(--text);border:1px solid var(--edge);text-transform:uppercase;text-decoration:none;font:750 .8rem/1.2 Arial,sans-serif}
+.master-prompt-tools>*:hover{background:var(--panel)}
+.az-record .master-prompt-source{max-height:min(65vh,36rem);overscroll-behavior:contain;border:1px solid var(--edge);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:.86rem}
+.master-prompt-source:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

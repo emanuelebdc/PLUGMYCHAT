@@ -25,7 +25,19 @@ function loadCatalog(){
  if(!catalogPromise)catalogPromise=fetch('/catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json()}).catch(e=>{catalogPromise=null;throw e;});
  return catalogPromise;
 }
-copyButton.addEventListener('click',async()=>{markTip('copy');copyButton.disabled=true;try{if(!payload){const p=(await loadCatalog()).find(x=>x.id===id);if(!p?.prompt||p.status!=='Released')throw Error('not released');payload=p.prompt}if(await copy(payload))window.recordCopy(id)}catch{notify('Could not load the complete system. Try again or use ZIP.')}finally{copyButton.disabled=false}});
+const masterCopy=q('copy-master-prompt'),masterText=q('master-prompt-text');
+if(masterCopy)masterCopy.disabled=false;
+const copyMaster=async(event)=>{
+ const trigger=event.currentTarget;markTip('copy');trigger.disabled=true;
+ try{
+  const payload=masterText?.textContent;
+  if(!payload)throw Error('master prompt missing');
+  if(await copy(payload))window.recordCopy(id);
+ }catch{notify('Could not copy the full prompt. Use Download Markdown or ZIP.');}
+ finally{trigger.disabled=false;}
+};
+copyButton.addEventListener('click',copyMaster);
+masterCopy?.addEventListener('click',copyMaster);
 const browseKey='plugmychat-browse-order';
 function browseOrder(catalog){
  return catalog.filter(p=>p.status==='Released'&&p.webPage);
@@ -46,7 +58,7 @@ const surface=document.querySelector('main'), product=surface.querySelector('art
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canAnimate=()=>!reduce()&&typeof product.animate==='function';
 let gesture,dragX=0,flight,traveling=false;
-const control='a,button,summary,input,textarea,select,[contenteditable]';
+const control='a,button,summary,input,textarea,select,[contenteditable],.master-prompt-source';
 function clearDrag(){dragX=0;product.style.transform='';product.style.opacity='';product.style.willChange='';}
 function snapBack(){
  const x=dragX,opacity=product.style.opacity||'1';clearDrag();

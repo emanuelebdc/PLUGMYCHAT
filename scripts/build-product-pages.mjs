@@ -180,7 +180,7 @@ export async function writeProductPages(products){
    disclosure('What’s Inside the ZIP','package','inventory-panel store-split-contents',items+allZipFiles)+
    (catalogOverview?disclosure('Technical Specifications','document','store-split-technical',catalogDetails):newTechnical)+
    disclosure('License &amp; Credits','shield','store-split-legal',catalogLegal||overviewLicense)+specificFAQ:'';
-  const actionBar=`<nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete portable system, then paste into your AI" disabled>${toolbarIcon('copy')}<span>Copy</span></button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP" title="Download ZIP">${toolbarIcon('download')}<span>ZIP</span></a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}<span>Save</span></button><button id="share-system" type="button" aria-label="Share" title="Share" disabled>${toolbarIcon('share')}<span>Share</span></button></nav>`;
+  const actionBar=`<nav class="actions" aria-label="Product actions"><button id="copy-system" type="button" aria-label="Copy AI system" title="Copy the complete Master Prompt, then paste into your AI" disabled>${toolbarIcon('copy')}<span>Copy</span></button><a class="zip" href="${esc(local(p.links.download))}" download aria-label="Download ZIP" title="Download ZIP">${toolbarIcon('download')}<span>ZIP</span></a><button id="favorite-system" type="button" aria-pressed="false" aria-label="Add to favorites" disabled>${toolbarIcon('favorite')}<span>Save</span></button><button id="share-system" type="button" aria-label="Share" title="Share" disabled>${toolbarIcon('share')}<span>Share</span></button></nav>`;
   const activationUrl=p.activationRoot?site+'/'+p.activationRoot+'/ACTIVATE.md':null;
   const activationMetadata=activationUrl?'<link rel="alternate" type="text/markdown" title="Complete Portable AI activation file" href="'+esc(activationUrl)+'"><meta name="portable-activation" content="'+esc(activationUrl)+'">':'';
   const activationFallback=activationUrl?'<noscript><p>Portable AI activation: <a href="'+esc(activationUrl)+'">ACTIVATE.md — complete self-contained system</a>. Read the complete file, including its manifest and runtime instructions. No GitHub connector is required.</p></noscript>':'';
@@ -199,7 +199,7 @@ ${activationFallback}
 </div>
 ${standardBody}
 <div class="az-record"><p id="stats"></p>
-<details><summary>Preview instructions · ${p.prompt.length.toLocaleString('en')} characters</summary><pre>${esc(p.prompt.slice(0,1600))}…</pre></details>
+<details class="portable-master-prompt"><summary>Master Prompt</summary><div class="detail-body"><p>One complete prompt. Copy it into your AI chat.</p><div class="master-prompt-tools"><button id="copy-master-prompt" type="button" disabled>Copy Master Prompt</button><a href="${esc(pathFor(p))}master-prompt.md" download>Download Markdown</a></div><pre class="master-prompt-source" tabindex="0" aria-label="Complete master prompt"><code id="master-prompt-text">${esc(p.prompt)}</code></pre></div></details>
 <details><summary>Package history · ${p.releases[0][0]}</summary>${p.releases.map(([date,v,sha])=>`<p><a href="https://github.com/emanuelebdc/PLUGMYCHAT/commit/${sha}">${date} · v${esc(v)} ↗</a></p>`).join('')}</details></div></article>
 <section class="az-related"><h2>Related Portablez</h2>${selected.filter(other=>other.id!==p.id).sort((a,b)=>Number(b.purpose===p.purpose)-Number(a.purpose===p.purpose)).slice(0,3).map(other=>'<a href="'+pathFor(other)+'"><img loading="lazy" src="'+esc(local(other.cover))+'" alt="">'+esc(other.webPage.displayName||other.name)+'</a>').join('')}</section>
 </main>${footer}
@@ -209,7 +209,7 @@ ${standardBody}
   const sections=['store-catalog-overview','portable-workflow-panel','store-split-contents',catalogOverview?'store-split-technical':'portable-common-technical','store-split-legal','portable-specific-faq'];
   const offsets=sections.map(k=>html.indexOf(k));const pointCount=(html.match(/<li data-key-point>/g)||[]).length;
   if(!qs||pointCount!==5||(html.match(/data-sheet-output/g)||[]).length!==1||html.includes('data-sheet-example')||!html.includes('data-portable-standard="repair-regression-v1"')||offsets.some((pos,i)=>pos<0||(i>0&&pos<=offsets[i-1])))throw Error(p.id+': rendered sheet does not follow the Repair & Regression standard');
-  const dir='dist'+pathFor(p);await mkdir(dir,{recursive:true});await writeFile(dir+'index.html',html);
+  const dir='dist'+pathFor(p);await mkdir(dir,{recursive:true});await writeFile(dir+'index.html',html);await writeFile(dir+'master-prompt.md',p.prompt);
  }
  const urls=[site+'/',...selected.map(p=>site+pathFor(p))];
  await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
