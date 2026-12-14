@@ -21,13 +21,13 @@
     {
       "title": "What it is",
       "items": [
-        "Turn a user story into must-pass checks that say what to set up, what to do and what result to look for."
+        "Convert confirmed user requirements into observable checks."
       ]
     },
     {
       "title": "What it does",
       "items": [
-        "A traceable must-pass checklist, proposed coverage on the side, and questions for the owner."
+        "Write traceable acceptance checks and separate unconfirmed coverage."
       ]
     },
     {

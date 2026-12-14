@@ -21,13 +21,13 @@
     {
       "title": "What it is",
       "items": [
-        "Find the requirements that cannot hold together. Show a concrete counterexample, separate collisions from unknowns and make the owner’s trade-off explicit."
+        "Check whether confirmed constraints can hold together."
       ]
     },
     {
       "title": "What it does",
       "items": [
-        "A register of constraints, concrete examples of contradictions and a decision queue with traceable resolution options."
+        "Show concrete contradictions and identify which decisions can resolve them."
       ]
     },
     {

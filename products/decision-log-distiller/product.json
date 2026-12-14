@@ -21,13 +21,13 @@
     {
       "title": "What it is",
       "items": [
-        "Reconcile already-approved decision records. Separate active rules, explicit replacements, scoped exceptions and contradictions that need an owner."
+        "Reconcile existing approvals across versions and scopes."
       ]
     },
     {
       "title": "What it does",
       "items": [
-        "An as-of register of active decisions, replacement chains, exceptions and unresolved conflicts."
+        "Trace active decisions, replacements, exceptions and unresolved conflicts."
       ]
     },
     {
