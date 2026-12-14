@@ -41,7 +41,7 @@ export async function writeProjectHome(products,taxonomy){
    return '<div class="collection-shelf" role="group" aria-labelledby="shelf-'+col.id+'">'+
     '<div class="collection-shelf-intro"><p class="collection-shelf-kicker"><span>'+esc(col.audience)+'</span><span>'+esc(col.purpose)+'</span></p>'+
     '<a class="collection-shelf-link" href="'+where+'"><div class="collection-shelf-caption">'+
-    '<h3 id="shelf-'+col.id+'">'+title+'</h3><span class="collection-shelf-desc">'+esc(col.desc)+'</span>'+
+    '<h3 id="shelf-'+col.id+'">'+title+'</h3>'+
     '<span class="collection-shelf-cta">VIEW COLLECTION <span aria-hidden="true">↗</span></span></div>'+
     '<span class="collection-shelf-art" aria-hidden="true">'+collectionCovers(col,i===0?'eager':'lazy')+'</span></a></div>'+
     '<ul class="collection-entries" aria-label="Portables in '+title+'">'+entries+'</ul></div>';
@@ -50,9 +50,9 @@ export async function writeProjectHome(products,taxonomy){
  }
  const aboutHome='<section id="about" class="home-about" aria-labelledby="home-about-title">'+
   '<div class="section-top"><h2 id="home-about-title">About</h2></div>'+
-  '<p class="home-about-lead">I built Archivez to keep good workflows out of forgotten chats. These are my tools, shared so you can make them yours.</p>'+
-  '<div class="home-about-topics"><details><summary>Why I built it</summary><p>I kept losing useful work in old chats. Now I keep the instructions and supporting files together, so I can reuse, inspect and adapt them instead of rebuilding from scratch.</p></details>'+
-  '<details><summary>How to use a Portable</summary><ol><li>Pick a collection or search PORTABLEZ. Open a card to see what the workflow gives you.</li><li>Press COPY and paste the full prompt into a compatible AI chat. Pasting starts the workflow; no upload is required.</li><li>Choose ZIP if you want to keep or adapt the separate source files.</li></ol></details></div>'+
+  '<p class="home-about-lead">I built Archivez to keep useful workflows out of forgotten chats.</p>'+
+  '<div class="home-about-topics"> '+
+  '<details><summary>How to use a Portable</summary><ol> <li>COPY the prompt and paste it into your AI chat.</li><li>Download the ZIP for the files you can keep or adapt.</li></ol></details></div>'+
   '<a class="archivez-signature" href="https://emanuelebdc.com/">Emanuele BDC ↗</a></section>';
  const template=await readFile('site/home.html','utf8');
  const base='https://archivez.emabdc.uk';
@@ -73,7 +73,7 @@ export async function writeProjectHome(products,taxonomy){
    html=html.replace('@heroPosters',()=>heroPosters);
    html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>collectionDirectory());
    const drops=list.slice(0,4).map(p=>'<a class="drop-plate" href="/portable/'+p.id+'/"><img width="384" height="576" loading="lazy" decoding="async" src="/'+esc(p.thumbnail||p.cover)+'" alt=""><span>'+esc(p.webPage?.displayName||p.name)+' <span aria-hidden="true">↗</span></span></a>').join('');
-   html=html.replace('<section id="guide">',`<section class="drops"><div class="section-top"><h2>Fresh Drops</h2><a href="/latest/">All releases →</a></div><div class="drops-plates">${drops}</div></section><section id="guide">`);
+   html=html.replace('<section id="guide">',`<section class="drops"><div class="section-top"><h2>Latest</h2><a href="/latest/">All releases →</a></div><div class="drops-plates">${drops}</div></section><section id="guide">`);
   }
   if(slug!=='about'){
    html=html.replace(/<!--landing-->[\s\S]*?<!--endlanding-->/g,'').replace(/<section id="guide">[\s\S]*?<\/section>/,()=>slug?'':aboutHome);

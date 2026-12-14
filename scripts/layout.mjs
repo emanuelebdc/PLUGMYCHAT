@@ -1,5 +1,5 @@
 const links=[['','Home','/'],['catalog','Portablez','/catalog/?view=all&amp;order=nameAsc'],['favorites','Favorites','/catalog/?view=favorites']];
-export const head='<script src="/js/navigation.js"></script><link rel="stylesheet" href="/css/navigation.css"><link rel="stylesheet" href="/css/archivez-edition.css">';
+export const head='<script src="/js/navigation.js"></script><link rel="stylesheet" href="/css/navigation.css"><link rel="stylesheet" href="/css/archivez-edition.css"><script defer src="/js/editorial-drawer.js"></script>';
 export function menu(active){
  return `<div class="az-bar">
  <a class="az-logo" href="/"><img src="/icons/plug.svg" width="30" height="30" alt="">ARCHIVEZ</a>
