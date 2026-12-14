@@ -87,3 +87,23 @@ body:has(.az-title) #files .grid article{border:1px solid var(--edge);background
 body:has(.az-title) #files .grid article :is(h2,p,.meta,.listing-focus,.actions){margin-inline:.62rem}
 body:has(.az-title) #files .grid article .poster{aspect-ratio:1.75;overflow:hidden}
 body:has(.az-title) #files .grid article .poster img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+
+/* Portfolio layer: real artwork, alternate proportions, no decoration over the words. */
+.issue-hero>.issue-covers{grid-template-columns:1.04fr 1.28fr 1fr}
+.issue-covers img{height:clamp(7.5rem,16.3vw,15.4rem)}
+.issue-cover-title{border-top:1px solid #676a55;min-height:44px}
+.collection-shelf-link .collection-shelf-art{gap:.22rem}
+.collection-shelf-art img{background:var(--panel);transform-origin:center}
+@media(min-width:1180px){
+ .collection-shelf{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+ .collection-shelf-link{grid-template-columns:minmax(0,1fr) clamp(10.3rem,17vw,14rem)}
+}
+@media(max-width:740px){
+ .issue-hero>.issue-covers{grid-template-columns:1fr 1fr 1fr}
+ .issue-covers img{height:clamp(5.5rem,28vw,10rem)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .collection-shelf-art img,.issue-covers img{transition:transform .22s ease,filter .22s ease}
+ .collection-shelf-link:hover .collection-shelf-art img{transform:translateY(-.1rem);filter:saturate(1.09)}
+ .issue-covers a:hover img{transform:scale(1.025)}
+}
