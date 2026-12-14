@@ -185,3 +185,26 @@ dialog::backdrop{background:#000b}
 @media(max-width:355px){.archivez-hero-actions{gap:.15rem .65rem}.archivez-hero-actions a{font-size:.77rem}.archivez-hero-actions .archivez-primary{padding:0 .62rem}}
 @media(prefers-reduced-motion:reduce){.archivez-hero-art>a{transition:none}}
 .archivez-hero+.home-collections{padding-top:clamp(.95rem,2.7vw,2.1rem)}
+
+/* Collection directory: two ways in, without hiding any Portable. */
+.collection-shelves{display:grid;grid-template-columns:minmax(0,1fr)}
+.collection-shelf{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1.2rem,4vw,4rem);padding:clamp(1.15rem,2.4vw,2.05rem) 0;border-top:1px solid var(--middle)}
+.collection-shelf-intro{min-width:0}
+.collection-shelf-intro .collection-tags{margin:0 0 .58rem}
+.collection-shelf-link{display:grid;grid-template-columns:minmax(0,1fr) clamp(6.5rem,15vw,10rem);align-items:start;gap:clamp(.65rem,2vw,1.3rem);text-decoration:none;color:var(--text);min-width:0}
+.collection-shelf-link:hover h3{text-decoration:underline;text-underline-offset:.12em}
+.collection-shelf-caption{display:grid;min-width:0;gap:.45rem;align-self:start}
+.collection-shelf-caption h3{margin:0;color:var(--text);font:850 clamp(1.45rem,3vw,2.75rem)/1.04 Arial,sans-serif;letter-spacing:-.043em;overflow-wrap:anywhere}
+.collection-shelf-desc{color:var(--muted);font:600 clamp(.92rem,1.35vw,1.08rem)/1.35 Arial,sans-serif}
+.collection-shelf-cta{color:var(--text);font:800 .78rem/1.3 Arial,sans-serif;letter-spacing:.025em;display:inline-flex;gap:.28rem;align-items:center;margin-top:.16rem}
+.collection-shelf-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.22rem}
+.collection-shelf-art img{display:block;width:100%;height:auto;aspect-ratio:2/3;background:var(--shade);border:1px solid var(--edge)}
+.collection-entries{columns:2;column-gap:clamp(.75rem,2vw,1.75rem);list-style:none;padding:0;margin:0;min-width:0}
+.collection-entries li{break-inside:avoid}
+.collection-entries a{display:flex;justify-content:space-between;align-items:center;gap:.4rem;min-height:44px;padding:.32rem .15rem;border-bottom:1px solid var(--edge);text-decoration:none;color:var(--text);font:750 clamp(.96rem,1.35vw,1.1rem)/1.2 Arial,sans-serif}
+.collection-entries a:hover span:first-child{text-decoration:underline;text-underline-offset:.18em}
+.collection-entries a span:first-child{min-width:0;overflow-wrap:anywhere}
+.collection-entry-arrow{flex:none}
+.collection-shelf :is(a):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:840px){.collection-shelf{grid-template-columns:minmax(0,1fr);gap:.68rem}.collection-shelf-link{grid-template-columns:minmax(0,1fr) clamp(7rem,32vw,10rem)}}
+@media(max-width:560px){.collection-entries{columns:1}.collection-shelf-caption h3{font-size:clamp(1.38rem,6.35vw,2.1rem)}}

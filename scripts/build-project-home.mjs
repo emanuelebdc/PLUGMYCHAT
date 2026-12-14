@@ -32,10 +32,21 @@ export async function writeProjectHome(products,taxonomy){
   return '<span class="collection-tags"><span class="collection-tag collection-for">For '+esc(col.audience)+'</span><span class="collection-tag collection-purpose">'+esc(col.purpose)+'</span></span>';
  }
  function collectionDirectory(){
-  const tiles=collectionEntries.map((col,i)=>'<a class="audience-tile collection-tile" href="/collections/'+col.id+'/">'+
-   collectionTags(col)+'<span class="audience-art" aria-hidden="true">'+collectionCovers(col,i<2?'eager':'lazy')+'</span>'+
-   '<span class="audience-tile-copy"><strong>'+esc(col.title)+'</strong><span class="audience-description">'+esc(col.desc)+'</span><span class="audience-count">'+col.items.length+' Portables</span></span></a>').join('');
-  return '<section id="homeCollections" class="audience-explorer home-collections" aria-labelledby="collectionsTitle"><div class="audience-top"><h2 id="collectionsTitle">Collections</h2></div><div class="audience-grid">'+tiles+'</div></section>';
+  const rows=collectionEntries.map((col,i)=>{
+   const title=esc(col.title), where='/collections/'+col.id+'/';
+   const entries=col.items.map(id=>{
+    const p=releaseById.get(id);
+    return '<li><a href="/portable/'+id+'/"><span>'+esc(p.webPage?.displayName||p.name)+'</span><span class="collection-entry-arrow" aria-hidden="true">↗</span></a></li>';
+   }).join('');
+   return '<div class="collection-shelf" role="group" aria-labelledby="shelf-'+col.id+'">'+
+    '<div class="collection-shelf-intro">'+collectionTags(col)+
+    '<a class="collection-shelf-link" href="'+where+'"><div class="collection-shelf-caption">'+
+    '<h3 id="shelf-'+col.id+'">'+title+'</h3><span class="collection-shelf-desc">'+esc(col.desc)+'</span>'+
+    '<span class="collection-shelf-cta">OPEN COLLECTION <span aria-hidden="true">↗</span></span></div>'+
+    '<span class="collection-shelf-art" aria-hidden="true">'+collectionCovers(col,i===0?'eager':'lazy')+'</span></a></div>'+
+    '<ul class="collection-entries" aria-label="Portables in '+title+'">'+entries+'</ul></div>';
+  }).join('');
+  return '<section id="homeCollections" class="audience-explorer home-collections" aria-labelledby="collectionsTitle"><div class="audience-top"><h2 id="collectionsTitle">Collections</h2></div><div class="collection-shelves">'+rows+'</div></section>';
  }
  const aboutHome='<section id="about" class="home-about" aria-labelledby="home-about-title">'+
   '<div class="section-top"><h2 id="home-about-title">About</h2></div>'+
