@@ -83,3 +83,8 @@ body[data-portable] .masthead .release{display:inline-block}
 .az-bar #az-menu a:hover{background:var(--panel)}
 body:has(.catalog-search-group)>.az-bar{width:calc(100% - 28px);max-width:1132px}
 @media(max-width:395px){.az-nav-disclosure #az-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* UI labels in capitals; artwork captions and product titles keep their original names. */
+.az-bar a,.az-bar summary,.az-foot>a,.hero-links>a,.hero-links>button,.section-top>a,.section-top>h2,.home-shelf-grid>a,.close-archive .cta,.walk a,.audience-top>a,.audience-context>a,.audience-tile-copy strong,#catalog-back,.catalog-mobile-nav button,.catalog-view-button,.actions :is(a,button),.catalog-quick-actions :is(a,button),.catalog-reset,.catalog-filter-actions button,.install-page-app,#install,.saved-browse,dialog form button{
+ text-transform:uppercase;
+}
