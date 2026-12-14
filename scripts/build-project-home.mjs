@@ -18,7 +18,7 @@ export async function writeProjectHome(products,taxonomy){
  const collectionIDs=new Set(),releaseById=new Map(list.map(p=>[p.id,p]));
  const directoryCovers=new Set();
  for(const col of collectionEntries){
-  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(col.id)||collectionIDs.has(col.id)||typeof col.title!=='string'||!col.title.trim()||typeof col.desc!=='string'||!col.desc.trim()||!Array.isArray(col.items)||col.items.length<3||new Set(col.items).size!==col.items.length||col.items.some(id=>!releaseById.has(id))||!Array.isArray(col.covers)||col.covers.length!==2||new Set(col.covers).size!==2||col.covers.some(id=>!col.items.includes(id)))throw Error('Invalid curated collection: '+col.id);
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(col.id)||collectionIDs.has(col.id)||typeof col.title!=='string'||!col.title.trim()||typeof col.desc!=='string'||!col.desc.trim()||![col.audience,col.purpose].every(label=>typeof label==='string'&&label.trim()&&label.length<=34)||!Array.isArray(col.items)||col.items.length<3||new Set(col.items).size!==col.items.length||col.items.some(id=>!releaseById.has(id))||!Array.isArray(col.covers)||col.covers.length!==2||new Set(col.covers).size!==2||col.covers.some(id=>!col.items.includes(id)))throw Error('Invalid curated collection: '+col.id);
   for(const id of col.covers){if(directoryCovers.has(id))throw Error('Repeated collection cover: '+id);directoryCovers.add(id);}
   collectionIDs.add(col.id);
  }
@@ -28,10 +28,13 @@ export async function writeProjectHome(products,taxonomy){
    return '<img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" loading="'+loading+'" decoding="async">';
   }).join('');
  }
+ function collectionTags(col){
+  return '<span class="collection-tags"><span class="collection-tag collection-for">For '+esc(col.audience)+'</span><span class="collection-tag collection-purpose">'+esc(col.purpose)+'</span></span>';
+ }
  function collectionDirectory(){
   const tiles=collectionEntries.map((col,i)=>'<a class="audience-tile collection-tile" href="/collections/'+col.id+'/">'+
    '<span class="audience-art" aria-hidden="true">'+collectionCovers(col,i<2?'eager':'lazy')+'</span>'+
-   '<span class="audience-tile-copy"><strong>'+esc(col.title)+'</strong><span class="audience-description">'+esc(col.desc)+'</span><span class="audience-count">'+col.items.length+' Portables</span></span></a>').join('');
+   '<span class="audience-tile-copy"><strong>'+esc(col.title)+'</strong><span class="audience-description">'+esc(col.desc)+'</span>'+collectionTags(col)+'<span class="audience-count">'+col.items.length+' Portables</span></span></a>').join('');
   return '<section id="homeCollections" class="audience-explorer home-collections" aria-labelledby="collectionsTitle"><div class="audience-top"><h2 id="collectionsTitle">Collections</h2></div><div class="audience-grid">'+tiles+'</div></section>';
  }
  const aboutHome='<section id="about" class="home-about" aria-labelledby="home-about-title">'+
@@ -118,9 +121,9 @@ export async function writeProjectHome(products,taxonomy){
  for(const col of collectionEntries){
   const href='/collections/'+col.id+'/';
   const heading='<section class="catalog-intro collection-intro collection-hero" aria-labelledby="collection-title">'+
-   '<div class="collection-hero-copy"><a class="collection-back" href="/#homeCollections">← All collections</a><h1 id="collection-title">'+esc(col.title)+'</h1><p>'+esc(col.desc)+'</p></div>'+
+   '<div class="collection-hero-copy"><a class="collection-back" href="/#homeCollections">← All collections</a><h1 id="collection-title">'+esc(col.title)+'</h1><p>'+esc(col.desc)+'</p>'+collectionTags(col)+'</div>'+
    '<div class="collection-hero-art" aria-hidden="true">'+collectionCovers(col,'eager')+'</div></section>';
-  const data=JSON.stringify({...taxonomy,collection:{id:col.id,title:col.title,items:col.items}}).replaceAll('<','\\u003c');
+  const data=JSON.stringify({...taxonomy,collection:{id:col.id,title:col.title,audience:col.audience,purpose:col.purpose,items:col.items}}).replaceAll('<','\\u003c');
   const html=(await readFile('site/catalog.html','utf8')).replace('@head',head).replace('@menu',()=>menu('catalog'))
    .replace('<!--COLLECTION_INTRO-->',()=>heading)
    .replace('<!--AUDIENCE_EXPLORER-->','')

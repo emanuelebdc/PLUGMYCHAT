@@ -15,7 +15,9 @@
     "covers": [
       "outline-to-scene-cards",
       "scene-promise-audit"
-    ]
+    ],
+    "audience": "Fiction writers",
+    "purpose": "Writing & revision"
   },
   {
     "id": "evidence-desk",
@@ -32,7 +34,9 @@
     "covers": [
       "source-quote-ledger",
       "evidence-based-reasoning"
-    ]
+    ],
+    "audience": "Editors & researchers",
+    "purpose": "Fact-checking"
   },
   {
     "id": "workshop-bench",
@@ -49,7 +53,9 @@
     "covers": [
       "objection-to-exercise",
       "facilitation-run-of-show"
-    ]
+    ],
+    "audience": "Teachers & trainers",
+    "purpose": "Training design"
   },
   {
     "id": "product-build",
@@ -67,7 +73,9 @@
     "covers": [
       "acceptance-criteria-builder",
       "constraint-collision-review"
-    ]
+    ],
+    "audience": "Product teams",
+    "purpose": "UX & quality"
   },
   {
     "id": "decide-and-deliver",
@@ -85,7 +93,9 @@
     "covers": [
       "client-brief-gap-map",
       "decision-log-distiller"
-    ]
+    ],
+    "audience": "Client & ops teams",
+    "purpose": "Scope & handoffs"
   },
   {
     "id": "assistant-workbench",
@@ -102,7 +112,9 @@
     "covers": [
       "prompt-optimizer-pro",
       "bdc-ai-team-builder"
-    ]
+    ],
+    "audience": "AI builders",
+    "purpose": "Assistant design"
   },
   {
     "id": "interviews-to-nonfiction",
@@ -118,7 +130,9 @@
     "covers": [
       "author-interview-builder",
       "transcript-to-chapter"
-    ]
+    ],
+    "audience": "Nonfiction authors",
+    "purpose": "Interview to chapter"
   },
   {
     "id": "evidence-to-visuals",
@@ -133,7 +147,9 @@
     "covers": [
       "slide-argument-architect",
       "infographic-studio"
-    ]
+    ],
+    "audience": "Presenters & educators",
+    "purpose": "Visual communication"
   },
   {
     "id": "test-an-offer",
@@ -149,6 +165,8 @@
     "covers": [
       "anti-fuffa",
       "bundle-architect"
-    ]
+    ],
+    "audience": "Founders & digital creators",
+    "purpose": "Offer validation"
   }
 ]
