@@ -1023,3 +1023,12 @@ body:has(.catalog-search-group) .home-header .search-input{font-size:clamp(1rem,
 .catalog-preset-chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 @media(max-width:560px){.catalog-preset-chip{padding-inline:.55rem;font-size:.7rem}}
 @media(min-width:1220px){body:has(.catalog-search-group) .home-header .header-container .catalog-preset-filters{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}}
+
+/* Readable product titles, outcomes and labeled actions at every grid density. */
+.catalog-intro p{font-weight:750;font-size:clamp(1rem,1.48vw,1.18rem)}
+.archive-poster-card .archive-poster-name{font-size:clamp(1.02rem,1.48vw,1.22rem);font-weight:850}
+.archive-poster-output{font-size:.98rem;font-weight:600;line-height:1.4}
+.archive-poster-actions .poster-action-label{font-size:.77rem}
+.archive-poster-card .listing-focus-use,.archive-poster-card .listing-focus-audience{font-size:.81rem}
+.catalog-preset-chip{font-size:.8rem}
+@media(max-width:620px){.archive-poster-output{font-size:.95rem}.catalog-preset-chip{font-size:.73rem}}

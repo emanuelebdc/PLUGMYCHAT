@@ -34,7 +34,12 @@ export async function writeProjectHome(products,taxonomy){
    '<span class="audience-tile-copy"><strong>'+esc(col.title)+'</strong><span class="audience-description">'+esc(col.desc)+'</span><span class="audience-count">'+col.items.length+' Portables</span></span></a>').join('');
   return '<section id="homeCollections" class="audience-explorer home-collections" aria-labelledby="collectionsTitle"><div class="audience-top"><h2 id="collectionsTitle">Collections</h2></div><div class="audience-grid">'+tiles+'</div></section>';
  }
- const aboutHome='<section id="about" class="home-about" aria-labelledby="home-about-title"><h2 id="home-about-title">About</h2><p>I built Archivez to keep my workflows when I switch AI tools. Take what works, adapt it, and keep a copy. <strong>Made by Emanuele BDC.</strong></p><a href="/about/">More about Archivez ↗</a></section>';
+ const aboutHome='<section id="about" class="home-about" aria-labelledby="home-about-title">'+
+  '<div class="section-top"><h2 id="home-about-title">About</h2></div>'+
+  '<p class="home-about-lead">I’m Emanuele BDC. I built Archivez so I could keep my AI workflows even when I switch tools.</p>'+
+  '<div class="home-about-topics"><details><summary>Why I built it</summary><p>I kept losing useful work in old chats. Now I keep the instructions and supporting files together, so I can reuse, inspect and adapt them instead of rebuilding from scratch.</p></details>'+
+  '<details><summary>How to use a Portable</summary><ol><li>Pick a collection or search PORTABLEZ. Open a card to see what the workflow gives you.</li><li>Press COPY and paste the full prompt into a compatible AI chat. Pasting starts the workflow; no upload is required.</li><li>Choose ZIP if you want to keep or adapt the separate source files.</li></ol></details></div>'+
+  '</section>';
  const template=await readFile('site/home.html','utf8');
  const base='https://archivez.emabdc.uk';
  const paths=[];

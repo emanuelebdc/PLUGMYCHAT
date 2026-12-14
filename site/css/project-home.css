@@ -133,3 +133,25 @@ dialog::backdrop{background:#000b}
 .home-about p{margin:0;color:var(--muted);font-size:1rem}
 .home-about>a{display:inline-flex;align-items:center;min-height:44px;width:fit-content;font-weight:800;text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em}
 .home-collections .audience-top h2{text-transform:uppercase}
+
+/* The home opens quickly; the full About is available here without leaving the page. */
+.hero-lean p{font-weight:850;font-size:clamp(1.08rem,2.1vw,1.52rem)}
+.hero-lean .hero-copy{font-size:clamp(1rem,1.4vw,1.16rem)}
+.home-collections .audience-tile-copy strong{font-size:clamp(1.03rem,2.08vw,1.46rem);line-height:1.13;font-weight:850}
+.home-collections .audience-description{font-size:.96rem;font-weight:600;line-height:1.39}
+.home-collections .audience-count{font-size:.86rem;font-weight:800}
+.home-about{max-width:none;gap:.45rem;margin-top:1.85rem}
+.home-about h2{font-size:clamp(1.9rem,4vw,3rem)}
+.home-about .home-about-lead{font-size:clamp(1.12rem,2.2vw,1.45rem);font-weight:750;color:var(--text);max-width:62ch}
+.home-about-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:.25rem;align-items:start}
+.home-about-topics details{border:1px solid var(--edge);background:var(--surface);min-width:0}
+.home-about-topics summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:48px;cursor:pointer;padding:.48rem .7rem;font-size:clamp(1rem,1.65vw,1.14rem);font-weight:800;list-style:none}
+.home-about-topics summary::marker{content:""}
+.home-about-topics summary::-webkit-details-marker{display:none}
+.home-about-topics summary::after{content:"+";font:700 1.15rem/1 monospace;color:var(--accent)}
+.home-about-topics details[open] summary::after{content:"−"}
+.home-about-topics details[open] summary{border-bottom:1px solid var(--edge)}
+.home-about-topics details p,.home-about-topics details ol{margin:.65rem .7rem .75rem;line-height:1.45;font-size:1rem}
+.home-about-topics ol{padding-inline-start:1.2rem}
+.home-about-topics li+li{margin-top:.39rem}
+@media(max-width:620px){.home-about-topics{grid-template-columns:minmax(0,1fr)}}
