@@ -6,42 +6,40 @@
   "version": "0.1.0",
   "status": "Released",
   "publishedOn": "2026-12-14",
-  "claim": "Capture your voice without hiring a ghostwriter.",
-  "description": "Turn writing samples you own into a compact style reference with evidence and boundaries.",
+  "claim": "Keep your voice. Don’t turn it into a costume.",
+  "description": "Compare your own samples to get a short, evidence-backed style card you can use to review new drafts.",
   "format": "ZIP",
   "language": "EN",
   "features": [
-    "Cite patterns across samples.",
-    "Separate voice from subject matter.",
-    "Turn observations into usable constraints.",
-    "Flag habits seen only once.",
-    "Review drafts without rewriting them."
+    "Back durable rules with two samples.",
+    "Turn vague impressions into choices you can spot.",
+    "Separate voice from subject and genre.",
+    "Catch when a rule becomes a caricature.",
+    "Review without lifting phrases."
   ],
   "overview": [
     {
       "title": "What it is",
       "items": [
-        "Turn writing samples you own into a compact style reference with evidence and boundaries."
+        "Compare your own samples to get a short, evidence-backed style card you can use to review new drafts."
       ]
     },
     {
       "title": "What it does",
       "items": [
-        "Cite patterns across samples.",
-        "Separate voice from subject matter.",
-        "Turn observations into usable constraints."
+        "Three to six testable do/don’t rules with evidence, an example of a misapplied rule and a review checklist."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Two dispatches open with concrete objects."
+        "A newsletter editor needs to distinguish an author’s habits from the examples’ shared subject."
       ]
     }
   ],
   "usage": [
-    "Copy the complete activation or download the ZIP and follow START.md.",
-    "Two or more approved samples from one genre, plus the intended use."
+    "Copy the full workflow or unpack the ZIP and open START.md.",
+    "Two or more owned or authorized samples, plus intended audience and use."
   ],
   "contents": [
     {
@@ -81,7 +79,7 @@
     }
   ],
   "guide": [
-    "Does not imitate a third party or claim to infer identity or personality."
+    "Does not infer personality, imitate a third party, score authenticity or rewrite by default."
   ],
   "cover": "products/voice-constraint-card/cover.webp",
   "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
@@ -92,7 +90,7 @@
   "prompt": null,
   "activationRoot": "products/voice-constraint-card/PORTABLE",
   "purpose": "writing",
-  "summary": "Capture your voice without hiring a ghostwriter.",
+  "summary": "Keep your voice. Don’t turn it into a costume.",
   "topics": [
     "Authorial voice"
   ],
@@ -107,9 +105,9 @@
   "webPage": {
     "title": "Voice Constraint Card | THE DAMN ARCHIVEZ",
     "displayName": "Voice Constraint Card",
-    "claimLine": "Capture your voice without hiring a ghostwriter.",
-    "description": "Turn writing samples you own into a compact style reference with evidence and boundaries.",
-    "intro": "Turn writing samples you own into a compact style reference with evidence and boundaries.",
+    "claimLine": "Keep your voice. Don’t turn it into a costume.",
+    "description": "Compare your own samples to get a short, evidence-backed style card you can use to review new drafts.",
+    "intro": "Compare your own samples to get a short, evidence-backed style card you can use to review new drafts.",
     "copyright": {
       "year": "2026",
       "holder": "Emanuele BDC"
@@ -118,22 +116,22 @@
       [
         "info",
         "What it is",
-        "Turn writing samples you own into a compact style reference with evidence and boundaries."
+        "Compare your own samples to get a short, evidence-backed style card you can use to review new drafts."
       ],
       [
         "search",
         "What it does",
-        "A portable voice card with evidence, guardrails, and a practical review check."
+        "Three to six testable do/don’t rules with evidence, an example of a misapplied rule and a review checklist."
       ],
       [
         "people",
         "Best for",
-        "Creators & Marketers"
+        "Writers and editors working with their own samples"
       ],
       [
         "clock",
         "Use it when",
-        "Two dispatches open with concrete objects; keep that move without copying their phrases."
+        "A newsletter editor needs to distinguish an author’s habits from the examples’ shared subject."
       ]
     ]
   }

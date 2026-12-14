@@ -1,0 +1,138 @@
+{
+  "id": "facilitation-run-of-show",
+  "catalogNumber": 54,
+  "name": "Facilitation Run-of-Show",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "publishedOn": "2026-12-14",
+  "claim": "Know what to cut when the room runs late.",
+  "description": "Turn an existing agenda into a host sheet with time checks, handoffs and fallback cuts that protect breaks, accessibility and evidence of learning.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Reconcile the plan against finish time.",
+    "Make transitions and setup visible.",
+    "Put a next action beside each cue.",
+    "Define overrun triggers and safe cuts.",
+    "Protect breaks and learning checks."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Turn an existing agenda into a host sheet with time checks, handoffs and fallback cuts that protect breaks, accessibility and evidence of learning."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "A minute-by-minute host table with cues, ownership, readiness checks and an overrun ladder."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "An in-person workshop must switch to paper when projectors fail."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the full workflow or unpack the ZIP and open START.md.",
+    "An existing agenda, available time, host roles, materials and non-negotiables."
+  ],
+  "contents": [
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "MASTER.md",
+      "description": "Operating workflow and decision rules",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic fixtures, including a boundary case",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview, input and expected output",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "Required files and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    }
+  ],
+  "guide": [
+    "Does not design a workshop from scratch, book rooms, assign unknown owners or remove mandatory breaks."
+  ],
+  "cover": "products/facilitation-run-of-show/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/facilitation-run-of-show/facilitation-run-of-show.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/facilitation-run-of-show/PORTABLE",
+  "purpose": "learning",
+  "summary": "Know what to cut when the room runs late.",
+  "topics": [
+    "Facilitation"
+  ],
+  "audiences": [
+    "educators"
+  ],
+  "searchKeywords": [
+    "Facilitation",
+    "Facilitation Run-of-Show"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Facilitation Run-of-Show | THE DAMN ARCHIVEZ",
+    "displayName": "Facilitation Run-of-Show",
+    "claimLine": "Know what to cut when the room runs late.",
+    "description": "Turn an existing agenda into a host sheet with time checks, handoffs and fallback cuts that protect breaks, accessibility and evidence of learning.",
+    "intro": "Turn an existing agenda into a host sheet with time checks, handoffs and fallback cuts that protect breaks, accessibility and evidence of learning.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Turn an existing agenda into a host sheet with time checks, handoffs and fallback cuts that protect breaks, accessibility and evidence of learning."
+      ],
+      [
+        "search",
+        "What it does",
+        "A minute-by-minute host table with cues, ownership, readiness checks and an overrun ladder."
+      ],
+      [
+        "people",
+        "Best for",
+        "Facilitators and trainers with an existing agenda"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "An in-person workshop must switch to paper when projectors fail."
+      ]
+    ]
+  }
+}

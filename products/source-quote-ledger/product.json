@@ -6,42 +6,40 @@
   "version": "0.1.0",
   "status": "Released",
   "publishedOn": "2026-12-14",
-  "claim": "Know what belongs in quotation marks.",
-  "description": "Check proposed quotations against supplied originals for wording, attribution, and context.",
+  "claim": "A quote can be exact and still mislead.",
+  "description": "Check wording, speaker and surrounding context before deciding whether to keep, qualify or drop a quotation.",
   "format": "ZIP",
   "language": "EN",
   "features": [
-    "Compare wording against the source.",
-    "Record a precise passage locator.",
-    "Separate excerpts from paraphrases.",
-    "Flag meaning-changing omissions.",
-    "Keep permission distinct from verification."
+    "Check wording, speaker and meaning separately.",
+    "Record a locator an editor can reopen.",
+    "Catch qualifiers that change the claim.",
+    "Distinguish edits from paraphrases.",
+    "Keep reuse rights separate from accuracy."
   ],
   "overview": [
     {
       "title": "What it is",
       "items": [
-        "Check proposed quotations against supplied originals for wording, attribution, and context."
+        "Check wording, speaker and surrounding context before deciding whether to keep, qualify or drop a quotation."
       ]
     },
     {
       "title": "What it does",
       "items": [
-        "Compare wording against the source.",
-        "Record a precise passage locator.",
-        "Separate excerpts from paraphrases."
+        "A ledger with wording classification, attribution, context, rights status and a proposed editorial decision."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "A headline drops “in our pilot”."
+        "A social caption shortens a quote from a panel transcript."
       ]
     }
   ],
   "usage": [
-    "Copy the complete activation or download the ZIP and follow START.md.",
-    "Proposed quotations, intended use, and source passages or accessible originals."
+    "Copy the full workflow or unpack the ZIP and open START.md.",
+    "Candidate quotations, intended use and an accessible original, supplied excerpt or transcript."
   ],
   "contents": [
     {
@@ -81,7 +79,7 @@
     }
   ],
   "guide": [
-    "Does not clear reuse rights or verify speech against audio it cannot inspect."
+    "Exact wording does not establish reuse rights; a transcript alone doesn’t verify the recording."
   ],
   "cover": "products/source-quote-ledger/cover.webp",
   "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
@@ -92,7 +90,7 @@
   "prompt": null,
   "activationRoot": "products/source-quote-ledger/PORTABLE",
   "purpose": "research",
-  "summary": "Know what belongs in quotation marks.",
+  "summary": "A quote can be exact and still mislead.",
   "topics": [
     "Quotation checking"
   ],
@@ -107,9 +105,9 @@
   "webPage": {
     "title": "Source Quote Ledger | THE DAMN ARCHIVEZ",
     "displayName": "Source Quote Ledger",
-    "claimLine": "Know what belongs in quotation marks.",
-    "description": "Check proposed quotations against supplied originals for wording, attribution, and context.",
-    "intro": "Check proposed quotations against supplied originals for wording, attribution, and context.",
+    "claimLine": "A quote can be exact and still mislead.",
+    "description": "Check wording, speaker and surrounding context before deciding whether to keep, qualify or drop a quotation.",
+    "intro": "Check wording, speaker and surrounding context before deciding whether to keep, qualify or drop a quotation.",
     "copyright": {
       "year": "2026",
       "holder": "Emanuele BDC"
@@ -118,22 +116,22 @@
       [
         "info",
         "What it is",
-        "Check proposed quotations against supplied originals for wording, attribution, and context."
+        "Check wording, speaker and surrounding context before deciding whether to keep, qualify or drop a quotation."
       ],
       [
         "search",
         "What it does",
-        "A per-quote ledger with wording, attribution, context, rights status, and next step."
+        "A ledger with wording classification, attribution, context, rights status and a proposed editorial decision."
       ],
       [
         "people",
         "Best for",
-        "Researchers & Analysts"
+        "Writers, editors and researchers checking quotations"
       ],
       [
         "clock",
         "Use it when",
-        "A headline drops “in our pilot”; restore the qualifier to preserve scope."
+        "A social caption shortens a quote from a panel transcript."
       ]
     ]
   }

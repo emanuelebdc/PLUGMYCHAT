@@ -1,0 +1,21 @@
+{
+  "id": "facilitation-run-of-show",
+  "name": "Facilitation Run-of-Show",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "de676a64d52f989ffa770e7be5ada02846635cdfe767c73e86ce57d752200af6",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "fbaa9e4d5d9a9976154a9fa78e0ca724a413da0c6c673a874af0655c24a61d26",
+    "README.md": "880a85552c1df413880e3d1115b78172f194e2567b697b954a880711142c1471",
+    "START.md": "863c7903b9f643d3a2cfec52ecac3bf6f83112a65be22376a3fb7b4cc48a473d"
+  }
+}

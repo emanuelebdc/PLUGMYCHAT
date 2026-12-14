@@ -1,0 +1,138 @@
+{
+  "id": "constraint-collision-review",
+  "catalogNumber": 56,
+  "name": "Constraint Collision Review",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "publishedOn": "2026-12-14",
+  "claim": "Catch incompatible requirements before anyone builds.",
+  "description": "Find the requirements that cannot hold together. Show a concrete counterexample, separate collisions from unknowns and make the owner’s trade-off explicit.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Trace requirements to exact clauses.",
+    "Compare requirements in shared scope.",
+    "Show a concrete impossible instance.",
+    "Separate collisions from unknowns.",
+    "Keep trade-offs with the owner."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Find the requirements that cannot hold together. Show a concrete counterexample, separate collisions from unknowns and make the owner’s trade-off explicit."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "A register of constraints, concrete examples of contradictions and a decision queue with traceable resolution options."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "An interface is required to both reveal and never expose the same identifier to the same role."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the full workflow or unpack the ZIP and open START.md.",
+    "The exact requirements, their scopes and any confirmed precedence. Include units, actors, timings and exceptions where known."
+  ],
+  "contents": [
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "MASTER.md",
+      "description": "Operating workflow and decision rules",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic fixtures, including a boundary case",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview, input and expected output",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "Required files and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    }
+  ],
+  "guide": [
+    "Does not run benchmarks, choose which requirement wins or certify compliance."
+  ],
+  "cover": "products/constraint-collision-review/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/constraint-collision-review/constraint-collision-review.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/constraint-collision-review/PORTABLE",
+  "purpose": "workflow",
+  "summary": "Catch incompatible requirements before anyone builds.",
+  "topics": [
+    "Requirements review"
+  ],
+  "audiences": [
+    "builders"
+  ],
+  "searchKeywords": [
+    "Requirements review",
+    "Constraint Collision Review"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Constraint Collision Review | THE DAMN ARCHIVEZ",
+    "displayName": "Constraint Collision Review",
+    "claimLine": "Catch incompatible requirements before anyone builds.",
+    "description": "Find the requirements that cannot hold together. Show a concrete counterexample, separate collisions from unknowns and make the owner’s trade-off explicit.",
+    "intro": "Find the requirements that cannot hold together. Show a concrete counterexample, separate collisions from unknowns and make the owner’s trade-off explicit.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Find the requirements that cannot hold together. Show a concrete counterexample, separate collisions from unknowns and make the owner’s trade-off explicit."
+      ],
+      [
+        "search",
+        "What it does",
+        "A register of constraints, concrete examples of contradictions and a decision queue with traceable resolution options."
+      ],
+      [
+        "people",
+        "Best for",
+        "Product teams reviewing requirements before build"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "An interface is required to both reveal and never expose the same identifier to the same role."
+      ]
+    ]
+  }
+}

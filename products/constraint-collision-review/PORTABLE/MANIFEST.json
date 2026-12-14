@@ -1,0 +1,21 @@
+{
+  "id": "constraint-collision-review",
+  "name": "Constraint Collision Review",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "53108f0a31231134e135f3524e8f8906dab0e0abe866824d1c7b50aebe7fe15e",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "0f9df60d1439f32b44d40de6cc07e3c7dbde829556daeb3a98fc67e41fc66697",
+    "README.md": "a8fa9cf17a26f102628498a38e983a886c7e49ac2603e80c63eddf01ab8a85a9",
+    "START.md": "389092add7629f4e4b8e4ac61e3ee158656d53621256617a3bdc2fa8490f188f"
+  }
+}

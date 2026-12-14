@@ -6,42 +6,40 @@
   "version": "0.1.0",
   "status": "Released",
   "publishedOn": "2026-12-14",
-  "claim": "Turn plot beats into scenes you can draft.",
-  "description": "Convert outline beats into draft-ready scene cards without turning suggestions into canon.",
+  "claim": "Know what changes before you write the scene.",
+  "description": "Turn plot beats into scene cards that show what the character wants, what changes, and what the reader shouldn’t learn yet.",
   "format": "ZIP",
   "language": "EN",
   "features": [
-    "Trace cards to the source outline.",
-    "Name the viewpoint and objective.",
-    "Flag exposition that belongs in summary.",
-    "Define what changes by scene exit.",
-    "Keep suggested details out of canon."
+    "Trace each card back to its beats.",
+    "Give the character a visible objective.",
+    "Split at changes in pressure or viewpoint.",
+    "Carry momentum through the handoff.",
+    "Keep future reveals and options out of canon."
   ],
   "overview": [
     {
       "title": "What it is",
       "items": [
-        "Convert outline beats into draft-ready scene cards without turning suggestions into canon."
+        "Turn plot beats into scene cards that show what the character wants, what changes, and what the reader shouldn’t learn yet."
       ]
     },
     {
       "title": "What it does",
       "items": [
-        "Trace cards to the source outline.",
-        "Name the viewpoint and objective.",
-        "Flag exposition that belongs in summary."
+        "Scene cards with viewpoint, objective, obstacle, turn, exit, handoff and reveal guard, plus a coverage map and up to three decisions."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "A delayed ferry sets up a choice between waiting and risking a missed meeting."
+        "A flashback splits a chapter and the reader must not learn who sent the letter."
       ]
     }
   ],
   "usage": [
-    "Copy the complete activation or download the ZIP and follow START.md.",
-    "Fiction beats, known story facts, and any fixed reveal, timeline, or viewpoint."
+    "Copy the full workflow or unpack the ZIP and open START.md.",
+    "Plot beats, fixed story facts and any constraints on time, viewpoint or reveal order."
   ],
   "contents": [
     {
@@ -81,7 +79,7 @@
     }
   ],
   "guide": [
-    "Does not draft finished fiction or invent canon."
+    "Does not write prose or settle missing canon. Contradictory viewpoint and reveal notes stay OPEN."
   ],
   "cover": "products/outline-to-scene-cards/cover.webp",
   "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
@@ -92,7 +90,7 @@
   "prompt": null,
   "activationRoot": "products/outline-to-scene-cards/PORTABLE",
   "purpose": "writing",
-  "summary": "Turn plot beats into scenes you can draft.",
+  "summary": "Know what changes before you write the scene.",
   "topics": [
     "Fiction planning"
   ],
@@ -107,9 +105,9 @@
   "webPage": {
     "title": "Outline-to-Scene Cards | THE DAMN ARCHIVEZ",
     "displayName": "Outline-to-Scene Cards",
-    "claimLine": "Turn plot beats into scenes you can draft.",
-    "description": "Convert outline beats into draft-ready scene cards without turning suggestions into canon.",
-    "intro": "Convert outline beats into draft-ready scene cards without turning suggestions into canon.",
+    "claimLine": "Know what changes before you write the scene.",
+    "description": "Turn plot beats into scene cards that show what the character wants, what changes, and what the reader shouldn’t learn yet.",
+    "intro": "Turn plot beats into scene cards that show what the character wants, what changes, and what the reader shouldn’t learn yet.",
     "copyright": {
       "year": "2026",
       "holder": "Emanuele BDC"
@@ -118,22 +116,22 @@
       [
         "info",
         "What it is",
-        "Convert outline beats into draft-ready scene cards without turning suggestions into canon."
+        "Turn plot beats into scene cards that show what the character wants, what changes, and what the reader shouldn’t learn yet."
       ],
       [
         "search",
         "What it does",
-        "Ordered scene cards, beat coverage, and a short author decision queue."
+        "Scene cards with viewpoint, objective, obstacle, turn, exit, handoff and reveal guard, plus a coverage map and up to three decisions."
       ],
       [
         "people",
         "Best for",
-        "Creators & Marketers"
+        "Fiction writers turning an outline into a draft"
       ],
       [
         "clock",
         "Use it when",
-        "A delayed ferry sets up a choice between waiting and risking a missed meeting."
+        "A flashback splits a chapter and the reader must not learn who sent the letter."
       ]
     ]
   }

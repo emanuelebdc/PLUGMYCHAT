@@ -95,8 +95,9 @@ export async function writeProductPages(products){
   const launchZip=p.zipPaths?.some(path=>path.split('/').pop().toLowerCase()==='activate.md')
    ?'Download and save the complete package. Follow START.md; if ZIP attachments are unavailable, extract the archive and use ACTIVATE.md.'
    :'Download and save the complete package. Follow START.md; if ZIP attachments are unavailable, extract it and provide the required files to your AI.';
+  const examplePanel=qs?'<div class="portable-example" data-sheet-example><h3>Example</h3><p>'+esc(qs.example)+'</p><p class="portable-example-note">Illustrative scenario, not a measured result.</p></div>':'';
   const workflowPanel=qs?disclosure('How it works','guide','portable-workflow-panel',
-   '<dl class="portable-workflow-grid" data-sheet-workflow>'+[['Input',qs.input],['Method',qs.method],['Output',qs.output],['Limits',qs.limit]].map(([label,copy])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(copy)+'</dd></div>').join('')+'</dl><div class="portable-example" data-sheet-example><h3>Example</h3><p>'+esc(qs.example)+'</p><p class="portable-example-note">Illustrative scenario, not a measured result.</p></div><div class="portable-use-cases"><h3>Use cases</h3><ul>'+p.overview[2].items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div><div class="portable-start"><h3>Quick start</h3><ul><li><strong>Copy:</strong> paste the complete instructions into a compatible AI chat.</li><li><strong>ZIP:</strong> '+esc(launchZip)+'</li></ul></div>'):'';
+   '<dl class="portable-workflow-grid" data-sheet-workflow>'+[['Input',qs.input],['Method',qs.method],['Output',qs.output],['Limits',qs.limit]].map(([label,copy])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(copy)+'</dd></div>').join('')+'</dl>'+(qs.exampleUpFront?'':examplePanel)+'<div class="portable-use-cases"><h3>Use cases</h3><ul>'+p.overview[2].items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div><div class="portable-start"><h3>Quick start</h3><ul><li><strong>Copy:</strong> paste the complete instructions into a compatible AI chat.</li><li><strong>ZIP:</strong> '+esc(launchZip)+'</li></ul></div>'):'';
   const specificFAQ=qs?disclosure('FAQ','faq','portable-specific-faq','<dl data-sheet-faq>'+qs.faq.map(([q,a])=>'<div><dt>'+esc(q)+'</dt><dd>'+esc(a)+'</dd></div>').join('')+'</dl>'):'';
   const newTechnical=qs&&!catalogOverview?disclosure('Technical Specifications','document','portable-common-technical',
    '<dl><div><dt>Version</dt><dd>'+esc(p.version)+'</dd></div><div><dt>Package</dt><dd>'+esc(p.format)+' · '+esc(p.language)+(p.downloadBytes?' · '+Math.ceil(p.downloadBytes/1024)+' KB':'')+'</dd></div><div><dt>Requirements</dt><dd>'+esc(p.compatibility)+'</dd></div></dl>'):'';
@@ -197,7 +198,7 @@ ${activationMetadata}
 <aside id="page-guide" class="page-guide" hidden><p id="page-guide-text" role="status"></p><button id="page-guide-close" type="button" aria-label="Dismiss tip">×</button></aside>
 <main id="sheet-main" tabindex="-1"><article data-portable-standard="repair-regression-v1"><header class="masthead"><img src="${esc(local(p.cover))}" alt="${esc(displayName)} cover" width="1200" height="1800"><div><a class="release" href="/catalog/">ARCHIVEZ / AZ-${String(p.catalogNumber).padStart(3,'0')} · v${esc(p.version)}</a><h1>${esc(title)}</h1>${w.claimLine?'<p class="masthead-claim">'+esc(w.claimLine)+'</p>':''}<div class="product-badges"><span class="badge-free">FREE</span><span class="type">${icon('package')}Portable AI System</span></div>${compactLayout?'':installButton}</div></header>${actionBar}${compactLayout?'':installHelp}
 ${activationFallback}
-<p class="az-compat"><strong>Works with</strong> · ${esc(p.compatibility)}</p><div class="product-summary">${standardSummary}
+<p class="az-compat"><strong>Works with</strong> · ${esc(p.compatibility)}</p><div class="product-summary">${standardSummary}${qs?.exampleUpFront?examplePanel:'' }
 </div>
 ${standardBody}
 <div class="az-record"><p id="stats"></p>

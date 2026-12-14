@@ -6,42 +6,40 @@
   "version": "0.1.0",
   "status": "Released",
   "publishedOn": "2026-12-14",
-  "claim": "Turn vague requirements into checks anyone can run.",
-  "description": "Convert a user story into observable acceptance criteria and separate required behavior from open decisions.",
+  "claim": "If nobody can observe it, it isn’t a test.",
+  "description": "Turn a user story into must-pass checks that say what to set up, what to do and what result to look for.",
   "format": "ZIP",
   "language": "EN",
   "features": [
-    "Specify observable outcomes.",
-    "Trace each test to a requirement.",
-    "Separate proposed edge cases.",
-    "Expose unagreed thresholds.",
-    "Avoid dictating implementation."
+    "Specify observable results.",
+    "Trace every check to a requirement.",
+    "Define fixtures and observation points.",
+    "Keep unapproved edge cases separate.",
+    "Escalate conflicting requirements."
   ],
   "overview": [
     {
       "title": "What it is",
       "items": [
-        "Convert a user story into observable acceptance criteria and separate required behavior from open decisions."
+        "Turn a user story into must-pass checks that say what to set up, what to do and what result to look for."
       ]
     },
     {
       "title": "What it does",
       "items": [
-        "Specify observable outcomes.",
-        "Trace each test to a requirement.",
-        "Separate proposed edge cases."
+        "A traceable must-pass checklist, proposed coverage on the side, and questions for the owner."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "A monthly receipts export becomes checks for date scope and refund signs, plus an open empty-state decision."
+        "A story asks for a date-filtered CSV export but leaves empty-state behaviour unspecified."
       ]
     }
   ],
   "usage": [
-    "Copy the complete activation or download the ZIP and follow START.md.",
-    "One story, explicit scope, roles, rules, and any agreed thresholds."
+    "Copy the full workflow or unpack the ZIP and open START.md.",
+    "One user story and the confirmed requirements, roles, rules and thresholds that govern it."
   ],
   "contents": [
     {
@@ -81,7 +79,7 @@
     }
   ],
   "guide": [
-    "Does not run tests, set missing thresholds, or certify compliance."
+    "Does not execute tests, choose missing thresholds, dictate implementation or certify compliance."
   ],
   "cover": "products/acceptance-criteria-builder/cover.webp",
   "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
@@ -92,7 +90,7 @@
   "prompt": null,
   "activationRoot": "products/acceptance-criteria-builder/PORTABLE",
   "purpose": "workflow",
-  "summary": "Turn vague requirements into checks anyone can run.",
+  "summary": "If nobody can observe it, it isn’t a test.",
   "topics": [
     "Acceptance testing"
   ],
@@ -107,9 +105,9 @@
   "webPage": {
     "title": "Acceptance Criteria Builder | THE DAMN ARCHIVEZ",
     "displayName": "Acceptance Criteria Builder",
-    "claimLine": "Turn vague requirements into checks anyone can run.",
-    "description": "Convert a user story into observable acceptance criteria and separate required behavior from open decisions.",
-    "intro": "Convert a user story into observable acceptance criteria and separate required behavior from open decisions.",
+    "claimLine": "If nobody can observe it, it isn’t a test.",
+    "description": "Turn a user story into must-pass checks that say what to set up, what to do and what result to look for.",
+    "intro": "Turn a user story into must-pass checks that say what to set up, what to do and what result to look for.",
     "copyright": {
       "year": "2026",
       "holder": "Emanuele BDC"
@@ -118,22 +116,22 @@
       [
         "info",
         "What it is",
-        "Convert a user story into observable acceptance criteria and separate required behavior from open decisions."
+        "Turn a user story into must-pass checks that say what to set up, what to do and what result to look for."
       ],
       [
         "search",
         "What it does",
-        "A must-pass checklist plus proposed coverage and owner decisions."
+        "A traceable must-pass checklist, proposed coverage on the side, and questions for the owner."
       ],
       [
         "people",
         "Best for",
-        "Designers & Developers"
+        "Product teams, developers and reviewers"
       ],
       [
         "clock",
         "Use it when",
-        "A monthly receipts export becomes checks for date scope and refund signs, plus an open empty-state decision."
+        "A story asks for a date-filtered CSV export but leaves empty-state behaviour unspecified."
       ]
     ]
   }

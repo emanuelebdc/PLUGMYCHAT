@@ -1,0 +1,138 @@
+{
+  "id": "scene-promise-audit",
+  "catalogNumber": 53,
+  "name": "Scene Promise Audit",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "publishedOn": "2026-12-14",
+  "claim": "Find the promise a scene makes before you rewrite it.",
+  "description": "Audit the expectations a drafted scene creates. See which ones the exit pays off, reframes or leaves hanging, without flattening deliberate suspense.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Anchor expectations to exact cues.",
+    "Separate a reader question from a character goal.",
+    "Check the exit against the opening.",
+    "Keep deliberate carryovers unresolved.",
+    "Pick the smallest structural edit."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Audit the expectations a drafted scene creates. See which ones the exit pays off, reframes or leaves hanging, without flattening deliberate suspense."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "A cue-to-payoff ledger and the smallest structural edit for each high-impact issue, with a question only where author intent matters."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "A late chapter turns away from an object the opening singled out."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the full workflow or unpack the ZIP and open START.md.",
+    "One drafted scene or an excerpt with a clear entrance and exit. Add intended reader questions and any planned later reveals if you have them."
+  ],
+  "contents": [
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "MASTER.md",
+      "description": "Operating workflow and decision rules",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic fixtures, including a boundary case",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview, input and expected output",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "Required files and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    }
+  ],
+  "guide": [
+    "Does not infer the author’s intentions, resolve intentional suspense or rewrite the prose."
+  ],
+  "cover": "products/scene-promise-audit/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/scene-promise-audit/scene-promise-audit.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/scene-promise-audit/PORTABLE",
+  "purpose": "writing",
+  "summary": "Find the promise a scene makes before you rewrite it.",
+  "topics": [
+    "Fiction revision"
+  ],
+  "audiences": [
+    "creators"
+  ],
+  "searchKeywords": [
+    "Fiction revision",
+    "Scene Promise Audit"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Scene Promise Audit | THE DAMN ARCHIVEZ",
+    "displayName": "Scene Promise Audit",
+    "claimLine": "Find the promise a scene makes before you rewrite it.",
+    "description": "Audit the expectations a drafted scene creates. See which ones the exit pays off, reframes or leaves hanging, without flattening deliberate suspense.",
+    "intro": "Audit the expectations a drafted scene creates. See which ones the exit pays off, reframes or leaves hanging, without flattening deliberate suspense.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Audit the expectations a drafted scene creates. See which ones the exit pays off, reframes or leaves hanging, without flattening deliberate suspense."
+      ],
+      [
+        "search",
+        "What it does",
+        "A cue-to-payoff ledger and the smallest structural edit for each high-impact issue, with a question only where author intent matters."
+      ],
+      [
+        "people",
+        "Best for",
+        "Fiction writers revising a scene"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "A late chapter turns away from an object the opening singled out."
+      ]
+    ]
+  }
+}

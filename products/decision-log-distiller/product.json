@@ -1,0 +1,138 @@
+{
+  "id": "decision-log-distiller",
+  "catalogNumber": 55,
+  "name": "Decision Log Distiller",
+  "type": "Portable Systems",
+  "version": "0.1.0",
+  "status": "Released",
+  "publishedOn": "2026-12-14",
+  "claim": "Find what still stands across conflicting decision records.",
+  "description": "Reconcile already-approved decision records. Separate active rules, explicit replacements, scoped exceptions and contradictions that need an owner.",
+  "format": "ZIP",
+  "language": "EN",
+  "features": [
+    "Cite the record behind each current rule.",
+    "Compare scope before calling a conflict.",
+    "Follow replacement links, not just dates.",
+    "Expose unresolved approvals.",
+    "Keep a compact history beside the current view."
+  ],
+  "overview": [
+    {
+      "title": "What it is",
+      "items": [
+        "Reconcile already-approved decision records. Separate active rules, explicit replacements, scoped exceptions and contradictions that need an owner."
+      ]
+    },
+    {
+      "title": "What it does",
+      "items": [
+        "An as-of register of active decisions, replacement chains, exceptions and unresolved conflicts."
+      ]
+    },
+    {
+      "title": "Use cases",
+      "items": [
+        "Two approved handbooks describe the same returns policy differently."
+      ]
+    }
+  ],
+  "usage": [
+    "Copy the full workflow or unpack the ZIP and open START.md.",
+    "Two or more recorded decisions plus any stated authority rules, effective dates or replacement links."
+  ],
+  "contents": [
+    {
+      "name": "START.md",
+      "description": "Quick start and host requirements",
+      "icon": "guide"
+    },
+    {
+      "name": "MASTER.md",
+      "description": "Operating workflow and decision rules",
+      "icon": "prompt"
+    },
+    {
+      "name": "EXAMPLES.md",
+      "description": "Two synthetic fixtures, including a boundary case",
+      "icon": "document"
+    },
+    {
+      "name": "LICENSE.md",
+      "description": "Usage terms and credits",
+      "icon": "document"
+    },
+    {
+      "name": "README.md",
+      "description": "Overview, input and expected output",
+      "icon": "document"
+    },
+    {
+      "name": "MANIFEST.json",
+      "description": "Required files and SHA-256 integrity hashes",
+      "icon": "document"
+    },
+    {
+      "name": "ACTIVATE.md",
+      "description": "Paste-ready activation with embedded files",
+      "icon": "prompt"
+    }
+  ],
+  "guide": [
+    "Does not extract approvals from rough minutes, fix the source register or interpret legal precedence."
+  ],
+  "cover": "products/decision-log-distiller/cover.webp",
+  "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
+  "distributionApproved": true,
+  "links": {
+    "download": "products/decision-log-distiller/decision-log-distiller.zip"
+  },
+  "prompt": null,
+  "activationRoot": "products/decision-log-distiller/PORTABLE",
+  "purpose": "business",
+  "summary": "Find what still stands across conflicting decision records.",
+  "topics": [
+    "Decision governance"
+  ],
+  "audiences": [
+    "business"
+  ],
+  "searchKeywords": [
+    "Decision governance",
+    "Decision Log Distiller"
+  ],
+  "compatibility": "Text-capable AI chat; ZIP support optional. No external tools required.",
+  "webPage": {
+    "title": "Decision Log Distiller | THE DAMN ARCHIVEZ",
+    "displayName": "Decision Log Distiller",
+    "claimLine": "Find what still stands across conflicting decision records.",
+    "description": "Reconcile already-approved decision records. Separate active rules, explicit replacements, scoped exceptions and contradictions that need an owner.",
+    "intro": "Reconcile already-approved decision records. Separate active rules, explicit replacements, scoped exceptions and contradictions that need an owner.",
+    "copyright": {
+      "year": "2026",
+      "holder": "Emanuele BDC"
+    },
+    "overviewPoints": [
+      [
+        "info",
+        "What it is",
+        "Reconcile already-approved decision records. Separate active rules, explicit replacements, scoped exceptions and contradictions that need an owner."
+      ],
+      [
+        "search",
+        "What it does",
+        "An as-of register of active decisions, replacement chains, exceptions and unresolved conflicts."
+      ],
+      [
+        "people",
+        "Best for",
+        "Project and operations teams reconciling decision records"
+      ],
+      [
+        "clock",
+        "Use it when",
+        "Two approved handbooks describe the same returns policy differently."
+      ]
+    ]
+  }
+}

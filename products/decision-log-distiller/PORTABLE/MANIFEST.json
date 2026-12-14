@@ -1,0 +1,21 @@
+{
+  "id": "decision-log-distiller",
+  "name": "Decision Log Distiller",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "aa23ea9085b668d7704d4dc4740efde43fc9a4a1bdb4a0e6a68492afb7af259c",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "ea247ec34fc924c626a86aa99f85644ee2eaedcc57c178bfc94cfff2cfe3647f",
+    "README.md": "8aec7ed3a53b42ebee0cc83c34092d405dff963d558b4c02d7511c11e80f6d2a",
+    "START.md": "8df27dd80fc7fb90162a0f7fec8c8be86a62726d903798a8a1f14251aeb8684b"
+  }
+}

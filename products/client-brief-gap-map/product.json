@@ -6,42 +6,40 @@
   "version": "0.1.0",
   "status": "Released",
   "publishedOn": "2026-12-14",
-  "claim": "Ask the questions that stop scope creep.",
-  "description": "Turn a messy client brief into confirmed scope, costly unknowns, and a tight clarification agenda.",
+  "claim": "Find what could derail the brief before you quote it.",
+  "description": "Sort a client brief into confirmed scope, blockers and assumptions, then ask three questions that actually change the work.",
   "format": "ZIP",
   "language": "EN",
   "features": [
-    "Separate requests from assumptions.",
-    "Name exclusions supported by the brief.",
-    "Rank gaps by downstream cost.",
-    "Ask three high-impact questions.",
-    "Identify reversible work you can start."
+    "Separate confirmed scope from assumptions.",
+    "Record only exclusions the brief states.",
+    "Distinguish estimate from delivery blockers.",
+    "Ask the three questions that unlock decisions.",
+    "Start only work you can reverse."
   ],
   "overview": [
     {
       "title": "What it is",
       "items": [
-        "Turn a messy client brief into confirmed scope, costly unknowns, and a tight clarification agenda."
+        "Sort a client brief into confirmed scope, blockers and assumptions, then ask three questions that actually change the work."
       ]
     },
     {
       "title": "What it does",
       "items": [
-        "Separate requests from assumptions.",
-        "Name exclusions supported by the brief.",
-        "Rank gaps by downstream cost."
+        "Confirmed scope and stated exclusions, assumptions, three neutral questions and reversible work you can start now."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "An unclear launch deadline becomes a question about delivery versus publication."
+        "Sales and production interpret a landing-page deadline differently."
       ]
     }
   ],
   "usage": [
-    "Copy the complete activation or download the ZIP and follow START.md.",
-    "A provided brief, quotes or notes and any confirmed scope decisions."
+    "Copy the full workflow or unpack the ZIP and open START.md.",
+    "The brief, attributed stakeholder notes and decisions already confirmed. Remove unnecessary identifying details."
   ],
   "contents": [
     {
@@ -81,7 +79,7 @@
     }
   ],
   "guide": [
-    "Does not promise dates, money, or scope or contact the client."
+    "Does not contact stakeholders, set prices, assume who decides or promise a date."
   ],
   "cover": "products/client-brief-gap-map/cover.webp",
   "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
@@ -92,7 +90,7 @@
   "prompt": null,
   "activationRoot": "products/client-brief-gap-map/PORTABLE",
   "purpose": "business",
-  "summary": "Ask the questions that stop scope creep.",
+  "summary": "Find what could derail the brief before you quote it.",
   "topics": [
     "Project scoping"
   ],
@@ -107,9 +105,9 @@
   "webPage": {
     "title": "Client Brief Gap Map | THE DAMN ARCHIVEZ",
     "displayName": "Client Brief Gap Map",
-    "claimLine": "Ask the questions that stop scope creep.",
-    "description": "Turn a messy client brief into confirmed scope, costly unknowns, and a tight clarification agenda.",
-    "intro": "Turn a messy client brief into confirmed scope, costly unknowns, and a tight clarification agenda.",
+    "claimLine": "Find what could derail the brief before you quote it.",
+    "description": "Sort a client brief into confirmed scope, blockers and assumptions, then ask three questions that actually change the work.",
+    "intro": "Sort a client brief into confirmed scope, blockers and assumptions, then ask three questions that actually change the work.",
     "copyright": {
       "year": "2026",
       "holder": "Emanuele BDC"
@@ -118,22 +116,22 @@
       [
         "info",
         "What it is",
-        "Turn a messy client brief into confirmed scope, costly unknowns, and a tight clarification agenda."
+        "Sort a client brief into confirmed scope, blockers and assumptions, then ask three questions that actually change the work."
       ],
       [
         "search",
         "What it does",
-        "A scope map, three priority questions, and a short safe-start list."
+        "Confirmed scope and stated exclusions, assumptions, three neutral questions and reversible work you can start now."
       ],
       [
         "people",
         "Best for",
-        "Founders & Teams"
+        "Independent consultants, studios and client teams"
       ],
       [
         "clock",
         "Use it when",
-        "An unclear launch deadline becomes a question about delivery versus publication."
+        "Sales and production interpret a landing-page deadline differently."
       ]
     ]
   }

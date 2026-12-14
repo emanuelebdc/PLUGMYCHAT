@@ -1,0 +1,21 @@
+{
+  "id": "scene-promise-audit",
+  "name": "Scene Promise Audit",
+  "version": "0.1.0",
+  "edition": "portable",
+  "default_language": "en",
+  "required_files": [
+    "EXAMPLES.md",
+    "LICENSE.md",
+    "MASTER.md",
+    "README.md",
+    "START.md"
+  ],
+  "sha256": {
+    "EXAMPLES.md": "d26f3c4e7f8ebd398346ad7f12a5d28ba3c9fb0564648808abe591844ebff6bd",
+    "LICENSE.md": "02eda53aa74732a050d782c9c6de22c15e268ef4408600b8db5279d09766c83f",
+    "MASTER.md": "f1daf69ecde27df6b7d6b4af76079ca7fd1318c44423dfc28bf4e796ced5fbf1",
+    "README.md": "3a24809b008bbe8e0857973a459d2583ba732bdc2d27b4cb041e185f69e24d9f",
+    "START.md": "0b74f779136feaa4aaee7fd493187243a695ba18e7a03d8523465fb024507453"
+  }
+}

@@ -1104,147 +1104,269 @@
     ]
   },
   "objection-to-exercise": {
-    "input": "An anonymized learner objection, target skill, and available time.",
-    "method": "Separate testable trade-offs from external blockers; compare methods under matched conditions.",
-    "output": "A timed activity, observation sheet, and facilitator debrief.",
-    "limit": "Does not diagnose learners or resolve policy or access concerns.",
-    "example": "Compare two mock handovers, counting omitted facts and time with and without a checklist.",
+    "input": "One anonymized objection, the target skill, available minutes and materials.",
+    "method": "Sort the objection into a trade-off, prerequisite or external constraint. For a testable trade-off, match the tasks and alternate the order if practice could bias the result.",
+    "output": "A timed run sheet, learner instructions, an observation sheet and debriefs for better, tied and worse results.",
+    "limit": "An access or policy blocker calls for a next action, not an exercise designed to disprove it.",
+    "example": "‘Checklists slow down handovers.’ Compare two tickets with the same six required facts. An illustrative 65 seconds with two omissions versus 80 seconds with none makes the time–accuracy trade-off visible.",
     "faq": [
       [
-        "What if it concerns an accommodation?",
-        "Record the access issue and route it for resolution; do not make learners disprove it."
+        "What if nobody can access the tool?",
+        "Use a genuinely equivalent accessible task if one exists. Otherwise treat access as a blocker."
       ],
       [
-        "What if both approaches tie?",
-        "Report the tie and name what different condition would justify a new trial."
+        "How do I avoid rewarding the second attempt?",
+        "Alternate which method comes first when practice could change the result."
       ]
     ],
     "keyPoints": [
-      "Keep the real objection visible.",
-      "Identify constraints practice cannot fix.",
-      "Compare approaches on equivalent tasks.",
-      "Measure evidence, not agreement.",
-      "Finish with a transfer rule."
-    ]
+      "Start from the learner’s actual objection.",
+      "Route access blockers outside the exercise.",
+      "Give both methods matching success criteria.",
+      "Measure results and effort separately.",
+      "Debrief what worked, tied or failed."
+    ],
+    "exampleUpFront": true
   },
   "outline-to-scene-cards": {
-    "input": "Fiction beats, known story facts, and any fixed reveal, timeline, or viewpoint.",
-    "method": "Map beats to scenes and define the choice or change each scene must deliver.",
-    "output": "Ordered scene cards, beat coverage, and a short author decision queue.",
-    "limit": "Does not draft finished fiction or invent canon.",
-    "example": "A delayed ferry sets up a choice between waiting and risking a missed meeting.",
+    "input": "Plot beats, fixed story facts and any constraints on time, viewpoint or reveal order.",
+    "method": "Give beats IDs. Mark facts CANON, suggestions OPTION and undecided details OPEN. Join beats that share pressure and an exit; split independent choices or viewpoint changes.",
+    "output": "Scene cards with viewpoint, objective, obstacle, turn, exit, handoff and reveal guard, plus a coverage map and up to three decisions.",
+    "limit": "Does not write prose or settle missing canon. Contradictory viewpoint and reveal notes stay OPEN.",
+    "example": "B01 delays the ferry. B02 gives Neri until midnight to cross. S01 ends when Neri chooses a crossing plan; the identity of the person waiting stays hidden until after the crossing.",
     "faq": [
       [
-        "Does every beat need a card?",
-        "No. Merge compatible beats and track summary or deferred beats in coverage."
+        "Does every beat become a scene?",
+        "No. Connective beats can be summarized or deferred; the coverage map records where they went."
       ],
       [
-        "What if viewpoint is missing?",
-        "Mark it open or present two labeled alternatives without committing the author."
+        "What if I haven’t picked a viewpoint?",
+        "Keep it OPEN; suggestions remain options."
       ]
     ],
     "keyPoints": [
-      "Trace cards to the source outline.",
-      "Name the viewpoint and objective.",
-      "Flag exposition that belongs in summary.",
-      "Define what changes by scene exit.",
-      "Keep suggested details out of canon."
-    ]
+      "Trace each card back to its beats.",
+      "Give the character a visible objective.",
+      "Split at changes in pressure or viewpoint.",
+      "Carry momentum through the handoff.",
+      "Keep future reveals and options out of canon."
+    ],
+    "exampleUpFront": true
   },
   "acceptance-criteria-builder": {
-    "input": "One story, explicit scope, roles, rules, and any agreed thresholds.",
-    "method": "Trace each rule to a small set of observable scenarios and separate proposed edge cases.",
-    "output": "A must-pass checklist plus proposed coverage and owner decisions.",
-    "limit": "Does not run tests, set missing thresholds, or certify compliance.",
-    "example": "A monthly receipts export becomes checks for date scope and refund signs, plus an open empty-state decision.",
+    "input": "One user story and the confirmed requirements, roles, rules and thresholds that govern it.",
+    "method": "Number requirements and map each to the smallest checks that cover confirmed behaviour. Specify a fixture, action, result and where to observe it.",
+    "output": "A traceable must-pass checklist, proposed coverage on the side, and questions for the owner.",
+    "limit": "Does not execute tests, choose missing thresholds, dictate implementation or certify compliance.",
+    "example": "Select February with a February receipt and a March receipt: only February appears in the CSV. A €12 refund must read −12.00 in gross. Whether an empty month gives a CSV header stays open. Tests not run.",
     "faq": [
       [
-        "Are all edge cases mandatory?",
-        "No. Mark them proposed until supported by a confirmed requirement."
+        "Can ‘loads quickly’ be a must-pass check?",
+        "Not until someone confirms the threshold and test conditions."
       ],
       [
-        "How do you handle “fast”?",
-        "Record a proposed metric but leave threshold and test conditions open until agreed."
+        "Does it choose column names?",
+        "Only if they’re specified; otherwise it describes the observable result."
       ]
     ],
     "keyPoints": [
-      "Specify observable outcomes.",
-      "Trace each test to a requirement.",
-      "Separate proposed edge cases.",
-      "Expose unagreed thresholds.",
-      "Avoid dictating implementation."
-    ]
+      "Specify observable results.",
+      "Trace every check to a requirement.",
+      "Define fixtures and observation points.",
+      "Keep unapproved edge cases separate.",
+      "Escalate conflicting requirements."
+    ],
+    "exampleUpFront": true
   },
   "source-quote-ledger": {
-    "input": "Proposed quotations, intended use, and source passages or accessible originals.",
-    "method": "Compare wording and surrounding context and document an exact locator and editorial decision.",
-    "output": "A per-quote ledger with wording, attribution, context, rights status, and next step.",
-    "limit": "Does not clear reuse rights or verify speech against audio it cannot inspect.",
-    "example": "A headline drops “in our pilot”; restore the qualifier to preserve scope.",
+    "input": "Candidate quotations, intended use and an accessible original, supplied excerpt or transcript.",
+    "method": "Record the version and locator. Compare exact wording, identify the speaker and inspect nearby qualifiers, negations and quoted speakers.",
+    "output": "A ledger with wording classification, attribution, context, rights status and a proposed editorial decision.",
+    "limit": "Exact wording does not establish reuse rights; a transcript alone doesn’t verify the recording.",
+    "example": "Transcript v2, p. 3 at 04:10: ‘In our pilot, weekday response times fell by twelve percent.’ Dropping ‘In our pilot’ changes the scope. Restore it if permitted; attribution is transcript-only.",
     "faq": [
       [
-        "Can a snippet verify a quote?",
-        "No. Use it as a lead; mark the quotation unverified until enough source context is inspectable."
+        "Can a repost verify who said it?",
+        "Not by itself. Mark wording and speaker unverified if you can’t locate sufficient evidence."
       ],
       [
-        "Does verification allow publication?",
-        "No. Record permission only when documented."
+        "What about translations?",
+        "Label the translation and check whether it preserves the source meaning."
       ]
     ],
     "keyPoints": [
-      "Compare wording against the source.",
-      "Record a precise passage locator.",
-      "Separate excerpts from paraphrases.",
-      "Flag meaning-changing omissions.",
-      "Keep permission distinct from verification."
-    ]
+      "Check wording, speaker and meaning separately.",
+      "Record a locator an editor can reopen.",
+      "Catch qualifiers that change the claim.",
+      "Distinguish edits from paraphrases.",
+      "Keep reuse rights separate from accuracy."
+    ],
+    "exampleUpFront": true
   },
   "voice-constraint-card": {
-    "input": "Two or more approved samples from one genre, plus the intended use.",
-    "method": "Find recurring, observable choices and distinguish genre, subject, and uncertainty from durable voice.",
-    "output": "A portable voice card with evidence, guardrails, and a practical review check.",
-    "limit": "Does not imitate a third party or claim to infer identity or personality.",
-    "example": "Two dispatches open with concrete objects; keep that move without copying their phrases.",
+    "input": "Two or more owned or authorized samples, plus intended audience and use.",
+    "method": "Compare observable craft choices and keep a rule only when at least two samples support it. Separate genre, topic and one-off effects.",
+    "output": "Three to six testable do/don’t rules with evidence, an example of a misapplied rule and a review checklist.",
+    "limit": "Does not infer personality, imitate a third party, score authenticity or rewrite by default.",
+    "example": "One dispatch opens on a cold cup, another on a station clock. Rule: open with a concrete object in a short sentence before naming the stakes. Don’t copy either object. Slang appears once, so it remains tentative.",
     "faq": [
       [
-        "Is one sample enough?",
-        "Only for a preliminary card; mark every rule tentative until it recurs."
+        "Can I start with one sample?",
+        "Yes, for tentative notes. A durable rule needs at least two."
       ],
       [
-        "Does it rewrite the draft?",
-        "No. The default result is a reference card and review checklist."
+        "Will it write the next piece?",
+        "Not by default. It returns a card you can write and edit with."
       ]
     ],
     "keyPoints": [
-      "Cite patterns across samples.",
-      "Separate voice from subject matter.",
-      "Turn observations into usable constraints.",
-      "Flag habits seen only once.",
-      "Review drafts without rewriting them."
-    ]
+      "Back durable rules with two samples.",
+      "Turn vague impressions into choices you can spot.",
+      "Separate voice from subject and genre.",
+      "Catch when a rule becomes a caricature.",
+      "Review without lifting phrases."
+    ],
+    "exampleUpFront": true
   },
   "client-brief-gap-map": {
-    "input": "A provided brief, quotes or notes and any confirmed scope decisions.",
-    "method": "Separate explicit asks from inferred needs and rank gaps by impact and reversibility.",
-    "output": "A scope map, three priority questions, and a short safe-start list.",
-    "limit": "Does not promise dates, money, or scope or contact the client.",
-    "example": "An unclear launch deadline becomes a question about delivery versus publication.",
+    "input": "The brief, attributed stakeholder notes and decisions already confirmed. Remove unnecessary identifying details.",
+    "method": "Map deliverables, success tests, scope, owners, dependencies and dates. Cite evidence or label inference, then rank gaps by what they block.",
+    "output": "Confirmed scope and stated exclusions, assumptions, three neutral questions and reversible work you can start now.",
+    "limit": "Does not contact stakeholders, set prices, assume who decides or promise a date.",
+    "example": "The brief says ‘landing page live Friday’; copy also arrives Friday and Sales wants Spanish ‘eventually’. Clarify publication versus handoff, copy approval and translation scope. Sketch content without booking launch.",
     "faq": [
       [
-        "What if two stakeholders disagree?",
-        "Keep both positions attributed and ask who has decision authority."
+        "What if stakeholders disagree?",
+        "Keep positions separate and attributed; ask who can settle the decision."
       ],
       [
-        "Can it quote a price?",
-        "No. It flags the inputs a quote would require without committing a price."
+        "Can it give me a quote?",
+        "No. It flags what prevents a reliable estimate."
       ]
     ],
     "keyPoints": [
-      "Separate requests from assumptions.",
-      "Name exclusions supported by the brief.",
-      "Rank gaps by downstream cost.",
-      "Ask three high-impact questions.",
-      "Identify reversible work you can start."
-    ]
+      "Separate confirmed scope from assumptions.",
+      "Record only exclusions the brief states.",
+      "Distinguish estimate from delivery blockers.",
+      "Ask the three questions that unlock decisions.",
+      "Start only work you can reverse."
+    ],
+    "exampleUpFront": true
+  },
+  "scene-promise-audit": {
+    "input": "One drafted scene or an excerpt with a clear entrance and exit. Add intended reader questions and any planned later reveals if you have them.",
+    "method": "Tie each likely reader expectation to a line in the opening, then check the exit for payoff, reframe, confirmed carryover or insufficient context.",
+    "output": "A cue-to-payoff ledger and the smallest structural edit for each high-impact issue, with a question only where author intent matters.",
+    "limit": "Does not infer the author’s intentions, resolve intentional suspense or rewrite the prose.",
+    "example": "Nina hears a second key turn from inside. At the exit, she sees the landlord holding a copied key. The question pays off; echo the second turn only if the connection is unclear.",
+    "faq": [
+      [
+        "Draft or outline?",
+        "Draft. Use Outline-to-Scene Cards to plan before you write."
+      ],
+      [
+        "Does a mystery need an answer here?",
+        "No. Confirmed later payoffs are kept open."
+      ],
+      [
+        "Does it rewrite the scene?",
+        "No. It proposes a focused structural change, not new prose."
+      ]
+    ],
+    "keyPoints": [
+      "Anchor expectations to exact cues.",
+      "Separate a reader question from a character goal.",
+      "Check the exit against the opening.",
+      "Keep deliberate carryovers unresolved.",
+      "Pick the smallest structural edit."
+    ],
+    "exampleUpFront": true
+  },
+  "facilitation-run-of-show": {
+    "input": "An existing agenda, available time, host roles, materials and non-negotiables.",
+    "method": "Reconcile minutes including breaks and transitions. Flag mandatory slots, and assign visible triggers to reversible cuts.",
+    "output": "A minute-by-minute host table with cues, ownership, readiness checks and an overrun ladder.",
+    "limit": "Does not design a workshop from scratch, book rooms, assign unknown owners or remove mandatory breaks.",
+    "example": "At minute 27 of a 45-minute session, the room is more than three minutes behind. Cut group sharing from ten minutes to six, take one example per pair and keep the final individual learning check.",
+    "faq": [
+      [
+        "Will this design my workshop?",
+        "No. Bring a planned agenda."
+      ],
+      [
+        "Can it move a mandatory break?",
+        "Only as an explicit proposal if allowed, never silently."
+      ],
+      [
+        "Do I need clock times?",
+        "No. Elapsed minutes work."
+      ]
+    ],
+    "keyPoints": [
+      "Reconcile the plan against finish time.",
+      "Make transitions and setup visible.",
+      "Put a next action beside each cue.",
+      "Define overrun triggers and safe cuts.",
+      "Protect breaks and learning checks."
+    ],
+    "exampleUpFront": true
+  },
+  "decision-log-distiller": {
+    "input": "Two or more recorded decisions plus any stated authority rules, effective dates or replacement links.",
+    "method": "Compare recorded status and affected scope, then follow explicit supersession. Do not treat newer dates as precedence unless the supplied rules say so.",
+    "output": "An as-of register of active decisions, replacement chains, exceptions and unresolved conflicts.",
+    "limit": "Does not extract approvals from rough minutes, fix the source register or interpret legal precedence.",
+    "example": "R2 changes domestic returns to 30 days and explicitly replaces R1’s 14-day rule. R3 keeps overseas returns at 14 days. The two current rules apply to different scopes.",
+    "faq": [
+      [
+        "Is this the Decision Log tool?",
+        "No. Decision Log extracts decisions from notes; this reconciles already-recorded decisions across versions."
+      ],
+      [
+        "What if the newer date is obvious?",
+        "A later date alone is not replacement unless a supplied authority rule specifically makes it so."
+      ],
+      [
+        "Does it fix the records?",
+        "No. It produces a verification queue."
+      ]
+    ],
+    "keyPoints": [
+      "Cite the record behind each current rule.",
+      "Compare scope before calling a conflict.",
+      "Follow replacement links, not just dates.",
+      "Expose unresolved approvals.",
+      "Keep a compact history beside the current view."
+    ],
+    "exampleUpFront": true
+  },
+  "constraint-collision-review": {
+    "input": "The exact requirements, their scopes and any confirmed precedence. Include units, actors, timings and exceptions where known.",
+    "method": "Compare constraints only where they overlap. Classify collisions by evidence and find the smallest conflict set you can demonstrate.",
+    "output": "A register of constraints, concrete examples of contradictions and a decision queue with traceable resolution options.",
+    "limit": "Does not run benchmarks, choose which requirement wins or certify compliance.",
+    "example": "Keep audit logs for at least 60 full days and delete every log after 30 days, same dataset and clock. Days 31–60 are impossible to satisfy; the owner must decide what can change.",
+    "faq": [
+      [
+        "Does it run tests?",
+        "No. Acceptance Criteria Builder specifies checks after the trade-off is settled."
+      ],
+      [
+        "Can it tell me which requirement wins?",
+        "Only if your source explicitly gives precedence."
+      ],
+      [
+        "Does it certify compliance?",
+        "No. It describes contradictions under the supplied facts."
+      ]
+    ],
+    "keyPoints": [
+      "Trace requirements to exact clauses.",
+      "Compare requirements in shared scope.",
+      "Show a concrete impossible instance.",
+      "Separate collisions from unknowns.",
+      "Keep trade-offs with the owner."
+    ],
+    "exampleUpFront": true
   }
 }

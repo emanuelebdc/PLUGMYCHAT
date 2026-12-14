@@ -6,42 +6,40 @@
   "version": "0.1.0",
   "status": "Released",
   "publishedOn": "2026-12-14",
-  "claim": "Give a learner’s objection something to test.",
-  "description": "Turn one classroom objection into a fair comparison learners can run and discuss.",
+  "claim": "Don’t win the argument. Run the comparison.",
+  "description": "Turn a classroom objection into a timed activity that compares two methods on the same task and records what each costs.",
   "format": "ZIP",
   "language": "EN",
   "features": [
-    "Keep the real objection visible.",
-    "Identify constraints practice cannot fix.",
-    "Compare approaches on equivalent tasks.",
-    "Measure evidence, not agreement.",
-    "Finish with a transfer rule."
+    "Start from the learner’s actual objection.",
+    "Route access blockers outside the exercise.",
+    "Give both methods matching success criteria.",
+    "Measure results and effort separately.",
+    "Debrief what worked, tied or failed."
   ],
   "overview": [
     {
       "title": "What it is",
       "items": [
-        "Turn one classroom objection into a fair comparison learners can run and discuss."
+        "Turn a classroom objection into a timed activity that compares two methods on the same task and records what each costs."
       ]
     },
     {
       "title": "What it does",
       "items": [
-        "Keep the real objection visible.",
-        "Identify constraints practice cannot fix.",
-        "Compare approaches on equivalent tasks."
+        "A timed run sheet, learner instructions, an observation sheet and debriefs for better, tied and worse results."
       ]
     },
     {
       "title": "Use cases",
       "items": [
-        "Compare two mock handovers, counting omitted facts and time with and without a checklist."
+        "A group says reviewing with a checklist takes longer than its usual handover."
       ]
     }
   ],
   "usage": [
-    "Copy the complete activation or download the ZIP and follow START.md.",
-    "An anonymized learner objection, target skill, and available time."
+    "Copy the full workflow or unpack the ZIP and open START.md.",
+    "One anonymized objection, the target skill, available minutes and materials."
   ],
   "contents": [
     {
@@ -81,7 +79,7 @@
     }
   ],
   "guide": [
-    "Does not diagnose learners or resolve policy or access concerns."
+    "An access or policy blocker calls for a next action, not an exercise designed to disprove it."
   ],
   "cover": "products/objection-to-exercise/cover.webp",
   "rights": "Free for personal, non-commercial use. Preserve copyright and creator attribution. Commercial use or redistribution requires prior permission unless otherwise authorized by law. Copyright 2026 Emanuele BDC / EmaF205.",
@@ -92,7 +90,7 @@
   "prompt": null,
   "activationRoot": "products/objection-to-exercise/PORTABLE",
   "purpose": "learning",
-  "summary": "Give a learner’s objection something to test.",
+  "summary": "Don’t win the argument. Run the comparison.",
   "topics": [
     "Classroom practice"
   ],
@@ -107,9 +105,9 @@
   "webPage": {
     "title": "Objection-to-Exercise | THE DAMN ARCHIVEZ",
     "displayName": "Objection-to-Exercise",
-    "claimLine": "Give a learner’s objection something to test.",
-    "description": "Turn one classroom objection into a fair comparison learners can run and discuss.",
-    "intro": "Turn one classroom objection into a fair comparison learners can run and discuss.",
+    "claimLine": "Don’t win the argument. Run the comparison.",
+    "description": "Turn a classroom objection into a timed activity that compares two methods on the same task and records what each costs.",
+    "intro": "Turn a classroom objection into a timed activity that compares two methods on the same task and records what each costs.",
     "copyright": {
       "year": "2026",
       "holder": "Emanuele BDC"
@@ -118,22 +116,22 @@
       [
         "info",
         "What it is",
-        "Turn one classroom objection into a fair comparison learners can run and discuss."
+        "Turn a classroom objection into a timed activity that compares two methods on the same task and records what each costs."
       ],
       [
         "search",
         "What it does",
-        "A timed activity, observation sheet, and facilitator debrief."
+        "A timed run sheet, learner instructions, an observation sheet and debriefs for better, tied and worse results."
       ],
       [
         "people",
         "Best for",
-        "Teachers & Trainers"
+        "Instructors and workshop facilitators"
       ],
       [
         "clock",
         "Use it when",
-        "Compare two mock handovers, counting omitted facts and time with and without a checklist."
+        "A group says reviewing with a checklist takes longer than its usual handover."
       ]
     ]
   }

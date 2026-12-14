@@ -52,6 +52,10 @@
     "acceptance-criteria-builder": 49,
     "source-quote-ledger": 50,
     "voice-constraint-card": 51,
-    "client-brief-gap-map": 52
+    "client-brief-gap-map": 52,
+    "scene-promise-audit": 53,
+    "facilitation-run-of-show": 54,
+    "decision-log-distiller": 55,
+    "constraint-collision-review": 56
   }
 }
