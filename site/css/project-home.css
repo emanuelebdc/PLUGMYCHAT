@@ -279,3 +279,17 @@ body.archivez-swiss .collection-shelf-kicker:before{content:counter(vol, decimal
 
 body.archivez-swiss .hero.issue-hero>.issue-deck{display:block}
 body.archivez-swiss .issue-actions{margin-top:.8rem}
+
+/* Keep the live Swiss masthead faithful to the approved layout. */
+body.archivez-swiss .hero.issue-hero{display:grid}
+body.archivez-swiss .issue-covers{background:transparent}
+body.archivez-swiss .issue-covers a .issue-cover-title{color:var(--text);background:var(--surface);font-size:clamp(.75rem,1.08vw,.99rem);font-weight:800}
+body.archivez-swiss .az-bar{border-bottom:1px solid var(--edge)}
+body.archivez-swiss .issue-deck p{color:var(--text)}
+@media(max-width:760px){body.archivez-swiss .hero.issue-hero{align-items:start}}
+
+body.archivez-swiss .hero.issue-hero{margin:clamp(.65rem,1.3vw,1.2rem) 0 0}
+body.archivez-swiss .hero.issue-hero>.issue-masthead{grid-area:mast}
+body.archivez-swiss .hero.issue-hero>.issue-deck{grid-area:deck}
+body.archivez-swiss .hero.issue-hero>.issue-covers{grid-area:art}
+body.archivez-swiss .issue-hero+.home-collections{padding-top:0}
