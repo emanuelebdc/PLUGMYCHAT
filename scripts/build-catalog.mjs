@@ -29,7 +29,7 @@ async function asset(path,slug,extensions){
  assets.add(path);
  return info.size;
 }
-async function validateCover(path,slug){
+async function validateCover(path,slug,w=1200,h=1800){
  const b=await readFile(path);
  const tag=o=>b.toString('ascii',o,o+4);
  assert(b.length>=30&&tag(0)==='RIFF'&&tag(8)==='WEBP',slug+': invalid WebP container');
@@ -43,7 +43,7 @@ async function validateCover(path,slug){
   if(kind==='ANIM'||kind==='ANMF')animated=true;
   o=start+size+(size&1);
  }
- assert(!animated&&width===1200&&height===1800,slug+': cover must be static WebP 1200 x 1800 px (2:3), got '+width+' x '+height);
+ assert(!animated&&width===w&&height===h,slug+': cover must be static WebP '+w+' x '+h+' px, got '+width+' x '+height);
 }
 for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.isDirectory()).sort((a,b)=>a.name.localeCompare(b.name))){
  const slug=dir.name;assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),'Invalid product folder '+slug);
@@ -69,8 +69,15 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  assert(validRows(p.contents)&&p.contents.every(r=>inventoryTypes.has(r.icon)),slug+': contents requires verified inventory and icon keys');
  assert(Array.isArray(p.overview)&&p.overview.length===3&&p.overview[0]?.title==='What it is'&&Array.isArray(p.overview[0].items)&&p.overview[0].items.length===1&&isText(p.overview[0].items[0])&&p.overview[0].items[0].trim().split(/\s+/).length<=25&&['What it does','Planned functions'].includes(p.overview[1]?.title)&&Array.isArray(p.overview[1].items)&&p.overview[1].items.length>=1&&p.overview[1].items.length<=3&&p.overview[1].items.every(s=>isText(s)&&s.trim().split(/\s+/).length<=18)&&p.overview[2]?.title==='Use cases'&&Array.isArray(p.overview[2].items)&&p.overview[2].items.length>=1&&p.overview[2].items.length<=3&&p.overview[2].items.every(s=>isText(s)&&s.trim().split(/\s+/).length<=18),slug+': overview requires definition, functions and use cases');
  assert(Array.isArray(p.usage)&&p.usage.length>=1&&p.usage.length<=5&&p.usage.every(isText),slug+': invalid usage instructions');
- await asset(p.cover,slug,/\.webp$/i);
+ const coverBytes=await asset(p.cover,slug,/\.webp$/i);
  await validateCover(p.cover,slug);
+ const thumbPath='thumbs/'+slug+'.webp',thumbSource='site/'+thumbPath;
+ const thumbFile=await stat(thumbSource).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
+ const thumbnail=thumbFile?thumbPath:null;
+ if(thumbFile){
+  assert(thumbFile.isFile()&&thumbFile.size>0&&thumbFile.size<coverBytes,slug+': thumbnail must be smaller than the original');
+  await validateCover(thumbSource,slug+' thumbnail',384,576);
+ }
  assert(p.links&&typeof p.links==='object'&&!Array.isArray(p.links),slug+': links must be an object');
  assert(p.prompt===null||typeof p.prompt==='string',slug+': invalid prompt');
  let downloadBytes=null, zipPaths=[];
@@ -126,10 +133,10 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  assert(Array.isArray(sourceAudiences),slug+': invalid audience keys');
  const audiences=purpose==='writing'&&!sourceAudiences.includes('writers')?['writers',...sourceAudiences]:sourceAudiences;
  assert(Array.isArray(audiences)&&new Set(audiences).size===audiences.length&&audiences.every(key=>audienceKeys.includes(key)),slug+': invalid audience keys');
- products.push({id,name,catalogNumber,type,purpose,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,qualitySheet:qualitySheets[id],zipPaths,activationRoot:p.activationRoot,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
+ products.push({id,name,catalogNumber,type,purpose,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,qualitySheet:qualitySheets[id],zipPaths,activationRoot:p.activationRoot,version,status,claim,description,features,guide,cover,thumbnail,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
-for(const f of ['manifest.webmanifest','sw.js','css','js','icons','fonts'])await cp(join("site",f),join('dist',f),{recursive:true});
+for(const f of ['manifest.webmanifest','sw.js','css','js','icons','fonts','thumbs'])await cp(join("site",f),join('dist',f),{recursive:true});
 for(const f of assets){const out=join('dist',f);await mkdir(dirname(out),{recursive:true});await cp(f,out)}
 const history=JSON.parse(await readFile('config/releases.json','utf8'));
 for(const p of products){

@@ -253,7 +253,7 @@ function makeExpandedTile(p){
  article.dataset.productId=p.id;article.dataset.favoriteProduct=p.id;
  setCatalogTileDestination(headline,p);
  headline.setAttribute('aria-label','Open '+catalogProductName(p));
- const cover=typeof p.cover==='string'?safeURL(p.cover):null;
+ const cover=typeof (p.thumbnail||p.cover)==='string'?safeURL(p.thumbnail||p.cover):null;
  if(cover){const im=make('img','expanded-cover');im.alt='';im.width=48;im.height=48;im.loading='lazy';im.decoding='async';im.addEventListener('error',()=>im.replaceWith(inventoryIcon('package')),{once:true});im.src=cover;headline.append(im);}
  else headline.append(inventoryIcon('package'));
  const name=make('span','expanded-name',catalogProductName(p)),caption=p.webPage?.claimLine||p.claim;
@@ -270,8 +270,8 @@ function makePosterTile(p){
  const article=make('article','archive-poster-card'),title=make('h3','archive-poster-title');
  article.dataset.productId=p.id;article.dataset.favoriteProduct=p.id;
  const link=make(p.webPage?'a':'button','archive-poster-link');setCatalogTileDestination(link,p);
- const frame=make('span','archive-poster-image'),cover=typeof p.cover==='string'?safeURL(p.cover):null;
- if(cover){const im=make('img');im.alt='';im.width=1200;im.height=1800;im.loading='lazy';im.decoding='async';im.src=cover;
+ const frame=make('span','archive-poster-image'),cover=typeof (p.thumbnail||p.cover)==='string'?safeURL(p.thumbnail||p.cover):null;
+ if(cover){const im=make('img');im.alt='';im.width=p.thumbnail?384:1200;im.height=p.thumbnail?576:1800;const top=filtered.indexOf(p);im.loading=top>=0&&top<5?'eager':'lazy';im.decoding='async';im.src=cover;
  im.addEventListener('error',()=>im.replaceWith(inventoryIcon('package')),{once:true});frame.append(im);}
  else frame.append(inventoryIcon('package'));
  link.append(frame,make('span','archive-poster-name',catalogProductName(p)));

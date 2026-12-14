@@ -898,3 +898,5 @@ body.favorites-active .home-header .header-container{padding-top:9px}
 }
 
 #viewExpanded[hidden]{display:none}
+
+@media(min-width:970px){.pm-dock.catalog-mobile-nav.catalog-view-dock:not(.extended-catalog-nav):not(.about-catalog-nav){display:none!important}.swiss-main .gallery-container{padding-bottom:32px}}

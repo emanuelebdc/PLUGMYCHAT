@@ -8,7 +8,7 @@ export async function writeProjectHome(products,taxonomy){
  const cards=items=>items.map((p,i)=>{
   const name=esc(p.webPage?.displayName||p.name),url='/portable/'+p.id+'/';
   return `<article data-group="${esc(p.purpose)}" data-id="${p.id}" data-tags="${esc(p.searchKeywords.join(' '))}">
-   <a class="poster" href="${url}" aria-label="${name}"><img src="/${p.cover}" alt="" loading="${i<4?'eager':'lazy'}" width="1200" height="1800"></a>
+   <a class="poster" href="${url}" aria-label="${name}"><img src="/${p.thumbnail||p.cover}" alt="" loading="${i<4?'eager':'lazy'}" width="1200" height="1800"></a>
    <div class="meta">AZ-${String(p.catalogNumber).padStart(3,'0')} / ${esc(p.purpose)} <button aria-pressed="false" aria-label="Save ${name}">☆</button></div>
    <h2><a href="${url}">${name}</a></h2><p>${esc(p.summary)}</p>
    <div class="actions"><a href="${url}">Details →</a><a href="/${p.links.download}" download>↓ ZIP · ${Math.ceil(p.downloadBytes/1024)} KB</a></div>
@@ -30,7 +30,7 @@ export async function writeProjectHome(products,taxonomy){
   }
   if(!slug){
    html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>renderAudienceExplorer(true));
-   const drops=list.slice(0,4).map(p=>`<a href="/portable/${p.id}/"><img loading="lazy" src="/${p.cover}" alt=""><small>AZ-${String(p.catalogNumber).padStart(3,'0')}</small>${esc(p.webPage.displayName||p.name)}<span>↗</span></a>`).join('');
+   const drops=list.slice(0,4).map(p=>`<a href="/portable/${p.id}/"><img loading="lazy" src="/${p.thumbnail||p.cover}" alt=""><small>AZ-${String(p.catalogNumber).padStart(3,'0')}</small>${esc(p.webPage.displayName||p.name)}<span>↗</span></a>`).join('');
    html=html.replace('<section id="guide">',`<section class="drops"><div class="section-top"><h2>Fresh Drops</h2><a href="/latest/">All releases →</a></div>${drops}</section><section class="close-archive"><h2>Curated collections.</h2><a href="/collections/" class="cta">Explore collections ↗</a></section><section id="guide">`);
   }else html=html.replace(/<!--landing-->[\s\S]*?<!--endlanding-->/g,'');
   if(slug!=='about'&&slug)html=html.replace(/<section id="guide">[\s\S]*?<\/section>/,'');
@@ -61,19 +61,20 @@ export async function writeProjectHome(products,taxonomy){
   researchers:['source-quote-ledger','evidence-based-reasoning'],
   builders:['acceptance-criteria-builder','constraint-collision-review']
  };
- const audienceCards=Object.entries(taxonomy.audiences).map(([key,label])=>{
+ const audienceCards=Object.entries(taxonomy.audiences).map(([key,label],i)=>{
   const matches=list.filter(p=>p.audiences.includes(key));
   if(!matches.length)return '';
   const leads=(leadCovers[key]??[]).map(id=>matches.find(p=>p.id===id)).filter(Boolean);
   const picks=[...leads,...matches.filter(p=>!leads.includes(p))].slice(0,2);
   return '<a class="audience-tile" href="/catalog/?audience='+encodeURIComponent(key)+'&amp;display=poster&amp;order=newest">'+
-    '<span class="audience-art" aria-hidden="true">'+picks.map(p=>'<img src="/'+esc(p.cover)+'" alt="" width="1200" height="1800" loading="lazy" decoding="async">').join('')+'</span>'+
+    '<span class="audience-art" aria-hidden="true">'+picks.map(p=>'<img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async">').join('')+'</span>'+
     '<span class="audience-tile-copy"><strong>'+esc(label)+'</strong><span class="audience-description">'+esc(audienceCopy[key]??'Browse matching workflows.')+'</span>'+
     '<span class="audience-count">'+matches.length+' '+(matches.length===1?'Portable':'Portables')+'</span></span></a>';
  }).join('');
  function renderAudienceExplorer(onHome=false){
   const heading=onHome?'h2':'h1',all=onHome?'/catalog/?view=all&amp;display=poster&amp;order=nameAsc':'#homeSystems',direction=onHome?'↗':'↓';
-  return '<section id="audienceExplorer" class="audience-explorer" aria-labelledby="audienceTitle"><div class="audience-top"><'+heading+' id="audienceTitle">Browse by audience</'+heading+'><a href="'+all+'" id="browseAllAudiences">All '+list.length+' Portables <span aria-hidden="true">'+direction+'</span></a></div><div class="audience-grid">'+audienceCards+'</div></section>';
+  const allLink=onHome?'':'<a href="'+all+'" id="browseAllAudiences">All '+list.length+' Portables <span aria-hidden="true">'+direction+'</span></a>';
+  return '<section id="audienceExplorer" class="audience-explorer" aria-labelledby="audienceTitle"><div class="audience-top"><'+heading+' id="audienceTitle">Browse by audience</'+heading+'>'+allLink+'</div><div class="audience-grid">'+audienceCards+'</div></section>';
  }
  await page('','Home');
  const audienceExplorer=renderAudienceExplorer();
@@ -87,7 +88,7 @@ export async function writeProjectHome(products,taxonomy){
  await mkdir('dist/collections',{recursive:true});
  await page('collections','Collections',list,'collections','<p>Pick a kit or <a href="/categories/"><u>browse by category →</u></a></p>'+buildKits(list,esc));
  await page('404','404 / Disk missing',list,'404','<a class="cta" href="/catalog/">Return to the archive →</a>');
- await writeFile('dist/index-list.json',JSON.stringify(list.map(p=>[p.id,p.webPage.displayName||p.name,p.cover])));
+ await writeFile('dist/index-list.json',JSON.stringify(list.map(p=>[p.id,p.webPage.displayName||p.name,p.thumbnail||p.cover])));
  await page('latest','Latest releases',list.slice(0,10));
  await page('favorites','Favorites');
  await page('about','About Archivez');
