@@ -69,11 +69,14 @@ export async function writeProjectHome(products,taxonomy){
     .replace(/<section class="hero(?:\s[^"]*)?"[^>]*>[\s\S]*?<\/section>/,()=>'<h1 class="az-title">'+esc(title)+'</h1>'+extra);
   }
   if(!slug){
-   const heroPosters=["client-brief-gap-map","voice-constraint-card","constraint-collision-review"].map(id=>releaseById.get(id)).filter(Boolean).map(p=>'<a href="/portable/'+p.id+'/" aria-label="'+esc(p.webPage?.displayName||p.name)+'"><img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" decoding="async"><span class="issue-cover-title">'+esc(p.webPage?.displayName||p.name)+'</span></a>').join('');
+   const heroPosters=["client-brief-gap-map","voice-constraint-card","source-quote-ledger"].map(id=>releaseById.get(id)).filter(Boolean).map(p=>'<a href="/portable/'+p.id+'/" aria-label="'+esc(p.webPage?.displayName||p.name)+'"><img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" decoding="async"><span class="issue-cover-title">'+esc(p.webPage?.displayName||p.name)+'</span></a>').join('');
    html=html.replace('@heroPosters',()=>heroPosters);
-   html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>collectionDirectory());
-   const drops=list.slice(0,4).map(p=>'<a class="drop-plate" href="/portable/'+p.id+'/"><img width="384" height="576" loading="lazy" decoding="async" src="/'+esc(p.thumbnail||p.cover)+'" alt=""><span>'+esc(p.webPage?.displayName||p.name)+' <span aria-hidden="true">↗</span></span></a>').join('');
-   html=html.replace('<section id="guide">',`<section class="drops"><div class="section-top"><h2>Latest</h2><a href="/latest/">All releases →</a></div><div class="drops-plates">${drops}</div></section><section id="guide">`);
+   const picks=['outline-to-scene-cards','source-quote-ledger','client-brief-gap-map']
+    .map(id=>releaseById.get(id)).filter(Boolean);
+   const work=picks.map(p=>`<a href="/portable/${p.id}/">${esc(p.webPage?.displayName||p.name)} →</a>`).join('');
+   html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>
+    `<section class="selected" id="homeCollections"><div><h2>Selected work</h2><a href="/collections/">All collections →</a></div><nav aria-label="Selected work">${work}</nav></section>`);
+
   }
   if(slug!=='about'){
    html=html.replace(/<!--landing-->[\s\S]*?<!--endlanding-->/g,'').replace(/<section id="guide">[\s\S]*?<\/section>/,()=>slug?'':aboutHome);
@@ -83,7 +86,7 @@ export async function writeProjectHome(products,taxonomy){
   html=html.replaceAll('@count',items.length)
    .replace('@filters',()=>[...new Set(items.map(p=>p.purpose))].sort().map(g=>`<button data-group="${esc(g)}">${esc(g)}</button>`).join(''))
    .replace('@cards',()=>cards(items));
-  if(html.includes('@heroPosters')||(slug&&html.includes('class="hero issue-hero"')))throw Error('Homepage masthead leaked into '+(slug||'home'));
+  if(html.includes('@heroPosters')||(slug&&html.includes('class="hero portfolio"')))throw Error('Homepage masthead leaked into '+(slug||'home'));
   if(slug==='favorites')html=html.replace('</main>','<section class="recent" hidden><h2>Recently viewed</h2><button>Clear history</button></section></main>');
   if(slug==='404')return writeFile('dist/404.html',html.replace('<head>','<head><meta name="robots" content="noindex">'));
   await mkdir('dist'+path,{recursive:true});
