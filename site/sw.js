@@ -1,4 +1,4 @@
-const CACHE='plugmychat-archivez-43';
+const CACHE='plugmychat-archivez-44';
 const SHELL=['/','/index.html','/catalog/','/css/catalog.css','/css/audience-archive.css','/css/dock.css','/css/style.css','/js/app.js','/fonts/Anton.ttf','/icons/disk.svg','/css/project-home.css','/js/project-home.js','/css/navigation.css','/css/archivez-edition.css','/js/editorial-drawer.js','/js/navigation.js','/portablez/','/favorites/','/latest/','/collections/','/categories/','/about/','/css/archive.css','/css/overview-boxes.css','/css/product-page.css','/css/product-sheet-quality.css','/js/product-page.js','/catalog.json','/manifest.webmanifest','/icons/plug.svg','/icons/plug-192.png','/icons/plug-512.png','/icons/plug-maskable-512.png','/icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('plugmychat-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
