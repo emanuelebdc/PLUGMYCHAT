@@ -32,25 +32,23 @@ export async function writeProjectHome(products,taxonomy){
   return '<span class="collection-tags"><span class="collection-tag collection-for">For '+esc(col.audience)+'</span><span class="collection-tag collection-purpose">'+esc(col.purpose)+'</span></span>';
  }
  function collectionDirectory(){
-  const rows=collectionEntries.map((col,i)=>{
-   const title=esc(col.title), where='/collections/'+col.id+'/';
-   const entries=col.items.map(id=>{
-    const p=releaseById.get(id);
-    return '<li><a href="/portable/'+id+'/"><span>'+esc(p.webPage?.displayName||p.name)+'</span><span class="collection-entry-arrow" aria-hidden="true">↗</span></a></li>';
-   }).join('');
-   return '<div class="collection-shelf" role="group" aria-labelledby="shelf-'+col.id+'">'+
-    '<div class="collection-shelf-intro"><p class="collection-shelf-kicker"><span>'+esc(col.audience)+'</span><span>'+esc(col.purpose)+'</span></p>'+
-    '<a class="collection-shelf-link" href="'+where+'"><div class="collection-shelf-caption">'+
-    '<h3 id="shelf-'+col.id+'">'+title+'</h3>'+
-    '<span class="collection-shelf-cta">VIEW COLLECTION <span aria-hidden="true">↗</span></span></div>'+
-    '<span class="collection-shelf-art" aria-hidden="true">'+collectionCovers(col,i===0?'eager':'lazy')+'</span></a></div>'+
-    '<ul class="collection-entries" aria-label="Portables in '+title+'">'+entries+'</ul></div>';
-  }).join('');
-  return '<section id="homeCollections" class="audience-explorer home-collections" aria-labelledby="collectionsTitle"><div class="audience-top"><h2 id="collectionsTitle">Collections</h2></div><div class="collection-shelves">'+rows+'</div></section>';
+  const groups=new Map();
+  for(const col of collectionEntries){
+   const key=col.group||'More collections';
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(col);
+  }
+  return '<div class="paths" id="homeCollections">'+[...groups].map(([label,entries],index)=>
+   `<section><h2><small>0${index+1}</small> ${esc(label)}</h2><div class="path-grid">${entries.map(col=>
+    `<a href="/collections/${col.id}/"><div class="path-art">${collectionCovers(col,index?'lazy':'eager')}</div>
+     <small>${col.items.length} Portablez →</small><h3>${esc(col.title)}</h3><p>${esc(col.desc)}</p></a>`
+   ).join('')}</div></section>`
+  ).join('')+'</div>';
+
  }
  const aboutHome='<section id="about" class="home-about" aria-labelledby="home-about-title">'+
   '<div class="section-top"><h2 id="home-about-title">About</h2></div>'+
-  '<p class="home-about-lead">I built Archivez to keep useful workflows out of forgotten chats.</p>'+
+  '<p class="home-about-lead">I built Archivez so you can reuse a good prompt without digging through old chats.</p>'+
   '<div class="home-about-topics"> '+
   '<details><summary>How to use a Portable</summary><ol> <li>COPY the prompt and paste it into your AI chat.</li><li>Download the ZIP for the files you can keep or adapt.</li></ol></details></div>'+
   '<a class="archivez-signature" href="https://emanuelebdc.com/">Emanuele BDC ↗</a></section>';
@@ -71,11 +69,17 @@ export async function writeProjectHome(products,taxonomy){
   if(!slug){
    const heroPosters=["client-brief-gap-map","voice-constraint-card","source-quote-ledger"].map(id=>releaseById.get(id)).filter(Boolean).map(p=>'<a href="/portable/'+p.id+'/" aria-label="'+esc(p.webPage?.displayName||p.name)+'"><img src="/'+esc(p.thumbnail||p.cover)+'" alt="" width="'+(p.thumbnail?384:1200)+'" height="'+(p.thumbnail?576:1800)+'" decoding="async"><span class="issue-cover-title">'+esc(p.webPage?.displayName||p.name)+'</span></a>').join('');
    html=html.replace('@heroPosters',()=>heroPosters);
-   const picks=['outline-to-scene-cards','source-quote-ledger','client-brief-gap-map']
-    .map(id=>releaseById.get(id)).filter(Boolean);
-   const work=picks.map(p=>`<a href="/portable/${p.id}/">${esc(p.webPage?.displayName||p.name)} →</a>`).join('');
+   const picks=[
+    ['voice-constraint-card','Keep your writing voice'],
+    ['source-quote-ledger','Check a quote in context'],
+    ['client-brief-gap-map','Clarify a client brief']
+   ];
+   const work=picks.map(([id,task])=>{
+    const p=releaseById.get(id);
+    return `<a href="/portable/${id}/"><small>${esc(p.webPage?.displayName||p.name)}</small>${esc(task)} →</a>`;
+   }).join('');
    html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>
-    `<section class="selected" id="homeCollections"><div><h2>Selected work</h2><a href="/collections/">All collections →</a></div><nav aria-label="Selected work">${work}</nav></section>`);
+    `<section class="selected" id="selected"><div><h2>Selected work</h2><a href="/collections/">All collections →</a></div><nav aria-label="Selected work">${work}</nav></section>`);
 
   }
   if(slug!=='about'){
@@ -138,7 +142,7 @@ export async function writeProjectHome(products,taxonomy){
  for(const col of collectionEntries){
   const href='/collections/'+col.id+'/';
   const heading='<section class="catalog-intro collection-intro collection-hero" aria-labelledby="collection-title">'+
-   '<div class="collection-hero-copy"><a class="collection-back" href="/#homeCollections">← All collections</a><h1 id="collection-title">'+esc(col.title)+'</h1><p>'+esc(col.desc)+'</p>'+collectionTags(col)+'</div>'+
+   '<div class="collection-hero-copy"><a class="collection-back" href="/collections/">← All collections</a><h1 id="collection-title">'+esc(col.title)+'</h1><p>'+esc(col.desc)+'</p>'+collectionTags(col)+'</div>'+
    '<div class="collection-hero-art" aria-hidden="true">'+collectionCovers(col,'eager')+'</div></section>';
   const data=JSON.stringify({...taxonomy,collection:{id:col.id,title:col.title,audience:col.audience,purpose:col.purpose,items:col.items}}).replaceAll('<','\\u003c');
   const html=(await readFile('site/catalog.html','utf8')).replace('@head',head).replace('@menu',()=>menu('catalog'))
