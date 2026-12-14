@@ -236,50 +236,60 @@ dialog::backdrop{background:#000b}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.issue-covers a:hover img{filter:saturate(1.15) brightness(1.07)}}
 @media(prefers-reduced-motion:reduce){.issue-covers img{transition:none}}
 
+/* Swiss edition: the signed masthead, asymmetric work gallery and numbered collection index. */
 
-/* Archivez, independent imprint: a printed masthead and a gallery of original covers. */
-.archivez-imprint .hero.issue-hero{display:block;margin:0;padding:0;gap:0}
-.archivez-imprint .hero.issue-hero:before{display:none}
-.archivez-imprint .issue-hero>.imprint-masthead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:clamp(1rem,4vw,4rem);padding:clamp(1.05rem,3vw,2.4rem) 0 clamp(1.2rem,2.9vw,2.5rem)}
-.imprint-title small{display:block;font:800 clamp(.86rem,1.6vw,1.3rem)/1.1 Arial,sans-serif;letter-spacing:.17em;margin:0 0 .45rem}
-.archivez-imprint .issue-hero .imprint-title h1{font:400 clamp(4.05rem,12.3vw,11.3rem)/.87 Anton,Impact,sans-serif;letter-spacing:-.04em;color:var(--text);margin:0;transform:none;padding:0}
-.imprint-intro{min-width:0;border-left:1px solid var(--edge);padding:.08rem 0 .06rem clamp(.8rem,2.4vw,2rem)}
-.imprint-author{display:block;min-height:44px;width:fit-content;padding:.2rem 0;font:700 clamp(.87rem,1.35vw,1.05rem)/1.25 Arial,sans-serif;color:var(--text);text-decoration:none}
-.imprint-author strong{display:block;font-weight:850;text-decoration:underline;text-underline-offset:.2em}
-.archivez-imprint .issue-hero .imprint-intro p{font:400 clamp(1.36rem,2.9vw,2.45rem)/1.04 Georgia,serif;letter-spacing:-.032em;color:var(--text);max-width:22ch;white-space:normal;margin:.2rem 0 .6rem}
-.imprint-actions{display:flex;align-items:center;gap:.22rem 1rem;flex-wrap:wrap}
-.imprint-actions a{display:inline-flex;align-items:center;min-height:44px;font:800 .78rem/1.2 Arial,sans-serif;text-decoration:underline;text-underline-offset:.22em}
-.imprint-actions .imprint-cta{padding:.1rem .7rem;background:var(--az-hi);color:var(--az-on-hi);text-decoration:none}
-.imprint-actions .imprint-cta:hover{background:#ff8269;color:#17140f}
-.archivez-imprint .issue-hero>.imprint-exhibit{display:block;color:#f8f2e7;background:#1a1814;border-top:3px solid #e75336;padding:clamp(.65rem,1.8vw,1.3rem) clamp(.65rem,2.4vw,2rem) .72rem}
-.imprint-exhibit-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;font:800 .75rem/1.15 Arial,sans-serif;letter-spacing:.07em;color:#e5ddcb;margin:0 0 .55rem}
-.imprint-exhibit-head a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}
-.imprint-exhibit>.issue-covers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr);gap:clamp(.55rem,1.65vw,1.55rem);border:0;background:#1a1814}
-.imprint-exhibit .issue-covers>a{grid-template-rows:auto 1fr;border:0;min-width:0;background:#1a1814;color:#f8f2e7;position:relative;text-decoration:none}
-.imprint-exhibit .issue-covers img{object-fit:contain;object-position:center;height:clamp(9.4rem,24vw,22.2rem);width:100%;background:#27231c;border:1px solid #4f463b;transition:opacity .15s ease}
-.imprint-exhibit .issue-covers a:nth-child(2) img{background:#4b3329}
-.imprint-exhibit .issue-cover-title{color:#f8f2e7;background:#1a1814;min-height:40px;padding:.44rem 0;font:800 clamp(.75rem,1.23vw,1rem)/1.18 Arial,sans-serif;border:0}
-.imprint-exhibit .issue-covers>a:hover img{opacity:.9;transform:none;filter:none}
-.imprint-exhibit .issue-covers>a:hover .issue-cover-title{text-decoration:underline;text-underline-offset:.2em}
-.archivez-imprint .issue-hero+.home-collections{padding-top:0;margin-top:clamp(1.5rem,3vw,2.6rem)}
-.archivez-imprint #homeCollections .audience-top{border-bottom:1px solid var(--text);padding-bottom:.65rem}
-.archivez-imprint #homeCollections .audience-top h2{font:400 clamp(2.4rem,4.55vw,4.5rem)/1 Georgia,serif;letter-spacing:-.06em;text-transform:none;color:var(--text)}
-.archivez-imprint .collection-shelves{counter-reset:vol}
-.archivez-imprint .collection-shelf{counter-increment:vol}
-.archivez-imprint .collection-shelf-kicker:before{content:counter(vol, decimal-leading-zero);color:var(--accent);font-weight:850;margin-right:.45rem}
-.archivez-imprint .collection-shelf-caption h3{font:700 clamp(1.45rem,3vw,2.55rem)/1.02 Georgia,serif;letter-spacing:-.045em}
-@media(min-width:1000px){.archivez-imprint .collection-shelf-link{grid-template-columns:minmax(0,1fr) clamp(9rem,15.2vw,13rem)}}
-@media(max-width:740px){
- .archivez-imprint .issue-hero>.imprint-masthead{grid-template-columns:minmax(0,1fr);gap:.6rem;padding:.85rem 0 1rem}
- .archivez-imprint .issue-hero .imprint-title h1{font-size:clamp(3.55rem,16.3vw,6.5rem)}
- .imprint-intro{border-left:0;border-top:1px solid var(--edge);padding:.38rem 0 0}
- .imprint-author{min-height:38px}.imprint-author strong{display:inline}
- .archivez-imprint .issue-hero .imprint-intro p{max-width:none;margin:.05rem 0 .48rem}
- .imprint-exhibit .issue-covers img{height:clamp(6.7rem,30vw,12rem)}
- .imprint-exhibit>.issue-covers{gap:.42rem}
- .imprint-exhibit-head{font-size:.67rem}
-}
-@media(max-width:355px){.imprint-actions{gap:.15rem .55rem}.imprint-actions a{font-size:.72rem}.imprint-actions .imprint-cta{padding-inline:.5rem}.imprint-exhibit .issue-cover-title{font-size:.7rem}}
-@media(prefers-reduced-motion:reduce){.imprint-exhibit .issue-covers img{transition:none}}
+body.archivez-swiss .hero.issue-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:'mast art' 'deck art';gap:0 clamp(1.35rem,4vw,4.4rem);align-items:end;border-top:3px solid var(--i);border-bottom:1px solid var(--i);padding:clamp(.65rem,2.1vw,1.65rem) 0}
+body.archivez-swiss .issue-masthead{padding:0 0 .45rem;border:0}
+body.archivez-swiss .issue-masthead h1{font-size:clamp(4.5rem,9.3vw,9rem);line-height:.96;letter-spacing:-.02em}
+body.archivez-swiss .issue-masthead h1 span{display:block;color:var(--a)}
+body.archivez-swiss .issue-byline{border-bottom:1px solid var(--r);margin-bottom:.55rem;width:100%;letter-spacing:.055em}
+body.archivez-swiss .issue-deck{border:0;padding:0 0 .4rem;align-self:start}
+body.archivez-swiss .issue-deck p{font-size:clamp(1.05rem,2.15vw,1.85rem)}
+body.archivez-swiss .issue-covers{height:100%;align-self:stretch;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:7px;min-height:0;border:0;padding:0;background:#e2ddd1}
+body.archivez-swiss .issue-covers>a{padding:0;border:0;min-height:0;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:var(--p)}
+body.archivez-swiss .issue-covers>a:nth-child(2){grid-area:1/1/3/2;counter-increment:none}
+body.archivez-swiss .issue-covers>a:first-child{grid-area:1/2/2/3}body.archivez-swiss .issue-covers>a:last-child{grid-area:2/2/3/3}
+body.archivez-swiss .issue-covers a img{height:100%;width:100%;object-fit:cover;min-height:0;object-position:center 45%}
+body.archivez-swiss .issue-covers>a:nth-child(2) img{object-fit:cover}
+body.archivez-swiss .issue-cover-title{min-height:40px;padding:.3rem .44rem;font-size:clamp(.69rem,1.08vw,.99rem);align-items:center}
+body.archivez-swiss .issue-cover-title:before{display:none}
+body.archivez-swiss #homeCollections{margin-top:clamp(1.3rem,3.8vw,3rem)}
+body.archivez-swiss #homeCollections .audience-top{border-top:1px solid var(--i);padding-top:.65rem}
+body.archivez-swiss .collection-shelf-cta{text-decoration:underline;text-underline-offset:.2em}
+body.archivez-swiss .collection-shelf-art img{border-bottom:2px solid var(--a)}
+body.archivez-swiss .drop-plate{border-bottom:1px solid var(--r);padding:.45rem 0}
+@media(min-width:761px){body.archivez-swiss .issue-covers{height:clamp(350px,38vw,544px)}}
+@media(max-width:760px){body.archivez-swiss .hero.issue-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:'mast' 'deck' 'art';gap:.45rem}body.archivez-swiss .issue-masthead h1{font-size:clamp(3.55rem,15.8vw,6.45rem)}body.archivez-swiss .issue-byline{margin-bottom:.5rem}body.archivez-swiss .issue-covers{height:clamp(200px,69vw,340px)}body.archivez-swiss .issue-cover-title{min-height:34px}body.archivez-swiss .issue-actions{margin-top:.55rem}body.archivez-swiss .issue-deck{padding-bottom:.2rem}}
 
-@media(min-width:741px) and (max-width:980px){.archivez-imprint .issue-hero .imprint-title h1{font-size:11.2vw}}
+body.archivez-swiss{--i:var(--text);--p:var(--surface);--m:var(--muted);--r:var(--edge);--a:var(--accent)}
+body.archivez-swiss .issue-masthead h1 span{background:none;padding:0;line-height:inherit;color:var(--accent)}
+body.archivez-swiss .issue-deck p span{display:block;color:var(--muted);font-size:.77em;font-weight:650;letter-spacing:0;margin:.2rem 0 0}
+body.archivez-swiss .issue-actions .issue-primary{background:var(--az-hi);color:var(--az-on-hi);border-color:#94221d}
+body.archivez-swiss .issue-actions .issue-primary:hover{background:#94221d;color:#fff}
+body.archivez-swiss .issue-cover-title{border-top:0}
+body.archivez-swiss .issue-byline{display:flex;align-items:center;gap:.45rem;min-height:44px;font:800 .78rem/1.2 Arial,sans-serif}
+body.archivez-swiss .issue-byline strong{text-decoration:underline;text-underline-offset:.2em}
+body.archivez-swiss .issue-covers{background:var(--edge)}
+body.archivez-swiss .issue-covers a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+body.archivez-swiss #homeCollections .audience-top h2{color:var(--accent)}
+body.archivez-swiss .collection-shelves{counter-reset:vol}
+body.archivez-swiss .collection-shelf{counter-increment:vol}
+body.archivez-swiss .collection-shelf-kicker:before{content:counter(vol, decimal-leading-zero);color:var(--accent);margin-right:.45rem;font-weight:900}
+@media(min-width:761px){body.archivez-swiss .hero.issue-hero .issue-covers{grid-row:1/3}}
+
+body.archivez-swiss .hero.issue-hero>.issue-deck{display:block}
+body.archivez-swiss .issue-actions{margin-top:.8rem}
+
+/* Keep the live Swiss masthead faithful to the approved layout. */
+body.archivez-swiss .hero.issue-hero{display:grid}
+body.archivez-swiss .issue-covers{background:transparent}
+body.archivez-swiss .issue-covers a .issue-cover-title{color:var(--text);background:var(--surface);font-size:clamp(.75rem,1.08vw,.99rem);font-weight:800}
+body.archivez-swiss .az-bar{border-bottom:1px solid var(--edge)}
+body.archivez-swiss .issue-deck p{color:var(--text)}
+@media(max-width:760px){body.archivez-swiss .hero.issue-hero{align-items:start}}
+
+body.archivez-swiss .hero.issue-hero{margin:clamp(.65rem,1.3vw,1.2rem) 0 0}
+body.archivez-swiss .hero.issue-hero>.issue-masthead{grid-area:mast}
+body.archivez-swiss .hero.issue-hero>.issue-deck{grid-area:deck}
+body.archivez-swiss .hero.issue-hero>.issue-covers{grid-area:art}
+body.archivez-swiss .issue-hero+.home-collections{padding-top:0}

@@ -5,7 +5,7 @@
  function apply(){
   const light=mode==='light'||mode==='auto'&&media.matches;
   document.documentElement.dataset.theme=light?'light':'dark';
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content',light?'#f6f1e7':'#181612');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',light?'#faf8f3':'#171814');
  }
  apply();
  media.addEventListener('change',apply);
