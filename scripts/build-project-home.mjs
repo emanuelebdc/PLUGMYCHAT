@@ -33,8 +33,8 @@ export async function writeProjectHome(products,taxonomy){
  }
  function collectionDirectory(){
   const tiles=collectionEntries.map((col,i)=>'<a class="audience-tile collection-tile" href="/collections/'+col.id+'/">'+
-   '<span class="audience-art" aria-hidden="true">'+collectionCovers(col,i<2?'eager':'lazy')+'</span>'+
-   '<span class="audience-tile-copy"><strong>'+esc(col.title)+'</strong><span class="audience-description">'+esc(col.desc)+'</span>'+collectionTags(col)+'<span class="audience-count">'+col.items.length+' Portables</span></span></a>').join('');
+   collectionTags(col)+'<span class="audience-art" aria-hidden="true">'+collectionCovers(col,i<2?'eager':'lazy')+'</span>'+
+   '<span class="audience-tile-copy"><strong>'+esc(col.title)+'</strong><span class="audience-description">'+esc(col.desc)+'</span><span class="audience-count">'+col.items.length+' Portables</span></span></a>').join('');
   return '<section id="homeCollections" class="audience-explorer home-collections" aria-labelledby="collectionsTitle"><div class="audience-top"><h2 id="collectionsTitle">Collections</h2></div><div class="audience-grid">'+tiles+'</div></section>';
  }
  const aboutHome='<section id="about" class="home-about" aria-labelledby="home-about-title">'+

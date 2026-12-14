@@ -39,3 +39,8 @@
 .collection-purpose{background:var(--panel)}
 .collection-hero .collection-tag{font-size:.84rem}
 @media(max-width:620px){.collection-tag,.collection-hero .collection-tag{font-size:.75rem}}
+
+.collection-tile>.collection-tags{margin:0;padding:.38rem .45rem;min-height:44px;background:var(--panel);border-bottom:1px solid var(--edge);align-items:center}
+.collection-tile>.collection-tags .collection-tag{font-size:.84rem;line-height:1.2;font-weight:800;background:var(--surface)}
+.collection-tile>.collection-tags .collection-purpose{background:var(--text);color:var(--surface);border-color:var(--text)}
+@media(max-width:620px){.collection-tile>.collection-tags .collection-tag{font-size:.79rem}}
