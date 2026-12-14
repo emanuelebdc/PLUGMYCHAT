@@ -1013,3 +1013,13 @@ body:has(.catalog-search-group) .collection-hero h1{font-family:Anton,Arial,sans
  body:has(.catalog-search-group) .collection-hero h1{font-size:clamp(1.63rem,7.2vw,2.5rem);overflow-wrap:anywhere}
  .collection-hero-art{aspect-ratio:1.28/1}
 }
+
+/* Match the Latest releases controls, with a full-width search on the shared rail. */
+body:has(.catalog-search-group) .home-header .header-container .catalog-search-group{grid-column:1/-1;width:100%;margin-inline:0;max-width:none}
+body:has(.catalog-search-group) .home-header .header-container .catalog-preset-filters{grid-column:1/-1;margin-top:.32rem;padding:0;gap:.32rem .75rem}
+body:has(.catalog-search-group) .home-header .search-field-wrapper{min-height:54px}
+body:has(.catalog-search-group) .home-header .search-input{font-size:clamp(1rem,1.45vw,1.18rem);min-height:52px}
+.catalog-preset-chip{border-radius:24px;padding-inline:.72rem;font-family:'Courier New',monospace;font-size:.75rem}
+.catalog-preset-chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+@media(max-width:560px){.catalog-preset-chip{padding-inline:.55rem;font-size:.7rem}}
+@media(min-width:1220px){body:has(.catalog-search-group) .home-header .header-container .catalog-preset-filters{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}}
