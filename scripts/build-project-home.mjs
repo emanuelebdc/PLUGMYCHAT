@@ -29,16 +29,7 @@ export async function writeProjectHome(products,taxonomy){
     .replace(/<section class="hero">[\s\S]*?<\/section>/,()=>'<h1 class="az-title">'+esc(title)+'</h1>'+extra);
   }
   if(!slug){
-   const picks=['outline-to-scene-cards','source-quote-ledger','constraint-collision-review'].map(id=>list.find(p=>p.id===id)).filter(Boolean);
-   for(const p of list){if(picks.length>=3)break;if(!picks.includes(p))picks.push(p);}
-   const posters=picks.map((p,i)=>{
-    const name=esc(p.webPage?.displayName||p.name);
-    return '<a class="hero-poster" href="/portable/'+p.id+'/"><img src="/'+esc(p.cover)+'" alt="" width="1200" height="1800" decoding="async"'+(i===0?' fetchpriority="high"':'')+'><span>'+name+'</span></a>';
-   }).join('');
-   html=html.replace('<!--HERO_COVERS-->',()=>'<div class="hero-cover-feature"><div class="hero-cover-label">FROM THE ARCHIVE <span>01–0'+picks.length+'</span></div><div class="hero-cover-grid">'+posters+'</div></div>');
-   const shelves=[['writers','Writers & Authors'],['educators','Teachers & Trainers'],['creators','Creators & Marketers'],['business','Founders & Teams'],['researchers','Researchers & Analysts'],['builders','Designers & Developers']].map(([key,label])=>({key,label,count:list.filter(p=>p.audiences.includes(key)).length})).filter(x=>x.count);
-   const shelfLinks=shelves.map(({key,label,count})=>'<a href="/catalog/?audience='+key+'&amp;display=poster&amp;order=newest"><strong>'+esc(label)+'</strong><span>'+count+' Portables ↗</span></a>').join('');
-   html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>'<section id="files" class="home-shelves" aria-labelledby="home-shelves-title"><div class="section-top"><h2 id="home-shelves-title">Browse by audience</h2><a href="/catalog/">Browse all '+list.length+' →</a></div><div class="home-shelf-grid">'+shelfLinks+'</div></section>');
+   html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>renderAudienceExplorer(true));
    const drops=list.slice(0,4).map(p=>`<a href="/portable/${p.id}/"><img loading="lazy" src="/${p.cover}" alt=""><small>AZ-${String(p.catalogNumber).padStart(3,'0')}</small>${esc(p.webPage.displayName||p.name)}<span>↗</span></a>`).join('');
    html=html.replace('<section id="guide">',`<section class="drops"><div class="section-top"><h2>Fresh Drops</h2><a href="/latest/">All releases →</a></div>${drops}</section><section class="close-archive"><h2>Curated collections.</h2><a href="/collections/" class="cta">Explore collections ↗</a></section><section id="guide">`);
   }else html=html.replace(/<!--landing-->[\s\S]*?<!--endlanding-->/g,'');
@@ -54,8 +45,6 @@ export async function writeProjectHome(products,taxonomy){
   await writeFile('dist'+path+'index.html',html);
   if(slug&&slug!=='catalog')paths.push(base+path);
  }
- await page('','Home');
-
  const audienceCopy={
   writers:'Plan scenes, sharpen drafts and protect your voice.',
   educators:'Design lessons, activities and checks that teach.',
@@ -82,7 +71,12 @@ export async function writeProjectHome(products,taxonomy){
     '<span class="audience-tile-copy"><strong>'+esc(label)+'</strong><span class="audience-description">'+esc(audienceCopy[key]??'Browse matching workflows.')+'</span>'+
     '<span class="audience-count">'+matches.length+' '+(matches.length===1?'Portable':'Portables')+'</span></span></a>';
  }).join('');
- const audienceExplorer='<section id="audienceExplorer" class="audience-explorer" aria-labelledby="audienceTitle"><div class="audience-top"><h1 id="audienceTitle">Browse by audience</h1><a href="#homeSystems" id="browseAllAudiences">All '+list.length+' Portables <span aria-hidden="true">↓</span></a></div><div class="audience-grid">'+audienceCards+'</div></section>';
+ function renderAudienceExplorer(onHome=false){
+  const heading=onHome?'h2':'h1',all=onHome?'/catalog/':'#homeSystems',direction=onHome?'↗':'↓';
+  return '<section id="audienceExplorer" class="audience-explorer" aria-labelledby="audienceTitle"><div class="audience-top"><'+heading+' id="audienceTitle">Browse by audience</'+heading+'><a href="'+all+'" id="browseAllAudiences">All '+list.length+' Portables <span aria-hidden="true">'+direction+'</span></a></div><div class="audience-grid">'+audienceCards+'</div></section>';
+ }
+ await page('','Home');
+ const audienceExplorer=renderAudienceExplorer();
  const archive=(await readFile('site/catalog.html','utf8')).replace('@head',head).replace('@menu',()=>menu('catalog')).replace('<!--AUDIENCE_EXPLORER-->',()=>audienceExplorer)
   .replace('<!--CATALOG_TAXONOMY-->',()=>'<script type="application/json" id="catalogTaxonomy">'+JSON.stringify(taxonomy).replaceAll('<','\\u003c')+'</script>');
  for(const slug of ['portablez','catalog']){
