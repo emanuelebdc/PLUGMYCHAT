@@ -1032,3 +1032,6 @@ body:has(.catalog-search-group) .home-header .search-input{font-size:clamp(1rem,
 .archive-poster-card .listing-focus-use,.archive-poster-card .listing-focus-audience{font-size:.81rem}
 .catalog-preset-chip{font-size:.8rem}
 @media(max-width:620px){.archive-poster-output{font-size:.95rem}.catalog-preset-chip{font-size:.73rem}}
+
+/* Latest-style pills deliberately override the Swiss reset for preset controls only. */
+button.catalog-preset-chip{border-radius:24px!important}
