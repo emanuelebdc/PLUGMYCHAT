@@ -1,5 +1,5 @@
 const links=[['','Home','/'],['catalog','Portablez','/catalog/?view=all&amp;order=nameAsc'],['favorites','Favorites','/catalog/?view=favorites']];
-export const head='<script src="/js/navigation.js"></script><link rel="stylesheet" href="/css/navigation.css">';
+export const head='<script src="/js/navigation.js"></script><link rel="stylesheet" href="/css/navigation.css"><link rel="stylesheet" href="/css/archivez-edition.css">';
 export function menu(active){
  return `<div class="az-bar">
  <a class="az-logo" href="/"><img src="/icons/plug.svg" width="30" height="30" alt="">ARCHIVEZ</a>
@@ -7,4 +7,4 @@ export function menu(active){
 
  <details class="az-nav-disclosure" id="az-nav-disclosure"><summary id="az-toggle" aria-controls="az-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></summary><nav id="az-menu" aria-label="Main">${links.map(([slug,label,href])=>`<a data-nav="${slug||'home'}" href="${href}"${slug===active?' aria-current="page"':''}>${label}</a>`).join('')}<a href="https://github.com/emanuelebdc/PLUGMYCHAT">GitHub ↗</a><label class="az-menu-theme" for="az-theme"><span>Theme</span><select aria-label="Theme" id="az-theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav></details></div></div>`;
 }
-export const footer='<footer class="az-foot"><span>Made with love, caffeine &amp; questionable decisions in Milan by <a href="https://emanuelebdc.com/">Emanuele BDC</a>.</span><a href="#">Back to top ↑</a></footer>';
+export const footer='<footer class="az-foot"><span>Curated in Milan by <a href="https://emanuelebdc.com/">Emanuele BDC</a>.</span><a href="#">Back to top ↑</a></footer>';

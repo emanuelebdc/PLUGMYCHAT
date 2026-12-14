@@ -369,8 +369,8 @@ function showCatalogResults(q){
  document.body.classList.toggle('favorites-active',favoritesOnly);
  $('savedHeading').hidden=!favoritesOnly;
  const published=products.filter(p=>p.status==='Released').length,badge=$('archiveCount');badge.textContent=published+(published===1?' Portable':' Portables');badge.hidden=false;
- search.placeholder=favoritesOnly?'Search favorites':collection?'Search this collection':pageCategory!=='all'?'Search this category':'Search Portables';
- search.setAttribute('aria-label',favoritesOnly?'Search favorites':collection?'Search '+collection.title:pageCategory!=='all'?'Search '+purposeLabels[pageCategory]:'Search AI systems');
+ search.placeholder=favoritesOnly?'Search favorites':collection?'Search this collection':pageCategory!=='all'?'Search this category':'Search by task or title';
+ search.setAttribute('aria-label',favoritesOnly?'Search favorites':collection?'Search '+collection.title:pageCategory!=='all'?'Search '+purposeLabels[pageCategory]:'Search Portables by task or title');
  $('homeSystemsTitle').textContent=favoritesOnly?'Favorites':active!=='all'?purposeLabels[active]:q?'Search results':'All systems';
  renderHomeSystems(has&&listing);renderSavedSystems(favoritesOnly,q);
  $('grid').hidden=has||favoritesOnly;$('pages').hidden=true;

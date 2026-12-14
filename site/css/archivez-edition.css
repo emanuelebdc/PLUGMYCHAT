@@ -1,0 +1,89 @@
+
+/* Archivez, editorial edition: people see the job first, then the files. */
+:root{--az-hi:#baff32;--az-on-hi:#15170f;--az-display:Anton,Impact,sans-serif}
+.az-bar .az-logo{letter-spacing:.025em}
+.az-bar a:focus-visible,.az-bar summary:focus-visible,.az-foot a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.az-foot{font-size:.875rem;letter-spacing:0}
+.az-foot a{text-decoration:underline;text-underline-offset:.2em}
+
+/* Search and Saved use the same editorial workbench. */
+body.archivez-catalog .home-header .header-container :is(.catalog-intro,#savedHeading,.audience-context){border-top:3px solid var(--text);padding-top:clamp(.65rem,1.35vw,1.1rem);margin-bottom:clamp(.2rem,1vw,.65rem)}
+body.archivez-catalog .home-header .header-container .catalog-identity:not(:has(#savedHeading:not([hidden]))){display:none}
+body.archivez-catalog .home-header .header-container :is(.catalog-intro,#savedHeading) h1{font:400 clamp(2.4rem,5.9vw,5.15rem)/1.02 var(--az-display);letter-spacing:-.02em;color:var(--text);margin:0 0 .28rem;overflow-wrap:anywhere}
+body.archivez-catalog .home-header .header-container .collection-intro h1{font-size:clamp(2rem,4.6vw,4.15rem)}
+.archivez-catalog #savedHeading .saved-heading-label{gap:.15rem .65rem}
+.archivez-catalog #savedHeading .saved-count{font-weight:750}
+.archivez-catalog #allPortablezHeading h1 em{background:var(--az-hi);color:var(--az-on-hi);display:inline-block;padding:0 .075em .04em;font-style:normal}
+body.archivez-catalog .catalog-intro p{font-weight:690;max-width:62ch}
+body.archivez-catalog .home-header .search-field-wrapper{background:var(--surface);border-color:var(--text)}
+body.archivez-catalog .home-header .search-field-wrapper:focus-within{outline:2px solid var(--text);outline-offset:2px}
+body.archivez-catalog .catalog-preset-row{grid-template-columns:2.45rem minmax(0,1fr)}
+body.archivez-catalog .catalog-preset-label{font-size:.82rem;color:var(--text)}
+body.archivez-catalog .catalog-preset-chip{font:800 .77rem/1.1 Arial,sans-serif;padding-inline:.72rem}
+body.archivez-catalog button.catalog-preset-chip[aria-pressed=true]{background:var(--az-hi);color:var(--az-on-hi);border-color:#68882d}
+body.archivez-catalog #catalogResults{margin-top:.18rem}
+body.archivez-catalog #resetCatalog{font:800 .78rem/1.2 Arial,sans-serif;min-height:44px;text-decoration:underline;text-underline-offset:.18em}
+body.archivez-catalog .collection-hero-art img{height:100%;object-fit:cover}
+body.archivez-catalog .collection-back{font-weight:800;text-underline-offset:.2em}
+body.archivez-catalog .portable-drawer-header{border-top:3px solid var(--az-hi);padding-block:.42rem}
+body.archivez-catalog .portable-drawer-header strong{font:800 clamp(.94rem,2vw,1.14rem)/1.14 Arial,sans-serif}
+body.archivez-catalog .portable-drawer-header button:hover,body.archivez-catalog .portable-drawer-header a:hover{background:var(--az-hi);color:var(--az-on-hi)}
+
+/* Covers remain visible, but task, output and actions are easier to compare. */
+body.archivez-catalog .archive-poster-card{background:var(--surface);border:1px solid var(--edge)}
+body.archivez-catalog .archive-poster-card .archive-poster-image{aspect-ratio:1.75;overflow:hidden}
+body.archivez-catalog .archive-poster-card .archive-poster-name{font-size:clamp(1rem,1.75vw,1.35rem);letter-spacing:-.024em;line-height:1.12;padding:.62rem .66rem .34rem}
+body.archivez-catalog .archive-poster-card .archive-poster-output{order:1;padding:0 .66rem;margin:0 0 .45rem;color:var(--text);font-weight:550;line-height:1.35}
+body.archivez-catalog .archive-poster-card>.listing-focus{order:2;display:grid;grid-template-columns:minmax(0,1fr);margin:.1rem .66rem .65rem;gap:.23rem}
+body.archivez-catalog .archive-poster-card .listing-focus span{background:none;border:0;padding:0;line-height:1.27}
+body.archivez-catalog .archive-poster-card .listing-focus-use{font-weight:850;color:var(--text)}
+body.archivez-catalog .archive-poster-card .listing-focus-audience{font-weight:650;color:var(--muted)}
+body.archivez-catalog .archive-poster-actions{order:3;padding:0}
+body.archivez-catalog .archive-poster-actions .tile-quick{min-height:44px;border:0;border-inline-end:1px solid var(--edge)}
+body.archivez-catalog .archive-poster-actions .tile-quick:last-child{border-inline-end:0}
+body.archivez-catalog .archive-poster-actions .quick-copy-action{background:var(--az-hi);color:var(--az-on-hi)}
+body.archivez-catalog .archive-poster-actions .quick-copy-action:hover{background:#d7ff80;color:var(--az-on-hi)}
+body.archivez-catalog .archive-poster-link:focus-visible{outline:2px solid var(--text);outline-offset:-3px}
+@media(min-width:970px) and (max-width:1179px){body.archivez-catalog .home-system-tiles.is-poster:is(#homeSystemTiles,#savedRows,.purpose-product-tiles){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){
+ body.archivez-catalog .archive-poster-card .archive-poster-name{padding:.49rem .47rem .29rem}
+ body.archivez-catalog .archive-poster-card .archive-poster-output{padding:0 .47rem}
+ body.archivez-catalog .archive-poster-card>.listing-focus{margin-inline:.47rem}
+ body.archivez-catalog .archive-poster-actions .tile-quick:nth-child(2){border-inline-end:0}
+ body.archivez-catalog .archive-poster-actions .tile-quick:nth-child(n+3){border-top:1px solid var(--edge)}
+ body.archivez-catalog .catalog-preset-chip{padding-inline:.56rem}
+}
+
+/* Product pages and their drawer are the same readable document. */
+body[data-portable] .masthead{border-top:3px solid var(--text);align-items:start;padding-top:clamp(.8rem,2vw,1.45rem)}
+body[data-portable] .masthead>img{border-radius:0}
+body[data-portable] .masthead h1{font:400 clamp(1.48rem,5.8vw,3.8rem)/1.06 var(--az-display);letter-spacing:-.02em;margin:.2rem 0 .32rem;overflow-wrap:anywhere}
+body[data-portable] .masthead .masthead-claim{max-width:43ch;color:var(--text);font-weight:700;font-size:clamp(.95rem,2vw,1.22rem);line-height:1.24}
+body[data-portable] .masthead .release{font:800 .77rem/1.22 Arial,sans-serif;letter-spacing:.035em;text-decoration:underline;text-underline-offset:.2em}
+body[data-portable] main article>.actions{width:100%;max-width:none;gap:.38rem;margin:.9rem 0;border-top:0;border-bottom:1px solid var(--edge);padding:.15rem 0 .8rem}
+body[data-portable] main article>.actions>*{border:1px solid var(--edge);min-height:46px;color:var(--text);background:var(--surface)}
+body[data-portable] main article>.actions #copy-system:not(:disabled){background:var(--az-hi);color:var(--az-on-hi);border-color:#68882d}
+body[data-portable] main article>.actions #copy-system:not(:disabled):hover{background:#d7ff80;filter:none}
+body[data-portable] .portable-output-preview{max-width:none;border:0;border-left:3px solid var(--accent);padding:.68rem .85rem .75rem;margin:.55rem 0 .85rem}
+body[data-portable] .portable-output-preview h2,body[data-portable] #portable-key-points{font:400 clamp(1.17rem,2.4vw,1.52rem)/1.14 var(--az-display);letter-spacing:.025em;color:var(--text)}
+body[data-portable] .portable-output-preview p{font-size:clamp(1rem,1.7vw,1.15rem);font-weight:700;line-height:1.32;color:var(--text)}
+body[data-portable] .product-summary .intro{font-size:clamp(1.02rem,1.9vw,1.18rem);line-height:1.45}
+body[data-portable] :is(.store-catalog-overview,.portable-workflow-panel,.store-split-contents,.store-split-technical,.portable-common-technical,.store-split-legal,.portable-specific-faq,.portable-master-prompt)>summary{min-height:49px;color:var(--text);font-weight:800}
+body[data-portable] :is(.store-catalog-overview,.portable-workflow-panel,.store-split-contents,.store-split-technical,.portable-common-technical,.store-split-legal,.portable-specific-faq,.portable-master-prompt)>summary:hover{background:var(--panel);color:var(--text)}
+body[data-portable] .az-related h2{color:var(--text)}
+@media(max-width:380px){
+ body[data-portable] .masthead{grid-template-columns:clamp(73px,24vw,95px) minmax(0,1fr);gap:.65rem}
+ body[data-portable] main article>.actions{gap:.22rem}
+ body[data-portable] main article>.actions>*>span{font-size:.78rem}
+ body[data-portable] main article>.actions .page-icon{width:16px;height:16px}
+}
+body[data-drawer=true] .masthead{border-top:0;padding-top:.12rem}
+
+/* Secondary landing pages share the same type, measures and archive controls. */
+body:has(.az-title) .az-title{border-top:3px solid var(--text);padding:.75rem 0 .45rem;margin:clamp(.65rem,2vw,1.3rem) 0 .45rem;color:var(--text);font:400 clamp(2.42rem,5.25vw,4.7rem)/1.04 var(--az-display);letter-spacing:-.02em;overflow-wrap:anywhere}
+body:has(.az-title) #files .tools{padding:.35rem 0}
+body:has(.az-title) #files .tools input{font-size:clamp(1rem,1.45vw,1.18rem)}
+body:has(.az-title) #files .grid article{border:1px solid var(--edge);background:var(--surface)}
+body:has(.az-title) #files .grid article :is(h2,p,.meta,.listing-focus,.actions){margin-inline:.62rem}
+body:has(.az-title) #files .grid article .poster{aspect-ratio:1.75;overflow:hidden}
+body:has(.az-title) #files .grid article .poster img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
