@@ -23,7 +23,15 @@
   });
   if(location.hash==='#search')document.getElementById('search')?.focus();
   if(!disclosure||!toggle)return;
-  document.addEventListener('click',e=>{if(disclosure.open&&!disclosure.contains(e.target))disclosure.open=false});
+  const panel=disclosure.querySelector('#az-menu');
+  disclosure.addEventListener('toggle',()=>{
+   if(disclosure.open&&panel)panel.scrollTop=0;
+  });
+  function closeOutside(e){
+   if(disclosure.open&&!disclosure.contains(e.target))disclosure.open=false;
+  }
+  document.addEventListener('click',closeOutside);
+  document.addEventListener('focusin',closeOutside);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&disclosure.open){disclosure.open=false;toggle.focus();e.preventDefault()}});
   disclosure.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{disclosure.open=false}));
  });

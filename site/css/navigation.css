@@ -95,3 +95,14 @@ body:has(.catalog-search-group)>.az-bar{width:min(92%,1310px);max-width:1310px}
 body:has(.catalog-search-group)>.az-bar .az-tools>a[aria-label="Search Portablez"]{display:none}
 
 .az-nav-disclosure #az-toggle::after{content:none}
+
+/* The catalog header creates a stacking context at 100. */
+.az-bar:has(.az-nav-disclosure[open]){z-index:110}
+.az-bar .az-nav-disclosure #az-menu{
+ max-height:calc(100vh - 7rem);
+ max-height:calc(100dvh - 7rem - env(safe-area-inset-bottom,0px));
+ overflow-y:auto;
+ overscroll-behavior:contain;
+}
+.az-bar #az-menu a::after{content:"→"}
+.az-bar #az-menu a:focus-visible{outline-offset:-3px}
