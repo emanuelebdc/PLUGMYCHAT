@@ -375,7 +375,11 @@ function renderSavedSystems(visible,q=''){
 }
 function showCatalogResults(q){
  const listing=!favoritesOnly,has=filtered.length>0,nav=$('homeMobile'),search=$('search');
- const explore=$('audienceExplorer');if(explore)explore.hidden=!isSearchHome(q)||pageCategory!=='all'||capacity!=='all';
+ const allView=initialOptions.get('view')==='all';
+ const explore=$('audienceExplorer');if(explore)explore.hidden=allView||!isSearchHome(q)||pageCategory!=='all'||capacity!=='all';
+ const navPortablez=document.querySelector('#az-menu [data-nav="catalog"]'),navFavorites=document.querySelector('#az-menu [data-nav="favorites"]');
+ if(navPortablez&&navFavorites){(favoritesOnly?navPortablez:navFavorites).removeAttribute('aria-current');(favoritesOnly?navFavorites:navPortablez).setAttribute('aria-current','page');}
+ const allTitle=$('allPortablezHeading');if(allTitle)allTitle.hidden=!allView||favoritesOnly||audience!=='all'||active!=='all'||!!q;
  const audienceContext=$('audienceContext');if(audienceContext){audienceContext.hidden=!listing||audience==='all';$('audienceContextTitle').textContent=audienceLabels[audience]||'';}
  if(!favoritesOnly&&pageCategory==='all')nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
  document.body.classList.toggle('favorites-active',favoritesOnly);

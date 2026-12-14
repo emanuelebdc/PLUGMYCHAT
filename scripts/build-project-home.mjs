@@ -72,7 +72,7 @@ export async function writeProjectHome(products,taxonomy){
     '<span class="audience-count">'+matches.length+' '+(matches.length===1?'Portable':'Portables')+'</span></span></a>';
  }).join('');
  function renderAudienceExplorer(onHome=false){
-  const heading=onHome?'h2':'h1',all=onHome?'/catalog/':'#homeSystems',direction=onHome?'↗':'↓';
+  const heading=onHome?'h2':'h1',all=onHome?'/catalog/?view=all&amp;display=poster&amp;order=nameAsc':'#homeSystems',direction=onHome?'↗':'↓';
   return '<section id="audienceExplorer" class="audience-explorer" aria-labelledby="audienceTitle"><div class="audience-top"><'+heading+' id="audienceTitle">Browse by audience</'+heading+'><a href="'+all+'" id="browseAllAudiences">All '+list.length+' Portables <span aria-hidden="true">'+direction+'</span></a></div><div class="audience-grid">'+audienceCards+'</div></section>';
  }
  await page('','Home');
