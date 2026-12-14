@@ -17,7 +17,8 @@
       "scene-promise-audit"
     ],
     "audience": "Fiction writers",
-    "purpose": "Writing & revision"
+    "purpose": "Writing & revision",
+    "group": "Write & teach"
   },
   {
     "id": "evidence-desk",
@@ -36,7 +37,8 @@
       "evidence-based-reasoning"
     ],
     "audience": "Editors & researchers",
-    "purpose": "Fact-checking"
+    "purpose": "Fact-checking",
+    "group": "Research & validate"
   },
   {
     "id": "workshop-bench",
@@ -55,7 +57,8 @@
       "facilitation-run-of-show"
     ],
     "audience": "Teachers & trainers",
-    "purpose": "Training design"
+    "purpose": "Training design",
+    "group": "Write & teach"
   },
   {
     "id": "product-build",
@@ -75,7 +78,8 @@
       "constraint-collision-review"
     ],
     "audience": "Product teams",
-    "purpose": "UX & quality"
+    "purpose": "UX & quality",
+    "group": "Build & deliver"
   },
   {
     "id": "decide-and-deliver",
@@ -95,7 +99,8 @@
       "decision-log-distiller"
     ],
     "audience": "Client & ops teams",
-    "purpose": "Scope & handoffs"
+    "purpose": "Scope & handoffs",
+    "group": "Build & deliver"
   },
   {
     "id": "assistant-workbench",
@@ -114,7 +119,8 @@
       "bdc-ai-team-builder"
     ],
     "audience": "AI builders",
-    "purpose": "Assistant design"
+    "purpose": "Assistant design",
+    "group": "Build & deliver"
   },
   {
     "id": "interviews-to-nonfiction",
@@ -132,7 +138,8 @@
       "transcript-to-chapter"
     ],
     "audience": "Nonfiction authors",
-    "purpose": "Interview to chapter"
+    "purpose": "Interview to chapter",
+    "group": "Write & teach"
   },
   {
     "id": "evidence-to-visuals",
@@ -149,7 +156,8 @@
       "infographic-studio"
     ],
     "audience": "Presenters & educators",
-    "purpose": "Visual communication"
+    "purpose": "Visual communication",
+    "group": "Research & validate"
   },
   {
     "id": "test-an-offer",
@@ -167,6 +175,7 @@
       "bundle-architect"
     ],
     "audience": "Founders & digital creators",
-    "purpose": "Offer validation"
+    "purpose": "Offer validation",
+    "group": "Research & validate"
   }
 ]
