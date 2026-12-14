@@ -12,7 +12,7 @@ main .hero.portfolio{display:grid;grid-template-columns:1fr 1fr;align-items:cent
 .deck a{position:absolute;width:47%;left:26%;top:7%;transform:rotate(-5deg);box-shadow:0 12px 24px #0004;z-index:2}
 .deck a:first-child{left:10%;top:12%;transform:rotate(-13deg);z-index:1}
 .deck a:last-child{left:42%;transform:rotate(12deg);z-index:1}
-.deck a:is(:hover,:focus-visible){z-index:3;transform:translateY(-3%)}
+.deck a:is(:hover,:focus-visible){z-index:3;outline:3px solid var(--text);outline-offset:3px}
 .deck a img{display:block;width:100%;height:auto}
 .deck .issue-cover-title{display:none}
 .selected>div,.selected nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;border-top:1px solid}
@@ -102,4 +102,20 @@ body .az-related a,body .creator-link,body a.release,.portfolio-nav a,.selected>
  body:not(.compact-list) .archive-poster-card .archive-poster-actions .tile-quick-actions{grid-template-columns:repeat(2,minmax(44px,1fr))}
  .selected>div{gap:.5rem;font-size:.75rem}
  .selected>div h2{font-size:.75rem}
+}
+
+/* Keep each action reachable at tablet widths. */
+@media(min-width:801px) and (max-width:960px){
+ body:not(.compact-list) #homeSystems #homeSystemTiles.is-poster,
+ body:not(.compact-list) #savedRows.is-poster{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+body :is(.portfolio,.selected,.paths,.portfolio-nav,#presetFilters,#catalogResults,.archive-poster-card) :is(a,button,summary):focus-visible{
+ outline:3px solid currentColor;
+ outline-offset:3px;
+ box-shadow:0 0 0 3px var(--surface);
+}
+body .selected nav a:focus-visible{outline-color:#ceff26}
+body .portfolio a.explore:focus-visible{outline-color:var(--text)}
+@media(prefers-reduced-motion:reduce){
+ .deck a,.path-grid a,.archive-poster-link img{transition:none!important;animation:none!important}
 }
