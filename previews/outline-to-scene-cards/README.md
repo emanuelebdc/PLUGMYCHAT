@@ -81,3 +81,6 @@ Portable v0.1.0, English, available as text or ZIP. Needs an AI chat that can ac
 </details>
 
 [Current live sheet](https://archivez.emabdc.uk/portable/outline-to-scene-cards/) · Unpublished site revision. The live catalog, workflow and ZIP are unchanged.
+
+
+**Cover reference:** [FIXYOUREYES — Documentary](https://github.com/emanuelebdc/FIXYOUREYES-YouTube-Thumbnail-Reference-System/blob/6879f5ac30218b394ce97d5503dc8e0e2abeecb3/images/references/pack_01_core_essentials/06_DOCUMENTARY.png). Directional lamplight, analog grain and physical prints carry over; the original subject and thumbnail typography do not. The sequence shows a scene in beats; the turned-over print is the detail held back.
