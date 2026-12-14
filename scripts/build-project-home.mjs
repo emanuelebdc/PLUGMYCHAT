@@ -48,7 +48,35 @@ export async function writeProjectHome(products,taxonomy){
   if(slug&&slug!=='catalog')paths.push(base+path);
  }
  await page('','Home');
- const archive=(await readFile('site/catalog.html','utf8')).replace('@head',head)
+
+ const audienceCopy={
+  writers:'Plan scenes, sharpen drafts and protect your voice.',
+  educators:'Design lessons, activities and checks that teach.',
+  creators:'Find ideas, shape messages and make visual assets.',
+  business:'Clarify briefs, decisions and what teams do next.',
+  researchers:'Trace sources, check claims and keep context.',
+  builders:'Prototype, define requirements and catch conflicts.'
+ };
+ const leadCovers={
+  writers:['outline-to-scene-cards','scene-promise-audit'],
+  educators:['objection-to-exercise','facilitation-run-of-show'],
+  creators:['voice-constraint-card','slide-argument-architect'],
+  business:['client-brief-gap-map','decision-log-distiller'],
+  researchers:['source-quote-ledger','evidence-based-reasoning'],
+  builders:['acceptance-criteria-builder','constraint-collision-review']
+ };
+ const audienceCards=Object.entries(taxonomy.audiences).map(([key,label])=>{
+  const matches=list.filter(p=>p.audiences.includes(key));
+  if(!matches.length)return '';
+  const leads=(leadCovers[key]??[]).map(id=>matches.find(p=>p.id===id)).filter(Boolean);
+  const picks=[...leads,...matches.filter(p=>!leads.includes(p))].slice(0,2);
+  return '<a class="audience-tile" href="/catalog/?audience='+encodeURIComponent(key)+'&amp;display=poster&amp;order=newest">'+
+    '<span class="audience-art" aria-hidden="true">'+picks.map(p=>'<img src="/'+esc(p.cover)+'" alt="" width="1200" height="1800" loading="lazy" decoding="async">').join('')+'</span>'+
+    '<span class="audience-tile-copy"><strong>'+esc(label)+'</strong><span class="audience-description">'+esc(audienceCopy[key]??'Browse matching workflows.')+'</span>'+
+    '<span class="audience-count">'+matches.length+' '+(matches.length===1?'Portable':'Portables')+'</span></span></a>';
+ }).join('');
+ const audienceExplorer='<section id="audienceExplorer" class="audience-explorer" aria-labelledby="audienceTitle"><div class="audience-top"><h1 id="audienceTitle">Browse by audience</h1><a href="#homeSystems" id="browseAllAudiences">All '+list.length+' Portables <span aria-hidden="true">↓</span></a></div><div class="audience-grid">'+audienceCards+'</div></section>';
+ const archive=(await readFile('site/catalog.html','utf8')).replace('@head',head).replace('<!--AUDIENCE_EXPLORER-->',()=>audienceExplorer)
   .replace('<!--CATALOG_TAXONOMY-->',()=>'<script type="application/json" id="catalogTaxonomy">'+JSON.stringify(taxonomy).replaceAll('<','\\u003c')+'</script>');
  for(const slug of ['portablez','catalog']){
   await mkdir('dist/'+slug,{recursive:true});

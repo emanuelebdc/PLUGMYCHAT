@@ -122,7 +122,9 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
  }
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
  const compatibility=isText(p.compatibility)?p.compatibility.trim():p.activationRoot?'AI chat with text input':'See Overview';
- const audiences=p.audiences??audienceKeys.filter(key=>config.audiences[key].products.includes(id));
+ const sourceAudiences=p.audiences??audienceKeys.filter(key=>config.audiences[key].products.includes(id));
+ assert(Array.isArray(sourceAudiences),slug+': invalid audience keys');
+ const audiences=purpose==='writing'&&!sourceAudiences.includes('writers')?['writers',...sourceAudiences]:sourceAudiences;
  assert(Array.isArray(audiences)&&new Set(audiences).size===audiences.length&&audiences.every(key=>audienceKeys.includes(key)),slug+': invalid audience keys');
  products.push({id,name,catalogNumber,type,purpose,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,qualitySheet:qualitySheets[id],zipPaths,activationRoot:p.activationRoot,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }

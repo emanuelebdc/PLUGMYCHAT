@@ -32,6 +32,10 @@
     }
   },
   "audiences": {
+    "writers": {
+      "label": "Writers & Authors",
+      "products": []
+    },
     "educators": {
       "label": "Teachers & Trainers",
       "products": [
