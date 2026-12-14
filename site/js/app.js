@@ -114,7 +114,7 @@ function oneSearchEdit(a,b){
 function searchIndex(p){
  if(searchCache.has(p))return searchCache.get(p);
  const title=normalizeSearch(catalogProductName(p)),legacyTitle=normalizeSearch(p.name),terms=[...(p.searchKeywords||[]).map(normalizeSearch),...(legacyTitle!==title?[legacyTitle]:[])];
- const body=normalizeSearch([p.type,p.claim,p.summary,p.description,...(p.topics||[]),...(p.features||[])].join(' '));
+ const body=normalizeSearch([p.type,p.claim,p.summary,p.description,p.focus?.use,p.focus?.audience,...(p.topics||[]),...(p.features||[])].join(' '));
  const item={title,terms,titleWords:title.split(' '),termWords:[...new Set(terms.join(' ').split(' '))],bodyWords:body.split(' '),body};searchCache.set(p,item);return item
 }
 function rankCatalog(candidates,raw){
@@ -243,11 +243,19 @@ function homePurposeOrder(records){
  const rank=new Map(Object.keys(purposeLabels).map((key,i)=>[key,i]));
  return [...records].sort((a,b)=>(rank.get(purposeOf(a))??rank.size)-(rank.get(purposeOf(b))??rank.size));
 }
+
+function makeListingFocus(p){
+ if(!p.focus?.use||!p.focus?.audience)return null;
+ const tags=make('span','listing-focus');
+ const use=make('span','listing-focus-use',p.focus.use),audience=make('span','listing-focus-audience','For '+p.focus.audience);
+ use.setAttribute('aria-label','Use: '+p.focus.use);tags.append(use,audience);return tags;
+}
 function makeExpandedTile(p){
  const article=make('article','expanded-entry'),title=make('h3','expanded-title'),headline=make(p.webPage?'a':'button','expanded-head');
  article.dataset.productId=p.id;article.dataset.favoriteProduct=p.id;
  setCatalogTileDestination(headline,p);
  headline.setAttribute('aria-label','Open '+catalogProductName(p));
+ if(p.focus?.use&&p.focus?.audience)headline.setAttribute('aria-description',p.focus.use+'. For '+p.focus.audience+'.');
  const cover=typeof (p.thumbnail||p.cover)==='string'?safeURL(p.thumbnail||p.cover):null;
  if(cover){const im=make('img','expanded-cover');im.alt='';im.width=48;im.height=48;im.loading='lazy';im.decoding='async';im.addEventListener('error',()=>im.replaceWith(inventoryIcon('package')),{once:true});im.src=cover;headline.append(im);}
  else headline.append(inventoryIcon('package'));
@@ -255,7 +263,7 @@ function makeExpandedTile(p){
  const age=Date.now()-Date.parse(p.releases?.[0]?.[0]);
  const flag=age>=0&&age<7*86400000?(p.releases.length>1?'UPDATED':'NEW'):popularity(p)>0&&products.filter(x=>popularity(x)>popularity(p)).length<3?'POPULAR':'';
  if(flag)name.append(make('small','az-flag',flag));
- if(caption)name.append(make('span','expanded-claim',caption));headline.append(name);title.append(headline);article.append(title);
+ if(caption)name.append(make('span','expanded-claim',caption));const focus=makeListingFocus(p);if(focus)name.append(focus);headline.append(name);title.append(headline);article.append(title);
  const summary=typeof p.summary==='string'&&p.summary.trim()?p.summary.trim():String(p.webPage?.intro||p.description||'').split(/\r?\n/)[0].trim();
  if(summary&&summary!==caption)article.append(make('p','expanded-summary',summary));
  const actions=make('div','catalog-quick-actions expanded-actions');actions.append(makeCatalogActions(p,false));article.append(actions);return article;
@@ -271,7 +279,7 @@ function makePosterTile(p){
  else frame.append(inventoryIcon('package'));
  link.append(frame,make('span','archive-poster-name',catalogProductName(p)));
  title.append(link);article.append(title);
- const claim=p.webPage?.claimLine||p.claim;if(claim)article.append(make('p','archive-poster-claim',claim));
+ const claim=p.webPage?.claimLine||p.claim;if(claim)article.append(make('p','archive-poster-claim',claim));const focus=makeListingFocus(p);if(focus)article.append(focus);
  if(p.status==='Released'){const actions=make('div','archive-poster-actions');actions.append(makeCatalogActions(p,false));article.append(actions);}
  return article;
 }

@@ -911,3 +911,9 @@ body.favorites-active .home-header .header-container{padding-top:9px}
 .catalog-context-chip{padding:.12rem .38rem;background:var(--panel);border:1px solid var(--edge);border-radius:3px}
 #resetCatalog[hidden]{display:none}
 @media(max-width:580px){.catalog-utility #viewMobile>.catalog-current-view{display:none}.catalog-utility #purposeMobile,.catalog-utility #viewMobile{padding:0 .38rem;gap:.2rem}.catalog-utility #purposeMobile .ui-icon,.catalog-utility #viewMobile .ui-icon{width:15px;height:15px}.home-header .search-input{font-size:clamp(.86rem,4vw,1.08rem)}}
+
+.listing-focus{display:flex;flex-wrap:wrap;gap:.24rem .35rem;align-items:flex-start;max-width:100%;margin:.38rem 0 .58rem}
+.listing-focus>span{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:700 .76rem/1.26 Arial,sans-serif;padding:.2rem .36rem;border-radius:3px}
+.listing-focus .listing-focus-use{background:var(--panel);color:var(--text);border:1px solid var(--edge)}
+.listing-focus .listing-focus-audience{color:var(--muted);border:1px solid var(--edge)}
+.archive-poster-card>.listing-focus{margin:.06rem .55rem .65rem}.expanded-name>.listing-focus{margin-bottom:0}

@@ -1,0 +1,226 @@
+{
+  "ai-app-finder": {
+    "use": "Find free AI tools",
+    "audience": "AI users"
+  },
+  "evidence-based-reasoning": {
+    "use": "Build evidence briefs",
+    "audience": "Analysts"
+  },
+  "source-fidelity": {
+    "use": "Verify draft claims",
+    "audience": "Editors"
+  },
+  "anti-fuffa": {
+    "use": "Test paid demand",
+    "audience": "Founders"
+  },
+  "bdc-tender-hunters": {
+    "use": "Screen tender eligibility",
+    "audience": "Bid teams"
+  },
+  "idea-mixer": {
+    "use": "Combine existing assets",
+    "audience": "Product creators"
+  },
+  "bdc-ai-team-builder": {
+    "use": "Design AI teams",
+    "audience": "AI builders"
+  },
+  "custom-gpt-blueprint": {
+    "use": "Specify a custom GPT",
+    "audience": "GPT builders"
+  },
+  "dangerous-prompt-chain-guide": {
+    "use": "Design prompt interviews",
+    "audience": "AI builders"
+  },
+  "prompt-optimizer-pro": {
+    "use": "Rewrite weak prompts",
+    "audience": "AI users"
+  },
+  "file-glance": {
+    "use": "Index attachments",
+    "audience": "Researchers"
+  },
+  "god-mode": {
+    "use": "Run briefs with checks",
+    "audience": "AI power users"
+  },
+  "protocol-router": {
+    "use": "Choose a workflow",
+    "audience": "Team leads"
+  },
+  "quality-gate": {
+    "use": "Review release readiness",
+    "audience": "Reviewers"
+  },
+  "quiz-factory": {
+    "use": "Write practice quizzes",
+    "audience": "Teachers"
+  },
+  "seo-empathizer": {
+    "use": "Map search questions",
+    "audience": "Content strategists"
+  },
+  "repair-regression": {
+    "use": "Fix and retest",
+    "audience": "Developers"
+  },
+  "memory-continuity": {
+    "use": "Resume project context",
+    "audience": "Project leads"
+  },
+  "skill-to-web-app": {
+    "use": "Specify a web app",
+    "audience": "Product designers"
+  },
+  "visual-asset-factory": {
+    "use": "Extract design tokens",
+    "audience": "UI designers"
+  },
+  "deep-dialogue": {
+    "use": "Write philosophy prompts",
+    "audience": "Educators"
+  },
+  "infographic-studio": {
+    "use": "Build an infographic",
+    "audience": "Visual editors"
+  },
+  "bundle-architect": {
+    "use": "Scope a digital toolkit",
+    "audience": "Digital creators"
+  },
+  "business-deepscan": {
+    "use": "Research a company",
+    "audience": "Business analysts"
+  },
+  "workshop-lab": {
+    "use": "Build a hands-on workshop",
+    "audience": "Trainers"
+  },
+  "zero-friction": {
+    "use": "Simplify onboarding",
+    "audience": "UX designers"
+  },
+  "transcript-to-chapter": {
+    "use": "Shape a chapter",
+    "audience": "Nonfiction writers"
+  },
+  "scene-continuity-check": {
+    "use": "Find continuity breaks",
+    "audience": "Fiction editors"
+  },
+  "author-interview-builder": {
+    "use": "Plan an author interview",
+    "audience": "Nonfiction writers"
+  },
+  "revision-priority-map": {
+    "use": "Prioritize draft changes",
+    "audience": "Editors"
+  },
+  "decision-log": {
+    "use": "Capture meeting decisions",
+    "audience": "Team leads"
+  },
+  "zero-trust-intake": {
+    "use": "Check sensitive inputs",
+    "audience": "Operations teams"
+  },
+  "handoff-brief-builder": {
+    "use": "Prepare project handoffs",
+    "audience": "Project leads"
+  },
+  "course-exercise-builder": {
+    "use": "Build a timed exercise",
+    "audience": "Trainers"
+  },
+  "spreadsheet-assumptions-check": {
+    "use": "Check spreadsheet logic",
+    "audience": "Finance teams"
+  },
+  "case-study-builder": {
+    "use": "Write a cited case study",
+    "audience": "Marketers"
+  },
+  "dialogue-subtext-lab": {
+    "use": "Diagnose dialogue subtext",
+    "audience": "Fiction writers"
+  },
+  "reverse-outline-mapper": {
+    "use": "Map a draft’s argument",
+    "audience": "Nonfiction writers"
+  },
+  "ending-payoff-ledger": {
+    "use": "Audit ending payoffs",
+    "audience": "Fiction writers"
+  },
+  "synopsis-spine-builder": {
+    "use": "Write a causal synopsis",
+    "audience": "Novelists"
+  },
+  "misconception-mapper": {
+    "use": "Test misconceptions",
+    "audience": "Teachers"
+  },
+  "slide-argument-architect": {
+    "use": "Build evidence-led slides",
+    "audience": "Presenters"
+  },
+  "first-click-copy-clinic": {
+    "use": "Clarify first-click copy",
+    "audience": "UX writers"
+  },
+  "office-exception-mapper": {
+    "use": "Route process exceptions",
+    "audience": "Operations teams"
+  },
+  "digital-download-first-run-auditor": {
+    "use": "Audit buyer first run",
+    "audience": "Digital sellers"
+  },
+  "release-change-impact-mapper": {
+    "use": "Map release effects",
+    "audience": "Release owners"
+  },
+  "objection-to-exercise": {
+    "use": "Test classroom objections",
+    "audience": "Trainers"
+  },
+  "outline-to-scene-cards": {
+    "use": "Plan draftable scenes",
+    "audience": "Fiction writers"
+  },
+  "acceptance-criteria-builder": {
+    "use": "Write acceptance checks",
+    "audience": "Product teams"
+  },
+  "source-quote-ledger": {
+    "use": "Verify quotations",
+    "audience": "Editors"
+  },
+  "voice-constraint-card": {
+    "use": "Capture writing voice",
+    "audience": "Writers"
+  },
+  "client-brief-gap-map": {
+    "use": "Find client brief gaps",
+    "audience": "Consultants"
+  },
+  "scene-promise-audit": {
+    "use": "Audit scene promises",
+    "audience": "Fiction writers"
+  },
+  "facilitation-run-of-show": {
+    "use": "Plan live facilitation",
+    "audience": "Facilitators"
+  },
+  "decision-log-distiller": {
+    "use": "Reconcile approved rules",
+    "audience": "Operations teams"
+  },
+  "constraint-collision-review": {
+    "use": "Find conflicting requirements",
+    "audience": "Product teams"
+  }
+}

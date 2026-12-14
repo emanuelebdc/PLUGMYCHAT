@@ -11,6 +11,7 @@ export async function writeProjectHome(products,taxonomy){
    <a class="poster" href="${url}" aria-label="${name}"><img src="/${p.thumbnail||p.cover}" alt="" loading="${i<4?'eager':'lazy'}" width="1200" height="1800"></a>
    <div class="meta">AZ-${String(p.catalogNumber).padStart(3,'0')} / ${esc(p.purpose)} <button aria-pressed="false" aria-label="Save ${name}">☆</button></div>
    <h2><a href="${url}">${name}</a></h2><p>${esc(p.summary)}</p>
+   ${p.focus?'<span class="listing-focus"><span class="listing-focus-use">'+esc(p.focus.use)+'</span><span class="listing-focus-audience">For '+esc(p.focus.audience)+'</span></span>':''}
    <div class="actions"><a href="${url}">Details →</a><a href="/${p.links.download}" download>↓ ZIP · ${Math.ceil(p.downloadBytes/1024)} KB</a></div>
   </article>`;
  }).join('\n');

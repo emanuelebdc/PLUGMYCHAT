@@ -122,3 +122,8 @@ dialog::backdrop{background:#000b}
  .hero-lean .hero-links>.cta{margin:0}
  .hero-lean+.audience-explorer .audience-description{display:none}
 }
+
+.listing-focus{display:flex;flex-wrap:wrap;gap:.24rem .35rem;align-items:flex-start;max-width:100%;margin:.38rem 0 .58rem}
+.listing-focus>span{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:700 .76rem/1.26 Arial,sans-serif;padding:.2rem .36rem;border-radius:3px}
+.listing-focus .listing-focus-use{background:var(--panel);color:var(--text);border:1px solid var(--edge)}
+.listing-focus .listing-focus-audience{color:var(--muted);border:1px solid var(--edge)}

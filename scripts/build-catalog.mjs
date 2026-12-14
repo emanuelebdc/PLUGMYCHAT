@@ -9,6 +9,7 @@ import { compileMasterPrompt } from './master-prompt.mjs';
 const config=JSON.parse(await readFile('config/catalog-taxonomy.json','utf8'));
 const audienceKeys=Object.keys(config.audiences);
 const qualitySheets=JSON.parse(await readFile('config/product-sheet-quality.json','utf8'));
+const listingFocus=JSON.parse(await readFile('config/catalog-focus.json','utf8'));
 const taxonomy={categories:config.categories,audiences:Object.fromEntries(audienceKeys.map(key=>[key,config.audiences[key].label]))};
 const types=new Set(['Plugins','Skills','Prompts','Portable Systems','Agents','Bundles']);
 const purposes=new Set(["research","writing","learning","business","design","workflow","uncategorized"]);
@@ -128,12 +129,14 @@ for(const dir of (await readdir('products',{withFileTypes:true})).filter(d=>d.is
   assert(editorialSheet&&validText(editorialSheet.headline,95)&&validText(editorialSheet.intro,300)&&validList(editorialSheet.bestFor,50)&&validList(editorialSheet.useWhen,180)&&validText(editorialSheet.demoInput,210)&&validDemo&&validText(editorialSheet.starter,360),slug+': invalid editorial sheet');
  }
  const {id,name,type,version,status,claim,description,features,guide,cover,rights,links,prompt,format,language,contents,overview,usage}=p;
+ const focus=listingFocus[id]??null;
+ if(status==='Released')assert(focus&&isText(focus.use)&&isText(focus.audience)&&focus.use.length<=44&&focus.audience.length<=32,id+': add concise use and primary audience tags');
  const compatibility=isText(p.compatibility)?p.compatibility.trim():p.activationRoot?'AI chat with text input':'See Overview';
  const sourceAudiences=p.audiences??audienceKeys.filter(key=>config.audiences[key].products.includes(id));
  assert(Array.isArray(sourceAudiences),slug+': invalid audience keys');
  const audiences=purpose==='writing'&&!sourceAudiences.includes('writers')?['writers',...sourceAudiences]:sourceAudiences;
  assert(Array.isArray(audiences)&&new Set(audiences).size===audiences.length&&audiences.every(key=>audienceKeys.includes(key)),slug+': invalid audience keys');
- products.push({id,name,catalogNumber,type,purpose,audiences,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,qualitySheet:qualitySheets[id],zipPaths,activationRoot:p.activationRoot,version,status,claim,description,features,guide,cover,thumbnail,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
+ products.push({id,name,catalogNumber,type,purpose,audiences,focus,summary,searchKeywords,topics,descriptionIcons,editorialSheet,webPage:p.webPage,qualitySheet:qualitySheets[id],zipPaths,activationRoot:p.activationRoot,version,status,claim,description,features,guide,cover,thumbnail,rights,links,prompt,format,language,downloadBytes,compatibility,contents,overview,usage});
 }
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
 for(const f of ['manifest.webmanifest','sw.js','css','js','icons','fonts','thumbs'])await cp(join("site",f),join('dist',f),{recursive:true});

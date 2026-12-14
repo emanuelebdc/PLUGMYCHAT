@@ -8,7 +8,8 @@ This is the current release checklist for the public [THE DAMN ARCHIVEZ catalog]
 2. Use `products/<slug>/product.json` with a stable lowercase kebab-case `id` matching the folder. Start from the maintained [AI App Finder record](products/ai-app-finder/product.json), not an old schema example. Titles and descriptions are in English. Use a short display name and concrete claim; keep the main description and five distinct highlights within 70 words.
 3. For each new release assign the next permanent `catalogNumber`: maximum in `config/catalog-identities.json` plus one. Add the slug-to-number mapping in the same commit, never renumber or recycle it, and keep registry entries for retired products. IDs do not appear in the UI.
 4. Use a static illustrated WebP cover, **1200 × 1800**, without text. Start with [FixYourEyes](https://github.com/emanuelebdc/FIXYOUREYES-YouTube-Thumbnail-Reference-System), vary references, and borrow the visual technique rather than the content. Verify rights, crop and readability.
-5. Follow the [Portable product sheet standard](docs/PORTABLE-SHEET-STANDARD.md) for all released products. Complete the source-checked editorial record and pass the sheet release gate before publishing.
+5. Add a`use` and primary `audience` entry for the workflow in [catalog-focus.json](config/catalog-focus.json). Write an action that distinguishes it from nearby tools, and pick a reader who would use it. These tags appear in both catalog views and can be searched.
+6. Follow the [Portable product sheet standard](docs/PORTABLE-SHEET-STANDARD.md) for all released products. Complete the source-checked editorial record and pass the sheet release gate before publishing.
 
 ## First publication date
 
