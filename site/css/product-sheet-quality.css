@@ -11,7 +11,6 @@
 .portable-file-list>summary{cursor:pointer;min-height:44px}
 .portable-file-list code{overflow-wrap:anywhere;white-space:normal}
 @media(max-width:620px){.portable-workflow-grid,.portable-common-technical dl{grid-template-columns:minmax(0,1fr)}}
-body[data-portable] .portable-example-preview{margin:.75rem 0 0;padding:.58rem .75rem .65rem;background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--accent);max-width:70ch}
-.portable-example-preview h2{margin:0 0 .28rem;font-size:.83rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.2}
-.portable-example-preview h2 span{margin-left:.32rem;font-size:.73rem;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:600}
-.portable-example-preview p{margin:0;font-size:.94rem;line-height:1.42;overflow-wrap:anywhere}
+body[data-portable] .portable-output-preview{margin:.75rem 0 0;padding:.58rem .75rem .65rem;background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--accent);max-width:70ch}
+.portable-output-preview h2{margin:0 0 .28rem;font-size:.83rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.2}
+.portable-output-preview p{margin:0;font-size:.94rem;line-height:1.42;overflow-wrap:anywhere}
