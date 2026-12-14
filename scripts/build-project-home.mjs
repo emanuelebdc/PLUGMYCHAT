@@ -16,8 +16,10 @@ export async function writeProjectHome(products,taxonomy){
  }).join('\n');
  const collectionEntries=JSON.parse(await readFile('config/collections.json','utf8'));
  const collectionIDs=new Set(),releaseById=new Map(list.map(p=>[p.id,p]));
+ const directoryCovers=new Set();
  for(const col of collectionEntries){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(col.id)||collectionIDs.has(col.id)||typeof col.title!=='string'||!col.title.trim()||typeof col.desc!=='string'||!col.desc.trim()||!Array.isArray(col.items)||col.items.length<3||new Set(col.items).size!==col.items.length||col.items.some(id=>!releaseById.has(id))||!Array.isArray(col.covers)||col.covers.length!==2||new Set(col.covers).size!==2||col.covers.some(id=>!col.items.includes(id)))throw Error('Invalid curated collection: '+col.id);
+  for(const id of col.covers){if(directoryCovers.has(id))throw Error('Repeated collection cover: '+id);directoryCovers.add(id);}
   collectionIDs.add(col.id);
  }
  function collectionDirectory(){

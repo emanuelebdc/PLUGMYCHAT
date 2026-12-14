@@ -103,5 +103,52 @@
       "prompt-optimizer-pro",
       "bdc-ai-team-builder"
     ]
+  },
+  {
+    "id": "interviews-to-nonfiction",
+    "title": "Interviews into nonfiction",
+    "desc": "Ask better questions, build a sourced chapter and sharpen the argument.",
+    "items": [
+      "author-interview-builder",
+      "transcript-to-chapter",
+      "reverse-outline-mapper",
+      "revision-priority-map",
+      "case-study-builder"
+    ],
+    "covers": [
+      "author-interview-builder",
+      "transcript-to-chapter"
+    ]
+  },
+  {
+    "id": "evidence-to-visuals",
+    "title": "Make evidence visual",
+    "desc": "Turn sourced findings into clear slides, infographics and design rules.",
+    "items": [
+      "evidence-based-reasoning",
+      "slide-argument-architect",
+      "infographic-studio",
+      "visual-asset-factory"
+    ],
+    "covers": [
+      "slide-argument-architect",
+      "infographic-studio"
+    ]
+  },
+  {
+    "id": "test-an-offer",
+    "title": "Test an offer",
+    "desc": "Find a buyer problem, scope a toolkit and test demand before building.",
+    "items": [
+      "seo-empathizer",
+      "idea-mixer",
+      "bundle-architect",
+      "anti-fuffa",
+      "digital-download-first-run-auditor"
+    ],
+    "covers": [
+      "anti-fuffa",
+      "bundle-architect"
+    ]
   }
 ]
