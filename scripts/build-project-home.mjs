@@ -26,14 +26,16 @@ export async function writeProjectHome(products,taxonomy){
   if(slug){
    html=html.replace(/<title>.*?<\/title>/,'<title>'+esc(title)+' · THE DAMN ARCHIVEZ</title>')
     .replace('href="'+base+'/"','href="'+base+(slug==='catalog'?'/portablez/':path)+'"')
-    .replace(/<section class="hero">[\s\S]*?<\/section>/,()=>'<h1 class="az-title">'+esc(title)+'</h1>'+extra);
+    .replace(/<section class="hero(?:\s[^"]*)?">[\s\S]*?<\/section>/,()=>'<h1 class="az-title">'+esc(title)+'</h1>'+extra);
   }
   if(!slug){
    html=html.replace(/<section id="files"[\s\S]*?<\/section>/,()=>renderAudienceExplorer(true));
    const drops=list.slice(0,4).map(p=>`<a href="/portable/${p.id}/"><img loading="lazy" src="/${p.thumbnail||p.cover}" alt=""><small>AZ-${String(p.catalogNumber).padStart(3,'0')}</small>${esc(p.webPage.displayName||p.name)}<span>↗</span></a>`).join('');
-   html=html.replace('<section id="guide">',`<section class="drops"><div class="section-top"><h2>Fresh Drops</h2><a href="/latest/">All releases →</a></div>${drops}</section><section class="close-archive"><h2>Curated collections.</h2><a href="/collections/" class="cta">Explore collections ↗</a></section><section id="guide">`);
-  }else html=html.replace(/<!--landing-->[\s\S]*?<!--endlanding-->/g,'');
-  if(slug!=='about'&&slug)html=html.replace(/<section id="guide">[\s\S]*?<\/section>/,'');
+   html=html.replace('<section id="guide">',`<section class="drops"><div class="section-top"><h2>Fresh Drops</h2><a href="/latest/">All releases →</a></div>${drops}</section><section id="guide">`);
+  }
+  if(slug!=='about'){
+   html=html.replace(/<!--landing-->[\s\S]*?<!--endlanding-->/g,'').replace(/<section id="guide">[\s\S]*?<\/section>/,'');
+  }else html=html.replaceAll('<!--landing-->','').replaceAll('<!--endlanding-->','');
   if(['about','categories','collections','404'].includes(slug))html=html.replace(/<section id="files"[\s\S]*?<\/section>/,'');
   if(slug==='favorites')html=html.replace('<div class="grid">','<div class="grid" hidden>').replace('No matches.','No saved matches. Star a Portable to keep it on this device.').replace('Clear filters','Browse Portablez');
   html=html.replaceAll('@count',items.length)
